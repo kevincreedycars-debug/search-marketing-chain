@@ -1,0 +1,1030 @@
+{
+  "id": "google-seo",
+  "prefix": "gseo",
+  "engine": "google",
+  "kind": "seo",
+  "name": "Google SEO",
+  "tagline": "Organic ranking and visibility in Google Search.",
+  "status": "provisional",
+  "updated": "2026-12-21",
+  "scope": "Conceptual research map of candidate ranking factors for Google Search. Category order and connectors express research structure, not a confirmed execution pipeline.",
+  "categories": [
+    {
+      "id": "gseo-discovery",
+      "name": "URL Discovery",
+      "summary": "How Google first learns that a URL exists.",
+      "nodes": [
+        {
+          "id": "gseo-discovery-sitemaps",
+          "name": "XML sitemaps",
+          "status": "confirmed",
+          "claim": "Google documents sitemap inclusion as a canonicalisation signal weaker than redirects or rel=canonical.",
+          "explanation": "The canonicalisation guide lists redirects, rel=canonical (link element or HTTP header) and sitemap inclusion as canonical signals, and states sitemaps are weaker.",
+          "evidence": [
+            "ev-google-canonical-doc"
+          ],
+          "limitations": [
+            "Confirms existence and relative strength only; no weighting or timing data."
+          ],
+          "questions": [
+            "Does sitemap inclusion measurably reduce discovery latency in 2026?"
+          ],
+          "recommendations": [
+            "Keep sitemaps complete and limited to canonical URLs."
+          ],
+          "related": [
+            "gseo-canonical-rel",
+            "gseo-discovery-links"
+          ],
+          "relations": [
+            {
+              "to": "gseo-discovery-links",
+              "type": "parallel"
+            }
+          ],
+          "children": [
+            {
+              "id": "gseo-discovery-sitemaps-lastmod",
+              "name": "lastmod recrawl scheduling",
+              "status": "suspected",
+              "claim": "Accurate lastmod values increase recrawl frequency for changed URLs.",
+              "explanation": "Widely reported in industry testing; not verified against documentation in this session.",
+              "evidence": [
+                "ev-google-sitemaps-doc"
+              ],
+              "limitations": [
+                "Evidence record not primary-checked yet."
+              ],
+              "questions": [
+                "How is lastmod weighed against inlink change signals?"
+              ],
+              "recommendations": [
+                "Emit truthful lastmod values only for meaningful changes."
+              ],
+              "related": [
+                "gseo-freshness-recrawl"
+              ],
+              "lastReviewed": "2026-12-21"
+            }
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-discovery-links",
+          "name": "Link-based discovery",
+          "status": "suspected",
+          "claim": "Googlebot discovers new URLs primarily by following links from already-known URLs.",
+          "explanation": "Standard crawl-frontier model; not verified against fetched documentation this session.",
+          "evidence": [
+            "ev-google-how-search-works"
+          ],
+          "limitations": [
+            "Evidence record not primary-checked."
+          ],
+          "questions": [
+            "What share of URLs is discovered via sitemaps versus links?"
+          ],
+          "recommendations": [
+            "Make every commercial URL reachable via crawlable internal links."
+          ],
+          "related": [
+            "gseo-discovery-sitemaps",
+            "gseo-crawl-robots-txt"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-crawl",
+      "name": "Crawl Accessibility",
+      "summary": "Whether a crawler can and will fetch the URL.",
+      "nodes": [
+        {
+          "id": "gseo-crawl-robots-txt",
+          "name": "robots.txt access control",
+          "status": "confirmed",
+          "claim": "Google documents that robots.txt manages crawler access to URLs primarily to avoid server overload, and is not a mechanism for hiding pages from Google.",
+          "explanation": "The robots.txt introduction says the file manages crawler access, warns that not all crawlers obey it, and directs owners to noindex or password protection to remove pages from results.",
+          "evidence": [
+            "ev-google-robots-intro"
+          ],
+          "limitations": [
+            "Does not quantify crawl-rate effects; non-Google crawlers may ignore it."
+          ],
+          "questions": [
+            "How do AI answer-engine crawlers interpret robots.txt in 2026?"
+          ],
+          "recommendations": [
+            "Use robots.txt for crawl control, never as a privacy or deindexing tool."
+          ],
+          "related": [
+            "gseo-crawl-noindex-behaviour",
+            "gseo-index-noindex"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-crawl-noindex-behaviour",
+          "name": "robots.txt does not remove URLs",
+          "status": "confirmed",
+          "claim": "A URL disallowed in robots.txt can still be indexed if linked from other sites; noindex or password protection is required to keep it out of results.",
+          "explanation": "Google states a disallowed URL may still be found and indexed when linked elsewhere, and that the URL and public data such as anchor text can appear in results.",
+          "evidence": [
+            "ev-google-robots-intro"
+          ],
+          "limitations": [
+            "Describes Google documented behaviour; other engines may differ."
+          ],
+          "questions": [
+            "Does the same apply to AI answer surfaces reusing Search indexes?"
+          ],
+          "recommendations": [
+            "Use noindex or authentication to remove a page, never robots.txt alone."
+          ],
+          "related": [
+            "gseo-index-noindex"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-crawl-budget",
+          "name": "Crawl demand and capacity",
+          "status": "suspected",
+          "claim": "Crawl scheduling responds to host capacity and demand, with slow or erroring hosts crawled less.",
+          "explanation": "Consistent with published guidance that crawlers back off on slow or failing hosts; not primary-checked this session.",
+          "evidence": [
+            "ev-google-crawling-overview"
+          ],
+          "limitations": [
+            "No published back-off thresholds."
+          ],
+          "questions": [
+            "What response-code profile measurably suppresses crawl rate?"
+          ],
+          "recommendations": [
+            "Serve fast 200s for crawlable content; avoid 5xx bursts and soft 404s."
+          ],
+          "related": [
+            "gseo-render-js-pipeline",
+            "gseo-freshness-recrawl"
+          ],
+          "relations": [
+            {
+              "to": "gseo-render-js-pipeline",
+              "type": "sequential"
+            }
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-render",
+      "name": "Rendering",
+      "summary": "How JavaScript-dependent content becomes visible to the index.",
+      "nodes": [
+        {
+          "id": "gseo-render-js-pipeline",
+          "name": "JavaScript crawl, render, index pipeline",
+          "status": "confirmed",
+          "claim": "Google documents that it processes JavaScript through crawling, rendering and indexing.",
+          "explanation": "The JavaScript SEO basics guide describes JavaScript pages being crawled, rendered, and indexed from the rendered HTML.",
+          "evidence": [
+            "ev-google-js-seo-basics"
+          ],
+          "limitations": [
+            "Does not disclose render queue timing or priority."
+          ],
+          "questions": [
+            "How long does queued rendering take for low-authority hosts?"
+          ],
+          "recommendations": [
+            "Server-render or pre-render critical content so it exists before rendering."
+          ],
+          "related": [
+            "gseo-render-rendered-html",
+            "gseo-crawl-budget"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-render-rendered-html",
+          "name": "Rendered HTML requirement",
+          "status": "confirmed",
+          "claim": "If content is not visible in the rendered HTML, Google cannot index it.",
+          "explanation": "Google states content missing from rendered HTML is not indexable and recommends checking rendered HTML in the Rich Results Test or URL Inspection Tool.",
+          "evidence": [
+            "ev-google-js-seo-basics"
+          ],
+          "limitations": [
+            "Addresses indexability only, not how rendered content is weighted."
+          ],
+          "questions": [
+            "Which rendering errors most often drop content silently?"
+          ],
+          "recommendations": [
+            "Check rendered HTML for template-critical pages before launch."
+          ],
+          "related": [
+            "gseo-render-js-pipeline"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-render-queue",
+          "name": "Deferred render queue",
+          "status": "suspected",
+          "claim": "Rendering is deferred and queued separately from the initial HTML crawl, so JavaScript content can be indexed later than static content.",
+          "explanation": "Implied by the documented two-phase model; timing behaviour is not documented.",
+          "evidence": [
+            "ev-google-js-seo-basics"
+          ],
+          "limitations": [
+            "No published queue timings."
+          ],
+          "questions": [
+            "Does render scheduling depend on DOM weight or viewport?"
+          ],
+          "recommendations": [
+            "Treat JavaScript-only content as a latency risk across engines."
+          ],
+          "related": [
+            "gseo-render-js-pipeline",
+            "gseo-freshness-recrawl"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-index",
+      "name": "Indexing",
+      "summary": "Whether a crawled URL is stored and eligible to be served.",
+      "nodes": [
+        {
+          "id": "gseo-index-noindex",
+          "name": "noindex directives",
+          "status": "confirmed",
+          "claim": "Google directs site owners to a noindex meta tag or response header to prevent a URL from appearing in Google Search results.",
+          "explanation": "The robots.txt guide states that a page must be excluded from results using the noindex meta tag or response header (or removed entirely), not via robots.txt.",
+          "evidence": [
+            "ev-google-robots-intro"
+          ],
+          "limitations": [
+            "Confirms the directive exists and is the documented removal route; index latency is undocumented."
+          ],
+          "questions": [
+            "How long after a noindex directive is a URL removed?"
+          ],
+          "recommendations": [
+            "Use noindex deliberately, and audit for accidental noindex on revenue pages."
+          ],
+          "related": [
+            "gseo-crawl-noindex-behaviour",
+            "gseo-canonical-rel"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-index-selection",
+          "name": "Index selection among crawled URLs",
+          "status": "suspected",
+          "claim": "Google indexes only a selection of crawled URLs, chosen using quality and duplication signals.",
+          "explanation": "Commonly observed behaviour; the selection criteria are not disclosed.",
+          "evidence": [
+            "ev-google-how-search-works"
+          ],
+          "limitations": [
+            "Selection criteria undocumented; cannot be verified from public sources."
+          ],
+          "questions": [
+            "Which signals push a crawled URL into the unindexed bucket?"
+          ],
+          "recommendations": [
+            "Reduce near-duplicate and thin URLs rather than relying on crawl volume."
+          ],
+          "related": [
+            "gseo-canonical-rel",
+            "gseo-quality-originality"
+          ],
+          "relations": [
+            {
+              "to": "gseo-canonical-rel",
+              "type": "conditional"
+            }
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-canonical",
+      "name": "Canonicalisation",
+      "summary": "How Google chooses the representative URL among duplicates.",
+      "nodes": [
+        {
+          "id": "gseo-canonical-rel",
+          "name": "rel=canonical and redirect signals",
+          "status": "confirmed",
+          "claim": "Redirects are the strongest canonicalisation signal, rel=canonical is a strong signal for HTML and non-HTML files, and sitemaps are weaker.",
+          "explanation": "The canonicalisation guide ranks these methods and advises consistent absolute URLs and combining methods for stronger signalling.",
+          "evidence": [
+            "ev-google-canonical-doc"
+          ],
+          "limitations": [
+            "Relative strength only; no statement of how conflicting signals are resolved in every case."
+          ],
+          "questions": [
+            "How are conflicts resolved when rel=canonical and internal links disagree?"
+          ],
+          "recommendations": [
+            "Align canonical tags, internal links, sitemaps and redirects on one URL per topic."
+          ],
+          "related": [
+            "gseo-index-selection",
+            "gseo-canonical-hreflang"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-canonical-hreflang",
+          "name": "hreflang cluster preference",
+          "status": "confirmed",
+          "claim": "For canonicalisation Google prefers URLs that are part of reciprocal hreflang clusters.",
+          "explanation": "The guide states that in a reciprocal hreflang cluster the clustered URLs are preferred as canonicals over an unannotated variant.",
+          "evidence": [
+            "ev-google-canonical-doc"
+          ],
+          "limitations": [
+            "Applies to localisation setups; broader international effects untested."
+          ],
+          "questions": [
+            "Does non-reciprocal hreflang cause canonical reassignment?"
+          ],
+          "recommendations": [
+            "Keep hreflang reciprocal and self-referencing across all locale variants."
+          ],
+          "related": [
+            "gseo-canonical-rel"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-canonical-https",
+          "name": "HTTPS preference",
+          "status": "confirmed",
+          "claim": "Google systems prefer HTTPS pages over HTTP by default, and bad TLS certificates or HTTPS-to-HTTP redirects strongly push the canonical to HTTP.",
+          "explanation": "The canonicalisation guide lists actions to secure HTTPS canonical selection (redirects, rel=canonical, HSTS) and warns that broken TLS causes a strong HTTP preference.",
+          "evidence": [
+            "ev-google-canonical-doc"
+          ],
+          "limitations": [
+            "Describes canonical selection, not a ranking boost claim."
+          ],
+          "questions": [
+            "Is the HTTPS preference a ranking factor or purely canonical selection?"
+          ],
+          "recommendations": [
+            "Serve valid certificates, redirect HTTP to HTTPS, and never list HTTP URLs in sitemaps."
+          ],
+          "related": [
+            "gseo-canonical-rel"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-query",
+      "name": "Query Interpretation",
+      "summary": "How a query string is understood before retrieval.",
+      "nodes": [
+        {
+          "id": "gseo-query-understanding",
+          "name": "Query understanding systems",
+          "status": "suspected",
+          "claim": "Queries are rewritten, expanded and mapped to entities and intent before candidate documents are retrieved.",
+          "explanation": "Long-standing model of search query processing; not evidenced from a fetched primary source this session.",
+          "evidence": [
+            "ev-google-how-search-works"
+          ],
+          "limitations": [
+            "No primary source captured; terminology may differ from internal naming."
+          ],
+          "questions": [
+            "Which query reformulations are documented in current Google material?"
+          ],
+          "recommendations": [
+            "Cover the entity and its synonyms rather than exact-match phrasing only."
+          ],
+          "related": [
+            "gseo-intent-classification",
+            "gseo-relevance-text-match"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-query-language",
+          "name": "Language and locale handling",
+          "status": "suspected",
+          "claim": "Query language and locale influence which documents are eligible to be retrieved.",
+          "explanation": "Industry consensus; not verified against primary documentation in this session.",
+          "evidence": [
+            "ev-google-how-search-works"
+          ],
+          "limitations": [
+            "Not primary-checked."
+          ],
+          "questions": [
+            "How do hreflang and content language interact at retrieval time?"
+          ],
+          "recommendations": [
+            "Declare page language and keep hreflang consistent with content."
+          ],
+          "related": [
+            "gseo-canonical-hreflang",
+            "gseo-intent-locale"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-retrieval",
+      "name": "Candidate Retrieval",
+      "summary": "How the initial candidate set of documents is assembled.",
+      "nodes": [
+        {
+          "id": "gseo-retrieval-systems",
+          "name": "Multiple named ranking systems",
+          "status": "confirmed",
+          "claim": "Google documents that its ranking is produced by many named systems, and that Panda, Penguin and the Helpful Content system were folded into core ranking systems.",
+          "explanation": "The ranking systems guide describes many systems and components, notes the Helpful Content system became part of core ranking systems in March 2024, and lists retired systems for historical reference.",
+          "evidence": [
+            "ev-google-ranking-systems"
+          ],
+          "limitations": [
+            "Confirms plurality of systems and consolidation only; no weights, thresholds or invocation order."
+          ],
+          "questions": [
+            "Which current systems act at retrieval versus re-ranking?"
+          ],
+          "recommendations": [
+            "Treat ranking as multi-system; avoid single-factor optimisation narratives."
+          ],
+          "related": [
+            "gseo-retrieval-spambrain",
+            "gseo-quality-helpful-core"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-retrieval-spambrain",
+          "name": "SpamBrain",
+          "status": "confirmed",
+          "claim": "Google names SpamBrain as one of its spam detection systems.",
+          "explanation": "The ranking systems guide names SpamBrain within its spam detection systems description.",
+          "evidence": [
+            "ev-google-ranking-systems"
+          ],
+          "limitations": [
+            "Named existence only; no public mechanism description."
+          ],
+          "questions": [
+            "Which spam classes does SpamBrain target today?"
+          ],
+          "recommendations": [
+            "Remove manipulative link and content patterns rather than trying to model the classifier."
+          ],
+          "related": [
+            "gseo-spam-policies"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-retrieval-candidate-set",
+          "name": "Candidate set construction",
+          "status": "suspected",
+          "claim": "A bounded candidate set is retrieved before finer-grained scoring, so documents outside the set cannot rank.",
+          "explanation": "Widely held architecture model; not evidenced from fetched primary sources.",
+          "evidence": [
+            "ev-google-how-search-works"
+          ],
+          "limitations": [
+            "No primary source; set size unknown."
+          ],
+          "questions": [
+            "What is the current candidate set size per query class?"
+          ],
+          "recommendations": [
+            "Optimise topical coverage so a page is eligible for the candidate set at all."
+          ],
+          "related": [
+            "gseo-retrieval-systems",
+            "gseo-relevance-text-match"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-intent",
+      "name": "Search Intent",
+      "summary": "What the searcher is trying to accomplish.",
+      "nodes": [
+        {
+          "id": "gseo-intent-classification",
+          "name": "Intent classification",
+          "status": "suspected",
+          "claim": "Queries are classified into intent types that determine which content formats can satisfy them.",
+          "explanation": "Standard industry model; no primary documentation captured this session.",
+          "evidence": [
+            "ev-google-how-search-works"
+          ],
+          "limitations": [
+            "Not primary-checked."
+          ],
+          "questions": [
+            "How stable is intent classification across query rewrites?"
+          ],
+          "recommendations": [
+            "Match page format to dominant intent for the head term."
+          ],
+          "related": [
+            "gseo-relevance-text-match",
+            "gseo-presentation-snippets"
+          ],
+          "relations": [
+            {
+              "to": "gseo-relevance-text-match",
+              "type": "conditional"
+            }
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-intent-locale",
+          "name": "Locale and personalisation context",
+          "status": "suspected",
+          "claim": "Location and language context change which results are shown for the same query.",
+          "explanation": "Observable behaviour; personalisation scope is not documented.",
+          "evidence": [
+            "ev-google-how-search-works"
+          ],
+          "limitations": [
+            "Cannot be tested without controlled experiments."
+          ],
+          "questions": [
+            "How much of observed rank variation is location versus personalisation?"
+          ],
+          "recommendations": [
+            "Track rankings per locale and device, not from a single vantage point."
+          ],
+          "related": [
+            "gseo-query-language"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-relevance",
+      "name": "Content Relevance",
+      "summary": "How well a document matches the interpreted query.",
+      "nodes": [
+        {
+          "id": "gseo-relevance-text-match",
+          "name": "Textual and semantic match",
+          "status": "suspected",
+          "claim": "Documents are scored on how closely their content matches the interpreted query, beyond literal term overlap.",
+          "explanation": "Semantic matching is widely accepted as core to retrieval; not evidenced from a fetched primary source.",
+          "evidence": [
+            "ev-google-how-search-works"
+          ],
+          "limitations": [
+            "No primary source captured."
+          ],
+          "questions": [
+            "Where does Google document semantic matching boundaries?"
+          ],
+          "recommendations": [
+            "Answer the query directly in the primary content, not only in metadata."
+          ],
+          "related": [
+            "gseo-query-understanding",
+            "gseo-intent-classification"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-relevance-entities",
+          "name": "Entity and topic coverage",
+          "status": "suspected",
+          "claim": "Coverage of the entities and subtopics associated with a query improves topical relevance.",
+          "explanation": "Consistent with entity-oriented search; unverified against primary documentation.",
+          "evidence": [
+            "ev-google-how-search-works"
+          ],
+          "limitations": [
+            "Not primary-checked."
+          ],
+          "questions": [
+            "Which entity signals are used for topical association?"
+          ],
+          "recommendations": [
+            "Cover the full entity and subtopic set for each target topic."
+          ],
+          "related": [
+            "gseo-quality-originality"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-links",
+      "name": "Link Analysis",
+      "summary": "How link relationships inform scoring.",
+      "nodes": [
+        {
+          "id": "gseo-links-anchor-text",
+          "name": "Anchor text signals",
+          "status": "suspected",
+          "claim": "Anchor text of inbound links is used as a relevance signal for the target page.",
+          "explanation": "Long-established model; no primary source captured this session.",
+          "evidence": [
+            "ev-google-how-search-works"
+          ],
+          "limitations": [
+            "Not primary-checked; weighting unknown."
+          ],
+          "questions": [
+            "How is manipulated anchor text discounted?"
+          ],
+          "recommendations": [
+            "Earn descriptive, varied anchor text from relevant sources."
+          ],
+          "related": [
+            "gseo-authority-site",
+            "gseo-spam-policies"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-links-internal",
+          "name": "Internal link distribution",
+          "status": "suspected",
+          "claim": "Internal linking redistributes discovery and importance between pages of the same site.",
+          "explanation": "Supported by crawl-discovery reasoning; not verified against primary sources this session.",
+          "evidence": [
+            "ev-google-how-search-works"
+          ],
+          "limitations": [
+            "Not primary-checked."
+          ],
+          "questions": [
+            "Does internal link weight propagate as PageRank-style scoring today?"
+          ],
+          "recommendations": [
+            "Link priority pages from high-value templates and hub content."
+          ],
+          "related": [
+            "gseo-discovery-links"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-authority",
+      "name": "Authority",
+      "summary": "Site and page-level trust and authority signals.",
+      "nodes": [
+        {
+          "id": "gseo-authority-site",
+          "name": "Site-level authority",
+          "status": "suspected",
+          "claim": "Site-wide authority signals affect how individual pages from that site are treated.",
+          "explanation": "Commonly discussed; the ranking systems guide confirms named systems but not the specific mechanism.",
+          "evidence": [
+            "ev-google-ranking-systems"
+          ],
+          "limitations": [
+            "Mechanism not documented in the fetched source."
+          ],
+          "questions": [
+            "Which authority signals are confirmed by Google in 2026?"
+          ],
+          "recommendations": [
+            "Build sustained topical authority rather than isolated pages."
+          ],
+          "related": [
+            "gseo-links-anchor-text",
+            "gseo-experience-cwv"
+          ],
+          "relations": [
+            {
+              "to": "gseo-links-anchor-text",
+              "type": "feedback"
+            }
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-authority-expertise",
+          "name": "Demonstrated expertise and sourcing",
+          "status": "suspected",
+          "claim": "Visible author expertise, sourcing and first-hand evidence improve quality assessments.",
+          "explanation": "Aligned with Google helpful-content guidance; the specific guidance page was not primary-checked.",
+          "evidence": [
+            "ev-google-helpful-content-doc"
+          ],
+          "limitations": [
+            "Evidence record not primary-checked."
+          ],
+          "questions": [
+            "Which reviewer and author signals are machine-detectable?"
+          ],
+          "recommendations": [
+            "Publish named authors, review evidence and first-hand experience."
+          ],
+          "related": [
+            "gseo-quality-originality"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-quality",
+      "name": "Content Quality",
+      "summary": "Quality and helpfulness systems acting on content.",
+      "nodes": [
+        {
+          "id": "gseo-quality-helpful-core",
+          "name": "Helpful content inside core ranking",
+          "status": "confirmed",
+          "claim": "The Helpful Content system, announced in 2022, became part of Google core ranking systems in March 2024.",
+          "explanation": "The ranking systems guide states the Helpful Content system evolved and became part of core ranking systems in March 2024, and is now listed among retired standalone systems.",
+          "evidence": [
+            "ev-google-ranking-systems"
+          ],
+          "limitations": [
+            "Confirms consolidation, not the signals or weighting used."
+          ],
+          "questions": [
+            "Which measurable content properties correlate with helpfulness assessments?"
+          ],
+          "recommendations": [
+            "Write for the user task first; treat search traffic as an outcome."
+          ],
+          "related": [
+            "gseo-quality-originality",
+            "gseo-retrieval-systems"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-quality-originality",
+          "name": "Originality and information gain",
+          "status": "suspected",
+          "claim": "Content offering original information or first-hand evidence is preferred over restated material.",
+          "explanation": "Reflected in helpful-content guidance; specific evaluation mechanism undisclosed.",
+          "evidence": [
+            "ev-google-helpful-content-doc"
+          ],
+          "limitations": [
+            "Evidence record not primary-checked."
+          ],
+          "questions": [
+            "How is information gain measured at query time?"
+          ],
+          "recommendations": [
+            "Add proprietary data, testing, imagery or analysis competitors lack."
+          ],
+          "related": [
+            "gseo-authority-expertise"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-freshness",
+      "name": "Freshness",
+      "summary": "Recency effects on crawling, indexing and ranking.",
+      "nodes": [
+        {
+          "id": "gseo-freshness-recrawl",
+          "name": "Recrawl and recency of indexing",
+          "status": "suspected",
+          "claim": "Change signals influence how quickly a URL is recrawled and reindexed.",
+          "explanation": "Plausible from crawl scheduling behaviour; not verified against fetched documentation.",
+          "evidence": [
+            "ev-google-crawling-overview"
+          ],
+          "limitations": [
+            "Not primary-checked."
+          ],
+          "questions": [
+            "Which change signals are respected, and how quickly?"
+          ],
+          "recommendations": [
+            "Update important pages visibly and consistently, not with cosmetic edits."
+          ],
+          "related": [
+            "gseo-discovery-sitemaps-lastmod",
+            "gseo-crawl-budget"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-freshness-deserves",
+          "name": "Query freshness sensitivity",
+          "status": "suspected",
+          "claim": "Some queries are treated as freshness-sensitive, so recency weighs more for them.",
+          "explanation": "Commonly described as query deserves freshness; no primary source captured.",
+          "evidence": [
+            "ev-google-how-search-works"
+          ],
+          "limitations": [
+            "Not primary-checked; triggers unknown."
+          ],
+          "questions": [
+            "How is freshness sensitivity detected per query?"
+          ],
+          "recommendations": [
+            "Maintain dated updates and review cycles for time-sensitive topics."
+          ],
+          "related": [
+            "gseo-freshness-recrawl"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-experience",
+      "name": "Page Experience",
+      "summary": "User-experience and usability signals.",
+      "nodes": [
+        {
+          "id": "gseo-experience-cwv",
+          "name": "Core Web Vitals",
+          "status": "suspected",
+          "claim": "Core Web Vitals performance metrics are used as one page-experience input among several.",
+          "explanation": "Page-experience documentation was not primary-checked this session.",
+          "evidence": [
+            "ev-google-page-experience-doc"
+          ],
+          "limitations": [
+            "Evidence record not primary-checked; weighting unknown."
+          ],
+          "questions": [
+            "What is the measurable ranking effect of each metric?"
+          ],
+          "recommendations": [
+            "Keep LCP, INP and CLS within the documented good thresholds."
+          ],
+          "related": [
+            "gseo-experience-mobile",
+            "gseo-authority-site"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-experience-mobile",
+          "name": "Mobile-first evaluation",
+          "status": "suspected",
+          "claim": "Google evaluates pages primarily using the mobile rendering of the content.",
+          "explanation": "Widely accepted; documentation not primary-checked in this session.",
+          "evidence": [
+            "ev-google-crawling-overview"
+          ],
+          "limitations": [
+            "Not primary-checked."
+          ],
+          "questions": [
+            "Which desktop-only elements are ignored entirely?"
+          ],
+          "recommendations": [
+            "Ensure mobile and desktop parity for content, links and structured data."
+          ],
+          "related": [
+            "gseo-experience-cwv"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-spam",
+      "name": "Spam and Ranking Adjustments",
+      "summary": "Demotions and validity actions applied to violating content.",
+      "nodes": [
+        {
+          "id": "gseo-spam-policies",
+          "name": "Spam policies and detection systems",
+          "status": "confirmed",
+          "claim": "Google applies spam detection systems, including SpamBrain, to content and behaviour that violates published spam policies.",
+          "explanation": "The ranking systems guide states spam detection systems including SpamBrain deal with content and behaviours that violate Google spam policies.",
+          "evidence": [
+            "ev-google-ranking-systems"
+          ],
+          "limitations": [
+            "Confirms policy enforcement exists; no per-policy mechanism detail."
+          ],
+          "questions": [
+            "Which policies carry manual rather than algorithmic enforcement?"
+          ],
+          "recommendations": [
+            "Audit against the published spam policies and remove violating patterns."
+          ],
+          "related": [
+            "gseo-retrieval-spambrain",
+            "gseo-spam-manual"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-spam-manual",
+          "name": "Manual actions and site-level actions",
+          "status": "suspected",
+          "claim": "Manual reviewers and site-level actions can demote or remove results independently of algorithmic systems.",
+          "explanation": "Described in Search Console documentation, which was not primary-checked.",
+          "evidence": [
+            "ev-google-search-console-doc"
+          ],
+          "limitations": [
+            "Evidence record not primary-checked."
+          ],
+          "questions": [
+            "What proportion of actions are site-wide versus page-level?"
+          ],
+          "recommendations": [
+            "Monitor Search Console manual actions and reconsideration outcomes."
+          ],
+          "related": [
+            "gseo-spam-policies"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "gseo-presentation",
+      "name": "Search Result Presentation",
+      "summary": "How results are displayed once selected.",
+      "nodes": [
+        {
+          "id": "gseo-presentation-title",
+          "name": "Title links",
+          "status": "suspected",
+          "claim": "Google generates title links from page titles and content, and may rewrite them.",
+          "explanation": "Documented in Search Central appearance guidance, not primary-checked this session.",
+          "evidence": [
+            "ev-google-search-central-hub"
+          ],
+          "limitations": [
+            "Not primary-checked."
+          ],
+          "questions": [
+            "When does Google prefer page content over the title element for title links?"
+          ],
+          "recommendations": [
+            "Use unique, descriptive title elements that match the page purpose."
+          ],
+          "related": [
+            "gseo-presentation-snippets"
+          ],
+          "lastReviewed": "2026-12-21"
+        },
+        {
+          "id": "gseo-presentation-snippets",
+          "name": "Snippets and visual elements",
+          "status": "suspected",
+          "claim": "Snippets are generated from page content and can be influenced by structured data.",
+          "explanation": "Documented in Search Central appearance guidance, not primary-checked this session.",
+          "evidence": [
+            "ev-google-search-central-hub"
+          ],
+          "limitations": [
+            "Not primary-checked."
+          ],
+          "questions": [
+            "Which structured data types still influence snippet display?"
+          ],
+          "recommendations": [
+            "Provide factual, extractable summary content and valid structured data."
+          ],
+          "related": [
+            "gseo-presentation-title",
+            "gseo-relevance-text-match"
+          ],
+          "lastReviewed": "2026-12-21"
+        }
+      ]
+    }
+  ]
+}

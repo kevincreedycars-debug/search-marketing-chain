@@ -1,0 +1,37 @@
+{
+  "window.titleBarStyle": "custom",
+  "window.title": "SMC — Search Marketing Chain${separator}${activeEditorShort}",
+  "workbench.colorCustomizations": {
+    "titleBar.activeBackground": "#047857",
+    "titleBar.activeForeground": "#ECFDF5",
+    "titleBar.inactiveBackground": "#064E3B",
+    "titleBar.inactiveForeground": "#A7CDBE",
+    "titleBar.border": "#065F46",
+    "window.activeBorder": "#047857",
+    "window.inactiveBorder": "#064E3B",
+    "activityBar.background": "#064E3B",
+    "activityBar.foreground": "#ECFDF5",
+    "activityBar.inactiveForeground": "#8BB8A7",
+    "activityBar.activeBorder": "#34D399",
+    "activityBarBadge.background": "#10B981",
+    "activityBarBadge.foreground": "#022C22",
+    "statusBar.background": "#047857",
+    "statusBar.foreground": "#ECFDF5",
+    "statusBar.border": "#065F46",
+    "statusBar.debuggingBackground": "#065F46",
+    "statusBar.debuggingForeground": "#ECFDF5",
+    "statusBar.noFolderBackground": "#064E3B",
+    "commandCenter.background": "#064E3B",
+    "commandCenter.foreground": "#ECFDF5",
+    "commandCenter.border": "#047857",
+    "focusBorder": "#10B981",
+    "editorGroupHeader.tabsBackground": "#0B1F19",
+    "tab.activeBorderTop": "#10B981",
+    "tab.inactiveBackground": "#0B1F19"
+  },
+  "files.eol": "\n",
+  "search.exclude": {
+    "**/.git": true,
+    "**/node_modules": true
+  }
+}

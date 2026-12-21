@@ -1,0 +1,53 @@
+# DECISIONS
+
+## D-001 — Static site, no framework, no build step (2026-12-21)
+
+**Decision:** Plain HTML, CSS and native ES modules served from the repository root by GitHub Pages.
+**Why:** Zero build/deploy risk inside a 60-minute delivery window; no dependency drift; anyone (Astra included) can
+read the deployed code; GitHub stays the source of truth.
+**Consequence:** any future framework must justify itself against this baseline.
+
+## D-002 — CSS 3D + SVG connectors instead of Three.js (2026-12-21)
+
+**Decision:** Render the chain with CSS perspective, Z-translated layers, stepped extrusion shadows and animated SVG
+connector paths. Three.js is deferred.
+**Why:** Three.js would add a CDN or vendored runtime dependency, WebGL context handling, accessibility and pointer-hit
+complexity, and text legibility risk in WebGL canvas, for no visual gain at the current node count. CSS 3D keeps HTML
+text selectable, accessible and indexable, and avoids network failure modes on the live site.
+**Revisit when:** the chain needs true 3D spatial navigation (orbit/pan with depth sorting) or thousands of visible
+nodes at once.
+
+## D-003 — Chain data separated from presentation, IDs stable (2026-12-21)
+
+**Decision:** All research content lives in `data/*.json`. Node IDs follow `<chain-prefix>-<category>-<node>` and are
+permanent.
+**Why:** research and optimisation mappings must survive content edits and refactors; the same data will feed future
+auditing and monitoring features.
+
+## D-004 — Research Inbox is browser-local, repository research is commit-backed (2026-12-21)
+
+**Decision:** Inbox/Ingested state uses `localStorage["smc.research.v1"]` with JSON export/import. Validated research
+lives in `data/research/research-register.json` and only changes through commits.
+**Why:** no backend or accounts are in scope for Milestone 1, and the distinction between "captured locally" and
+"validated in the repository" must stay explicit. Marking an item ingested in the browser is a workflow state, not proof
+of integration into repository data.
+
+## D-005 — Evidence classification: green only for fetched primary sources (2026-12-21)
+
+**Decision:** In Milestone 1 only claims confirmed in official documentation actually fetched and read by the agent are
+marked confirmed. Everything else — including plausible industry consensus and Bing/OpenAI/Anthropic behaviour — stays
+suspected.
+**Why:** the brief forbids promoting nodes on the strength of an article's assertion and forbids fabricating evidence.
+
+## D-006 — Emerald workspace frame via workspace colour customisations (2026-12-21)
+
+**Decision:** `.vscode/settings.json` sets `window.titleBarStyle: "custom"` plus emerald title bar, window border,
+activity bar, status bar and command centre colours (`#047857` active, `#064E3B` inactive).
+**Why:** matches the convention already used by `D:\Erebor` and `D:\EA-Dashboard`. Windows does not allow per-workspace
+native OS window frame recolouring, so the custom title bar, window border and chrome are the closest supported
+equivalent. Editor backgrounds, syntax colours, terminal and input areas are deliberately untouched.
+
+## D-007 — Hash routing (2026-12-21)
+
+**Decision:** Navigate with `#/chain-id` and `#/research-inbox` style hashes.
+**Why:** static hosting without rewrite rules; deep links to a chain or node are shareable and survive refresh.

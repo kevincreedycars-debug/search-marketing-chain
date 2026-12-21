@@ -1,0 +1,10 @@
+{
+  "name": "search-marketing-chain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static, evidence-classified SEO and AEO research dashboard: six interactive chains, contextual evidence panel, browser-local research inbox. No build step, no runtime dependencies.",
+  "scripts": {
+    "validate": "node scripts/validate-data.mjs",
+    "serve": "npx --yes serve -l 4173 ."
+  }
+}

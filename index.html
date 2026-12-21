@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Marketing Chain — SEO &amp; AEO research dashboard</title>
+  <meta name="description" content="Evidence-classified SEO and AEO research maps for Google, Bing, ChatGPT and Claude, with a cross-engine optimisation chain.">
+  <meta name="theme-color" content="#07090B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307090B'/%3E%3Cpath d='M7 9h18M7 16h18M7 23h11' stroke='%2310B981' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Research destinations">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+            <rect x="1" y="1" width="38" height="38" rx="8" fill="#0D1217" stroke="#1F2933"></rect>
+            <path d="M9 12h22M9 20h22M9 28h14" stroke="#10B981" stroke-width="3" stroke-linecap="round"></path>
+            <circle cx="30" cy="28" r="3" fill="#F59E0B"></circle>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Search Marketing Chain</strong>
+          <span class="brand-sub">Evidence-classified SEO &amp; AEO research</span>
+        </span>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <p class="nav-label">Engines</p>
+        <a class="nav-link" href="#/google-seo" data-dest="google-seo">
+          <span class="nav-dot" data-engine="google" aria-hidden="true"></span>
+          <span class="nav-name">Google SEO</span>
+          <span class="nav-count" data-count="google-seo"></span>
+        </a>
+        <a class="nav-link" href="#/bing-seo" data-dest="bing-seo">
+          <span class="nav-dot" data-engine="bing" aria-hidden="true"></span>
+          <span class="nav-name">Bing SEO</span>
+          <span class="nav-count" data-count="bing-seo"></span>
+        </a>
+        <a class="nav-link" href="#/google-aeo" data-dest="google-aeo">
+          <span class="nav-dot" data-engine="google" aria-hidden="true"></span>
+          <span class="nav-name">Google AEO</span>
+          <span class="nav-count" data-count="google-aeo"></span>
+        </a>
+        <a class="nav-link" href="#/chatgpt-aeo" data-dest="chatgpt-aeo">
+          <span class="nav-dot" data-engine="openai" aria-hidden="true"></span>
+          <span class="nav-name">ChatGPT AEO</span>
+          <span class="nav-count" data-count="chatgpt-aeo"></span>
+        </a>
+        <a class="nav-link" href="#/claude-aeo" data-dest="claude-aeo">
+          <span class="nav-dot" data-engine="anthropic" aria-hidden="true"></span>
+          <span class="nav-name">Claude AEO</span>
+          <span class="nav-count" data-count="claude-aeo"></span>
+        </a>
+        <p class="nav-label">Optimisation</p>
+        <a class="nav-link" href="#/master-optimisation" data-dest="master-optimisation">
+          <span class="nav-dot" data-engine="all" aria-hidden="true"></span>
+          <span class="nav-name">Master Optimisation Chain</span>
+          <span class="nav-count" data-count="master-optimisation"></span>
+        </a>
+        <p class="nav-label">Research</p>
+        <a class="nav-link" href="#/research-inbox" data-dest="research-inbox">
+          <span class="nav-dot" data-engine="inbox" aria-hidden="true"></span>
+          <span class="nav-name">Research Inbox</span>
+          <span class="nav-count" data-count="research-inbox"></span>
+        </a>
+        <a class="nav-link" href="#/research-ingested" data-dest="research-ingested">
+          <span class="nav-dot" data-engine="ingested" aria-hidden="true"></span>
+          <span class="nav-name">Research Ingested</span>
+          <span class="nav-count" data-count="research-ingested"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <span class="chip chip-version">Milestone 1 · PoC v0.1</span>
+        <p class="sidebar-note">
+          Green means a claim is confirmed against a primary source checked by the researcher.
+          Orange is suspected. Absence of green is not evidence of absence.
+        </p>
+        <a class="sidebar-link" href="https://github.com/kevincreedycars-debug/search-marketing-chain" rel="noopener">Source of truth on GitHub</a>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="topbar-title">
+          <span class="crumb" id="viewTitle">Google SEO</span>
+          <span class="topbar-sub" id="viewSub">Loading research data…</span>
+        </div>
+        <div class="topbar-legend" aria-hidden="true">
+          <span class="legend-item"><i class="swatch swatch-confirmed"></i>Confirmed</span>
+          <span class="legend-item"><i class="swatch swatch-suspected"></i>Suspected</span>
+        </div>
+        <button class="icon-btn sheet-btn" id="sheetBtn" type="button" aria-controls="evidence" aria-expanded="false" aria-label="Open evidence panel">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 4h9l4 4v12H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h7M9 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <main class="view" id="view" tabindex="-1">
+        <div class="loading" role="status">Loading research chains…</div>
+      </main>
+    </div>
+
+    <aside class="evidence" id="evidence" aria-label="Evidence panel">
+      <div class="evidence-empty">
+        <h2>Evidence panel</h2>
+        <p>Select any node in the chain to see its claim, the evidence behind it, what the evidence does not cover, open questions and recommended actions.</p>
+        <p class="muted">Master Optimisation actions also list the engine nodes they draw on, with links straight into those chains.</p>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p class="noscript">Search Marketing Chain needs JavaScript to render its interactive research chains.</p>
+  </noscript>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

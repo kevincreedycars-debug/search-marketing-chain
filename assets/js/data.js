@@ -1,0 +1,109 @@
+// data.js — loads the research data files and derives statistics.
+// Presentation code must never hardcode chain content or progress numbers.
+
+const CHAIN_FILES = [
+  ['google-seo', 'data/chains/google-seo.json'],
+  ['bing-seo', 'data/chains/bing-seo.json'],
+  ['google-aeo', 'data/chains/google-aeo.json'],
+  ['chatgpt-aeo', 'data/chains/chatgpt-aeo.json'],
+  ['claude-aeo', 'data/chains/claude-aeo.json'],
+  ['master-optimisation', 'data/master-optimisation.json']
+];
+
+async function fetchJson(path) {
+  const res = await fetch(path, { cache: 'no-cache' });
+  if (!res.ok) throw new Error('Failed to load ' + path + ' (' + res.status + ')');
+  return res.json();
+}
+
+export function walkNode(node, out = []) {
+  out.push(node);
+  (node.children || []).forEach((child) => walkNode(child, out));
+  return out;
+}
+
+export function indexChain(chain) {
+  const nodesById = new Map();
+  const categories = (chain.categories || []).map((category) => {
+    const roots = category.nodes || [];
+    const flatNodes = roots.flatMap((node) => walkNode(node));
+    flatNodes.forEach((node) => nodesById.set(node.id, { node, category, chainId: chain.id }));
+    return { ...category, roots, flatNodes };
+  });
+  const all = [...nodesById.values()].map((entry) => entry.node);
+  const confirmed = all.filter((node) => node.status === 'confirmed').length;
+  return {
+    ...chain,
+    categories,
+    nodesById,
+    stats: { total: all.length, confirmed, suspected: all.length - confirmed }
+  };
+}
+
+export const state = {
+  order: CHAIN_FILES.map(([id]) => id),
+  chains: {},
+  evidence: new Map(),
+  evidenceOrder: [],
+  register: [],
+  registerUpdated: null
+};
+
+export async function loadAll() {
+  const [evidenceDoc, registerDoc, ...chainDocs] = await Promise.all([
+    fetchJson('data/evidence.json'),
+    fetchJson('data/research/research-register.json'),
+    ...CHAIN_FILES.map(([, path]) => fetchJson(path))
+  ]);
+
+  CHAIN_FILES.forEach(([id], index) => {
+    state.chains[id] = indexChain(chainDocs[index]);
+  });
+
+  state.evidence = new Map();
+  state.evidenceOrder = [];
+  (evidenceDoc.records || []).forEach((record) => {
+    state.evidence.set(record.id, record);
+    state.evidenceOrder.push(record.id);
+  });
+
+  state.register = Array.isArray(registerDoc.records) ? registerDoc.records : [];
+  state.registerUpdated = registerDoc.updated || null;
+  return state;
+}
+
+export function getChain(chainId) {
+  return state.chains[chainId] || null;
+}
+
+export function getNode(chainId, nodeId) {
+  const chain = state.chains[chainId];
+  if (!chain) return null;
+  return chain.nodesById.get(nodeId) || null;
+}
+
+export function chainLabel(chainId) {
+  const chain = state.chains[chainId];
+  return chain ? chain.name : chainId;
+}
+
+// Finds a node in any chain. Used for cross-chain related references and links.
+export function locateNode(nodeId) {
+  for (const chainId of state.order) {
+    const chain = state.chains[chainId];
+    if (!chain) continue;
+    const entry = chain.nodesById.get(nodeId);
+    if (entry) return { ...entry, chain };
+  }
+  return null;
+}
+
+export function totals() {
+  return state.order.reduce((acc, id) => {
+    const stats = state.chains[id].stats;
+    acc.total += stats.total;
+    acc.confirmed += stats.confirmed;
+    acc.suspected += stats.suspected;
+    return acc;
+  }, { total: 0, confirmed: 0, suspected: 0 });
+}

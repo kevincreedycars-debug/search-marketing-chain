@@ -1,0 +1,217 @@
+// app.js — shell wiring: hash routing, sidebar counts, evidence panel,
+// mobile drawer/sheet, toasts. Chain content comes from data files only.
+
+import { state, loadAll, getChain } from './data.js';
+import { renderChainView } from './chain-view.js';
+import { initEvidencePanel, renderEvidence, renderEvidenceEmpty } from './evidence-panel.js';
+import { renderResearchView, destroyResearchView } from './research-view.js';
+import * as store from './research-store.js';
+
+const DEFAULT_DEST = 'google-seo';
+const RESEARCH_DESTS = {
+  'research-inbox': { mode: 'inbox', title: 'Research Inbox', sub: 'Capture and triage sources in this browser' },
+  'research-ingested': { mode: 'ingested', title: 'Research Ingested', sub: 'Browser records marked ingested, plus the repository register' }
+};
+
+const els = {};
+let activeCleanup = null;
+
+function parseRoute() {
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const parts = raw.split('/');
+  return { dest: decodeURIComponent(parts[0] || '') || DEFAULT_DEST, nodeId: parts[1] ? decodeURIComponent(parts[1]) : null };
+}
+
+function engineForChain(chainId) {
+  if (chainId === 'chatgpt-aeo') return 'openai';
+  if (chainId === 'claude-aeo') return 'anthropic';
+  if (chainId === 'bing-seo') return 'bing';
+  return 'google';
+}
+
+function toast(message, isError) {
+  const node = document.createElement('div');
+  node.className = 'toast' + (isError ? ' is-error' : '');
+  node.textContent = message;
+  els.toasts.appendChild(node);
+  window.setTimeout(() => node.remove(), 4600);
+}
+
+function setCount(dest, value, title) {
+  const el = document.querySelector('[data-count="' + dest + '"]');
+  if (!el) return;
+  el.textContent = String(value);
+  if (title) el.title = title;
+}
+
+function updateCounts() {
+  state.order.forEach((id) => {
+    const chain = state.chains[id];
+    if (!chain) return;
+    setCount(id, chain.stats.total, chain.stats.confirmed + ' confirmed · ' + chain.stats.suspected + ' suspected');
+  });
+  const counts = store.counts(store.loadRecords());
+  setCount('research-inbox', counts.pending + counts.underReview, counts.pending + ' pending · ' + counts.underReview + ' under review');
+  setCount('research-ingested', counts.ingested, counts.ingested + ' marked ingested in this browser');
+}
+
+function markActiveNav(dest) {
+  document.querySelectorAll('.nav-link').forEach((link) => {
+    if (link.getAttribute('data-dest') === dest) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+function setDrawer(open) {
+  els.app.classList.toggle('drawer-open', open);
+  els.menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  syncScrim();
+}
+
+function setSheet(open) {
+  els.app.classList.toggle('sheet-open', open);
+  els.sheetBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  syncScrim();
+}
+
+function syncScrim() {
+  const open = els.app.classList.contains('drawer-open') || els.app.classList.contains('sheet-open');
+  els.scrim.hidden = !open;
+}
+
+function setHead(title, sub, pageTitle) {
+  els.crumb.textContent = title;
+  els.sub.textContent = sub || '';
+  document.title = (pageTitle || title) + ' — Search Marketing Chain';
+}
+
+function sendToInbox(payload) {
+  const { node, chainId } = payload;
+  const sources = (node.evidence || []).map((id) => state.evidence.get(id)).filter((record) => record && record.url);
+  if (!sources.length) {
+    toast('No evidence URL is recorded for this node yet, so there is nothing to queue.', true);
+    return;
+  }
+  const result = store.addEntries(
+    sources.map((record) => ({ url: record.url, title: record.title })),
+    {
+      engines: [engineForChain(chainId)],
+      notes: 'Captured from ' + node.name + ' (' + node.id + ')',
+      nodeIds: [node.id]
+    }
+  );
+  if (result.added.length) {
+    toast('Sent ' + result.added.length + ' source' + (result.added.length === 1 ? '' : 's') + ' to the Research Inbox.', false);
+  } else {
+    toast('Those sources are already in the research store.', false);
+  }
+  updateCounts();
+}
+
+function renderRoute() {
+  const { dest, nodeId } = parseRoute();
+  setDrawer(false);
+  setSheet(false);
+
+  if (activeCleanup) {
+    activeCleanup();
+    activeCleanup = null;
+  }
+  destroyResearchView();
+
+  const research = RESEARCH_DESTS[dest];
+  if (research) {
+    markActiveNav(dest);
+    setHead(research.title, research.sub);
+    els.view.innerHTML = '';
+    renderEvidenceEmpty(els.evidence);
+    renderResearchView(els.view, { mode: research.mode, onToast: toast, onChange: updateCounts });
+    activeCleanup = () => destroyResearchView();
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  const chain = getChain(dest);
+  if (!chain) {
+    if (dest === DEFAULT_DEST) {
+      els.view.innerHTML = '<div class="empty-state"><strong>Chain data could not be found</strong>Reload the page or check the files in the data folder.</div>';
+      return;
+    }
+    window.location.replace('#/' + DEFAULT_DEST);
+    return;
+  }
+
+  markActiveNav(dest);
+  setHead(chain.name, chain.tagline || '', chain.name);
+  els.view.innerHTML = '';
+
+  const chainView = renderChainView(els.view, {
+    chain,
+    selectedNodeId: nodeId,
+    onSelect: (payload) => {
+      renderEvidence(els.evidence, payload);
+      const hash = '#/' + payload.chainId + '/' + payload.node.id;
+      if (window.location.hash !== hash) window.history.replaceState(null, '', hash);
+    }
+  });
+  activeCleanup = () => { chainView.destroy(); };
+
+  const entry = nodeId ? chain.nodesById.get(nodeId) : null;
+  if (entry) renderEvidence(els.evidence, { node: entry.node, category: entry.category, chainId: chain.id });
+  else renderEvidenceEmpty(els.evidence);
+
+  window.scrollTo(0, 0);
+}
+
+function bindShell() {
+  els.menuBtn.addEventListener('click', () => setDrawer(!els.app.classList.contains('drawer-open')));
+  els.sheetBtn.addEventListener('click', () => setSheet(!els.app.classList.contains('sheet-open')));
+  els.scrim.addEventListener('click', () => { setDrawer(false); setSheet(false); });
+  els.sidebar.addEventListener('click', (event) => {
+    if (event.target.closest('.nav-link')) setDrawer(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setDrawer(false);
+      setSheet(false);
+    }
+  });
+  window.addEventListener('hashchange', renderRoute);
+}
+
+async function boot() {
+  els.app = document.getElementById('app');
+  els.sidebar = document.getElementById('sidebar');
+  els.view = document.getElementById('view');
+  els.evidence = document.getElementById('evidence');
+  els.crumb = document.getElementById('viewTitle');
+  els.sub = document.getElementById('viewSub');
+  els.menuBtn = document.getElementById('menuBtn');
+  els.sheetBtn = document.getElementById('sheetBtn');
+  els.scrim = document.getElementById('scrim');
+  els.toasts = document.getElementById('toasts');
+
+  bindShell();
+  initEvidencePanel(els.evidence, {
+    onNavigate: (chainId, nodeId) => { window.location.hash = '#/' + chainId + '/' + nodeId; },
+    onSendToInbox: sendToInbox,
+    onClose: () => setSheet(false)
+  });
+
+  try {
+    await loadAll();
+  } catch (error) {
+    console.error(error);
+    els.view.innerHTML =
+      '<div class="empty-state"><strong>Research data could not be loaded</strong>' +
+      'This dashboard reads JSON files from the data folder, so it must be served over HTTP (for example <code>npx serve .</code> or any local static server) rather than opened straight from disk.' +
+      '<p class="muted">' + String(error && error.message ? error.message : error) + '</p></div>';
+    return;
+  }
+
+  updateCounts();
+  renderRoute();
+}
+
+boot();
+
