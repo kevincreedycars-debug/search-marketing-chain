@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 2026-12-21 — Milestone 2 (step 1): Google SEO discovery, crawl, render and index adjudicated
+
+### Changed
+
+- `data/evidence.json`: `ev-google-sitemaps-doc` (What is a sitemap) and `ev-google-how-search-works` (In-depth
+  guide to how Google Search works) fetched, read and marked `primaryChecked: true` with scope notes.
+- `data/evidence.json`: added `ev-google-crawl-budget` (Optimize your crawl budget),
+  `ev-google-sitemaps-build` (Build and submit a sitemap) and `ev-google-noindex-doc` (Block search indexing with
+  noindex), all `primaryChecked: true`. Totals: 19 evidence records, 10 primary-checked.
+- `data/chains/google-seo.json`: five nodes promoted from suspected to confirmed after exact-quote review —
+  `gseo-discovery-sitemaps-lastmod`, `gseo-discovery-links`, `gseo-crawl-budget`, `gseo-render-queue`,
+  `gseo-index-selection`; `gseo-index-noindex` now also cites `ev-google-noindex-doc`; `gseo-discovery-sitemaps`
+  re-verified unchanged (the canonicalisation guide still states sitemaps are a weaker signal).
+- `gseo-discovery-sitemaps-lastmod` renamed "lastmod accuracy signal" (ID unchanged).
+- Claims rescoped to what the sources state: lastmod accuracy condition (not recrawl frequency); discovery via
+  links and submitted sitemaps (no "primarily"); separate crawling and rendering queues with a wait of seconds or
+  longer (no direct static-versus-JavaScript latency claim); index suitability assessment (no quality-signal claim).
+  Removed extrapolations are recorded as open questions.
+- Data totals: 23 confirmed / 135 suspected nodes; Google SEO categories 1–4 are fully confirmed.
+
 ## 2026-12-21 — Milestone 1: Live Proof of Concept v0.1
 
 ### Added

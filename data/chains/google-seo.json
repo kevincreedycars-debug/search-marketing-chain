@@ -45,17 +45,20 @@
           "children": [
             {
               "id": "gseo-discovery-sitemaps-lastmod",
-              "name": "lastmod recrawl scheduling",
-              "status": "suspected",
-              "claim": "Accurate lastmod values increase recrawl frequency for changed URLs.",
-              "explanation": "Widely reported in industry testing; not verified against documentation in this session.",
+              "name": "lastmod accuracy signal",
+              "status": "confirmed",
+              "claim": "Google uses a sitemap lastmod value only if it is consistently and verifiably accurate.",
+              "explanation": "The sitemap building guide states that Google uses the <lastmod> value if it's consistently and verifiably (for example by comparing to the last modification of the page) accurate, and that the value should reflect the date and time of the last significant update to the page. The crawl budget guide recommends including <lastmod> for sites with updated content. Neither page states how lastmod affects recrawl frequency or scheduling.",
               "evidence": [
-                "ev-google-sitemaps-doc"
+                "ev-google-sitemaps-build",
+                "ev-google-crawl-budget"
               ],
               "limitations": [
-                "Evidence record not primary-checked yet."
+                "Confirms the accuracy condition and recommended use only; no statement about how lastmod changes crawl scheduling or recrawl frequency.",
+                "Other search engines' handling of lastmod is not covered."
               ],
               "questions": [
+                "Does a truthful lastmod measurably change recrawl frequency or latency?",
                 "How is lastmod weighed against inlink change signals?"
               ],
               "recommendations": [
@@ -72,14 +75,15 @@
         {
           "id": "gseo-discovery-links",
           "name": "Link-based discovery",
-          "status": "suspected",
-          "claim": "Googlebot discovers new URLs primarily by following links from already-known URLs.",
-          "explanation": "Standard crawl-frontier model; not verified against fetched documentation this session.",
+          "status": "confirmed",
+          "claim": "Google discovers new URLs when it extracts links from known pages to new pages, and also from submitted sitemaps.",
+          "explanation": "The Search fundamentals guide states that some pages are known because Google has already visited them, other pages are discovered when Google extracts a link from a known page to a new page, and still other pages are discovered through a submitted sitemap. The sitemaps overview adds that crawlers crawl the web by accessing URLs found in previously crawled pages. No share or priority between these discovery routes is published.",
           "evidence": [
-            "ev-google-how-search-works"
+            "ev-google-how-search-works",
+            "ev-google-sitemaps-doc"
           ],
           "limitations": [
-            "Evidence record not primary-checked."
+            "Describes the documented discovery routes only; no published share of URLs discovered by links versus sitemaps."
           ],
           "questions": [
             "What share of URLs is discovered via sitemaps versus links?"
@@ -150,14 +154,16 @@
         {
           "id": "gseo-crawl-budget",
           "name": "Crawl demand and capacity",
-          "status": "suspected",
+          "status": "confirmed",
           "claim": "Crawl scheduling responds to host capacity and demand, with slow or erroring hosts crawled less.",
-          "explanation": "Consistent with published guidance that crawlers back off on slow or failing hosts; not primary-checked this session.",
+          "explanation": "The crawl budget guide defines a site's crawl budget as the crawl capacity limit plus crawl demand. It states that if the site slows down, or responds with server errors (5xx HTTP status codes) or rate-limiting signals such as HTTP 429, the crawl capacity limit goes down and Google crawls less, and that the limit goes up when response times remain stable or improve. For Googlebot, demand varies with site size, update frequency, page quality and relevance compared with other sites.",
           "evidence": [
+            "ev-google-crawl-budget",
             "ev-google-crawling-overview"
           ],
           "limitations": [
-            "No published back-off thresholds."
+            "No published numerical thresholds for capacity changes or back-off.",
+            "Crawl demand factors are described only generally."
           ],
           "questions": [
             "What response-code profile measurably suppresses crawl rate?"
@@ -234,17 +240,18 @@
         {
           "id": "gseo-render-queue",
           "name": "Deferred render queue",
-          "status": "suspected",
-          "claim": "Rendering is deferred and queued separately from the initial HTML crawl, so JavaScript content can be indexed later than static content.",
-          "explanation": "Implied by the documented two-phase model; timing behaviour is not documented.",
+          "status": "confirmed",
+          "claim": "Googlebot queues pages both for crawling and for rendering, and a page queued for rendering may wait seconds or longer before a headless Chromium renders it and the rendered HTML is used for indexing.",
+          "explanation": "The JavaScript SEO basics guide describes separate crawling and rendering queues. Pages that return HTTP 200 are queued for rendering unless a robots meta tag or header tells Google not to index the page; the page may stay on that queue for a few seconds or longer, and once Google's resources allow, a headless Chromium renders the page and Google uses the rendered HTML to index it. The guide does not directly state that JavaScript content is indexed later than static content.",
           "evidence": [
             "ev-google-js-seo-basics"
           ],
           "limitations": [
-            "No published queue timings."
+            "Queue timing is described only as a few seconds or longer; no priority rules, scheduling inputs or per-page latency comparison with static HTML are published."
           ],
           "questions": [
-            "Does render scheduling depend on DOM weight or viewport?"
+            "Does render scheduling depend on DOM weight or viewport?",
+            "How much later, on average, is JavaScript-only content indexed compared with server-rendered HTML?"
           ],
           "recommendations": [
             "Treat JavaScript-only content as a latency risk across engines."
@@ -267,12 +274,13 @@
           "name": "noindex directives",
           "status": "confirmed",
           "claim": "Google directs site owners to a noindex meta tag or response header to prevent a URL from appearing in Google Search results.",
-          "explanation": "The robots.txt guide states that a page must be excluded from results using the noindex meta tag or response header (or removed entirely), not via robots.txt.",
+          "explanation": "The robots.txt guide states that a page must be excluded from results using the noindex meta tag or response header, not via robots.txt. The noindex guide documents the <meta name=\"robots\" content=\"noindex\"> tag and the X-Robots-Tag: noindex HTTP response header, and states that the rule only works while the page is not blocked by robots.txt and remains accessible to the crawler.",
           "evidence": [
-            "ev-google-robots-intro"
+            "ev-google-robots-intro",
+            "ev-google-noindex-doc"
           ],
           "limitations": [
-            "Confirms the directive exists and is the documented removal route; index latency is undocumented."
+            "Confirms the directive exists and is the documented removal route; Google states it must crawl the page to see the rule and that revisiting may take months, so no removal timeline is guaranteed."
           ],
           "questions": [
             "How long after a noindex directive is a URL removed?"
@@ -289,17 +297,19 @@
         {
           "id": "gseo-index-selection",
           "name": "Index selection among crawled URLs",
-          "status": "suspected",
-          "claim": "Google indexes only a selection of crawled URLs, chosen using quality and duplication signals.",
-          "explanation": "Commonly observed behaviour; the selection criteria are not disclosed.",
+          "status": "confirmed",
+          "claim": "Not every crawled page is indexed: Google states that each page is evaluated, consolidated and assessed for suitability for the index, and that indexing depends on the content of the page and its metadata.",
+          "explanation": "The crawl budget guide states that for Google Search not every page that is crawled will necessarily be indexed, and that after crawling each page must be evaluated, consolidated and assessed to determine its suitability for the index. The Search fundamentals guide states that indexing isn't guaranteed and depends on the content of the page and its metadata. Neither source publishes the suitability criteria or thresholds.",
           "evidence": [
-            "ev-google-how-search-works"
+            "ev-google-how-search-works",
+            "ev-google-crawl-budget"
           ],
           "limitations": [
-            "Selection criteria undocumented; cannot be verified from public sources."
+            "Confirms that selection happens and depends on page evaluation; the decision criteria, quality thresholds and duplication logic are not published."
           ],
           "questions": [
-            "Which signals push a crawled URL into the unindexed bucket?"
+            "Which signals push a crawled URL into the unindexed bucket?",
+            "Does the suitability assessment reuse the quality signals described in the ranking systems guide?"
           ],
           "recommendations": [
             "Reduce near-duplicate and thin URLs rather than relying on crawl volume."

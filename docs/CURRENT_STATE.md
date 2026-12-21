@@ -15,8 +15,8 @@ Last updated: 2026-12-21
 - Development harness: `AGENTS.md`, `.clinerules/`, `docs/*`, `.vscode/settings.json` (emerald frame).
 - Data: five engine chains in `data/chains/` plus `data/master-optimisation.json`, `data/evidence.json` and
   `data/research/research-register.json`.
-  - 6 chains, 80 categories, 158 nodes — 18 confirmed, 140 suspected.
-  - 16 evidence records, 5 primary-checked.
+  - 6 chains, 80 categories, 158 nodes — 23 confirmed, 135 suspected.
+  - 19 evidence records, 10 primary-checked.
   - Repository register: header only, `records: []` by design.
 - Dashboard: `index.html`, `assets/css/app.css`, six ES modules in `assets/js/` (`app.js`, `chain-view.js`,
   `evidence-panel.js`, `research-store.js`, `research-view.js`, `data.js`).
@@ -43,6 +43,12 @@ Last updated: 2026-12-21
 - All chains are **provisional conceptual research maps**, not verified algorithm execution order.
 - Confirmed (green) nodes are limited to mechanisms documented in official Google and Anthropic documentation that
   was fetched and read on 2026-12-21. Everything else is suspected (orange).
+- Google SEO categories 1–4 (URL discovery, crawl accessibility, rendering, indexing) were adjudicated on
+  2026-12-21 against Google Search Central documentation; all 11 nodes in those categories are confirmed, with
+  claims scoped to the quoted source wording. Extrapolations the sources do not state (lastmod recrawl frequency,
+  JavaScript indexed later than static content, link discovery "primarily", quality signals in index selection)
+  were removed from the claims and recorded as open questions.
+- Google SEO categories 5–16 remain to be adjudicated.
 - Bing, ChatGPT and Google AEO chains are almost entirely suspected: primary documentation is either
   client-rendered (Bing Webmaster guidelines) or does not disclose ranking logic.
 - `data/research/research-register.json` holds no ingested repository-backed research yet.

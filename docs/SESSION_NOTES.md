@@ -3,54 +3,49 @@
 Temporary handoff memory — replaced each session. Authoritative state lives in `docs/CURRENT_STATE.md` and
 `docs/ACTIVE_MILESTONE.md`.
 
-## 2026-12-21 — Milestone 1 build session
+## 2026-12-21 — Milestone 2 step 1: Google SEO categories 1–4 adjudicated
 
 ### Done
 
-- Dashboard implemented in full: `index.html`, `assets/css/app.css`, and `assets/js/` (`app.js`, `chain-view.js`,
-  `evidence-panel.js`, `research-store.js`, `research-view.js`, `data.js`).
-- Data authored: five engine chains plus `data/master-optimisation.json` (6 chains, 80 categories, 158 nodes:
-  18 confirmed, 140 suspected), `data/evidence.json` (16 records, 5 primary-checked),
-  `data/research/research-register.json` (header only, `records: []` by design).
-- Added `package.json` (`npm run validate`, `npm run serve`), `scripts/validate-data.mjs` and `README.md`.
-- Data fixes found by the new validator: four Google SEO nodes were nested under parents whose ID prefix they did
-  not share and were promoted to category-level nodes; one double-encoded em dash fixed in `data/evidence.json`.
-- Doc drift corrected: `.clinerules/10-data-and-evidence.md` pointed at `assets/js/store.js` (now
-  `assets/js/research-store.js`); `docs/ARCHITECTURE.md` attributed search/zoom to `app.js` (they live in
-  `chain-view.js`).
+- Adjudicated all 11 nodes in Google SEO categories 1–4 (URL discovery, crawl accessibility, rendering, indexing)
+  against Google Search Central documentation fetched and read this session (2026-12-21).
+- New primary-checked evidence records (`data/evidence.json`): `ev-google-crawl-budget` (Optimize your crawl
+  budget, effective URL `https://developers.google.com/crawling/docs/crawl-budget`), `ev-google-sitemaps-build`
+  (Build and submit a sitemap), `ev-google-noindex-doc` (Block search indexing with noindex).
+- Existing records upgraded to `primaryChecked: true`: `ev-google-sitemaps-doc` (What is a sitemap) and
+  `ev-google-how-search-works` (In-depth guide to how Google Search works).
+- Promoted suspected → confirmed with claims scoped to the source wording: `gseo-discovery-sitemaps-lastmod`
+  (renamed "lastmod accuracy signal", ID unchanged), `gseo-discovery-links`, `gseo-crawl-budget`,
+  `gseo-render-queue`, `gseo-index-selection`. `gseo-index-noindex` now also cites `ev-google-noindex-doc`.
+- Re-verified confirmed `gseo-discovery-sitemaps`: the canonicalisation guide still lists sitemap inclusion as a
+  canonicalisation method and says "Sitemaps are a weaker signal" (page last updated 2026-07-10 UTC).
+- Extrapolations removed from claims and moved to open questions: lastmod "increases recrawl frequency"; link
+  discovery "primarily"; "JavaScript content indexed later than static content"; "quality and duplication signals"
+  in index selection. Google states: lastmod used only if consistently and verifiably accurate; URL discovery via
+  visited pages, links from known pages and submitted sitemaps; Googlebot queues pages for crawling and rendering
+  and a queued page may wait "a few seconds" or longer; not every crawled page is indexed and each page is
+  evaluated, consolidated and assessed for suitability for the index.
+- Totals after the edit: 6 chains, 80 categories, 158 nodes (23 confirmed, 135 suspected); 19 evidence records
+  (10 primary-checked).
 
 ### Verification
 
 - `npm run validate`: PASS — 158 nodes across 6 chains, 0 errors, 1 expected warning (empty repository register).
-- jsdom smoke tests (temporary harness outside the repository, `%TEMP%\smc-dom`), 0 console/jsdom errors:
-  - Chain render: 37 Google SEO nodes, 16 categories, connectors drawn, branch toggle, expand/collapse all.
-  - Selection opens the evidence panel and writes `#/<chain>/<nodeId>`; keyboard Enter selects.
-  - Confirmed filter narrows 37 → 13; search + filter combination reaches the empty state; reset restores.
-  - Cross-chain links from Master Optimisation navigate into the engine chain and reveal ancestors.
-  - Research Inbox: add two URLs + skip one invalid, duplicate rejection, status → ingested moves the record,
-    notes save, export, ingested view + register note, restore to inbox, delete, "Send to research inbox" from the
-    evidence panel stores `nodeIds` and capture notes.
-  - Guards: unknown node falls back to the chain with an empty panel; unknown destination redirects to
-    `#/google-seo`; drawer, sheet and Escape behave.
 
 ### Environment notes
 
-- The app must be served over HTTP; `file://` cannot load ES modules or `fetch('data/…')`.
-- jsdom is only used by the temporary harness. Two jsdom-only pitfalls: `addEventListener(..., { signal })` rejects
-  a Node `AbortController` (use `window.AbortController`) and `URL.createObjectURL` expects a jsdom `Blob`.
-
-### Deployment
-
-- `git init -b main`, `.gitattributes` (`* text=auto eol=lf`), first commit `708d8b6` (37 files).
-- `gh repo create kevincreedycars-debug/search-marketing-chain --public --source=. --remote=origin --push`.
-- Pages enabled with `gh api -X POST repos/.../pages -f 'source[branch]=main' -f 'source[path]=/'`; build reached
-  `built` after about 40 seconds.
-- Verified live: HTTP 200 for page, CSS, JS (served as `application/javascript`) and all data JSON with bytes
-  identical to the commit; headless Edge DOM dumps confirmed the chain, master optimisation, inbox and deep-link
-  routes render with populated evidence panels and `data-goto-node` cross-engine buttons.
+- `fetch_web_content` truncates long Google pages in the middle, so the exact wording was extracted by downloading
+  the pages with `curl.exe` to `%TEMP%\smc-src`, stripping tags, splitting sentences and filtering.
+- The crawl budget guide moved: `developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget`
+  now redirects (HTTP 200) to `developers.google.com/crawling/docs/crawl-budget` under Google Crawling
+  Infrastructure docs.
+- PowerShell reports `npm run validate` output poorly in this harness (`pm run validate`); run
+  `node scripts/validate-data.mjs` directly to see the report.
+- `Out-File -Encoding utf8` through the shell wrapper did not produce a readable temp dump; prefer printing inline.
 
 ### Outstanding
 
-- Human visual review at desktop and mobile widths (headless DOM checks do not test layout).
-- Two stale assertions remain in the older temporary harness `%TEMP%\smc-dom\test-dom.mjs` (filter-reset note
-  wording; category count 6 vs actual 12); `test-dom2.mjs` and `test-research.mjs` are current and pass.
+- Google SEO categories 5–16 still to adjudicate (next: canonicalisation).
+- `data/research/research-register.json` still empty: primary documentation belongs in `data/evidence.json`;
+  register entries await real ingested research items.
+- Human visual review at desktop and mobile widths still pending from Milestone 1.

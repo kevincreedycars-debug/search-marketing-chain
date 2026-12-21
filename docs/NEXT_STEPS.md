@@ -5,6 +5,7 @@
 1. **Adjudicate Google SEO chain against primary sources.** Work category by category, in order: URL discovery, crawl
    accessibility, rendering, indexing, canonicalisation, query interpretation, candidate retrieval, intent, relevance,
    link analysis, authority, content quality, freshness, page experience, spam adjustments, result presentation.
+   Progress: categories 1–4 adjudicated 2026-12-21 (11 nodes, all confirmed; next: canonicalisation).
 2. **Record evidence properly.** Every promotion to green needs an `evidence.json` record with `primaryChecked: true`
    and a scope note that limits the claim to what the source actually states.
 3. **Build the Bing SEO primary-source set.** Bing Webmaster Guidelines are client-rendered; capture their text via

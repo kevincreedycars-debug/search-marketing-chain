@@ -6,13 +6,31 @@ Search Marketing Chain dashboard — public live proof of concept.
 
 ## Current Milestone
 
-Milestone 1 — Live Proof of Concept v0.1
+Milestone 2 — Evidence adjudication
 
 ## Status
 
-Complete — implementation, validation, publication and live verification done (2026-12-21)
+In Progress — step 1 (Google SEO categories 1–4) complete, committed and validated (2026-12-21); categories 5–16,
+Bing, the AEO chains and the research register remain
 
 ## Completed Work
+
+### Milestone 2 — Evidence adjudication (in progress)
+
+- Step 1 (2026-12-21): Google SEO categories 1–4 (URL discovery, crawl accessibility, rendering, indexing)
+  adjudicated against Google Search Central documentation fetched and read that day — 11 nodes, all confirmed.
+- Promoted suspected → confirmed with claims scoped to source wording: `gseo-discovery-sitemaps-lastmod` (renamed
+  "lastmod accuracy signal", ID unchanged), `gseo-discovery-links`, `gseo-crawl-budget`, `gseo-render-queue`,
+  `gseo-index-selection`; `gseo-index-noindex` additionally cites `ev-google-noindex-doc`; `gseo-discovery-sitemaps`
+  re-verified unchanged against the current canonicalisation guide.
+- Evidence register: added `ev-google-crawl-budget`, `ev-google-sitemaps-build`, `ev-google-noindex-doc`; upgraded
+  `ev-google-sitemaps-doc` and `ev-google-how-search-works` to `primaryChecked: true`. Totals: 19 evidence records,
+  10 primary-checked; 23 confirmed / 135 suspected nodes.
+- Extrapolations unsupported by the sources (lastmod recrawl frequency, JavaScript indexed later than static
+  content, link discovery "primarily", quality signals in index selection) removed from claims and kept as open
+  questions.
+
+### Milestone 1 — Live Proof of Concept v0.1 (complete)
 
 - Emerald green workspace frame configured in `.vscode/settings.json`.
 - Harness: `AGENTS.md`, `.clinerules/`, `docs/` memory set, `README.md`.
@@ -34,12 +52,14 @@ Complete — implementation, validation, publication and live verification done 
 
 ## Remaining Work
 
+- Milestone 2: adjudicate Google SEO categories 5–16 (next: canonicalisation) against primary sources.
+- Milestone 2: build the Bing primary-source set and write separate ChatGPT AEO / Claude AEO chains.
+- Milestone 2: start `data/research/research-register.json` with real ingested research items.
 - Human visual review at desktop and mobile widths (headless DOM checks do not test layout or the 1080px breakpoint).
-- Milestone 2 research programme: adjudicate the orange nodes against primary sources (see `docs/NEXT_STEPS.md`).
 
 ## Current Files Being Modified
 
-None — Milestone 1 committed and pushed.
+None — Milestone 2 step 1 committed and pushed (`data/chains/google-seo.json`, `data/evidence.json`, docs).
 
 ## Blockers
 
@@ -47,8 +67,8 @@ None.
 
 ## Next Immediate Action
 
-Start Milestone 2: adjudicate Google SEO categories 1–4 (discovery, crawl accessibility, rendering, indexing)
-against primary documentation and promote only claims that survive review.
+Continue Milestone 2: adjudicate Google SEO category 5 (canonicalisation) against primary Google Search Central
+documentation and promote only claims that survive review.
 
 ## Last Updated
 
