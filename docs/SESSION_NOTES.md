@@ -39,9 +39,18 @@ Temporary handoff memory — replaced each session. Authoritative state lives in
 - jsdom is only used by the temporary harness. Two jsdom-only pitfalls: `addEventListener(..., { signal })` rejects
   a Node `AbortController` (use `window.AbortController`) and `URL.createObjectURL` expects a jsdom `Blob`.
 
+### Deployment
+
+- `git init -b main`, `.gitattributes` (`* text=auto eol=lf`), first commit `708d8b6` (37 files).
+- `gh repo create kevincreedycars-debug/search-marketing-chain --public --source=. --remote=origin --push`.
+- Pages enabled with `gh api -X POST repos/.../pages -f 'source[branch]=main' -f 'source[path]=/'`; build reached
+  `built` after about 40 seconds.
+- Verified live: HTTP 200 for page, CSS, JS (served as `application/javascript`) and all data JSON with bytes
+  identical to the commit; headless Edge DOM dumps confirmed the chain, master optimisation, inbox and deep-link
+  routes render with populated evidence panels and `data-goto-node` cross-engine buttons.
+
 ### Outstanding
 
-- No git repository exists in `D:\Search Marketing Chain` and no GitHub remote is configured; the documented
-  Pages URL returns 404. Initialising git, creating `kevincreedycars-debug/search-marketing-chain`, pushing and
-  enabling Pages are still to do.
-- Browser pass (desktop + mobile) not yet performed by a human; jsdom cannot verify visual layout.
+- Human visual review at desktop and mobile widths (headless DOM checks do not test layout).
+- Two stale assertions remain in the older temporary harness `%TEMP%\smc-dom\test-dom.mjs` (filter-reset note
+  wording; category count 6 vs actual 12); `test-dom2.mjs` and `test-research.mjs` are current and pass.

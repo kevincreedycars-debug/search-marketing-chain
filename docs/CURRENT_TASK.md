@@ -14,9 +14,12 @@ See `docs/MASTER_BUILD_BRIEF.md` → "Success criteria (Milestone 1)" and sectio
 
 ## Status
 
-Implementation complete locally and validated on 2026-12-21 (`npm run validate` PASS; jsdom smoke tests PASS).
+Complete on 2026-12-21. Commit `708d8b6` pushed to `kevincreedycars-debug/search-marketing-chain` (`main`),
+GitHub Pages built from the repository root, and the live URL
+https://kevincreedycars-debug.github.io/search-marketing-chain/ verified with HTTP 200 and a headless Microsoft Edge
+render of the chain, master optimisation, research inbox and deep-link routes.
 
-Deployment outstanding: `D:\Search Marketing Chain` is not a git repository, the GitHub repository does not exist,
-and the planned Pages URL returns HTTP 404. A real browser pass (desktop and mobile) is also still to do.
+`npm run validate` PASS (158 nodes across 6 chains, 0 errors) and jsdom smoke tests PASS.
 
-See `docs/ACTIVE_MILESTONE.md` for the remaining work and `docs/CHANGELOG.md` for what was built.
+Still to do: a human visual review at desktop and mobile widths, and the Milestone 2 research programme.
+See `docs/ACTIVE_MILESTONE.md` and `docs/CHANGELOG.md`.

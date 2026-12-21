@@ -10,7 +10,7 @@ Milestone 1 — Live Proof of Concept v0.1
 
 ## Status
 
-In Progress — implementation complete and validated locally; git/GitHub publication outstanding
+Complete — implementation, validation, publication and live verification done (2026-12-21)
 
 ## Completed Work
 
@@ -27,25 +27,28 @@ In Progress — implementation complete and validated locally; git/GitHub public
 - `package.json`, `scripts/validate-data.mjs` (`npm run validate`), `docs/SESSION_NOTES.md`.
 - Data corrected against the validator: four Google SEO nodes promoted to category level so child IDs follow
   `<parent-id>-<slug>`; one double-encoded em dash fixed in `data/evidence.json`.
+- Git repository on `main` (first commit `708d8b6`), public GitHub repository
+  `kevincreedycars-debug/search-marketing-chain`, GitHub Pages from the repository root, live URL
+  https://kevincreedycars-debug.github.io/search-marketing-chain/ verified HTTP 200 with headless Microsoft Edge
+  rendering of chain, master optimisation, inbox and deep-link routes.
 
 ## Remaining Work
 
-- `git init`, first commit, create `kevincreedycars-debug/search-marketing-chain` (public), push, enable GitHub Pages,
-  then fetch the live URL to verify it before recording it as live.
-- Human browser pass on desktop and mobile viewports (jsdom cannot verify visual layout or the 1080px breakpoint).
+- Human visual review at desktop and mobile widths (headless DOM checks do not test layout or the 1080px breakpoint).
 - Milestone 2 research programme: adjudicate the orange nodes against primary sources (see `docs/NEXT_STEPS.md`).
 
 ## Current Files Being Modified
 
-None — awaiting `git init` and the first commit.
+None — Milestone 1 committed and pushed.
 
 ## Blockers
 
-No git repository or remote exists in the working directory, so nothing can be committed or pushed yet.
+None.
 
 ## Next Immediate Action
 
-Initialise git, create the public GitHub repository, push, enable Pages and verify the live URL.
+Start Milestone 2: adjudicate Google SEO categories 1–4 (discovery, crawl accessibility, rendering, indexing)
+against primary documentation and promote only claims that survive review.
 
 ## Last Updated
 

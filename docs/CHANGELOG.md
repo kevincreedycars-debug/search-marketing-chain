@@ -30,7 +30,12 @@
   `assets/js/research-store.js`. `docs/ARCHITECTURE.md` now attributes search, filters and zoom to
   `assets/js/chain-view.js`.
 
-### Outstanding
+### Deployed
 
-- Git repository initialisation, GitHub publication and GitHub Pages verification have not happened yet; the
-  documented live URL returned HTTP 404 on 2026-12-21. See `docs/ACTIVE_MILESTONE.md`.
+- Git repository initialised on `main`, `.gitattributes` pins LF, first commit `708d8b6`.
+- Public repository created: https://github.com/kevincreedycars-debug/search-marketing-chain
+- GitHub Pages enabled from `main` root; build reached `built` and
+  https://kevincreedycars-debug.github.io/search-marketing-chain/ returned HTTP 200 on 2026-12-21.
+- Live verification with headless Microsoft Edge: Google SEO chain renders 37 nodes (13 confirmed, 24 suspected) in
+  16 categories, Master Optimisation renders 17 actions, Research Inbox renders its capture form, and deep links
+  populate the evidence panel and its cross-engine link buttons.

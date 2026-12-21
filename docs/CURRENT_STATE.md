@@ -4,9 +4,10 @@ Last updated: 2026-12-21
 
 ## Repository
 
-- Local path: `D:\Search Marketing Chain` — **not a git repository yet** (no `.git`, no remote, no commits).
-- Planned repo: `kevincreedycars-debug/search-marketing-chain` (public) — **does not exist on GitHub yet**.
-- Planned live URL: https://kevincreedycars-debug.github.io/search-marketing-chain/ — **HTTP 404 on 2026-12-21**.
+- Local path: `D:\Search Marketing Chain` — git repository, branch `main`, first commit `708d8b6`.
+- Repo: `kevincreedycars-debug/search-marketing-chain` (public), remote `origin`.
+- Live URL: https://kevincreedycars-debug.github.io/search-marketing-chain/ — GitHub Pages from `main` root,
+  build `built`, HTTP 200 on 2026-12-21.
 - Stack: static HTML + CSS + native ES modules, no build step, no runtime dependencies.
 
 ## What exists
@@ -28,7 +29,14 @@ Last updated: 2026-12-21
 - jsdom smoke tests (temporary harness outside the repository): chain rendering, connectors, selection, evidence
   panel, confirmed filter, search and empty state, zoom, expand/collapse, route guards, Master Optimisation
   cross-chain links and the full Research Inbox / Research Ingested flow all pass with 0 console errors.
-- Not verified: real browser rendering (desktop and mobile) and any live deployment.
+- Live deployment (headless Microsoft Edge against the Pages URL, 2026-12-21): HTTP 200 for `/`, `index.html`,
+  CSS, JS and every data JSON with correct MIME types and bytes identical to the commit; `#/google-seo` renders
+  37 nodes (13 confirmed, 24 suspected) in 16 categories; `#/master-optimisation` renders 17 actions;
+  `#/research-inbox` renders the capture form; deep link `#/master-optimisation/moc-technical-accessibility-robots-audit`
+  renders 4 cross-engine link buttons; deep link `#/google-seo/gseo-crawl-robots-txt` renders the evidence panel
+  with source, primary-checked date, limitations, open questions and recommended actions.
+- Not verified: human visual review of layout at desktop and mobile widths (headless DOM checks do not test
+  rendering or the 1080px breakpoint).
 
 ## Known state of the research content
 
@@ -41,5 +49,6 @@ Last updated: 2026-12-21
 
 ## Deployment
 
-Not deployed. GitHub Pages is intended to serve the repository root once the repository is created, pushed and
-Pages is enabled; verify the live URL before recording it as live.
+Live. GitHub Pages serves `main` from the repository root (legacy build, status `built` on 2026-12-21) at
+https://kevincreedycars-debug.github.io/search-marketing-chain/. Any push to `main` redeploys automatically;
+re-verify the URL after each push.
