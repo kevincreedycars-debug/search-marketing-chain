@@ -35,6 +35,10 @@ Last updated: 2026-12-21
   `#/research-inbox` renders the capture form; deep link `#/master-optimisation/moc-technical-accessibility-robots-audit`
   renders 4 cross-engine link buttons; deep link `#/google-seo/gseo-crawl-robots-txt` renders the evidence panel
   with source, primary-checked date, limitations, open questions and recommended actions.
+- Milestone 2 step 1 live verification (2026-12-21, commit `71f6326`): Pages build `built` for that commit; served
+  `data/chains/google-seo.json` and `data/evidence.json` SHA-256 identical to the commit; headless Microsoft Edge
+  on the deployed `#/google-seo` renders 37 nodes (18 confirmed, 19 suspected) and the deep link
+  `#/google-seo/gseo-discovery-sitemaps-lastmod` shows both new primary-checked sources in the evidence panel.
 - Not verified: human visual review of layout at desktop and mobile widths (headless DOM checks do not test
   rendering or the 1080px breakpoint).
 

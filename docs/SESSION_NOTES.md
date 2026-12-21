@@ -43,6 +43,13 @@ Temporary handoff memory — replaced each session. Authoritative state lives in
   `node scripts/validate-data.mjs` directly to see the report.
 - `Out-File -Encoding utf8` through the shell wrapper did not produce a readable temp dump; prefer printing inline.
 
+### Deployment
+
+- Commit `71f6326` pushed to `main`; Pages build `built` for that commit; served `data/chains/google-seo.json` and
+  `data/evidence.json` byte-identical to the commit (SHA-256); headless Edge on the deployed `#/google-seo` renders
+  18 confirmed of 37 nodes and the `gseo-discovery-sitemaps-lastmod` deep link lists both new primary-checked
+  sources in the evidence panel.
+
 ### Outstanding
 
 - Google SEO categories 5–16 still to adjudicate (next: canonicalisation).

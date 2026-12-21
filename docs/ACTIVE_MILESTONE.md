@@ -10,8 +10,8 @@ Milestone 2 — Evidence adjudication
 
 ## Status
 
-In Progress — step 1 (Google SEO categories 1–4) complete, committed and validated (2026-12-21); categories 5–16,
-Bing, the AEO chains and the research register remain
+In Progress — step 1 (Google SEO categories 1–4) complete, committed, deployed and live-verified (2026-12-21);
+categories 5–16, Bing, the AEO chains and the research register remain
 
 ## Completed Work
 
