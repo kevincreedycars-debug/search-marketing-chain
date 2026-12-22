@@ -1,5 +1,40 @@
 # CHANGELOG
 
+## 2026-12-22 — Milestone 2 (step 2): Google SEO canonicalisation → presentation adjudicated
+
+### Changed
+
+- `data/evidence.json` (25 records, 19 primary-checked, `updated: 2026-12-22`): six new primary-checked records —
+  `ev-google-hreflang-doc` (Localized versions of your pages), `ev-google-title-link-doc` (Influencing your title
+  links in search results), `ev-google-snippets-doc` (Control your snippets in search results),
+  `ev-google-mobile-first-doc` (Mobile site and mobile-first indexing best practices), `ev-google-links-doc` (Link
+  best practices for Google), `ev-google-manual-actions-doc` (Manual actions report, Search Console Help).
+- `ev-google-helpful-content-doc` and `ev-google-page-experience-doc` upgraded to `primaryChecked: true`; scope notes
+  for `ev-google-canonical-doc`, `ev-google-ranking-systems`, `ev-google-how-search-works` and
+  `ev-google-crawling-overview` rewritten from exact source wording, with 2026-12-22 review dates.
+- Source URLs corrected to their current locations: ranking systems guide →
+  `/search/docs/ranking/ranking-systems-guide`; crawler overview → `/crawling/docs/crawlers-fetchers/overview-google-crawlers`
+  (former Search Central URLs redirect, HTTP 200). `ev-google-canonical-doc` retitled "How to specify a canonical URL
+  with rel=\"canonical\" and other methods".
+- `data/chains/google-seo.json`: 26 nodes reviewed on 2026-12-22. Twelve promoted suspected → confirmed with claims
+  scoped to source wording — `gseo-intent-locale`, `gseo-links-anchor-text`, `gseo-links-internal`,
+  `gseo-authority-site`, `gseo-authority-expertise`, `gseo-quality-originality`, `gseo-freshness-deserves`,
+  `gseo-experience-cwv`, `gseo-experience-mobile`, `gseo-spam-manual`, `gseo-presentation-title`,
+  `gseo-presentation-snippets`. Confirmed nodes re-verified with rescoped explanations: `gseo-canonical-rel`,
+  `gseo-canonical-hreflang`, `gseo-canonical-https`, `gseo-retrieval-systems`, `gseo-retrieval-spambrain`,
+  `gseo-quality-helpful-core`, `gseo-spam-policies`, `gseo-experience-mobile`.
+- Renamed (IDs unchanged): `gseo-intent-locale` → "Location, language and device context",
+  `gseo-links-internal` → "Internal linking and crawlable links", `gseo-authority-site` → "Site-wide signals and
+  classifiers".
+- Claims that the fetched documentation does not support stay suspected with 2026-12-22 review notes:
+  `gseo-query-understanding`, `gseo-query-language`, `gseo-retrieval-candidate-set`, `gseo-intent-classification`,
+  `gseo-relevance-text-match`, `gseo-relevance-entities`, `gseo-freshness-recrawl`.
+- Research findings: the Helpful content system became part of core ranking systems in March 2024 (Panda 2015,
+  Penguin 2016 retired); "site-wide signals and classifiers" is Google's own wording; no single "page experience
+  signal" exists and Core Web Vitals are used by ranking systems; the snippets guide does not state that structured
+  data influences snippet text, so that clause was dropped from the claim and kept as an open question.
+- Totals: Google SEO 37 nodes (30 confirmed, 7 suspected); all six chains 158 nodes (35 confirmed, 123 suspected).
+
 ## 2026-12-21 — Milestone 2 (step 1): Google SEO discovery, crawl, render and index adjudicated
 
 ### Changed

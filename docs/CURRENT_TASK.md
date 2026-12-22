@@ -2,25 +2,26 @@
 
 ## Task
 
-Milestone 2 — Evidence adjudication, step 1: Google SEO categories 1–4 (URL discovery, crawl accessibility,
-rendering, indexing), 2026-12-21.
+Milestone 2 — Evidence adjudication, step 2: Google SEO categories 5–16 (canonicalisation, query interpretation,
+candidate retrieval, search intent, content relevance, links, authority, content quality, freshness, page
+experience, spam, presentation), 2026-12-22.
 
-Adjudicate every node in those categories against primary Google Search Central documentation fetched and read in
-this session, promote only claims the sources support as worded, and record the evidence properly.
+Adjudicate those nodes against primary Google Search Central documentation fetched and read this session, promote
+only claims the sources support as worded, and record the evidence properly.
 
 ## Definition of done
 
-`docs/NEXT_STEPS.md` → "Milestone 2 — Evidence adjudication", items 1–2, for Google SEO categories 1–4 only.
+`docs/NEXT_STEPS.md` → "Milestone 2 — Evidence adjudication", items 1–2, for Google SEO categories 5–16.
 
 ## Status
 
-Complete on 2026-12-21. `data/chains/google-seo.json` categories 1–4: 11 nodes, all confirmed, each citing at
-least one `primaryChecked` evidence record. Five nodes promoted this session, one strengthened with an added
-primary source, one re-verified unchanged. `data/evidence.json`: three new primary-checked records, two existing
-records upgraded to primary-checked (19 records, 10 primary-checked in total).
+Complete on 2026-12-22. `data/chains/google-seo.json`: 26 nodes reviewed, 12 promoted suspected → confirmed, 7 left
+suspected with recorded reasons; Google SEO now 37 nodes (30 confirmed, 7 suspected). `data/evidence.json`: six new
+primary-checked records, two records upgraded to primary-checked, four scope notes rewritten from exact source
+wording, two stale source URLs corrected (25 records, 19 primary-checked, `updated: 2026-12-22`).
 
-`npm run validate` PASS (158 nodes across 6 chains, 23 confirmed, 0 errors, 1 expected warning).
+`npm run validate` PASS (158 nodes across 6 chains, 35 confirmed, 0 errors, 1 expected warning).
 
-Next: Google SEO category 5 (canonicalisation) and onward; Bing primary-source set; separate AEO chains; research
-register. Human visual review at desktop and mobile widths still pending from Milestone 1.
+Next: Bing primary-source set; separate ChatGPT AEO / Claude AEO chains; research register seeded with real ingested
+research. Human visual review at desktop and mobile widths still pending from Milestone 1.
 See `docs/ACTIVE_MILESTONE.md` and `docs/CHANGELOG.md`.

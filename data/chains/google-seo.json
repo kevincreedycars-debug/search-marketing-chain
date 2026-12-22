@@ -337,13 +337,13 @@
           "id": "gseo-canonical-rel",
           "name": "rel=canonical and redirect signals",
           "status": "confirmed",
-          "claim": "Redirects are the strongest canonicalisation signal, rel=canonical is a strong signal for HTML and non-HTML files, and sitemaps are weaker.",
-          "explanation": "The canonicalisation guide ranks these methods and advises consistent absolute URLs and combining methods for stronger signalling.",
+          "claim": "Redirects and rel=\"canonical\" are strong canonicalisation signals and sitemap inclusion is a weak signal, listed in order of how strongly they can influence canonicalization.",
+          "explanation": "The canonicalisation guide lists redirects, rel=\"canonical\" link annotations and sitemap inclusion \"in order of how strongly they can influence canonicalization\": redirects and rel=\"canonical\" are strong signals and sitemap inclusion is a weak signal. It also states that these methods can stack and become more effective when combined, and advises using absolute URLs with rel=\"canonical\".",
           "evidence": [
             "ev-google-canonical-doc"
           ],
           "limitations": [
-            "Relative strength only; no statement of how conflicting signals are resolved in every case."
+            "Relative strength only; the guide does not state how conflicting signals are resolved in every case."
           ],
           "questions": [
             "How are conflicts resolved when rel=canonical and internal links disagree?"
@@ -355,19 +355,20 @@
             "gseo-index-selection",
             "gseo-canonical-hreflang"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-canonical-hreflang",
           "name": "hreflang cluster preference",
           "status": "confirmed",
-          "claim": "For canonicalisation Google prefers URLs that are part of reciprocal hreflang clusters.",
-          "explanation": "The guide states that in a reciprocal hreflang cluster the clustered URLs are preferred as canonicals over an unannotated variant.",
+          "claim": "For canonicalization purposes Google prefers URLs that are part of hreflang clusters; the guide's example is that de-de and de-ch pages which reciprocally point to each other with hreflang annotations, but not to a de-at page, are preferred as canonicals instead of the page that doesn't appear in the cluster.",
+          "explanation": "The canonicalisation guide states that for canonicalization purposes Google prefers URLs that are part of hreflang clusters, and gives the example that https://example.com/de-de/cats and https://example.com/de-ch/cats, which reciprocally point to each other with hreflang annotations but not to https://example.com/de-at/cats, would be preferred as canonicals instead of the /de-at/ page that doesn't appear in the hreflang cluster. The localized versions guide states that hreflang is how a site tells Google about the variations of its content so that Google can understand these pages are localized variations of the same content, and that each language version must list itself as well as all other language versions.",
           "evidence": [
-            "ev-google-canonical-doc"
+            "ev-google-canonical-doc",
+            "ev-google-hreflang-doc"
           ],
           "limitations": [
-            "Applies to localisation setups; broader international effects untested."
+            "The reciprocal-cluster behaviour is given as an example of a preference; the guide does not describe how non-reciprocal or incomplete hreflang annotations affect canonical selection."
           ],
           "questions": [
             "Does non-reciprocal hreflang cause canonical reassignment?"
@@ -378,14 +379,14 @@
           "related": [
             "gseo-canonical-rel"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-canonical-https",
           "name": "HTTPS preference",
           "status": "confirmed",
           "claim": "Google systems prefer HTTPS pages over HTTP by default, and bad TLS certificates or HTTPS-to-HTTP redirects strongly push the canonical to HTTP.",
-          "explanation": "The canonicalisation guide lists actions to secure HTTPS canonical selection (redirects, rel=canonical, HSTS) and warns that broken TLS causes a strong HTTP preference.",
+          "explanation": "The canonicalisation guide states that Google's systems prefer HTTPS pages over HTTP pages as canonicals by default, except when there are issues or conflicting signals such as an invalid SSL certificate, insecure dependencies other than images, an HTTPS page that redirects to or through an HTTP page, or a rel=\"canonical\" link pointing to the HTTP page. It recommends redirecting HTTP to HTTPS, adding a rel=\"canonical\" link from HTTP to HTTPS and implementing HSTS, and warns that bad TLS/SSL certificates and HTTPS-to-HTTP redirects cause Google to prefer HTTP very strongly, which implementing HSTS cannot override.",
           "evidence": [
             "ev-google-canonical-doc"
           ],
@@ -401,7 +402,7 @@
           "related": [
             "gseo-canonical-rel"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         }
       ]
     },
@@ -415,12 +416,12 @@
           "name": "Query understanding systems",
           "status": "suspected",
           "claim": "Queries are rewritten, expanded and mapped to entities and intent before candidate documents are retrieved.",
-          "explanation": "Long-standing model of search query processing; not evidenced from a fetched primary source this session.",
+          "explanation": "Long-standing model of search query processing. Reviewed 2026-12-22 against the how-search-works guide, which states that when a user enters a query, Google's machines search the index for matching pages and return the results they believe are the highest quality and most relevant to the user's query; the guide does not document query rewriting, expansion or entity mapping.",
           "evidence": [
             "ev-google-how-search-works"
           ],
           "limitations": [
-            "No primary source captured; terminology may differ from internal naming."
+            "No primary source documents query rewriting, expansion or entity mapping; terminology may differ from internal naming."
           ],
           "questions": [
             "Which query reformulations are documented in current Google material?"
@@ -432,19 +433,20 @@
             "gseo-intent-classification",
             "gseo-relevance-text-match"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-query-language",
           "name": "Language and locale handling",
           "status": "suspected",
           "claim": "Query language and locale influence which documents are eligible to be retrieved.",
-          "explanation": "Industry consensus; not verified against primary documentation in this session.",
+          "explanation": "Reviewed 2026-12-22. The how-search-works guide lists the user's language among factors that could determine relevancy, which describes serving rather than eligibility at retrieval. The localized versions guide documents how to annotate language and region variants with hreflang, not how query or page language filters documents at retrieval.",
           "evidence": [
-            "ev-google-how-search-works"
+            "ev-google-how-search-works",
+            "ev-google-hreflang-doc"
           ],
           "limitations": [
-            "Not primary-checked."
+            "No primary source found stating that query language or locale affects which documents are eligible to be retrieved."
           ],
           "questions": [
             "How do hreflang and content language interact at retrieval time?"
@@ -456,7 +458,7 @@
             "gseo-canonical-hreflang",
             "gseo-intent-locale"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         }
       ]
     },
@@ -469,8 +471,8 @@
           "id": "gseo-retrieval-systems",
           "name": "Multiple named ranking systems",
           "status": "confirmed",
-          "claim": "Google documents that its ranking is produced by many named systems, and that Panda, Penguin and the Helpful Content system were folded into core ranking systems.",
-          "explanation": "The ranking systems guide describes many systems and components, notes the Helpful Content system became part of core ranking systems in March 2024, and lists retired systems for historical reference.",
+          "claim": "Google documents that its ranking is produced by many named systems, and that Panda (part of core ranking systems in 2015), Penguin (integrated in 2016) and the Helpful Content system (became part of core ranking systems in March 2024) were folded into core ranking systems.",
+          "explanation": "The ranking systems guide states that it covers some systems that are part of core ranking systems, \"the underlying technologies that produce search results in response to queries\", and that Google's ranking systems are designed to work on the page level using a variety of signals and systems. It notes that the Helpful content system was announced in 2022 as the \"Helpful Content Update\" and that in March 2024 it evolved and became part of core ranking systems, and lists retired systems including Panda (part of core ranking systems in 2015) and Penguin (integrated in 2016).",
           "evidence": [
             "ev-google-ranking-systems"
           ],
@@ -487,14 +489,14 @@
             "gseo-retrieval-spambrain",
             "gseo-quality-helpful-core"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-retrieval-spambrain",
           "name": "SpamBrain",
           "status": "confirmed",
           "claim": "Google names SpamBrain as one of its spam detection systems.",
-          "explanation": "The ranking systems guide names SpamBrain within its spam detection systems description.",
+          "explanation": "The ranking systems guide states: \"We employ a range of spam detection systems, including SpamBrain, to deal with content and behaviors that violate our spam policies.\"",
           "evidence": [
             "ev-google-ranking-systems"
           ],
@@ -510,19 +512,19 @@
           "related": [
             "gseo-spam-policies"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-retrieval-candidate-set",
           "name": "Candidate set construction",
           "status": "suspected",
           "claim": "A bounded candidate set is retrieved before finer-grained scoring, so documents outside the set cannot rank.",
-          "explanation": "Widely held architecture model; not evidenced from fetched primary sources.",
+          "explanation": "Widely held architecture model. Reviewed 2026-12-22 against the how-search-works and ranking systems guides: both describe searching the index for matching pages and returning the most relevant results, but neither documents a bounded candidate set or the order of scoring stages.",
           "evidence": [
             "ev-google-how-search-works"
           ],
           "limitations": [
-            "No primary source; set size unknown."
+            "No primary source; the existence and size of a candidate set are unknown."
           ],
           "questions": [
             "What is the current candidate set size per query class?"
@@ -534,7 +536,7 @@
             "gseo-retrieval-systems",
             "gseo-relevance-text-match"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         }
       ]
     },
@@ -548,12 +550,12 @@
           "name": "Intent classification",
           "status": "suspected",
           "claim": "Queries are classified into intent types that determine which content formats can satisfy them.",
-          "explanation": "Standard industry model; no primary documentation captured this session.",
+          "explanation": "Standard industry model. Reviewed 2026-12-22 against the how-search-works and ranking systems guides; the how-search-works guide notes that the search features shown on the results page change based on the user's query, but neither guide documents intent classification or content-format selection as a separate step.",
           "evidence": [
             "ev-google-how-search-works"
           ],
           "limitations": [
-            "Not primary-checked."
+            "No primary source documents intent classification or how intent would gate content formats."
           ],
           "questions": [
             "How stable is intent classification across query rewrites?"
@@ -571,19 +573,19 @@
               "type": "conditional"
             }
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-intent-locale",
-          "name": "Locale and personalisation context",
-          "status": "suspected",
-          "claim": "Location and language context change which results are shown for the same query.",
-          "explanation": "Observable behaviour; personalisation scope is not documented.",
+          "name": "Location, language and device context",
+          "status": "confirmed",
+          "claim": "Google states that relevancy is determined by hundreds of factors, which could include information such as the user's location, language, and device (desktop or phone).",
+          "explanation": "The how-search-works guide, in its Serving search results section, states that relevancy is determined by hundreds of factors, which could include information such as the user's location, language, and device (desktop or phone), and gives the example that searching for \"bicycle repair shops\" would show different results to a user in Paris than it would to a user in Hong Kong.",
           "evidence": [
             "ev-google-how-search-works"
           ],
           "limitations": [
-            "Cannot be tested without controlled experiments."
+            "The guide says those factors \"could\" be included and gives a location example; no weighting, mechanism or scope of personalisation is published."
           ],
           "questions": [
             "How much of observed rank variation is location versus personalisation?"
@@ -594,7 +596,7 @@
           "related": [
             "gseo-query-language"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         }
       ]
     },
@@ -608,12 +610,13 @@
           "name": "Textual and semantic match",
           "status": "suspected",
           "claim": "Documents are scored on how closely their content matches the interpreted query, beyond literal term overlap.",
-          "explanation": "Semantic matching is widely accepted as core to retrieval; not evidenced from a fetched primary source.",
+          "explanation": "Reviewed 2026-12-22 against the In-depth guide to how Google Search works and the ranking systems guide. Those guides state that Google searches the index for matching pages and returns the results it believes are the highest quality and most relevant to the user's query, and that ranking systems work on the page level using a variety of signals and systems; neither documents semantic matching or how textual relevance is scored.",
           "evidence": [
-            "ev-google-how-search-works"
+            "ev-google-how-search-works",
+            "ev-google-ranking-systems"
           ],
           "limitations": [
-            "No primary source captured."
+            "No primary source documents semantic matching or how textual relevance is scored; claim stays suspected."
           ],
           "questions": [
             "Where does Google document semantic matching boundaries?"
@@ -625,19 +628,20 @@
             "gseo-query-understanding",
             "gseo-intent-classification"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-relevance-entities",
           "name": "Entity and topic coverage",
           "status": "suspected",
           "claim": "Coverage of the entities and subtopics associated with a query improves topical relevance.",
-          "explanation": "Consistent with entity-oriented search; unverified against primary documentation.",
+          "explanation": "Reviewed 2026-12-22 against the In-depth guide to how Google Search works and the ranking systems guide. Neither documents entity coverage or how topical relevance is evaluated, so the claim remains suspected.",
           "evidence": [
-            "ev-google-how-search-works"
+            "ev-google-how-search-works",
+            "ev-google-ranking-systems"
           ],
           "limitations": [
-            "Not primary-checked."
+            "No primary source documents entity coverage as a relevance input."
           ],
           "questions": [
             "Which entity signals are used for topical association?"
@@ -648,7 +652,7 @@
           "related": [
             "gseo-quality-originality"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         }
       ]
     },
@@ -660,17 +664,19 @@
         {
           "id": "gseo-links-anchor-text",
           "name": "Anchor text signals",
-          "status": "suspected",
-          "claim": "Anchor text of inbound links is used as a relevance signal for the target page.",
-          "explanation": "Long-established model; no primary source captured this session.",
+          "status": "confirmed",
+          "claim": "Google states that the better the anchor text, the easier it is for people to navigate a site and for Google to understand what the page you're linking to is about, and documents the title attribute (for empty links) and the alt attribute (for image links) as anchor text fallbacks.",
+          "explanation": "The link best practices guide states that the better your anchor text, the easier it is for people to navigate your site and for Google to understand what the page you're linking to is about, and that improved anchor text makes it easier for people and Google to make sense of content. It adds that Google can use the title attribute as anchor text if the <a> element is for some reason empty, and that for images as links Google uses the alt attribute of the img element as anchor text. The ranking systems guide confirms that Google has link analysis systems that understand how pages link to each other as a way to determine what pages are about and which might be most helpful in response to a query.",
           "evidence": [
-            "ev-google-how-search-works"
+            "ev-google-links-doc",
+            "ev-google-ranking-systems"
           ],
           "limitations": [
-            "Not primary-checked; weighting unknown."
+            "Documents that Google reads anchor text to understand linked pages; Google does not state here that anchor text is a ranking signal or how it is weighted."
           ],
           "questions": [
-            "How is manipulated anchor text discounted?"
+            "How is manipulated anchor text discounted?",
+            "Is anchor text weighted as a ranking signal, and how?"
           ],
           "recommendations": [
             "Earn descriptive, varied anchor text from relevant sources."
@@ -679,19 +685,20 @@
             "gseo-authority-site",
             "gseo-spam-policies"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-links-internal",
-          "name": "Internal link distribution",
-          "status": "suspected",
-          "claim": "Internal linking redistributes discovery and importance between pages of the same site.",
-          "explanation": "Supported by crawl-discovery reasoning; not verified against primary sources this session.",
+          "name": "Internal linking and crawlable links",
+          "status": "confirmed",
+          "claim": "Internal links only help Google find and understand a site's pages when they are crawlable: Google states it can generally only crawl a link if it is an <a> HTML element with an href attribute, and that anchor text on internal links can help both people and Google make sense of a site more easily and find other pages on it.",
+          "explanation": "The link best practices guide states that generally Google can only crawl a link if it's an <a> HTML element (also known as an anchor element) with an href attribute, and that most links in other formats won't be parsed and extracted by Google's crawlers. It also says that paying more attention to the anchor text used for internal links can help both people and Google make sense of a site more easily and find other pages on it. The ranking systems guide states that PageRank continues to be part of Google's core ranking systems.",
           "evidence": [
-            "ev-google-how-search-works"
+            "ev-google-links-doc",
+            "ev-google-ranking-systems"
           ],
           "limitations": [
-            "Not primary-checked."
+            "Confirms crawlability and understanding of internal links; Google does not state how internal links propagate ranking weight between pages."
           ],
           "questions": [
             "Does internal link weight propagate as PageRank-style scoring today?"
@@ -700,9 +707,10 @@
             "Link priority pages from high-value templates and hub content."
           ],
           "related": [
-            "gseo-discovery-links"
+            "gseo-discovery-links",
+            "gseo-links-anchor-text"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         }
       ]
     },
@@ -713,18 +721,18 @@
       "nodes": [
         {
           "id": "gseo-authority-site",
-          "name": "Site-level authority",
-          "status": "suspected",
-          "claim": "Site-wide authority signals affect how individual pages from that site are treated.",
-          "explanation": "Commonly discussed; the ranking systems guide confirms named systems but not the specific mechanism.",
+          "name": "Site-wide signals and classifiers",
+          "status": "confirmed",
+          "claim": "Google states that site-wide signals and classifiers are also used and contribute to its understanding of pages, and that good site-wide signals do not mean all content from a site will always rank highly, just as poor site-wide signals do not mean all content from a site will rank poorly.",
+          "explanation": "The ranking systems guide states that site-wide signals and classifiers are also used and contribute to Google's understanding of pages, and that having some good site-wide signals does not mean all content from a site will always rank highly, just as having some poor site-wide signals does not mean all the content from a site will rank poorly. The guide also states that PageRank, one of Google's core ranking systems used when Google first launched, continues to be part of core ranking systems.",
           "evidence": [
             "ev-google-ranking-systems"
           ],
           "limitations": [
-            "Mechanism not documented in the fetched source."
+            "Confirms that site-wide signals and classifiers are used; the specific signals, their weighting and how they affect individual pages are not published."
           ],
           "questions": [
-            "Which authority signals are confirmed by Google in 2026?"
+            "Which site-wide signals and classifiers does Google currently use, and how are they weighted?"
           ],
           "recommendations": [
             "Build sustained topical authority rather than isolated pages."
@@ -739,19 +747,19 @@
               "type": "feedback"
             }
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-authority-expertise",
           "name": "Demonstrated expertise and sourcing",
-          "status": "suspected",
-          "claim": "Visible author expertise, sourcing and first-hand evidence improve quality assessments.",
-          "explanation": "Aligned with Google helpful-content guidance; the specific guidance page was not primary-checked.",
+          "status": "confirmed",
+          "claim": "Google's people-first content guidance asks whether content presents information in a way that makes you want to trust it, such as clear sourcing, evidence of the expertise involved and background about the author or site, and whether it clearly demonstrates first-hand expertise; it states that Google's automated systems identify a mix of factors that can help determine which content demonstrates experience, expertise, authoritativeness and trustworthiness (E-E-A-T).",
+          "explanation": "The Creating helpful, reliable, people-first content guide's expertise questions ask whether the content presents information in a way that makes you want to trust it, such as clear sourcing, evidence of the expertise involved and background about the author or site that publishes it, and another question asks whether the content clearly demonstrates first-hand expertise and depth of knowledge. The guide states that Google's automated systems are designed to use many different factors to rank great content, and that to do this they identify a mix of factors that can help determine which content demonstrates aspects of experience, expertise, authoritativeness and trustworthiness, or E-E-A-T.",
           "evidence": [
             "ev-google-helpful-content-doc"
           ],
           "limitations": [
-            "Evidence record not primary-checked."
+            "Self-assessment guidance plus a general statement about automated systems; the guide does not say which of these properties automated systems detect or how they are weighted."
           ],
           "questions": [
             "Which reviewer and author signals are machine-detectable?"
@@ -762,7 +770,7 @@
           "related": [
             "gseo-quality-originality"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         }
       ]
     },
@@ -776,7 +784,7 @@
           "name": "Helpful content inside core ranking",
           "status": "confirmed",
           "claim": "The Helpful Content system, announced in 2022, became part of Google core ranking systems in March 2024.",
-          "explanation": "The ranking systems guide states the Helpful Content system evolved and became part of core ranking systems in March 2024, and is now listed among retired standalone systems.",
+          "explanation": "The ranking systems guide lists the Helpful content system among retired systems: announced in 2022 as the \"Helpful Content Update\", it was designed to better ensure people see original, helpful content written by people, for people, in search results, and in March 2024 it evolved and became part of core ranking systems.",
           "evidence": [
             "ev-google-ranking-systems"
           ],
@@ -793,19 +801,20 @@
             "gseo-quality-originality",
             "gseo-retrieval-systems"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-quality-originality",
           "name": "Originality and information gain",
-          "status": "suspected",
-          "claim": "Content offering original information or first-hand evidence is preferred over restated material.",
-          "explanation": "Reflected in helpful-content guidance; specific evaluation mechanism undisclosed.",
+          "status": "confirmed",
+          "claim": "Google's people-first content guidance asks whether content provides original information, reporting, research or analysis, and whether content that draws on other sources avoids simply copying or rewriting those sources and instead provides substantial additional value and originality.",
+          "explanation": "The Creating helpful, reliable, people-first content guide's content and quality questions ask whether the content provides original information, reporting, research or analysis, and whether content that draws on other sources avoids simply copying or rewriting those sources and instead provides substantial additional value and originality. The ranking systems guide also describes original content systems that work to show original content prominently in search results, including original reporting, ahead of those who merely cite it.",
           "evidence": [
-            "ev-google-helpful-content-doc"
+            "ev-google-helpful-content-doc",
+            "ev-google-ranking-systems"
           ],
           "limitations": [
-            "Evidence record not primary-checked."
+            "Self-assessment guidance plus the stated existence of original content systems; the guide does not state how originality is evaluated at query time."
           ],
           "questions": [
             "How is information gain measured at query time?"
@@ -816,7 +825,7 @@
           "related": [
             "gseo-authority-expertise"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         }
       ]
     },
@@ -830,12 +839,12 @@
           "name": "Recrawl and recency of indexing",
           "status": "suspected",
           "claim": "Change signals influence how quickly a URL is recrawled and reindexed.",
-          "explanation": "Plausible from crawl scheduling behaviour; not verified against fetched documentation.",
+          "explanation": "Plausible from crawl scheduling behaviour. Reviewed 2026-12-22 against the Google crawler overview, which states that Google's goal is to crawl as many pages from a site as it can on each visit without overwhelming the server, but does not document recrawl scheduling, per-URL crawl frequency or change signals.",
           "evidence": [
             "ev-google-crawling-overview"
           ],
           "limitations": [
-            "Not primary-checked."
+            "No primary source documents per-URL recrawl frequency or which change signals are respected."
           ],
           "questions": [
             "Which change signals are respected, and how quickly?"
@@ -847,19 +856,19 @@
             "gseo-discovery-sitemaps-lastmod",
             "gseo-crawl-budget"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-freshness-deserves",
           "name": "Query freshness sensitivity",
-          "status": "suspected",
-          "claim": "Some queries are treated as freshness-sensitive, so recency weighs more for them.",
-          "explanation": "Commonly described as query deserves freshness; no primary source captured.",
+          "status": "confirmed",
+          "claim": "Some queries are treated as freshness-sensitive: Google states it has various \"query deserves freshness\" systems designed to show fresher content for queries where it would be expected.",
+          "explanation": "The ranking systems guide's Freshness systems entry states: \"We have various 'query deserves freshness' systems designed to show fresher content for queries where it would be expected.\" The guide does not state which queries are treated as freshness-sensitive or how freshness is scored.",
           "evidence": [
-            "ev-google-how-search-works"
+            "ev-google-ranking-systems"
           ],
           "limitations": [
-            "Not primary-checked; triggers unknown."
+            "Confirms the systems exist; no list of freshness-sensitive query classes, signals or recency thresholds is published."
           ],
           "questions": [
             "How is freshness sensitivity detected per query?"
@@ -870,7 +879,7 @@
           "related": [
             "gseo-freshness-recrawl"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         }
       ]
     },
@@ -882,14 +891,14 @@
         {
           "id": "gseo-experience-cwv",
           "name": "Core Web Vitals",
-          "status": "suspected",
-          "claim": "Core Web Vitals performance metrics are used as one page-experience input among several.",
-          "explanation": "Page-experience documentation was not primary-checked this session.",
+          "status": "confirmed",
+          "claim": "Core Web Vitals are used by Google's ranking systems, and Google states there is no single \"page experience signal\": its core ranking systems look at a variety of signals that align with overall page experience.",
+          "explanation": "The page experience guide states that there is no single \"page experience signal\" that Google uses for ranking; Google's core ranking systems look at a variety of signals that align with overall page experience. It states that Core Web Vitals are used by Google's ranking systems, that good Core Web Vitals scores don't guarantee top rankings, and that beyond Core Web Vitals, other page experience aspects don't directly help a website rank higher in search results.",
           "evidence": [
             "ev-google-page-experience-doc"
           ],
           "limitations": [
-            "Evidence record not primary-checked; weighting unknown."
+            "Confirms Core Web Vitals are used by ranking systems; the guide does not publish per-metric weighting or a measurable ranking effect."
           ],
           "questions": [
             "What is the measurable ranking effect of each metric?"
@@ -901,19 +910,20 @@
             "gseo-experience-mobile",
             "gseo-authority-site"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-experience-mobile",
           "name": "Mobile-first evaluation",
-          "status": "suspected",
-          "claim": "Google evaluates pages primarily using the mobile rendering of the content.",
-          "explanation": "Widely accepted; documentation not primary-checked in this session.",
+          "status": "confirmed",
+          "claim": "Google uses the mobile version of a site's content, crawled with the smartphone agent, for indexing and ranking, which is called mobile-first indexing.",
+          "explanation": "The mobile-first indexing best practices guide states: \"Google uses the mobile version of a site's content, crawled with the smartphone agent, for indexing and ranking. This is called mobile-first indexing.\" It also states that a mobile version is not required for content to be included in Google's Search results, but is very strongly recommended, and that Google recommends responsive web design.",
           "evidence": [
+            "ev-google-mobile-first-doc",
             "ev-google-crawling-overview"
           ],
           "limitations": [
-            "Not primary-checked."
+            "Documents that the mobile version is used for indexing and ranking; the guide does not enumerate which desktop-only elements are ignored."
           ],
           "questions": [
             "Which desktop-only elements are ignored entirely?"
@@ -924,7 +934,7 @@
           "related": [
             "gseo-experience-cwv"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         }
       ]
     },
@@ -938,9 +948,10 @@
           "name": "Spam policies and detection systems",
           "status": "confirmed",
           "claim": "Google applies spam detection systems, including SpamBrain, to content and behaviour that violates published spam policies.",
-          "explanation": "The ranking systems guide states spam detection systems including SpamBrain deal with content and behaviours that violate Google spam policies.",
+          "explanation": "The ranking systems guide states that Google employs a range of spam detection systems, including SpamBrain, to deal with content and behaviors that violate its spam policies. The manual actions report explains that Google's algorithms remove most spam automatically, but that Google is willing to take manual action to protect the quality of its index.",
           "evidence": [
-            "ev-google-ranking-systems"
+            "ev-google-ranking-systems",
+            "ev-google-manual-actions-doc"
           ],
           "limitations": [
             "Confirms policy enforcement exists; no per-policy mechanism detail."
@@ -955,19 +966,19 @@
             "gseo-retrieval-spambrain",
             "gseo-spam-manual"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-spam-manual",
           "name": "Manual actions and site-level actions",
-          "status": "suspected",
-          "claim": "Manual reviewers and site-level actions can demote or remove results independently of algorithmic systems.",
-          "explanation": "Described in Search Console documentation, which was not primary-checked.",
+          "status": "confirmed",
+          "claim": "Google issues a manual action against a site when a human reviewer at Google has determined that pages on the site are not compliant with Google's spam policies, and if a site has a manual action, some or all of that site will not be shown in Google search results.",
+          "explanation": "The manual actions report states that Google issues a manual action against a site when a human reviewer at Google has determined that pages on the site are not compliant with Google's spam policies, and that if a site has a manual action, some or all of that site will not be shown in Google search results. It adds that most manual actions address attempts to manipulate the search index, and that Google's algorithms remove most spam automatically but Google is willing to take manual action to protect the quality of its index.",
           "evidence": [
-            "ev-google-search-console-doc"
+            "ev-google-manual-actions-doc"
           ],
           "limitations": [
-            "Evidence record not primary-checked."
+            "Confirms that human review and site-level manual actions exist and that affected content is not shown; the report does not quantify how often actions occur or how outcomes are measured."
           ],
           "questions": [
             "What proportion of actions are site-wide versus page-level?"
@@ -978,7 +989,7 @@
           "related": [
             "gseo-spam-policies"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         }
       ]
     },
@@ -990,14 +1001,14 @@
         {
           "id": "gseo-presentation-title",
           "name": "Title links",
-          "status": "suspected",
-          "claim": "Google generates title links from page titles and content, and may rewrite them.",
-          "explanation": "Documented in Search Central appearance guidance, not primary-checked this session.",
+          "status": "confirmed",
+          "claim": "Google uses a number of different sources to automatically determine title links and may choose different text: sources include the <title> element, the main visual title, heading elements and other large and prominent text, and, if Google doesn't have access to the page content, off-page content such as anchor text from other sites.",
+          "explanation": "The title link guide states that Google uses a number of different sources to automatically determine the title link, including the <title> element and other content on the page such as the main visual title, heading elements and other large and prominent text; that if Google doesn't have access to the content on the page it will rely on off-page content such as anchor text from other sites; and that if Google determines that a <title> element doesn't match the writing system or language of the page's primary content, it may choose a different text as the title link. It recommends specifying a title in the <title> element for every page.",
           "evidence": [
-            "ev-google-search-central-hub"
+            "ev-google-title-link-doc"
           ],
           "limitations": [
-            "Not primary-checked."
+            "Documents the sources and that Google may choose different text; the guide does not publish how the sources are ranked against each other."
           ],
           "questions": [
             "When does Google prefer page content over the title element for title links?"
@@ -1008,31 +1019,31 @@
           "related": [
             "gseo-presentation-snippets"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         },
         {
           "id": "gseo-presentation-snippets",
           "name": "Snippets and visual elements",
-          "status": "suspected",
-          "claim": "Snippets are generated from page content and can be influenced by structured data.",
-          "explanation": "Documented in Search Central appearance guidance, not primary-checked this session.",
+          "status": "confirmed",
+          "claim": "Snippets are automatically created from page content; Google primarily uses the content on the page to determine the snippet, sometimes uses the meta description HTML element instead, and might show different snippets for different searches.",
+          "explanation": "The snippets guide states that snippets are automatically created from page content and that Google primarily uses the content on the page to determine the appropriate snippet. It says Google sometimes uses the meta description HTML element if it might give users a more accurate description of the page than content taken directly from the page, and that Google Search might show different snippets for different searches. The guide does not state that structured data influences snippet text.",
           "evidence": [
-            "ev-google-search-central-hub"
+            "ev-google-snippets-doc"
           ],
           "limitations": [
-            "Not primary-checked."
+            "The snippets guide documents no influence of structured data on snippet text, so any structured-data effect is not covered by this evidence."
           ],
           "questions": [
             "Which structured data types still influence snippet display?"
           ],
           "recommendations": [
-            "Provide factual, extractable summary content and valid structured data."
+            "Provide factual, extractable summary content and one accurate meta description per page."
           ],
           "related": [
             "gseo-presentation-title",
             "gseo-relevance-text-match"
           ],
-          "lastReviewed": "2026-12-21"
+          "lastReviewed": "2026-12-22"
         }
       ]
     }
