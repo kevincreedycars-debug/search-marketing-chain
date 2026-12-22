@@ -33,6 +33,8 @@
   Penguin 2016 retired); "site-wide signals and classifiers" is Google's own wording; no single "page experience
   signal" exists and Core Web Vitals are used by ranking systems; the snippets guide does not state that structured
   data influences snippet text, so that clause was dropped from the claim and kept as an open question.
+- `data/chains/google-seo.json` `updated` field set to 2026-12-22 (the UI renders it as "Evidence reviewed …") to
+  match the 2026-12-22 node review dates and the `evidence.json` `updated` date.
 - Totals: Google SEO 37 nodes (30 confirmed, 7 suspected); all six chains 158 nodes (35 confirmed, 123 suspected).
 
 ## 2026-12-21 — Milestone 2 (step 1): Google SEO discovery, crawl, render and index adjudicated

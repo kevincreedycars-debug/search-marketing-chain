@@ -46,6 +46,12 @@ Temporary handoff memory — replaced each session. Authoritative state lives in
   0 errors, 1 expected warning (empty repository register).
 - Custom audit script: every evidence reference resolves, no unreferenced evidence records, every confirmed node in
   `data/chains/google-seo.json` cites at least one `primaryChecked` record, node key order unchanged.
+- Committed `0e3b3ea`, then `7c45b41` to bump the `google-seo.json` `updated` field to 2026-12-22 (the UI renders it
+  as "Evidence reviewed …"). Pushed to `origin/main`; `git status -sb` clean.
+- Live verification after the Pages rebuild: `data/evidence.json` and `data/chains/google-seo.json` on
+  https://kevincreedycars-debug.github.io/search-marketing-chain/ were byte-identical to the committed files
+  (SHA-256 match), live evidence `updated` 2026-12-22 with 25 records, live chain `updated` 2026-12-22 with
+  30 confirmed / 7 suspected nodes, and `index.html` returns HTTP 200.
 
 ### Environment notes
 

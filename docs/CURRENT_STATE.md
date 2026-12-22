@@ -45,6 +45,10 @@ Last updated: 2026-12-22
   confirmed, 25 evidence records (19 primary-checked), 0 errors, 1 expected warning (empty repository register). All
   25 evidence records are referenced by at least one chain and every evidence reference resolves; confirmed nodes in
   `data/chains/google-seo.json` each cite at least one `primaryChecked` record.
+- Milestone 2 step 2 live verification (2026-12-22, commits `0e3b3ea` and `7c45b41`): served
+  `data/evidence.json` and `data/chains/google-seo.json` are SHA-256 identical to the committed files; live
+  evidence `updated: 2026-12-22` with 25 records including `ev-google-manual-actions-doc`; live
+  `google-seo.json` `updated: 2026-12-22` with 37 nodes (30 confirmed, 7 suspected); `index.html` HTTP 200.
 
 ## Known state of the research content
 

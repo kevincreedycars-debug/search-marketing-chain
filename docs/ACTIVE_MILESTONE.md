@@ -11,7 +11,8 @@ Milestone 2 — Evidence adjudication
 ## Status
 
 In Progress — step 1 (Google SEO categories 1–4) complete, committed, deployed and live-verified (2026-12-21);
-step 2 (Google SEO categories 5–16) complete (2026-12-22); Bing, the AEO chains and the research register remain
+step 2 (Google SEO categories 5–16) complete, committed, deployed and live-verified (2026-12-22); Bing, the AEO
+chains and the research register remain
 
 ## Completed Work
 
@@ -84,7 +85,8 @@ step 2 (Google SEO categories 5–16) complete (2026-12-22); Bing, the AEO chain
 
 ## Current Files Being Modified
 
-None — Milestone 2 step 2 committed and pushed (`data/chains/google-seo.json`, `data/evidence.json`, docs).
+None — Milestone 2 step 2 committed and pushed (`0e3b3ea` data + docs; `7c45b41` aligned the `google-seo.json`
+`updated` field to 2026-12-22) and live-verified on GitHub Pages.
 
 ## Blockers
 
