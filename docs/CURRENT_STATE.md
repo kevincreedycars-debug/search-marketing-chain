@@ -113,6 +113,12 @@ Last updated: 2026-12-23
   and suspected connector colours changed — `git diff --stat` = `assets/css/app.css` alone; emerald confirmed, neutral,
   `chain-view.js`, every data file, the sidebar/topbar/evidence panel and controls are untouched. **Not verified:**
   human visual approval in a real browser.
+- Milestone 3.1a live verification (2026-12-23, commit `17087dd`): pushed to `main`;
+  `https://kevincreedycars-debug.github.io/search-marketing-chain/assets/css/app.css` returns HTTP 200 and is
+  byte-identical to the committed blob (39,538 bytes, sha256 `e9319a2c…`), carrying `#FFB347`, `#603905` and the
+  restored `--rim-rgb: 255, 153, 0` (the old `211, 177, 131` rim is gone). A live screenshot of `#/bing-seo` at
+  1920×1080 is bit-identical to the local post-change capture (`screenshots/tmp/live-v031-bing-1920x1080.png`), and a
+  live DOM dump shows 47 connectors, 47 halos, 47 travelling lights, 47 head dots and 15 arrowheads.
 
 
 ## Known state of the research content

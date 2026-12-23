@@ -42,6 +42,10 @@ Temporary handoff memory — replaced each session. Authoritative state lives in
   `crop-after-primary.png`, `crop-after-node.png` against `crop-v02-primary.png`, `crop-v02-node.png` (2× crops via
   the new `screenshots/tmp/crop.html`, same-origin server required).
 - Google SEO stays visually identical; only its 7 suspected nodes and their connectors moved.
+- Live verification (commit `17087dd`): Pages CSS served byte-identical to the committed blob (39,538 bytes,
+  sha256 `e9319a2c…`, `--rim-rgb: 255, 153, 0` present, old `211, 177, 131` gone); live `#/bing-seo` screenshot
+  bit-identical to the local capture; live DOM 47 conn / 47 halo / 47 flow / 47 head dots / 15 arrows. Pages needed
+  roughly 70 seconds after the push before the new CSS appeared — poll with a cache-busting query string.
 
 ### Next
 
