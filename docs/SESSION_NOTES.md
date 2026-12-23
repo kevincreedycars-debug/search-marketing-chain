@@ -1,71 +1,78 @@
-# SESSION NOTES
+﻿# SESSION NOTES
 
 Temporary handoff memory — replaced each session. Authoritative state lives in `docs/CURRENT_STATE.md` and
 `docs/ACTIVE_MILESTONE.md`.
 
-## 2026-12-22 — Milestone 2 step 2: Google SEO categories 5–16 adjudicated
+## 2026-12-23 — Milestone 3: visual redesign v0.2 (north-star diagram)
 
 ### Done
 
-- Adjudicated Google SEO categories 5–16 (canonicalisation, query interpretation, candidate retrieval, search
-  intent, content relevance, links, authority, content quality, freshness, page experience, spam, presentation)
-  against Google Search Central documentation fetched and read 2026-12-22. 26 nodes reviewed, 12 promoted to
-  confirmed, 7 left suspected, 8 confirmed nodes re-verified with rescoped explanations.
-- New primary-checked evidence records: `ev-google-hreflang-doc` (Localized versions of your pages),
-  `ev-google-title-link-doc` (Influencing your title links in search results), `ev-google-snippets-doc` (Control
-  your snippets in search results), `ev-google-mobile-first-doc` (Mobile site and mobile-first indexing best
-  practices), `ev-google-links-doc` (Link best practices for Google), `ev-google-manual-actions-doc` (Manual
-  actions report, `support.google.com/webmasters/answer/9044175`).
-- Upgraded to `primaryChecked: true`: `ev-google-helpful-content-doc`, `ev-google-page-experience-doc`. Scope notes
-  rewritten from exact wording: `ev-google-canonical-doc`, `ev-google-ranking-systems`, `ev-google-how-search-works`,
-  `ev-google-crawling-overview`. `evidence.json` `updated` → `2026-12-22`; totals 25 records, 19 primary-checked.
-- Source URLs corrected: ranking systems guide is now `/search/docs/ranking/ranking-systems-guide`; crawler overview
-  is now `/crawling/docs/crawlers-fetchers/overview-google-crawlers` (old Search Central URLs redirect, HTTP 200).
-  `ev-google-canonical-doc` retitled "How to specify a canonical URL with rel=canonical and other methods".
-- Promoted: `gseo-intent-locale`, `gseo-links-anchor-text`, `gseo-links-internal`, `gseo-authority-site`,
-  `gseo-authority-expertise`, `gseo-quality-originality`, `gseo-freshness-deserves`, `gseo-experience-cwv`,
-  `gseo-experience-mobile`, `gseo-spam-manual`, `gseo-presentation-title`, `gseo-presentation-snippets`.
-- Renamed (IDs unchanged): `gseo-intent-locale` → "Location, language and device context"; `gseo-links-internal` →
-  "Internal linking and crawlable links"; `gseo-authority-site` → "Site-wide signals and classifiers".
-- Left suspected with 2026-12-22 review notes: `gseo-query-understanding`, `gseo-query-language`,
-  `gseo-retrieval-candidate-set`, `gseo-intent-classification`, `gseo-relevance-text-match`,
-  `gseo-relevance-entities`, `gseo-freshness-recrawl`.
-- Key wording findings: Helpful content became part of core ranking systems in March 2024; Panda (2015) and Penguin
-  (2016) retired; "site-wide signals and classifiers"; no single "page experience signal", Core Web Vitals used by
-  ranking systems; canonicalisation methods listed "in order of how strongly they can influence canonicalization"
-  with HSTS/HTTPS preference and the de-de/de-ch hreflang-cluster example; title links drawn from several sources
-  and Google "may choose a different text"; snippets auto-created from page content with meta description fallback
-  and "different snippets for different searches"; links crawlable only via `<a href>`; manual actions issued by a
-  human reviewer, "some or all of that site will not be shown".
-- Dropped an unsupported clause: the snippets guide does not state that structured data influences snippet text —
-  removed from the `gseo-presentation-snippets` claim and kept as an open question.
+- Rebuilt the chain diagram toward `docs/design-reference/dashboard-north-star.webp`: extruded graphite stage bars,
+branching modules, stage bands on the left, flowing SVG connectors, emerald (confirmed) / amber (suspected) status,
+and a restyled contextual evidence panel (breadcrumb, node title, status pill, Claim / Explanation / Evidence /
+Limitations / Open questions / Recommendations sections, source cards with PRIMARY CHECKED + review date).
+- New optional `stages` metadata in all six chain files groups the existing categories into five conceptual bands
+(id `gseo-stage-discovery` … `gseo-stage-output`, `bseo-…`, `gaeo-…`, `caeo-…`, `claeo-…`, `moc-…`). Presentation
+metadata only; research hierarchy untouched. `scripts/validate-data.mjs` validates it (slug IDs, unique IDs, every
+referenced category exists in the same chain, no category grouped twice) — see `docs/DECISIONS.md` D-008.
+- `assets/js/chain-view.js`: stage bands + stage-to-stage connectors tagged `kind: 'step'`; connector class builder
+accepts a `kind`; deselect toggle (click the selected node again, or Escape while focus is in the view) clears
+`has-selection`, `aria-pressed`, related-node highlighting and the evidence panel; API gained `clear()` and
+`refresh()` (synchronous connector redraw). See D-009.
+- `assets/js/app.js`: `onSelect(null)` renders the empty evidence panel and rewrites the hash back to `#/<chain>`.
+- `assets/css/app.css`: `.category` 3-column grid retuned to `minmax(160px,1.05fr) minmax(200px,1fr) auto` with a
+48px column gap; the 1340px breakpoint moved to 1420px (`minmax(140px,1.05fr) minmax(180px,1fr) auto`, 40px gap,
+primary max 236px); wide-canvas clamps at ≥1890px (category max 1080px) and ≥2200px (category max 1320px, primary
+420px, branches 560px); status badges retokenised (7px square, `var(--confirmed)` / `var(--suspected)`, evidence
+marker `#4A5764`); ≤760px: primary `max-width: none` and waterfall (`is-step`) connectors hidden.
+- `assets/js/evidence-panel.js`: evidence panel restyled to the reference layout (unchanged data contract).
 
 ### Verification
 
 - `npm run validate`: PASS — 158 nodes across 6 chains, 35 confirmed, 25 evidence records (19 primary-checked),
-  0 errors, 1 expected warning (empty repository register).
-- Custom audit script: every evidence reference resolves, no unreferenced evidence records, every confirmed node in
-  `data/chains/google-seo.json` cites at least one `primaryChecked` record, node key order unchanged.
-- Committed `0e3b3ea`, then `7c45b41` to bump the `google-seo.json` `updated` field to 2026-12-22 (the UI renders it
-  as "Evidence reviewed …"). Pushed to `origin/main`; `git status -sb` clean.
-- Live verification after the Pages rebuild: `data/evidence.json` and `data/chains/google-seo.json` on
-  https://kevincreedycars-debug.github.io/search-marketing-chain/ were byte-identical to the committed files
-  (SHA-256 match), live evidence `updated` 2026-12-22 with 25 records, live chain `updated` 2026-12-22 with
-  30 confirmed / 7 suspected nodes, and `index.html` returns HTTP 200.
+0 errors, 1 expected warning (empty repository register).
+- Interactive smoke harness `screenshots/tmp/smoke.html` (headless Edge, all six chains, iframe-hosted app):
+`TOTAL FAILURES: 0`. Checks per chain — node count and confirmed count equal the JSON, every node is a real
+`<button>`, no clipped node labels, search narrows and clears, suspected filter shows exactly the suspected count
+with no wrong tone, zoom in/reset returns 110%/100%, collapse/expand toggles `aria-expanded` while keeping children
+in the DOM, deep-linked selection sets `aria-pressed=true` + `has-selection` and highlights connectors, the evidence
+panel title equals the node name with ≥4 sections, re-click deselects (panel clears, hash returns), re-click
+re-selects.
+- Width probes (`screenshots/tmp/probe.html#w=&h=&chain=`): 1080×900, 620×900 and 414×896 on `google-seo`,
+`bing-seo` and `master-optimisation` — `widest-overflow=none`, `faded-count=0`, document width ≤ viewport at every
+width, `.category-index` never overlapping `.branches`.
+- Top-level deep-link DOM dumps (not iframe) confirm connector highlighting: `google-aeo` 35 connectors / 4 active,
+`claude-aeo` 35 / 4, `master-optimisation` 28 / 4, with `has-selection` on `main.view`.
+- Screenshots in `screenshots/tmp/` (gitignored): `final-1920x1080.png`, `final-1920x1080-selected.png`,
+`final-2560x1440.png`, `final-1366x768.png`, `final-1920x1080-bing.png`, `final-1920x1080-master.png`,
+`final-mobile-414x896.png`.
 
 ### Environment notes
 
-- `data/evidence.json` has no trailing newline and one record per line in spaced JSON (`{"id": "…", …}`); a strict
-  formatter was asserted against all 19 pre-existing record lines before writing (strip the line's leading four
-  spaces when comparing). `data/chains/google-seo.json` round-trips through `JSON.stringify(obj, null, 2) + "\n"`.
-- `evidence.json` and `google-seo.json` are written only after `JSON.parse` guards; the patch script staged the
-  evidence text and wrote both files at the end so a missing node ID aborts before any write.
-- PowerShell inline `node -e` quoting is unreliable here (double quotes inside JSON are re-parsed); write `.mjs`
-  files to `%TEMP%` and run them. `2>&1 | Out-String -Width 300` is needed to see Node output.
-- Fetched source HTML/TXT cache remains at `%TEMP%\smc-src`.
+- Headless Edge throttles `requestAnimationFrame` inside an iframe after the first chain, so connector redraws after
+selection may never run there; verify connector highlight with a top-level deep link (`--dump-dom` on
+`#/chain/node`) instead. The smoke harness notes this explicitly rather than failing.
+- Headless Edge returns before writing `--screenshot` output — poll for the file (up to ~20s) instead of checking
+immediately. Write screenshots to absolute paths.
+- Chromium clamps the headless browser window to ~500px wide, so 414px captures crop a wider layout: render the app
+in an exact-size iframe (`screenshots/tmp/mobile-probe.html#w=414&h=896&chain=google-seo`).
+- PowerShell console mangles em dashes in captured output (`ÔÇö`); write with `Out-File -Encoding utf8`. Output
+text captured from `<pre id="out">` needs `&amp;`/`&lt;`/`&gt;` decoding. Edge strips `?query` from the probe URL,
+so harness parameters go in the hash.
+
+### Residual differences vs the north-star reference
+
+- Reference has a full app bar with brand mark, wordmark and a chain dropdown; ours keeps the brand in the sidebar
+and the chain name + status legend in the topbar.
+- Reference stage bars are more dramatically extruded (visible top and side faces, stronger bloom); ours are flatter
+bevels.
+- Reference connector strokes are thicker with more glow; ours are thinner and brighter only on the active path.
+- Reference module rows show a leading status icon only; ours add a trailing chevron/caret for expandable branches.
+- Reference labels the panel sections Claim / Evidence / Unknowns / Optimisation actions; ours keeps the
+repository’s vocabulary (Claim / Explanation / Evidence / Limitations / Open questions / Recommendations).
 
 ### Outstanding
 
-- Bing primary-source set; separate ChatGPT AEO / Claude AEO chains; `data/research/research-register.json` still
-  empty (primary documentation belongs in `data/evidence.json`).
-- Human visual review at desktop and mobile widths still pending from Milestone 1.
+- Milestone 2 (paused, not cancelled): Bing primary-source set, separate ChatGPT AEO / Claude AEO chains, seeding
+`data/research/research-register.json`, and the 7 still-suspected Google SEO nodes.
+- Human visual review of the delivered pages at desktop and mobile widths.

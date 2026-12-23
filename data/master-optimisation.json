@@ -8,6 +8,13 @@
   "status": "hypothesis",
   "updated": "2026-12-21",
   "scope": "Bridge chain. Each action is an optimisation decision and is suspected until its effect is evidenced; links point at the engine-chain nodes that supply the reasoning.",
+  "stages": [
+    {"id":"moc-stage-discoverability","name":"Discoverability","categories":["moc-technical-accessibility","moc-indexing-canonicalisation","moc-internal-linking"]},
+    {"id":"moc-stage-relevance","name":"Relevance & authority","categories":["moc-content-relevance","moc-structured-data","moc-authority-entity"]},
+    {"id":"moc-stage-experience","name":"Experience & freshness","categories":["moc-page-experience","moc-freshness"]},
+    {"id":"moc-stage-ai","name":"AI visibility","categories":["moc-ai-extractability","moc-ai-citability"]},
+    {"id":"moc-stage-governance","name":"Measurement & governance","categories":["moc-monitoring","moc-governance"]}
+  ],
   "categories": [
     {"id": "moc-technical-accessibility", "name": "Technical Accessibility", "summary": "Keep content fetchable and renderable for every engine.", "nodes": [
       {"id": "moc-technical-accessibility-robots-audit", "name": "Audit robots.txt and noindex directives", "status": "suspected", "claim": "Auditing robots.txt, meta robots and X-Robots-Tag prevents unintended exclusion from crawling or indexing.", "explanation": "Cluster of crawl directives across chains; the action is a control, its inclusion effect per engine is separate evidence.", "evidence": ["ev-google-robots-intro", "ev-google-crawling-overview"], "limitations": ["Effect for Bing documented separately and not primary-checked."], "questions": ["Which directives are interpreted differently per engine?"], "recommendations": ["Review crawl directives on every deploy and test with each engine's tools."], "related": [], "links": [{"chain": "google-seo", "node": "gseo-crawl-robots-txt"}, {"chain": "google-seo", "node": "gseo-crawl-noindex-behaviour"}, {"chain": "bing-seo", "node": "bseo-crawl-robots-txt"}, {"chain": "bing-seo", "node": "bseo-index-noindex"}], "lastReviewed": "2026-12-21"},

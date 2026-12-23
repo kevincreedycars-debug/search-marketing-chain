@@ -8,6 +8,13 @@
   "status": "provisional",
   "updated": "2026-12-21",
   "scope": "Provisional research map. Bing Webmaster Guidelines could not be text-extracted in this session, so every node remains orange pending primary verification.",
+  "stages": [
+    {"id":"bseo-stage-discovery","name":"Input & discovery","categories":["bseo-discovery"]},
+    {"id":"bseo-stage-access","name":"Access & indexing","categories":["bseo-crawl","bseo-render","bseo-index","bseo-canonical"]},
+    {"id":"bseo-stage-understanding","name":"Understanding & retrieval","categories":["bseo-query","bseo-retrieval","bseo-intent"]},
+    {"id":"bseo-stage-ranking","name":"Ranking & selection","categories":["bseo-relevance","bseo-links","bseo-authority","bseo-quality","bseo-freshness","bseo-spam"]},
+    {"id":"bseo-stage-output","name":"Output & experience","categories":["bseo-experience","bseo-presentation"]}
+  ],
   "categories": [
     {"id": "bseo-discovery", "name": "URL Discovery", "summary": "How Bing learns about URLs and content changes.", "nodes": [
       {"id": "bseo-discovery-indexnow", "name": "IndexNow submission", "status": "suspected", "claim": "Publishing content changes to the IndexNow endpoint speeds up indexing of changed URLs.", "explanation": "IndexNow is an open protocol adopted by Bing; the effect size on indexing latency is unverified here.", "evidence": ["ev-bing-webmaster-blog"], "limitations": ["Not primary-checked; latency benefit unquantified."], "questions": ["What median latency reduction does IndexNow produce?"], "recommendations": ["Submit changed URLs via IndexNow at publish time."], "related": ["bseo-freshness-recrawl"], "lastReviewed": "2026-12-21"},

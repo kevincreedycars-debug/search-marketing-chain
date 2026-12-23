@@ -51,3 +51,24 @@ equivalent. Editor backgrounds, syntax colours, terminal and input areas are del
 
 **Decision:** Navigate with `#/chain-id` and `#/research-inbox` style hashes.
 **Why:** static hosting without rewrite rules; deep links to a chain or node are shareable and survive refresh.
+
+## D-008 — Optional `stages` metadata groups categories for the diagram (2026-12-23)
+
+**Decision:** Chain JSON files may carry an optional top-level `stages` array
+(`{ id, name, categories: [categoryId…] }`). It is presentation metadata only: it groups the existing categories into
+the five conceptual bands drawn by the chain diagram and never alters the research hierarchy. `scripts/validate-data.mjs`
+validates it (slug stage IDs, unique IDs, every referenced category exists in the same chain, no category grouped
+twice).
+**Why:** the north-star redesign draws stage bands and stage-to-stage connectors, but the underlying research data must
+stay a flat category→node map. Optional and additive, so chains without `stages` still render (fallback: one band per
+category group) and older exports remain valid — no migration needed.
+**Consequence:** stage names are conceptual research labels, not claims about algorithm execution order.
+
+## D-009 — Re-clicking the selected node clears the selection (2026-12-23)
+
+**Decision:** Clicking the selected node again — or pressing Escape while focus is inside the chain view — clears
+`has-selection`, sets `aria-pressed="false"`, removes related-node highlighting and returns the evidence panel to its
+empty state (`#/chain-id`). `renderChainView` exposes `clear()` and `refresh()` on its API for callers that need the
+same behaviour or a synchronous connector redraw.
+**Why:** previously there was no way to clear a selection once made, so a reader could not return to the neutral
+overview on a small screen. Toggle-off is the expected interaction for `aria-pressed` buttons.

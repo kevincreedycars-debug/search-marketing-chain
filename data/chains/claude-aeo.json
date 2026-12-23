@@ -8,6 +8,12 @@
   "status": "hypothesis",
   "updated": "2026-12-21",
   "scope": "Mixed-evidence chain: the web search tool and citation behaviour are documented by Anthropic; ranking, source-selection and synthesis nodes remain suspected.",
+  "stages": [
+    {"id":"claeo-stage-retrieval","name":"Retrieval & eligibility","categories":["claeo-eligibility","claeo-query","claeo-websearch"]},
+    {"id":"claeo-stage-sources","name":"Source discovery & selection","categories":["claeo-source-discovery","claeo-source-selection","claeo-entity"]},
+    {"id":"claeo-stage-evidence","name":"Evidence extraction","categories":["claeo-reliability","claeo-extraction","claeo-corroboration"]},
+    {"id":"claeo-stage-answer","name":"Answer assembly","categories":["claeo-synthesis","claeo-citation","claeo-presentation"]}
+  ],
   "categories": [
     {"id": "claeo-eligibility", "name": "Retrieval Eligibility", "summary": "Whether content can be reached and used by Claude web search.", "nodes": [
       {"id": "claeo-eligibility-crawler-access", "name": "Crawler and user-agent access", "status": "suspected", "claim": "Content blocked to Anthropic's search-related user agents cannot be retrieved as a Claude search source.", "explanation": "Plausible from how site operators block AI agents; distinct Anthropic user agents not verified this session.", "evidence": ["ev-anthropic-web-search-doc"], "limitations": ["User-agent documentation not primary-checked."], "questions": ["Which Anthropic user agents correspond to training, search indexing and user-initiated fetch?"], "recommendations": ["Allow search-related Anthropic agents while deciding on training access separately."], "related": ["claeo-source-discovery-index"], "lastReviewed": "2026-12-21"},

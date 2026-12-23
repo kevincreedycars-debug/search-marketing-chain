@@ -1,5 +1,50 @@
 # CHANGELOG
 
+## 2026-12-23 — Milestone 3: visual redesign v0.2 (north-star diagram)
+
+### Changed
+
+- Chain diagram rebuilt toward `docs/design-reference/dashboard-north-star.webp`: extruded graphite stage bars with
+  emerald (confirmed) and amber (suspected) faces, branching module rows with status icons, stage bands down the left,
+  stage index counters, flowing SVG connectors that brighten along the selected path, and a restyled contextual
+  evidence panel (breadcrumb, node title + status pill, Claim / Explanation / Evidence / Limitations / Open questions
+  / Recommendations sections, source cards with PRIMARY CHECKED and review date).
+- `assets/css/app.css`: `.category` grid retuned to `minmax(160px,1.05fr) minmax(200px,1fr) auto` with a 48px column
+  gap; the single-column breakpoint moved from 1340px to 1420px (`minmax(140px,1.05fr) minmax(180px,1fr) auto`, 40px
+  gap, primary column max 236px); wide-canvas clamps at ≥1890px (category max 1080px) and ≥2200px (category max
+  1320px, primary 420px, branches 560px); status badges retokenised (7px square marker, `var(--confirmed)` /
+  `var(--suspected)`, evidence marker `#4A5764`); at ≤760px the primary column is full width and the stage-to-stage
+  waterfall connectors are hidden.
+- `assets/js/chain-view.js`: stage bands and stage-to-stage connectors tagged `kind: 'step'`; connectors touching the
+  selected node are marked `is-active`, related paths `is-related` and the rest `is-dim`; re-clicking the selected
+  node (or pressing Escape inside the view) clears the selection, related highlighting and the evidence panel; the
+  view API gained `clear()` and `refresh()` (synchronous connector redraw).
+- `assets/js/app.js`: a cleared selection renders the empty evidence panel and rewrites the hash back to `#/<chain>`.
+- `assets/js/evidence-panel.js`: panel restyled to the reference layout on the unchanged data contract.
+
+### Added
+
+- Optional `stages` metadata in all six chain files (`data/chains/*.json`, `data/master-optimisation.json`) grouping
+  the existing categories into five conceptual bands. Presentation metadata only — no category, node, claim,
+  evidence record or ID changed. `scripts/validate-data.mjs` validates it (slug stage IDs, unique IDs, referenced
+  categories must exist in the same chain and cannot be grouped twice). Schema note: `docs/DECISIONS.md` D-008;
+  deselect behaviour: D-009.
+- `docs/design-reference/dashboard-north-star.webp` — the design reference for this milestone.
+
+### Verification
+
+- `npm run validate`: PASS — 6 chains, 80 categories, 158 nodes (35 confirmed, 123 suspected), 25 evidence records
+  (19 primary-checked), 0 errors, 1 expected warning (empty repository register).
+- Interactive smoke harness across all six chains (headless Microsoft Edge): `TOTAL FAILURES: 0` — node and
+  confirmed counts match the data, nodes are real buttons, no clipped labels, search narrows/clears, suspected filter
+  matches the suspected count, zoom 110%/100%, collapse/expand keeps children in the DOM, selection sets
+  `aria-pressed` + `has-selection`, connectors highlight, the evidence panel title matches the node, deselect and
+  re-select both work.
+- Width probes at 414×896, 620×900 and 1080×900 (google-seo, bing-seo, master-optimisation):
+  `widest-overflow=none`, `faded-count=0`, document never wider than the viewport.
+- Note: evidence adjudication (Milestone 2) is paused for this delivery; no research claim, status or evidence record
+  was edited.
+
 ## 2026-12-22 — Milestone 2 (step 2): Google SEO canonicalisation → presentation adjudicated
 
 ### Changed

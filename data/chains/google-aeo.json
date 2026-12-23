@@ -8,6 +8,12 @@
   "status": "hypothesis",
   "updated": "2026-12-21",
   "scope": "Hypothesis chain. Google does not publish AI answer selection logic; all nodes are suspected until evidenced.",
+  "stages": [
+    {"id":"gaeo-stage-retrieval","name":"Retrieval & eligibility","categories":["gaeo-eligibility","gaeo-query","gaeo-websearch"]},
+    {"id":"gaeo-stage-sources","name":"Source discovery & selection","categories":["gaeo-source-discovery","gaeo-source-selection","gaeo-entity"]},
+    {"id":"gaeo-stage-evidence","name":"Evidence extraction","categories":["gaeo-reliability","gaeo-extraction","gaeo-corroboration"]},
+    {"id":"gaeo-stage-answer","name":"Answer assembly","categories":["gaeo-synthesis","gaeo-citation","gaeo-presentation"]}
+  ],
   "categories": [
     {"id": "gaeo-eligibility", "name": "Retrieval Eligibility", "summary": "Whether a URL may enter the AI feature retrieval pool.", "nodes": [
       {"id": "gaeo-eligibility-indexed", "name": "Search index prerequisite", "status": "suspected", "claim": "Content must be indexed and eligible for display in Search results to be used by Google AI features.", "explanation": "Reasonable inference from AI features drawing on Search; Google has not published the exact eligibility rules.", "evidence": ["ev-google-search-central-hub"], "limitations": ["Not primary-checked; eligibility rules undisclosed."], "questions": ["Do noindex or snippet-blocked pages ever appear in AI Overviews?"], "recommendations": ["Treat indexability and snippet eligibility as AEO prerequisites."], "related": ["gaeo-eligibility-overview"], "lastReviewed": "2026-12-21"},

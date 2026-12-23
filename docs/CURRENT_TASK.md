@@ -2,26 +2,27 @@
 
 ## Task
 
-Milestone 2 — Evidence adjudication, step 2: Google SEO categories 5–16 (canonicalisation, query interpretation,
-candidate retrieval, search intent, content relevance, links, authority, content quality, freshness, page
-experience, spam, presentation), 2026-12-22.
+Milestone 3 — Visual redesign v0.2: rebuild the dashboard to match the north-star reference
+(`docs/design-reference/dashboard-north-star.webp`) — a 3D vertical branching systems diagram of extruded graphite
+node bars with emerald (confirmed) and amber (suspected) status, stage bands drawn from the new `stages` metadata,
+flowing SVG connectors, and a restyled contextual evidence panel.
 
-Adjudicate those nodes against primary Google Search Central documentation fetched and read this session, promote
-only claims the sources support as worded, and record the evidence properly.
+Evidence adjudication (Milestone 2) is **paused**, not cancelled: the redesign takes priority for this delivery.
+No research data was re-adjudicated in this session — the only data edits are the additive `stages` arrays and the
+validator support for them.
 
 ## Definition of done
 
-`docs/NEXT_STEPS.md` → "Milestone 2 — Evidence adjudication", items 1–2, for Google SEO categories 5–16.
+- Dashboard reads as the north-star reference at 1366/1440/1920/2560 and collapses cleanly at ≤760px.
+- No horizontal overflow or clipped node labels at 414 / 620 / 1080 / 1366 / 1920 / 2560.
+- Interactive smoke run across all six chains: node and confirmed counts match the JSON, search, filter, zoom,
+  collapse/expand, selection, connector highlight, evidence panel, deselect and re-select all pass.
+- `npm run validate` PASS; project memory and changelog updated; pushed and live-verified on GitHub Pages.
 
 ## Status
 
-Complete on 2026-12-22. `data/chains/google-seo.json`: 26 nodes reviewed, 12 promoted suspected → confirmed, 7 left
-suspected with recorded reasons; Google SEO now 37 nodes (30 confirmed, 7 suspected). `data/evidence.json`: six new
-primary-checked records, two records upgraded to primary-checked, four scope notes rewritten from exact source
-wording, two stale source URLs corrected (25 records, 19 primary-checked, `updated: 2026-12-22`).
-
-`npm run validate` PASS (158 nodes across 6 chains, 35 confirmed, 0 errors, 1 expected warning).
+Complete on 2026-12-23 (see `docs/ACTIVE_MILESTONE.md` → "Milestone 3 — Visual redesign v0.2").
 
 Next: Bing primary-source set; separate ChatGPT AEO / Claude AEO chains; research register seeded with real ingested
-research. Human visual review at desktop and mobile widths still pending from Milestone 1.
+research (Milestone 2 items still open). Human visual review against the north-star reference.
 See `docs/ACTIVE_MILESTONE.md` and `docs/CHANGELOG.md`.

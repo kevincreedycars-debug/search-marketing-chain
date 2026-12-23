@@ -1,6 +1,6 @@
 # CURRENT STATE — Search Marketing Chain
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 ## Repository
 
@@ -20,6 +20,10 @@ Last updated: 2026-12-22
   - Repository register: header only, `records: []` by design.
 - Dashboard: `index.html`, `assets/css/app.css`, six ES modules in `assets/js/` (`app.js`, `chain-view.js`,
   `evidence-panel.js`, `research-store.js`, `research-view.js`, `data.js`).
+  - v0.2 north-star redesign (2026-12-23): extruded graphite stage bars, branching module rows, stage bands drawn
+    from the optional `stages` metadata in each chain file, flowing SVG connectors, emerald/amber status badges and a
+    restyled contextual evidence panel. Re-clicking the selected node (or Escape) clears the selection and the panel.
+  - Design reference: `docs/design-reference/dashboard-north-star.webp`.
 - Research Inbox and Research Ingested backed by `localStorage` with JSON export/import.
 - `package.json` (`npm run validate`, `npm run serve`), `scripts/validate-data.mjs`, `README.md`.
 
@@ -49,6 +53,20 @@ Last updated: 2026-12-22
   `data/evidence.json` and `data/chains/google-seo.json` are SHA-256 identical to the committed files; live
   evidence `updated: 2026-12-22` with 25 records including `ev-google-manual-actions-doc`; live
   `google-seo.json` `updated: 2026-12-22` with 37 nodes (30 confirmed, 7 suspected); `index.html` HTTP 200.
+
+- Milestone 3 visual redesign v0.2 validation (2026-12-23): `npm run validate` PASS — 158 nodes across 6 chains,
+  35 confirmed, 25 evidence records (19 primary-checked), 0 errors, 1 expected warning (empty repository register);
+  the validator now also checks the optional `stages` metadata. Interactive smoke run across all six chains
+  (headless Microsoft Edge, iframe-hosted app): 0 failures — node counts and confirmed counts match the JSON, every
+  node is a `<button>`, no clipped labels, search narrows and clears, suspected filter matches the suspected count,
+  zoom 110%/100%, collapse/expand keeps children in the DOM, selection sets `aria-pressed` + `has-selection`, the
+  evidence panel title equals the node name with 8–9 sections, re-click deselects and re-selects. Width probes at
+  414×896, 620×900 and 1080×900 (google-seo, bing-seo, master-optimisation) report `widest-overflow=none` and
+  `faded-count=0` with the document never wider than the viewport. Top-level deep-link DOM dumps confirm connector
+  highlighting (`google-aeo` 35 connectors / 4 active, `claude-aeo` 35 / 4, `master-optimisation` 28 / 4).
+  Screenshots reviewed at 1366×768, 1920×1080 (default and selected), 2560×1440 and 414×896.
+- Not verified: human visual review in a real browser at desktop and mobile widths; connector redraw timing inside a
+  throttled iframe (headless only).
 
 ## Known state of the research content
 

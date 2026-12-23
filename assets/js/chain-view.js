@@ -1,10 +1,13 @@
-// chain-view.js — renders one interactive chain: waterfall stage, 3D platforms,
-// extruded node cards, animated SVG connectors, filtering, zoom and selection.
+// chain-view.js — renders one chain as a vertical branching systems map:
+// layered 3D category platforms, extruded evidence nodes, animated SVG connectors,
+// filtering, zoom and selection. All colour comes from data status; nothing here
+// hardcodes chain content, node names or progress numbers.
 
 import { state } from './data.js';
 
 const ZOOMS = [0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3];
-const STATUS_TEXT = { confirmed: 'Confirmed', suspected: 'Suspected' };
+const STATUS_TEXT = { confirmed: 'Confirmed', suspected: 'Suspected', neutral: 'No claims recorded' };
+const STATUS_GLYPH = { confirmed: '\u2713', suspected: '?', neutral: '\u00b7' };
 
 let view = null;
 
@@ -20,6 +23,12 @@ function statusOf(node) {
   return node.status === 'confirmed' ? 'confirmed' : 'suspected';
 }
 
+// A category platform is green only when every claim beneath it is confirmed.
+function categoryStatus(category) {
+  if (!category.flatNodes.length) return 'neutral';
+  return category.flatNodes.every((node) => statusOf(node) === 'confirmed') ? 'confirmed' : 'suspected';
+}
+
 function primaryCount(node) {
   return (node.evidence || []).filter((id) => {
     const record = state.evidence.get(id);
@@ -27,31 +36,86 @@ function primaryCount(node) {
   }).length;
 }
 
+function statusGlyph(status) {
+  return STATUS_GLYPH[status] || STATUS_GLYPH.suspected;
+}
+
+/* ---------- Decorative glyphs, derived from wording rather than a hardcoded map ---------- */
+const ICONS = {
+  node: '<path d="M12 3.4l7.4 4.3v8.6L12 20.6 4.6 16.3V7.7z"/><circle cx="12" cy="12" r="2.4"/>',
+  discovery: '<circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.4"/><path d="M12 12l5.6-5.6"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>',
+  crawl: '<rect x="4.6" y="8.6" width="14.8" height="10.4" rx="3"/><path d="M12 4.2v4.4M9.6 13.6h.01M14.4 13.6h.01M9.2 19v2M14.8 19v2M1.8 12.6h2.8M19.4 12.6h2.8"/>',
+  render: '<rect x="3" y="4.6" width="18" height="14.8" rx="2.6"/><path d="M3 9.2h18M7 13.4h5.4M7 16.4h8.4"/>',
+  index: '<ellipse cx="12" cy="6.6" rx="7" ry="2.9"/><path d="M5 6.6v10.8c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9V6.6M5 12c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9"/>',
+  query: '<circle cx="10.9" cy="10.9" r="5.9"/><path d="M15.4 15.4l5 5"/>',
+  link: '<path d="M10.4 13.6a4 4 0 005.7 0l2.5-2.5a4 4 0 00-5.7-5.7l-1.3 1.3"/><path d="M13.6 10.4a4 4 0 00-5.7 0l-2.5 2.5a4 4 0 005.7 5.7l1.3-1.3"/>',
+  bars: '<path d="M4.2 20V11.4M9.3 20V4.6M14.7 20v-6.6M20 20V7.8"/>',
+  shield: '<path d="M12 3.3l7.2 2.6v5.9c0 4.3-2.9 7.6-7.2 9.1-4.3-1.5-7.2-4.8-7.2-9.1V5.9z"/><path d="M9.1 11.9l2.2 2.2 4.2-4.4"/>',
+  clock: '<circle cx="12" cy="12" r="8.1"/><path d="M12 7.5V12l3.2 2.1"/>',
+  graph: '<circle cx="6.2" cy="7" r="2.3"/><circle cx="18" cy="9.6" r="2.3"/><circle cx="11" cy="18" r="2.3"/><path d="M8.4 8.2l7.4 1.1M7.8 9.2l2.5 6.6M16.4 11.5l-4 4.9"/>',
+  quote: '<path d="M9.6 6.4C7 7.5 5.6 9.8 5.6 12.9v4.7h5V12H8.1c0-1.8.6-3.1 2.3-3.9zM18.6 6.4c-2.6 1.1-4 3.4-4 6.5v4.7h5V12h-2.5c0-1.8.6-3.1 2.3-3.9z" fill="currentColor" stroke="none"/>',
+  sparkle: '<path d="M11.2 3.4l1.8 4.9 4.9 1.8-4.9 1.8-1.8 4.9-1.8-4.9L4.5 10l4.9-1.8z"/><path d="M18.4 15.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+  monitor: '<path d="M4 19.4V4.8M4 19.4h16"/><path d="M7.2 15.4l3.9-3.9 3 2.5 3.6-5.2"/>'
+};
+
+const ICON_RULES = [
+  [/spam|penalt|policy|violation|governance|compliance|manual action/, 'shield'],
+  [/fresh|recrawl|updated|update|timeliness|decay/, 'clock'],
+  [/render|javascript|html|script|stylesheet|hydration/, 'render'],
+  [/crawl|robots|access|fetch|noindex|block|bandwidth|uptime/, 'crawl'],
+  [/discover|sitemap|submit|indexnow|url/, 'discovery'],
+  [/index|canonical|duplicate|consolidat|storage/, 'index'],
+  [/query|search|intent|interpret|retriev|eligib|reformulat|rewrit/, 'query'],
+  [/link|anchor|reference|internal/, 'link'],
+  [/authority|trust|signal|rank|score|quality|relevance|selection|weight|entity/, 'bars'],
+  [/graph|knowledge|semantic|relationship|taxonomy/, 'graph'],
+  [/citation|quote|source|corrobor|extract|passage|evidence|reliab/, 'quote'],
+  [/answer|synthesis|assemble|model|reason|present|snippet|generat/, 'sparkle'],
+  [/monitor|measur|analytic|report|track|audit|review/, 'monitor']
+];
+
+function iconNameFor(text) {
+  const haystack = String(text || '').toLowerCase();
+  for (const [pattern, name] of ICON_RULES) if (pattern.test(haystack)) return name;
+  return 'node';
+}
+
+function iconSvg(name) {
+  return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" ' +
+    'stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + (ICONS[name] || ICONS.node) + '</svg>';
+}
+
+/* ---------- Markup ---------- */
+
 function nodeMarkup(node, depth) {
   const children = node.children || [];
   const hasChildren = children.length > 0;
   const status = statusOf(node);
   const sources = (node.evidence || []).length;
   const primary = primaryCount(node);
-  const links = (node.links || []).length;
+  const id = esc(node.id);
+  const summary = ' ' + STATUS_TEXT[status] +
+    ' \u00b7 ' + (sources ? sources + ' source' + (sources === 1 ? '' : 's') : 'no source recorded') +
+    (primary ? ', ' + primary + ' primary checked' : '') +
+    (hasChildren ? ' \u00b7 ' + children.length + ' branch' + (children.length === 1 ? '' : 'es') : '');
   return (
-    '<div class="node' + (depth ? ' node-child' : '') + '" data-node="' + esc(node.id) + '" data-status="' + status + '"' +
-    ' role="button" tabindex="0" aria-pressed="false"' + (hasChildren ? ' aria-expanded="false"' : '') + '>' +
-      '<div class="node-top">' +
-        '<span class="badge badge-' + status + '">' + STATUS_TEXT[status] + '</span>' +
-        '<span class="node-name">' + esc(node.name) + '</span>' +
-      '</div>' +
-      '<p class="node-claim">' + esc(node.claim) + '</p>' +
-      '<div class="node-foot">' +
-        '<span class="badge badge-evidence">' + (sources ? sources + ' source' + (sources === 1 ? '' : 's') : 'No source recorded') + '</span>' +
-        (primary ? '<span class="badge badge-evidence">' + primary + ' primary checked</span>' : '') +
-        (links ? '<span class="badge badge-evidence">' + links + ' linked node' + (links === 1 ? '' : 's') + '</span>' : '') +
+    '<div class="branch" data-branch="' + id + '">' +
+      '<div class="branch-head">' +
+        '<button class="node node-l' + depth + ' node-3d" type="button" data-node="' + id + '" data-status="' + status + '"' +
+          ' aria-pressed="false" title="' + esc(node.claim || node.name) + '">' +
+          '<span class="glyph" aria-hidden="true">' + statusGlyph(status) + '</span>' +
+          '<span class="node-name">' + esc(node.name) + '</span>' +
+          '<span class="sr-only">' + esc(summary) + '</span>' +
+        '</button>' +
+        (hasChildren
+          ? '<button class="node-toggle" type="button" data-toggle="' + id + '" aria-expanded="false"' +
+              ' aria-label="' + esc('Show branches of ' + node.name) + '">' +
+              '<span class="chev" aria-hidden="true">&#9656;</span>' +
+            '</button>'
+          : '') +
       '</div>' +
       (hasChildren
-        ? '<button class="node-toggle" type="button" data-toggle="' + esc(node.id) + '" aria-expanded="false">' +
-            '<span class="node-chevron" aria-hidden="true">&#9656;</span>' + children.length + ' branch' + (children.length === 1 ? '' : 'es') +
-          '</button>' +
-          '<div class="node-children" data-children="' + esc(node.id) + '">' +
+        ? '<div class="node-children" data-children="' + id + '">' +
             children.map((child) => nodeMarkup(child, depth + 1)).join('') +
           '</div>'
         : '') +
@@ -59,27 +123,55 @@ function nodeMarkup(node, depth) {
   );
 }
 
-function categoryMarkup(category, index) {
+function categoryMarkup(category, position, total) {
+  const status = categoryStatus(category);
   const flat = category.flatNodes;
   const confirmed = flat.filter((node) => statusOf(node) === 'confirmed').length;
-  const categories = view.chain.categories;
-  const position = String(index + 1).padStart(2, '0') + ' / ' + String(categories.length).padStart(2, '0');
+  const index = String(position).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
   return (
-    '<section class="category" data-category="' + esc(category.id) + '" aria-labelledby="cat-' + esc(category.id) + '">' +
-      '<header class="platform">' +
-        '<span class="platform-index">' + position + '</span>' +
-        '<div class="platform-body">' +
-          '<h2 id="cat-' + esc(category.id) + '">' + esc(category.name) + '</h2>' +
-          '<p class="platform-summary">' + esc(category.summary || '') + '</p>' +
-        '</div>' +
-        '<div class="platform-stats">' +
-          '<span class="platform-stat">' + flat.length + ' node' + (flat.length === 1 ? '' : 's') + '</span>' +
-          (confirmed ? '<span class="platform-stat is-confirmed">' + confirmed + ' confirmed</span>' : '') +
-        '</div>' +
-      '</header>' +
-      '<div class="deck" data-deck="' + esc(category.id) + '">' +
-        '<div class="nodes">' + category.roots.map((node) => nodeMarkup(node, 0)).join('') + '</div>' +
+    '<section class="category" data-category="' + esc(category.id) + '" data-status="' + status + '" aria-labelledby="cat-' + esc(category.id) + '">' +
+      '<div class="primary node-3d" data-status="' + status + '" title="' + esc(category.summary || category.name) + '">' +
+        '<span class="primary-icon" aria-hidden="true">' + iconSvg(iconNameFor(category.name + ' ' + (category.summary || ''))) + '</span>' +
+        '<h2 class="primary-name" id="cat-' + esc(category.id) + '">' + esc(category.name) + '</h2>' +
+        '<span class="status-mark" aria-hidden="true">' + statusGlyph(status) + '</span>' +
+        '<span class="sr-only">' + esc(STATUS_TEXT[status] + ' \u00b7 ' + confirmed + ' of ' + flat.length + ' claims confirmed') + '</span>' +
       '</div>' +
+      '<div class="branches">' + category.roots.map((node) => nodeMarkup(node, 2)).join('') + '</div>' +
+      '<span class="category-index" aria-hidden="true">' + index + '</span>' +
+    '</section>'
+  );
+}
+
+function groupsFor(chain) {
+  const byId = new Map(chain.categories.map((category) => [category.id, category]));
+  const used = new Set();
+  const groups = [];
+  (chain.stages || []).forEach((stage) => {
+    const members = (stage.categories || []).map((id) => byId.get(id)).filter(Boolean);
+    if (!members.length) return;
+    members.forEach((category) => used.add(category.id));
+    groups.push({ id: stage.id, name: stage.name || '', categories: members });
+  });
+  const rest = chain.categories.filter((category) => !used.has(category.id));
+  if (rest.length) groups.push({ id: 'ungrouped', name: '', categories: rest });
+  return groups;
+}
+
+function stageMarkup(group, chain) {
+  const total = chain.categories.length;
+  const rail = group.name
+    ? '<div class="stage-rail"><div class="rail-inner">' +
+        '<span class="rail-label">' + esc(group.name) + '</span>' +
+        '<span class="rail-bracket" aria-hidden="true"></span>' +
+      '</div></div>'
+    : '<div class="stage-rail" aria-hidden="true"></div>';
+  const body = group.categories
+    .map((category) => categoryMarkup(category, chain.categories.indexOf(category) + 1, total))
+    .join('');
+  return (
+    '<section class="stage-group" data-stage-group="' + esc(group.id) + '"' +
+      (group.name ? ' aria-label="' + esc(group.name) + '"' : '') + '>' +
+      rail + '<div class="stage-body">' + body + '</div>' +
     '</section>'
   );
 }
@@ -97,6 +189,13 @@ export function renderChainView(container, ctx) {
   const stats = chain.stats;
   const kindLabel = chain.kind === 'optimisation' ? 'Optimisation bridge' : 'Research chain';
 
+  // Branches start expanded so the map shows the whole structure on first paint.
+  chain.categories.forEach((category) => {
+    category.flatNodes.forEach((node) => {
+      if ((node.children || []).length) view.expanded.add(node.id);
+    });
+  });
+
   container.innerHTML =
     '<header class="chain-head">' +
       '<div class="chain-head-main">' +
@@ -105,6 +204,7 @@ export function renderChainView(container, ctx) {
         '<div class="chain-meta">' +
           '<span class="chip">' + esc(kindLabel) + '</span>' +
           '<span class="chip">' + chain.categories.length + ' categories</span>' +
+          ((chain.stages || []).length ? '<span class="chip">' + chain.stages.length + ' stages</span>' : '') +
           '<span class="chip">Evidence reviewed ' + esc(chain.updated || 'not recorded') + '</span>' +
         '</div>' +
       '</div>' +
@@ -137,7 +237,7 @@ export function renderChainView(container, ctx) {
     '<div class="stage-scroll" data-stage>' +
       '<div class="stage-inner">' +
         '<svg class="connectors" data-connectors aria-hidden="true" focusable="false"></svg>' +
-        chain.categories.map(categoryMarkup).join('') +
+        groupsFor(chain).map((group) => stageMarkup(group, chain)).join('') +
         '<div class="stage-empty" data-empty hidden><strong>No nodes match this filter</strong>Clear the search or switch the evidence filter to see nodes again.</div>' +
       '</div>' +
     '</div>';
@@ -147,8 +247,8 @@ export function renderChainView(container, ctx) {
   view.scroll = container.querySelector('[data-stage]');
 
   container.addEventListener('click', onClick);
-  container.addEventListener('keydown', onKeydown);
   container.addEventListener('input', onInput);
+  container.addEventListener('keydown', onKeyDown);
 
   if (typeof ResizeObserver === 'function') {
     view.ro = new ResizeObserver(scheduleConnectors);
@@ -163,11 +263,26 @@ export function renderChainView(container, ctx) {
   return api;
 }
 
-/* ---------- Event handlers ---------- */
+/* ---------- Element lookups ---------- */
+
+function branchEl(id) {
+  return view ? view.root.querySelector('.branch[data-branch="' + id + '"]') : null;
+}
 
 function nodeEl(id) {
   return view ? view.root.querySelector('.node[data-node="' + id + '"]') : null;
 }
+
+function groupOf(id) {
+  const branch = branchEl(id);
+  return branch ? branch.querySelector(':scope > .node-children') : null;
+}
+
+function toggleButtonOf(branch) {
+  return branch ? branch.querySelector(':scope > .branch-head > .node-toggle') : null;
+}
+
+/* ---------- Event handlers ---------- */
 
 function onClick(event) {
   if (!view) return;
@@ -198,24 +313,18 @@ function onClick(event) {
   const actionButton = event.target.closest('[data-action]');
   if (actionButton) {
     const expand = actionButton.getAttribute('data-action') === 'expand';
-    view.root.querySelectorAll('.node[aria-expanded]').forEach((el) => {
-      toggleNode(el.getAttribute('data-node'), expand);
+    view.root.querySelectorAll('.node-toggle').forEach((button) => {
+      toggleNode(button.getAttribute('data-toggle'), expand);
     });
     return;
   }
 
   const node = event.target.closest('.node');
-  if (node) selectNode(node.getAttribute('data-node'));
-}
-
-function onKeydown(event) {
-  if (!view) return;
-  if (event.key !== 'Enter' && event.key !== ' ') return;
-  if (event.target.closest('button, input, textarea, select, a')) return;
-  const node = event.target.closest('.node');
-  if (!node) return;
-  event.preventDefault();
-  selectNode(node.getAttribute('data-node'));
+  if (node) {
+    const nodeId = node.getAttribute('data-node');
+    if (nodeId && view.selectedId === nodeId) clearSelection();
+    else selectNode(nodeId);
+  }
 }
 
 function onInput(event) {
@@ -223,6 +332,11 @@ function onInput(event) {
   if (!event.target.matches('[data-search]')) return;
   view.query = event.target.value;
   applyFilter();
+}
+
+function onKeyDown(event) {
+  if (!view) return;
+  if (event.key === 'Escape' && view.selectedId) clearSelection();
 }
 
 /* ---------- Filtering ---------- */
@@ -262,6 +376,8 @@ function updateSubtree(node, filter, query) {
 
   const visible = self || descendantVisible;
   if (el) el.classList.toggle('is-filtered', !visible);
+  const branch = el && el.parentElement ? el.parentElement.parentElement : null;
+  if (branch && branch.classList.contains('branch')) branch.classList.toggle('is-filtered', !visible);
   return { self, matched, total, visible };
 }
 
@@ -286,22 +402,25 @@ function applyFilter() {
     categoryEl.classList.toggle('is-empty', !categoryVisible);
   });
 
-  view.root.querySelectorAll('.node[aria-expanded]').forEach((el) => {
-    const id = el.getAttribute('data-node');
-    const group = el.querySelector(':scope > .node-children');
+  view.root.querySelectorAll('.stage-group').forEach((group) => {
+    const visible = !!group.querySelector('.category:not(.is-empty)');
+    group.classList.toggle('is-empty', !visible);
+  });
+
+  view.root.querySelectorAll('.node-toggle').forEach((button) => {
+    const id = button.getAttribute('data-toggle');
+    const group = groupOf(id);
     if (!group) return;
     const open = active ? !!group.querySelector('.node:not(.is-filtered)') : view.expanded.has(id);
     group.classList.toggle('is-open', open);
-    el.setAttribute('aria-expanded', open ? 'true' : 'false');
-    const button = el.querySelector(':scope > .node-toggle');
-    if (button) button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
   const note = view.root.querySelector('[data-note]');
   if (note) {
     note.textContent = active
       ? 'Showing ' + matched + ' of ' + total + ' nodes'
-      : total + ' nodes · ' + view.chain.stats.confirmed + ' confirmed';
+      : total + ' nodes \u00b7 ' + view.chain.stats.confirmed + ' confirmed';
   }
   const empty = view.root.querySelector('[data-empty]');
   if (empty) empty.hidden = !(active && matched === 0);
@@ -330,34 +449,44 @@ function relatedIdsOf(node) {
   return ids;
 }
 
+function setExpanded(branch, open) {
+  const group = branch ? branch.querySelector(':scope > .node-children') : null;
+  const node = branch ? branch.querySelector(':scope > .branch-head > .node') : null;
+  if (!group || !node) return;
+  group.classList.toggle('is-open', open);
+  const button = toggleButtonOf(branch);
+  if (button) button.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const id = node.getAttribute('data-node');
+  if (open) view.expanded.add(id);
+  else view.expanded.delete(id);
+}
+
 function revealNode(el) {
   if (!el) return;
-  let group = el.closest('.node-children');
+  const owningBranch = el.parentElement ? el.parentElement.parentElement : null;
+  let group = owningBranch ? owningBranch.closest('.node-children') : null;
   while (group) {
-    group.classList.add('is-open');
-    const owner = group.parentElement.closest('.node');
+    const ownerBranch = group.parentElement;
+    if (!ownerBranch) break;
+    const owner = ownerBranch.querySelector(':scope > .branch-head > .node');
     if (!owner) break;
-    owner.setAttribute('aria-expanded', 'true');
-    view.expanded.add(owner.getAttribute('data-node'));
-    const button = owner.querySelector(':scope > .node-toggle');
+    group.classList.add('is-open');
+    const button = toggleButtonOf(ownerBranch);
     if (button) button.setAttribute('aria-expanded', 'true');
-    group = owner.parentElement.closest('.node-children');
+    view.expanded.add(owner.getAttribute('data-node'));
+    const up = ownerBranch.parentElement;
+    group = up && up.classList.contains('node-children') ? up : null;
   }
 }
 
 function toggleNode(id, force) {
   if (!view) return;
-  const el = nodeEl(id);
-  if (!el) return;
-  const group = el.querySelector(':scope > .node-children');
+  const branch = branchEl(id);
+  if (!branch) return;
+  const group = branch.querySelector(':scope > .node-children');
   if (!group) return;
   const open = typeof force === 'boolean' ? force : !group.classList.contains('is-open');
-  group.classList.toggle('is-open', open);
-  el.setAttribute('aria-expanded', open ? 'true' : 'false');
-  const button = el.querySelector(':scope > .node-toggle');
-  if (button) button.setAttribute('aria-expanded', open ? 'true' : 'false');
-  if (open) view.expanded.add(id);
-  else view.expanded.delete(id);
+  setExpanded(branch, open);
   scheduleConnectors();
 }
 
@@ -369,6 +498,7 @@ function selectNode(id, options) {
 
   view.selectedId = id;
   view.relatedIds = relatedIdsOf(entry.node);
+  view.root.classList.add('has-selection');
 
   view.root.querySelectorAll('.node').forEach((el) => {
     const nodeId = el.getAttribute('data-node');
@@ -394,6 +524,20 @@ function selectNode(id, options) {
   }
 }
 
+// Clicking the selected node again (or pressing Escape) returns the panel to its empty state.
+function clearSelection() {
+  if (!view || !view.selectedId) return;
+  view.selectedId = null;
+  view.relatedIds = new Set();
+  view.root.classList.remove('has-selection');
+  view.root.querySelectorAll('.node').forEach((el) => {
+    el.setAttribute('aria-pressed', 'false');
+    el.classList.remove('is-related');
+  });
+  scheduleConnectors();
+  if (typeof view.ctx.onSelect === 'function') view.ctx.onSelect(null);
+}
+
 /* ---------- Zoom and connectors ---------- */
 
 function setZoom(value) {
@@ -415,6 +559,14 @@ function scheduleConnectors() {
   view.frame = requestAnimationFrame(drawConnectors);
 }
 
+// Synchronous redraw for callers that cannot wait a frame (tests, print, layout hand-offs).
+function refreshConnectors() {
+  if (!view) return;
+  if (view.frame) cancelAnimationFrame(view.frame);
+  view.frame = 0;
+  drawConnectors();
+}
+
 function drawConnectors() {
   if (!view || !view.svg || !view.inner) return;
   view.frame = 0;
@@ -434,70 +586,168 @@ function drawConnectors() {
       left: (rect.left - base.left) / zoom,
       top: (rect.top - base.top) / zoom,
       width: rect.width / zoom,
-      height: rect.height / zoom
+      height: rect.height / zoom,
+      right: (rect.right - base.left) / zoom,
+      bottom: (rect.bottom - base.top) / zoom
     };
   };
 
-  const paths = [];
-  let index = 0;
-  const push = (d, related) => {
-    const cls = related ? ' is-related' : '';
-    paths.push('<path class="conn' + cls + '" d="' + d + '"></path>');
-    paths.push('<path class="conn-flow' + cls + '" d="' + d + '" style="animation-delay:-' + ((index % 7) * 0.5).toFixed(1) + 's"></path>');
-    index += 1;
-  };
-  const waterfall = (x1, y1, x2, y2) => {
-    const bend = Math.max(18, Math.abs(y2 - y1) * 0.5);
-    return 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
-      ' C ' + x1.toFixed(1) + ' ' + (y1 + bend).toFixed(1) + ' ' + x2.toFixed(1) + ' ' + (y2 - bend).toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
-  };
-  const stub = (x1, x2, y) => {
-    const mid = Math.max(8, (x2 - x1) / 2);
-    return 'M ' + x1.toFixed(1) + ' ' + y.toFixed(1) + ' C ' + (x1 + mid).toFixed(1) + ' ' + y.toFixed(1) + ' ' + (x2 - mid * 0.4).toFixed(1) + ' ' + y.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y.toFixed(1);
+  // Extrusion depth is read from the CSS tokens so geometry follows the styling.
+  const styles = getComputedStyle(inner);
+  const token = (name, fallback) => parseFloat(styles.getPropertyValue(name)) || fallback;
+  const depth1 = token('--depth-1', 13);
+  const depth2 = token('--depth-2', 8);
+  const depth3 = token('--depth-3', 5);
+  const depthOf = (el) => (el.classList.contains('primary') ? depth1 : el.classList.contains('node-l2') ? depth2 : depth3);
+
+  const round = (value) => value.toFixed(1);
+  const selected = view.selectedId;
+  const related = view.relatedIds;
+  const parts = [];
+  let sequence = 0;
+
+  const push = (spec) => {
+    const active = !!selected && (spec.a === selected || spec.b === selected);
+    const near = !active && !!selected && (related.has(spec.a) || related.has(spec.b));
+    const extra = active ? ' is-active' : near ? ' is-related' : selected ? ' is-dim' : '';
+    const kind = spec.kind ? ' is-' + spec.kind : '';
+    const cls = 'is-' + spec.status + kind + extra;
+    const delay = '-' + ((sequence % 9) * 0.45).toFixed(2) + 's';
+    sequence += 1;
+    parts.push('<path class="conn ' + cls + '" d="' + spec.d + '"></path>');
+    parts.push('<path class="conn-flow ' + cls + '" d="' + spec.d + '" style="animation-delay:' + delay + '"></path>');
+    parts.push('<circle class="conn-dot ' + cls + '" cx="' + round(spec.x1) + '" cy="' + round(spec.y1) + '" r="3"></circle>');
+    parts.push('<circle class="conn-dot ' + cls + '" cx="' + round(spec.x2) + '" cy="' + round(spec.y2) + '" r="3.8"></circle>');
+    if (spec.arrow) parts.push('<path class="conn-arrow ' + cls + '" d="' + spec.arrow + '"></path>');
   };
 
-  let previousDeck = null;
-  Array.from(view.root.querySelectorAll('.category:not(.is-empty)')).forEach((categoryEl) => {
-    const platform = categoryEl.querySelector('.platform');
-    if (previousDeck && platform) {
-      const from = box(previousDeck);
-      const to = box(platform);
-      push(waterfall(from.left + from.width / 2, from.top + from.height, to.left + to.width / 2, to.top), false);
+  // Horizontal fan when there is room beside the block, vertical waterfall when stacked.
+  const link = (x1, y1, x2, y2) => {
+    const gap = x2 - x1;
+    if (gap > 26) {
+      const bend = Math.max(20, gap * 0.6);
+      return 'M ' + round(x1) + ' ' + round(y1) +
+        ' C ' + round(x1 + bend) + ' ' + round(y1) + ' ' + round(x2 - bend) + ' ' + round(y2) +
+        ' ' + round(x2) + ' ' + round(y2);
     }
-    previousDeck = categoryEl.querySelector('.deck');
+    const bend = Math.max(20, Math.abs(y2 - y1) * 0.5);
+    return 'M ' + round(x1) + ' ' + round(y1) +
+      ' C ' + round(x1) + ' ' + round(y1 + bend) + ' ' + round(x2) + ' ' + round(y2 - bend) +
+      ' ' + round(x2) + ' ' + round(y2);
+  };
+
+  const toneOf = (el) => (el.getAttribute('data-status') === 'confirmed' ? 'ok' : 'susp');
+
+  // Nearest visible ancestor to anchor a revealed child to when its parent is filtered out.
+  const anchorOf = (node) => {
+    let branch = node.parentElement ? node.parentElement.parentElement : null;
+    while (branch) {
+      const up = branch.parentElement;
+      if (!up || up.classList.contains('branches')) break;
+      const ownerBranch = up.parentElement;
+      const owner = ownerBranch && ownerBranch.classList.contains('branch')
+        ? ownerBranch.querySelector(':scope > .branch-head > .node')
+        : null;
+      if (!owner || owner.classList.contains('is-filtered')) {
+        branch = ownerBranch;
+        continue;
+      }
+      return owner;
+    }
+    return null;
+  };
+
+  let previous = null;
+  view.root.querySelectorAll('.category:not(.is-empty)').forEach((categoryEl) => {
+    const primary = categoryEl.querySelector('.primary');
+    if (!primary) return;
+    const p = box(primary);
+    const depth = depthOf(primary);
+    const categoryId = categoryEl.getAttribute('data-category');
+    const tone = categoryEl.getAttribute('data-status') === 'confirmed' ? 'ok' : 'susp';
+    const centreX = p.left + p.width / 2;
+    const topY = p.top - depth;
+
+    if (previous) {
+      const x1 = previous.centreX;
+      const y1 = previous.bottom + 2;
+      const x2 = centreX;
+      const y2 = topY - 8;
+      const bend = Math.max(18, Math.abs(y2 - y1) * 0.6);
+      push({
+        d: 'M ' + round(x1) + ' ' + round(y1) +
+          ' C ' + round(x1) + ' ' + round(y1 + bend) + ' ' + round(x2) + ' ' + round(y2 - bend) +
+          ' ' + round(x2) + ' ' + round(y2),
+        x1, y1: y1 - 1, x2, y2, status: tone, kind: 'step', a: previous.id, b: categoryId,
+        arrow: 'M ' + round(x2 - 4.6) + ' ' + round(y2 - 7) + ' L ' + round(x2 + 4.6) + ' ' + round(y2 - 7) +
+          ' L ' + round(x2) + ' ' + round(y2 + 1.5) + ' Z'
+      });
+    }
+
+    const fanX = p.right + depth;
+    const fanY = p.top + p.height / 2;
+    categoryEl.querySelectorAll('.branches > .branch > .branch-head > .node:not(.is-filtered)').forEach((node) => {
+      const b = box(node);
+      const x2 = b.left - 4;
+      const y2 = b.top + b.height / 2;
+      push({
+        d: link(fanX + 1, fanY, x2, y2), x1: fanX + 1, y1: fanY, x2, y2,
+        status: toneOf(node), a: categoryId, b: node.getAttribute('data-node')
+      });
+    });
+
+    previous = { id: categoryId, centreX, bottom: p.bottom };
   });
 
   view.root.querySelectorAll('.node-children.is-open').forEach((group) => {
-    const children = Array.from(group.children).filter((child) => child.classList.contains('node') && !child.classList.contains('is-filtered'));
-    if (!children.length) return;
-    const groupBox = box(group);
-    children.forEach((child) => {
-      const childBox = box(child);
-      const related = view.relatedIds.has(child.getAttribute('data-node'));
-      push(stub(groupBox.left, childBox.left - 2, childBox.top + Math.min(childBox.height / 2, 26)), related);
+    const ownerBranch = group.parentElement;
+    const owner = ownerBranch ? ownerBranch.querySelector(':scope > .branch-head > .node') : null;
+    if (!owner) return;
+    let source = owner;
+    if (owner.classList.contains('is-filtered')) {
+      source = anchorOf(owner);
+      if (!source) {
+        const categoryEl = owner.closest('.category');
+        source = categoryEl ? categoryEl.querySelector('.primary') : null;
+      }
+    }
+    if (!source) return;
+    const s = box(source);
+    const x1 = s.left + 16;
+    const y1 = s.bottom + depthOf(source) - 1;
+    const sourceId = source.classList.contains('primary')
+      ? source.closest('.category').getAttribute('data-category')
+      : source.getAttribute('data-node');
+
+    group.querySelectorAll(':scope > .branch > .branch-head > .node:not(.is-filtered)').forEach((child) => {
+      const c = box(child);
+      const x2 = c.left - 6;
+      const y2 = c.top + c.height / 2;
+      push({
+        d: link(x1, y1, x2, y2), x1, y1, x2, y2,
+        status: toneOf(child), a: sourceId, b: child.getAttribute('data-node')
+      });
     });
   });
 
-  svg.innerHTML = paths.join('');
+  svg.innerHTML = parts.join('');
 }
 
 /* ---------- Public API ---------- */
 
 const api = {
   select(id, options) { selectNode(id, options); },
+  clear() { clearSelection(); },
+  refresh() { refreshConnectors(); },
   setZoom(value) { setZoom(value); },
   destroy() {
     if (!view) return;
     view.container.removeEventListener('click', onClick);
-    view.container.removeEventListener('keydown', onKeydown);
     view.container.removeEventListener('input', onInput);
+    view.container.removeEventListener('keydown', onKeyDown);
     if (view.ro) view.ro.disconnect();
     if (view.onResize) window.removeEventListener('resize', view.onResize);
     if (view.frame) cancelAnimationFrame(view.frame);
     view = null;
   }
 };
-
-
-
-

@@ -43,12 +43,13 @@ export function renderEvidenceEmpty(container) {
   container.innerHTML = emptyMarkup();
 }
 
-function listSection(title, items, emptyText) {
+function listSection(title, items, emptyText, kind) {
   const list = (items || []).filter((item) => typeof item === 'string' && item.trim());
+  const open = '<section class="ev-section"' + (kind ? ' data-kind="' + kind + '"' : '') + '>';
   if (!list.length) {
-    return '<section class="ev-section"><h3>' + esc(title) + '</h3><p class="muted">' + esc(emptyText) + '</p></section>';
+    return open + '<h3>' + esc(title) + '</h3><p class="muted">' + esc(emptyText) + '</p></section>';
   }
-  return '<section class="ev-section"><h3>' + esc(title) + '</h3><ul>' +
+  return open + '<h3>' + esc(title) + '</h3><ul>' +
     list.map((item) => '<li>' + esc(item) + '</li>').join('') +
     '</ul></section>';
 }
@@ -56,7 +57,7 @@ function listSection(title, items, emptyText) {
 function evidenceMarkup(ids) {
   const records = (ids || []).map((id) => state.evidence.get(id)).filter(Boolean);
   if (!records.length) {
-    return '<section class="ev-section"><h3>Evidence</h3><p class="muted">No source has been recorded for this claim yet, so it stays suspected.</p></section>';
+    return '<section class="ev-section" data-kind="evidence"><h3>Evidence</h3><p class="muted">No source has been recorded for this claim yet, so it stays suspected.</p></section>';
   }
   const cards = records.map((record) => {
     const checked = record.primaryChecked
@@ -71,12 +72,13 @@ function evidenceMarkup(ids) {
       '</div>'
     );
   }).join('');
-  return '<section class="ev-section"><h3>Evidence · ' + records.length + ' source' + (records.length === 1 ? '' : 's') + '</h3>' + cards + '</section>';
+  return '<section class="ev-section" data-kind="evidence"><h3>Evidence · ' + records.length + ' source' + (records.length === 1 ? '' : 's') + '</h3>' + cards + '</section>';
 }
 
-function referenceMarkup(label, refs, emptyText) {
+function referenceMarkup(label, refs, emptyText, kind) {
+  const open = '<section class="ev-section"' + (kind ? ' data-kind="' + kind + '"' : '') + '>';
   if (!refs.length) {
-    return '<section class="ev-section"><h3>' + esc(label) + '</h3><p class="muted">' + esc(emptyText) + '</p></section>';
+    return open + '<h3>' + esc(label) + '</h3><p class="muted">' + esc(emptyText) + '</p></section>';
   }
   const buttons = refs.map((ref) => {
     return (
@@ -86,7 +88,7 @@ function referenceMarkup(label, refs, emptyText) {
       '</button>'
     );
   }).join('');
-  return '<section class="ev-section"><h3>' + esc(label) + '</h3><div class="ev-linked">' + buttons + '</div></section>';
+  return open + '<h3>' + esc(label) + '</h3><div class="ev-linked">' + buttons + '</div></section>';
 }
 
 function resolveRefs(node, chainId) {
@@ -141,15 +143,15 @@ export function renderEvidence(container, payload) {
       '<h2 class="ev-title">' + esc(node.name) + '</h2>' +
       '<div><span class="status-pill" data-status="' + status + '">' + statusText + '</span></div>' +
     '</div>' +
-    '<section class="ev-section"><h3>Claim</h3><p class="ev-claim">' + esc(node.claim) + '</p></section>' +
-    '<section class="ev-section"><h3>Explanation</h3><p>' + esc(node.explanation || 'No explanation recorded.') + '</p></section>' +
+    '<section class="ev-section" data-kind="claim"><h3>Claim</h3><p class="ev-claim">' + esc(node.claim) + '</p></section>' +
+    '<section class="ev-section" data-kind="explanation"><h3>Explanation</h3><p>' + esc(node.explanation || 'No explanation recorded.') + '</p></section>' +
     evidenceMarkup(node.evidence) +
-    listSection('Limitations', node.limitations, 'No limitations recorded yet. Treat the claim as a hypothesis.') +
-    listSection('Open questions', node.questions, 'No open questions recorded.') +
-    listSection('Recommended actions', node.recommendations, 'No recommended action recorded.') +
-    referenceMarkup('Related nodes', related, 'No related nodes recorded.') +
-    (node.links ? referenceMarkup('Linked engine evidence', linked, 'No engine nodes linked.') : '') +
-    '<section class="ev-section"><h3>Record</h3>' +
+    listSection('Limitations', node.limitations, 'No limitations recorded yet. Treat the claim as a hypothesis.', 'limits') +
+    listSection('Open questions', node.questions, 'No open questions recorded.', 'unknowns') +
+    listSection('Recommended actions', node.recommendations, 'No recommended action recorded.', 'actions') +
+    referenceMarkup('Related nodes', related, 'No related nodes recorded.', 'related') +
+    (node.links ? referenceMarkup('Linked engine evidence', linked, 'No engine nodes linked.', 'related') : '') +
+    '<section class="ev-section" data-kind="record"><h3>Record</h3>' +
       '<p class="muted">Node ID ' + esc(node.id) + '<br>Last reviewed ' + esc(node.lastReviewed || 'not recorded') + '</p>' +
     '</section>' +
     '<div class="ev-actions">' +

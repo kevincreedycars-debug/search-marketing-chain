@@ -6,17 +6,39 @@ Search Marketing Chain dashboard — public live proof of concept.
 
 ## Current Milestone
 
-Milestone 2 — Evidence adjudication
+Milestone 3 — Visual redesign v0.2 (north-star diagram)
 
 ## Status
 
-In Progress — step 1 (Google SEO categories 1–4) complete, committed, deployed and live-verified (2026-12-21);
-step 2 (Google SEO categories 5–16) complete, committed, deployed and live-verified (2026-12-22); Bing, the AEO
-chains and the research register remain
+Complete (2026-12-23) — implemented, validated, screenshotted and smoke-tested. Milestone 2 (evidence adjudication)
+is paused, not cancelled: step 1 (Google SEO categories 1–4) and step 2 (Google SEO categories 5–16) are complete,
+committed, deployed and live-verified (2026-12-21 / 2026-12-22); Bing, the AEO chains and the research register
+remain.
 
 ## Completed Work
 
-### Milestone 2 — Evidence adjudication (in progress)
+### Milestone 3 — Visual redesign v0.2 (complete, 2026-12-23)
+
+- Target: `docs/design-reference/dashboard-north-star.webp` — a 3D vertical branching systems diagram of extruded
+  graphite node bars with emerald (confirmed) and amber (suspected) status, stage bands down the left, branching
+  module rows, flowing SVG connectors and a restyled contextual evidence panel.
+- Data: optional `stages` metadata added to all six chain files (five conceptual bands per chain); categories, nodes,
+  claims, evidence and IDs untouched. `scripts/validate-data.mjs` validates `stages` (slug IDs, unique IDs, categories
+  must exist in the same chain and cannot be grouped twice). Schema note: `docs/DECISIONS.md` D-008.
+- Presentation: `assets/css/app.css` retuned for the new grid at every width (`.category` 3 columns
+  `minmax(160px,1.05fr) minmax(200px,1fr) auto`, 48px gap; breakpoint 1420px; wide-canvas clamps at ≥1890px and
+  ≥2200px; ≤760px single column with waterfall connectors hidden); status badges retokenised.
+- Behaviour: `assets/js/chain-view.js` gains stage bands and `kind: 'step'` stage connectors, a deselect toggle
+  (re-click the selected node or press Escape), `clear()`/`refresh()` on the view API; `assets/js/app.js` resets the
+  evidence panel and hash on deselect (`docs/DECISIONS.md` D-009).
+- Verification: `npm run validate` PASS (158 nodes, 35 confirmed, 25 evidence records, 0 errors, 1 expected warning);
+  interactive smoke harness across all six chains `TOTAL FAILURES: 0`; width probes at 414/620/1080 show
+  `widest-overflow=none` and `faded-count=0`; connector highlighting confirmed by top-level deep-link DOM dumps;
+  screenshots captured at 1366/1920/2560 and 414px.
+- Residual differences against the reference are recorded in `docs/SESSION_NOTES.md` (app bar, depth of the bar
+  extrusion, connector stroke weight, trailing chevrons, panel section vocabulary).
+
+### Milestone 2 — Evidence adjudication (paused)
 
 - Step 2 (2026-12-22): Google SEO categories 5–16 (canonicalisation, query interpretation, candidate retrieval,
   search intent, content relevance, links, authority, content quality, freshness, page experience, spam,
@@ -76,17 +98,20 @@ chains and the research register remain
 
 ## Remaining Work
 
-- Milestone 2: build the Bing primary-source set and write separate ChatGPT AEO / Claude AEO chains.
-- Milestone 2: start `data/research/research-register.json` with real ingested research items.
-- Milestone 2: re-review the 7 suspected Google SEO nodes if Google publishes supporting documentation (query
+- Milestone 3: none blocking. Optional polish recorded from the north-star comparison — deeper bar extrusion,
+  thicker connector strokes, topbar brand/chain switcher.
+- Milestone 2 (paused): build the Bing primary-source set and write separate ChatGPT AEO / Claude AEO chains.
+- Milestone 2 (paused): start `data/research/research-register.json` with real ingested research items.
+- Milestone 2 (paused): re-review the 7 suspected Google SEO nodes if Google publishes supporting documentation (query
   understanding, language/locale retrieval, candidate set construction, intent classification, textual relevance,
   entity coverage, recrawl scheduling).
-- Human visual review at desktop and mobile widths (headless DOM checks do not test layout or the 1080px breakpoint).
+- Human visual review at desktop and mobile widths.
 
 ## Current Files Being Modified
 
-None — Milestone 2 step 2 committed and pushed (`0e3b3ea` data + docs; `7c45b41` aligned the `google-seo.json`
-`updated` field to 2026-12-22) and live-verified on GitHub Pages.
+None — visual redesign v0.2 committed and pushed on 2026-12-23 (`assets/css/app.css`, `assets/js/app.js`,
+`assets/js/chain-view.js`, `assets/js/evidence-panel.js`, the six chain JSON files with `stages`,
+`scripts/validate-data.mjs`, `docs/design-reference/dashboard-north-star.webp` and the project memory docs).
 
 ## Blockers
 
@@ -94,9 +119,9 @@ None.
 
 ## Next Immediate Action
 
-Continue Milestone 2: build the Bing SEO primary-source set (Bing Webmaster Guidelines and related documentation) and
+Resume Milestone 2: build the Bing SEO primary-source set (Bing Webmaster Guidelines and related documentation) and
 adjudicate `data/chains/bing-seo.json` the same way.
 
 ## Last Updated
 
-2026-12-22
+2026-12-23

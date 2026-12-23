@@ -31,6 +31,18 @@ Load other documents only when relevant (`docs/ARCHITECTURE.md` for structure, `
 
 Preserve existing uncommitted user changes. Never rewrite history that has been pushed.
 
+## Current design mandate (v0.2, 2026-12-23)
+
+- The dashboard must read as the north-star reference `docs/design-reference/dashboard-north-star.webp`: a 3D vertical
+  branching systems diagram of extruded graphite node bars, emerald for confirmed and amber for suspected, stage bands
+  down the left, branching module rows, flowing SVG connectors and a restyled contextual evidence panel. It must read
+  as search intelligence software, not a generic statistics dashboard.
+- `stages` in the chain JSON files is presentation metadata only (see `docs/DECISIONS.md` D-008). Never derive research
+  hierarchy, evidence or IDs from it.
+- Evidence adjudication (Milestone 2) is **paused**, not cancelled. Do not re-adjudicate claims, change node status or
+  add evidence records as a side effect of presentation work; that needs an explicit instruction.
+- Keep the reference comparison and any residual differences recorded in `docs/SESSION_NOTES.md`.
+
 ## Core architecture rules
 
 1. **Data is separate from presentation.** Chains live in `data/chains/*.json`, evidence in `data/evidence.json`,

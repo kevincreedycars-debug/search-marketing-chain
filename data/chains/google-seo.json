@@ -8,6 +8,54 @@
   "status": "provisional",
   "updated": "2026-12-22",
   "scope": "Conceptual research map of candidate ranking factors for Google Search. Category order and connectors express research structure, not a confirmed execution pipeline.",
+  "stages": [
+    {
+      "id": "gseo-stage-discovery",
+      "name": "Input & discovery",
+      "categories": [
+        "gseo-discovery"
+      ]
+    },
+    {
+      "id": "gseo-stage-access",
+      "name": "Access & indexing",
+      "categories": [
+        "gseo-crawl",
+        "gseo-render",
+        "gseo-index",
+        "gseo-canonical"
+      ]
+    },
+    {
+      "id": "gseo-stage-understanding",
+      "name": "Understanding & retrieval",
+      "categories": [
+        "gseo-query",
+        "gseo-retrieval",
+        "gseo-intent"
+      ]
+    },
+    {
+      "id": "gseo-stage-ranking",
+      "name": "Ranking & selection",
+      "categories": [
+        "gseo-relevance",
+        "gseo-links",
+        "gseo-authority",
+        "gseo-quality",
+        "gseo-freshness",
+        "gseo-spam"
+      ]
+    },
+    {
+      "id": "gseo-stage-output",
+      "name": "Output & experience",
+      "categories": [
+        "gseo-experience",
+        "gseo-presentation"
+      ]
+    }
+  ],
   "categories": [
     {
       "id": "gseo-discovery",

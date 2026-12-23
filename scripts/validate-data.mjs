@@ -236,6 +236,38 @@ for (const spec of CHAINS) {
     ctx.stats.categories += 1;
     collectNodes(spec, label, category.id, category.nodes, ctx.nodeIndex, ctx.pendingRelated);
   });
+
+  // "stages" is optional presentation metadata: it groups existing categories into
+  // conceptual stages for the chain diagram. It never changes the research hierarchy.
+  if (chain.stages !== undefined) {
+    if (!Array.isArray(chain.stages)) {
+      err(relPath + ': "stages" must be an array when present');
+    } else {
+      const stageIds = new Set();
+      const stagedCategories = new Map();
+      chain.stages.forEach((stage, index) => {
+        const label = relPath + ' stages[' + index + '] (' + ((stage && stage.id) || 'no id') + ')';
+        if (!text(stage && stage.id) || !SLUG.test(stage.id)) {
+          err(label + ': stage id must be a lowercase slug');
+        } else if (stageIds.has(stage.id)) {
+          err(label + ': duplicate stage id');
+        } else {
+          stageIds.add(stage.id);
+        }
+        if (!text(stage.name)) err(label + ': stage name is required');
+        if (!Array.isArray(stage.categories) || stage.categories.length === 0) {
+          err(label + ': "categories" must be a non-empty array of category ids');
+          return;
+        }
+        stage.categories.forEach((id) => {
+          if (!categoryIds.has(id)) err(label + ': "' + id + '" is not a category in this chain');
+          else if (stagedCategories.has(id)) err(label + ': "' + id + '" is already grouped in stage "' + stagedCategories.get(id) + '"');
+          else stagedCategories.set(id, stage.id);
+        });
+      });
+      ctx.stats.stages = stageIds.size;
+    }
+  }
 }
 
 // -------------------------------------------------------- cross references

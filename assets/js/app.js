@@ -149,6 +149,12 @@ function renderRoute() {
     chain,
     selectedNodeId: nodeId,
     onSelect: (payload) => {
+      if (!payload) {
+        renderEvidenceEmpty(els.evidence);
+        const cleared = '#/' + chain.id;
+        if (window.location.hash !== cleared) window.history.replaceState(null, '', cleared);
+        return;
+      }
       renderEvidence(els.evidence, payload);
       const hash = '#/' + payload.chainId + '/' + payload.node.id;
       if (window.location.hash !== hash) window.history.replaceState(null, '', hash);
