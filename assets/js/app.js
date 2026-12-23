@@ -62,16 +62,38 @@ function markActiveNav(dest) {
   });
 }
 
-function setDrawer(open) {
-  els.app.classList.toggle('drawer-open', open);
-  els.menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  syncScrim();
+// The drawer and the bottom sheet only exist below 1080px: on desktop the sidebar and the
+// evidence panel are permanent columns, so the open/closed state is ignored there.
+function overlayMode() {
+  return window.matchMedia('(max-width: 1080px)').matches;
 }
 
-function setSheet(open) {
-  els.app.classList.toggle('sheet-open', open);
-  els.sheetBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+function setDrawer(open) {
+  const next = !!open && overlayMode();
+  const was = els.app.classList.contains('drawer-open');
+  els.app.classList.toggle('drawer-open', next);
+  els.menuBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
   syncScrim();
+  if (next && !was) {
+    const active = els.sidebar.querySelector('.nav-link[aria-current="page"]') || els.sidebar.querySelector('.nav-link');
+    if (active) active.focus({ preventScroll: true });
+  } else if (!next && was && els.sidebar.contains(document.activeElement)) {
+    els.menuBtn.focus({ preventScroll: true });
+  }
+}
+
+function setSheet(open, opts) {
+  const next = !!open && overlayMode();
+  const was = els.app.classList.contains('sheet-open');
+  els.app.classList.toggle('sheet-open', next);
+  els.sheetBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+  syncScrim();
+  if (next && !was && opts && opts.focus) {
+    const close = els.evidence.querySelector('.sheet-close');
+    if (close) close.focus({ preventScroll: true });
+  } else if (!next && was && els.evidence.contains(document.activeElement)) {
+    els.sheetBtn.focus({ preventScroll: true });
+  }
 }
 
 function syncScrim() {
@@ -124,7 +146,7 @@ function renderRoute() {
     markActiveNav(dest);
     setHead(research.title, research.sub);
     els.view.innerHTML = '';
-    renderEvidenceEmpty(els.evidence);
+    renderEvidenceEmpty(els.evidenceBody);
     renderResearchView(els.view, { mode: research.mode, onToast: toast, onChange: updateCounts });
     activeCleanup = () => destroyResearchView();
     window.scrollTo(0, 0);
@@ -150,12 +172,15 @@ function renderRoute() {
     selectedNodeId: nodeId,
     onSelect: (payload) => {
       if (!payload) {
-        renderEvidenceEmpty(els.evidence);
+        renderEvidenceEmpty(els.evidenceBody);
+        setSheet(false);
         const cleared = '#/' + chain.id;
         if (window.location.hash !== cleared) window.history.replaceState(null, '', cleared);
         return;
       }
-      renderEvidence(els.evidence, payload);
+      renderEvidence(els.evidenceBody, payload);
+      // Tapping a research node opens its evidence sheet on small screens.
+      setSheet(true, { focus: true });
       const hash = '#/' + payload.chainId + '/' + payload.node.id;
       if (window.location.hash !== hash) window.history.replaceState(null, '', hash);
     }
@@ -163,8 +188,10 @@ function renderRoute() {
   activeCleanup = () => { chainView.destroy(); };
 
   const entry = nodeId ? chain.nodesById.get(nodeId) : null;
-  if (entry) renderEvidence(els.evidence, { node: entry.node, category: entry.category, chainId: chain.id });
-  else renderEvidenceEmpty(els.evidence);
+  if (entry) renderEvidence(els.evidenceBody, { node: entry.node, category: entry.category, chainId: chain.id });
+  else renderEvidenceEmpty(els.evidenceBody);
+  // A deep link to a node shows its evidence straight away on small screens.
+  if (entry) setSheet(true);
 
   window.scrollTo(0, 0);
 }
@@ -174,10 +201,17 @@ function bindShell() {
   els.sheetBtn.addEventListener('click', () => setSheet(!els.app.classList.contains('sheet-open')));
   els.scrim.addEventListener('click', () => { setDrawer(false); setSheet(false); });
   els.sidebar.addEventListener('click', (event) => {
-    if (event.target.closest('.nav-link')) setDrawer(false);
+    if (event.target.closest('.nav-link') || event.target.closest('[data-close-drawer]')) setDrawer(false);
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
+      setDrawer(false);
+      setSheet(false);
+    }
+  });
+  // Growing past the mobile breakpoint makes the sidebar and the evidence panel columns again.
+  window.addEventListener('resize', () => {
+    if (!overlayMode()) {
       setDrawer(false);
       setSheet(false);
     }
@@ -190,6 +224,7 @@ async function boot() {
   els.sidebar = document.getElementById('sidebar');
   els.view = document.getElementById('view');
   els.evidence = document.getElementById('evidence');
+  els.evidenceBody = document.getElementById('evidenceBody') || els.evidence;
   els.crumb = document.getElementById('viewTitle');
   els.sub = document.getElementById('viewSub');
   els.menuBtn = document.getElementById('menuBtn');

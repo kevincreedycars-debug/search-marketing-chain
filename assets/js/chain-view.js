@@ -184,6 +184,8 @@ export function renderChainView(container, ctx) {
     selectedId: null, relatedIds: new Set(), expanded: new Set(),
     frame: 0, ro: null, onResize: null
   };
+  // A selection made in the previous chain must not dim the nodes of this one.
+  container.classList.remove('has-selection');
 
   const chain = view.chain;
   const stats = chain.stats;
@@ -230,8 +232,8 @@ export function renderChainView(container, ctx) {
         '<button class="zoom-btn" type="button" data-zoom="in" aria-label="Zoom in">+</button>' +
         '<button class="zoom-btn" type="button" data-zoom="reset">Reset</button>' +
       '</div>' +
-      '<button class="btn" type="button" data-action="expand">Expand all</button>' +
-      '<button class="btn" type="button" data-action="collapse">Collapse all</button>' +
+      '<button class="btn" type="button" data-action="expand"><span class="btn-long">Expand all</span><span class="btn-short">Expand</span></button>' +
+      '<button class="btn" type="button" data-action="collapse"><span class="btn-long">Collapse all</span><span class="btn-short">Collapse</span></button>' +
       '<span class="filter-note" data-note role="status"></span>' +
     '</div>' +
     '<div class="stage-scroll" data-stage>' +
@@ -421,6 +423,8 @@ function applyFilter() {
     note.textContent = active
       ? 'Showing ' + matched + ' of ' + total + ' nodes'
       : total + ' nodes \u00b7 ' + view.chain.stats.confirmed + ' confirmed';
+    // Phones only show the note while a search or filter is active; otherwise it repeats the progress stats.
+    note.classList.toggle('is-active', active);
   }
   const empty = view.root.querySelector('[data-empty]');
   if (empty) empty.hidden = !(active && matched === 0);

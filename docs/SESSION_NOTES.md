@@ -3,6 +3,85 @@
 Temporary handoff memory — replaced each session. Authoritative state lives in `docs/CURRENT_STATE.md` and
 `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-23 — Milestone 3.3: mobile optimisation (v0.4)
+
+### Done
+
+- **Scope guard:** the owner approved v0.3.2 and asked for the mobile experience only. Every style change sits inside
+  the `max-width: 1080px / 760px / 620px / 360px` media queries; the new markup hooks (labelled bar buttons, evidence
+  sheet bar, drawer close button) are `display: none` on desktop.
+- `index.html`: `viewport-fit=cover`; `#menuBtn` gained a visible "Menu" label, `#sheetBtn` an "Evidence" label (both
+  `aria-label`s contain the visible text); a `.drawer-close` button beside the brand; `#evidence` split into
+  `.sheet-bar` (grab handle via `::before`, "Evidence panel", Close) + `#evidenceBody`.
+- `assets/js/app.js`: `overlayMode()` (`matchMedia('(max-width: 1080px)')`); `setDrawer` / `setSheet` no-op above the
+  breakpoint, move focus (drawer → active nav link, sheet → `.sheet-close`, close → bar button) and are reverted by a
+  `window` `resize` listener when the viewport grows; `onSelect` opens the sheet on small screens and closes it on
+  deselect; a deep-linked node opens the sheet in `renderRoute`; evidence renders into `els.evidenceBody` while the
+  delegated clicks stay on `els.evidence`.
+- `assets/css/app.css`: sticky bar (59px, 44px labelled buttons), drawer (275px at 320, 300px above; `visibility`
+  hiding; 44px links), bottom sheet (`z-index: 32`, flex column, fixed `.sheet-bar`, `.evidence-body` is the scroller
+  with `overscroll-behavior: contain`), phone tier (three-row toolbar, 13px nodes, 44px nodes/toggles, 16px fields,
+  tighter view/stage padding, short Expand/Collapse labels), safe-area paddings. `transition-delay: 0s` added to the
+  reduced-motion rule.
+- `assets/js/chain-view.js`: `has-selection` cleared at the start of `renderChainView`; expand/collapse labels as
+  `.btn-long` / `.btn-short` spans (desktop keeps "Expand all" as one text run — splitting it into two runs shifted the
+  buttons by 1px and broke the pixel-identical check); `[data-note]` toggles `is-active`, and phones hide the note
+  unless a search or filter is active.
+- **Three bugs found by testing, all fixed:** the evidence sheet was under the scrim (`.evidence` z-index 25 vs
+  `.scrim` 28), so `elementFromPoint` inside the sheet returned the scrim — no taps, no scrolling, and a tap meant to
+  hit Close was closing via the scrim; `has-selection` survived a chain change and dimmed every node of the next chain
+  to 42% (label peak luminance 105 instead of 237); the reduced-motion rule zeroed transition durations but not the
+  220ms visibility delay.
+- Mandate/memory: `AGENTS.md` ("Current mobile mandate (v0.4)"), `.clinerules/20-visual-and-ux.md`, `DECISIONS.md`
+  D-011, `CHANGELOG.md`, `ACTIVE_MILESTONE.md`, `CURRENT_TASK.md`, `CURRENT_STATE.md`.
+
+### Verification
+
+- `npm run validate`: PASS — 158 nodes / 6 chains / 35 confirmed / 123 suspected / 25 evidence records (19
+  primary-checked), 0 errors, 1 expected warning.
+- **Desktop pixel identity:** `git archive a2c688d` extracted to `screenshots/tmp/v032-base` and served on
+  `127.0.0.1:4174` (python http.server) beside the working tree on `127.0.0.1:4173`. Captures with
+  `--headless=new --disable-gpu --hide-scrollbars --force-prefers-reduced-motion --virtual-time-budget=20000`:
+  `#/google-seo` 1920×1080 and 1366×900, `#/bing-seo` 1920×1080, `#/google-seo/gseo-discovery-sitemaps` 1920×1080 →
+  0 differing pixels each (`screenshots/tmp/pixcmp.ps1`, C#-backed System.Drawing diff with a delta histogram).
+- **Mobile suite** (`screenshots/tmp/mobile-suite.html`, iframe at exact viewport, `--force-prefers-reduced-motion
+  --virtual-time-budget=300000`, `--dump-dom`): 320×568, 375×812, 390×844, 414×896, 768×1024, 1024×768, 1366×900,
+  1920×1080 → `TOTAL FAILURES: 0` (overflow, sticky bar, labels, drawer, 8 destinations, node tap → sheet, close,
+  scrim, Escape, deep link, cross-engine link, search, filter, zoom, collapse/expand, toolbar rows, breakpoint).
+- **Real-time touch suite** (`screenshots/tmp/cdp-mobile.mjs`, DevTools protocol,
+  `Emulation.setDeviceMetricsOverride` mobile:true dpr 2, `Input.dispatchTouchEvent` taps and drags): 320, 375, 390,
+  414, 768 → `TOTAL FAILURES: 0`, no console errors. Measured: topbar 59px; Menu 81×44 (87 on tablet), Evidence 99×44
+  (105); drawer 275px at 320 / 300px above; nav links ≥44px; node 239×44 at 320, 294 at 375, 309 at 390, 333 at 414;
+  toggle 44×44 (40×40 tablet); sheet top 80..143 with its bottom at the viewport edge; Close 81×44 (81×40 tablet); a
+  drag scrolled `#evidenceBody` 205px with page scroll unchanged; toolbar 3 rows on phones, 2 on tablets, 2 at 1366,
+  1 at 1920.
+- Six-chain smoke harness (`screenshots/tmp/smoke.html`): `TOTAL FAILURES: 0`.
+- Screenshots (gitignored `screenshots/tmp/`): `m04-{320,375,390,414}-01-chain.png`, `-02-drawer.png`, `-03-bing.png`,
+  `-04-sheet.png`, `-05-sheet-scrolled.png`, `-06-inbox.png`, `m04-768-01-chain.png`, plus crops `crop-390-nodes.png`,
+  `crop-390-toolbar.png`.
+
+### Environment notes (for the next session)
+
+- **Headless Edge clamps the window to ~496px wide**, so `--window-size=390,844 --screenshot` gives a 496px layout
+  cropped to 414 — the earlier "mobile" screenshots were misleading. Use the iframe harness (`mobile-suite.html`) for
+  layout checks or the DevTools protocol with `Emulation.setDeviceMetricsOverride` for true mobile viewports; the CDP
+  route also gives real touch events and exact-size PNGs (`Page.captureScreenshot`, dpr 2).
+- `--force-prefers-reduced-motion` makes captures deterministic (no travelling-light dash phase) — required for pixel
+  comparisons; add `--virtual-time-budget=20000` or the screenshot can catch the "Loading research chains…" state.
+- `Input.synthesizeScrollGesture` did not scroll in this headless build; raw `touchStart` / `touchMove` / `touchEnd`
+  drags do (they revealed the scrim bug).
+- `read_files` on a PNG can hold a lock: delete `m04-*.png` before regenerating or `writeFileSync` throws `EBUSY`.
+- PowerShell `New-Object byte[] ($n)` fails; use `[byte[]]::new($n)` and `[System.Drawing.Bitmap]::new([string]$path)`.
+  A pure-PowerShell pixel loop is unusable on 1920×1080 — `pixcmp.ps1` compiles C# with `Add-Type`.
+- Local servers used: `127.0.0.1:4173` (node `serve`, working tree) and `127.0.0.1:4174` (python http.server, v0.3.2
+  archive). Stop them when done.
+
+### Next
+
+- Owner review of the mobile layout; Milestone 2 (Bing primary-source set, ChatGPT/Claude AEO chains, research
+  register, 7 suspected `google-seo` nodes) stays paused.
+
+
 ## 2026-12-23 — Milestone 3.2: illuminated glass panels (v0.3.2)
 
 ### Done

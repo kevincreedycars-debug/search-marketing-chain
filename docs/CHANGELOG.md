@@ -1,5 +1,50 @@
 # CHANGELOG
 
+## 2026-12-23 — Milestone 3.3: mobile optimisation (v0.4)
+
+### Changed
+
+- `index.html` — `viewport-fit=cover`; the topbar Menu and Evidence buttons carry visible labels; the sidebar gains a
+  drawer close button; the evidence panel is split into a fixed `.sheet-bar` (grab handle, "Evidence panel", Close
+  button) and an independently scrolling `#evidenceBody`.
+- `assets/js/app.js` — `setDrawer` / `setSheet` are ignored above 1080px (mobile state cannot leak into desktop) and
+  close both overlays when the viewport grows past the breakpoint; focus moves into the drawer on open, to the sheet
+  close button when a node opens the sheet, and back to the bar buttons on close; tapping a research node or opening
+  a node deep link raises the bottom sheet; evidence renders into `#evidenceBody`.
+- `assets/css/app.css` — mobile layer only (≤1080px, ≤760px, ≤620px, ≤360px): sticky navigation bar with labelled
+  buttons (44px), drawer with `visibility` hiding and 44px nav links, bottom sheet above the scrim with a fixed header,
+  full-width single-column chain with tighter view/stage padding, 13px node labels, 44px node and toggle targets,
+  16px form fields, three-row toolbar (search | filters + zoom | Expand/Collapse) with the live count note shown only
+  while filtering, short "Expand"/"Collapse" labels, safe-area padding for notched devices.
+- `assets/js/chain-view.js` — `has-selection` is cleared when a chain view renders (a selection in one chain no longer
+  dims the next chain); the expand/collapse buttons render long and short label spans (desktop keeps "Expand all" /
+  "Collapse all" as a single text run so the toolbar is pixel-identical); the live count note toggles `is-active`.
+
+### Fixed
+
+- The evidence bottom sheet was covered by the scrim (`z-index` 25 vs 28) and could not be tapped or scrolled; it is now
+  stacked above it.
+- `prefers-reduced-motion` zeroed transition durations but not delays, leaving the closed sheet `visibility: visible`
+  for 220ms; delays are zeroed too.
+- A selection made in one chain dimmed every node of the next chain to 42% (`has-selection` was never cleared).
+
+### Verification
+
+- `npm run validate`: PASS — 6 chains, 80 categories, 158 nodes (35 confirmed, 123 suspected), 25 evidence records
+  (19 primary-checked), 0 errors, 1 expected warning. No data file, claim, status or evidence record changed.
+- Desktop regression: captures at 1920×1080 (`#/google-seo`, `#/bing-seo`, deep link to `gseo-discovery-sitemaps`) and
+  1366×900 (`#/google-seo`) are **pixel-identical** (0 differing pixels) to the same captures of commit `a2c688d`.
+- Mobile suite across 320×568, 375×812, 390×844, 414×896, 768×1024, 1024×768, 1366×900 and 1920×1080:
+  `TOTAL FAILURES: 0` (layout, drawer, eight destinations, node tap → sheet, close, scrim, Escape, deep link,
+  cross-engine link, search, filter, zoom, collapse/expand, breakpoint change).
+- Real-time touch suite (DevTools protocol, true mobile viewport at 2× and raw `Input.dispatchTouchEvent` taps and
+  drags) at 320, 375, 390, 414 and 768: `TOTAL FAILURES: 0`, no console errors — including the sheet dragging 205px
+  while the page behind stayed put.
+- Six-chain smoke harness: `TOTAL FAILURES: 0`.
+- Screenshots (gitignored `screenshots/tmp/`): `m04-{320,375,390,414}-01-chain.png`, `-02-drawer.png`,
+  `-04-sheet.png`, `-05-sheet-scrolled.png`, `-06-inbox.png`, `m04-768-01-chain.png`.
+- Note: evidence adjudication (Milestone 2) remains paused; no research content was edited.
+
 ## 2026-12-23 — Milestone 3.2: node aesthetic restored to illuminated glass panels (v0.3.2)
 
 ### Changed

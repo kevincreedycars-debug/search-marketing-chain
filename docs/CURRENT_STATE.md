@@ -37,6 +37,14 @@ Last updated: 2026-12-23
     light, head dots, arrowheads) is kept. See `docs/DECISIONS.md` D-010 and the `AGENTS.md` design mandate.
   - Design reference: `docs/design-reference/dashboard-north-star.webp` (layout and composition reference; node
     surfaces follow the v0.2 aesthetic, D-010).
+  - v0.4 mobile optimisation (2026-12-23): responsive layer only — the desktop design is unchanged. Below 1080px the
+    sticky top bar is the navigation bar (hamburger + "Menu", current section name, "Evidence"); Menu opens the
+    sidebar as a slide-out drawer with its own close button and 44px links, and the drawer closes after navigation.
+    Evidence is a bottom sheet with a fixed header (grab handle, "Evidence panel", prominent Close) over an
+    independently scrolling `#evidenceBody`; tapping a research node or a node deep link opens it. Three-row phone
+    toolbar, 13px node labels, 44px node/toggle targets, 16px form fields, `viewport-fit=cover`. Fixed: sheet stacked
+    below the scrim, `has-selection` leaking into the next chain, reduced-motion transition delay
+    (`docs/DECISIONS.md` D-011).
 - Research Inbox and Research Ingested backed by `localStorage` with JSON export/import.
 - `package.json` (`npm run validate`, `npm run serve`), `scripts/validate-data.mjs`, `README.md`.
 
@@ -152,6 +160,25 @@ Last updated: 2026-12-23
   captures (`screenshots/tmp/live-v032-bing-1920x1080.png` sha256 `1ffaa161891b57e8…`,
   `screenshots/tmp/live-v032-google-1920x1080.png` sha256 `66278b9f…`), and a live `#/bing-seo` DOM dump shows
   47 connectors, 47 halos, 47 travelling lights, 47 head dots, 15 arrowheads and 32 level-2 nodes; `index.html` HTTP 200.
+- Milestone 3.3 mobile optimisation v0.4 validation (2026-12-23): `npm run validate` PASS — 6 chains, 80 categories,
+  158 nodes (35 confirmed, 123 suspected), 25 evidence records (19 primary-checked), 0 errors, 1 expected warning;
+  `git diff --stat` = `index.html`, `assets/css/app.css`, `assets/js/app.js`, `assets/js/chain-view.js` plus the
+  mandate/memory docs — no data, no `evidence-panel.js`, no research modules. **Desktop regression:** captures of
+  `#/google-seo` at 1920×1080 and 1366×900, `#/bing-seo` at 1920×1080 and the node deep link
+  `#/google-seo/gseo-discovery-sitemaps` at 1920×1080 are pixel-identical (0 differing pixels) to the same captures of
+  commit `a2c688d`, served side by side from a `git archive` copy. **Mobile suite** (`screenshots/tmp/mobile-suite.html`,
+  headless Edge, iframe harness at exact viewports): 320×568, 375×812, 390×844, 414×896 (mobile), 768×1024, 1024×768
+  (tablet), 1366×900, 1920×1080 (desktop) → `TOTAL FAILURES: 0`; checks cover overflow, sticky bar, labelled buttons,
+  drawer open/close, all eight destinations (hash, `aria-current`, drawer auto-close, crumb), node tap → sheet, close
+  button, scrim, Escape, deep link, cross-engine link inside the sheet, search, evidence filter, zoom, collapse/expand,
+  toolbar row count and the breakpoint change. **Real-time touch suite** (DevTools protocol, true mobile viewport,
+  dpr 2, raw `Input.dispatchTouchEvent` taps and drags — `screenshots/tmp/cdp-mobile.mjs`): 320, 375, 390, 414 and 768
+  → `TOTAL FAILURES: 0`, no console errors; the sheet body dragged 205px while page scroll stayed put; the touch
+  sequence uncovered and verified the three fixes (sheet above the scrim: `elementFromPoint` inside `#evidenceBody`
+  returns the sheet, not the scrim; no stale `has-selection` after navigation; node labels render `#E8EEF3` at full
+  colour on every phone capture). Six-chain smoke harness: `TOTAL FAILURES: 0`.
+- Not verified: human visual review of the mobile layout on a real handset; iOS Safari safe-area behaviour (the
+  `env(safe-area-inset-*)` paddings evaluate to 0 under headless Edge).
 
 
 ## Known state of the research content

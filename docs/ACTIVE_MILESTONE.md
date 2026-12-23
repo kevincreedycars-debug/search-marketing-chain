@@ -6,16 +6,51 @@ Search Marketing Chain dashboard — public live proof of concept.
 
 ## Current Milestone
 
-Milestone 3.2 — Visual refinement v0.3.2 (v0.2 illuminated panel aesthetic restored)
+Milestone 3.3 — Mobile optimisation (v0.4)
 
 ## Status
 
-Complete (2026-12-23) — implemented, validated, smoke-tested, committed, pushed and live-verified; awaiting human
-visual approval in a real browser. Milestone 2 (evidence adjudication) is paused, not cancelled: step 1 (Google SEO
-categories 1–4) and step 2 (Google SEO categories 5–16) are complete, committed, deployed and live-verified
-(2026-12-21 / 2026-12-22); Bing, the AEO chains and the research register remain.
+Complete (2026-12-23) — implemented, validated across 320/375/390/414/768/1024/1366/1920, real-touch tested,
+committed, pushed and live-verified; desktop captures stay pixel-identical to v0.3.2 (commit `a2c688d`). Milestone 2
+(evidence adjudication) is paused, not cancelled: step 1 (Google SEO categories 1–4) and step 2 (Google SEO categories
+5–16) are complete, committed, deployed and live-verified (2026-12-21 / 2026-12-22); Bing, the AEO chains and the
+research register remain.
 
 ## Completed Work
+
+### Milestone 3.3 — Mobile optimisation (v0.4, complete, 2026-12-23)
+
+- Trigger: the owner approved the v0.3.2 desktop design and asked for the mobile experience to be improved without
+  changing the desktop appearance, the research data or existing behaviour.
+- Mobile navigation (`index.html`, `app.js`, `app.css` ≤1080px): the existing sticky top bar is now the permanent
+  mobile navigation bar — hamburger + **Menu** label, the current section name (ellipsised `.crumb`; the tagline is
+  hidden on phones), and the **Evidence** button. Both buttons are 44px tall (Menu 81×44, Evidence 99×44 on phones;
+  87/105 on tablets). Menu opens the existing sidebar as a slide-out drawer (275px at 320, 300px above) which gained a
+  close button beside the brand; all eight destinations stay listed at 44px each, the current one keeps
+  `aria-current="page"`, and the drawer closes itself after navigation (also on scrim tap, close button or Escape).
+- Mobile chain display: single column below 760px with tighter view/stage padding so nodes use the full width
+  (239×44 at 320, 294 at 375, 309 at 390, 333 at 414), the emerald/amber illuminated panels, illuminated connectors
+  and travelling light unchanged, node labels at 13px (12px at level 3), and no horizontal scrolling at any width.
+- Evidence panel: tapping a research node (or following a node deep link) now opens the bottom sheet. `#evidence` is a
+  flex column — a fixed `.sheet-bar` (grab handle, "Evidence panel", prominent **Close** at 81×44) over
+  `#evidenceBody`, which scrolls independently (`overscroll-behavior: contain`) while the page behind stays put.
+  Focus moves to the Close button on open and back to the bar on close.
+- Mobile controls: the toolbar resolves into three rows on phones (search full width | evidence filter + zoom |
+  Expand/Collapse) and two rows on tablets; the live count note only appears while a search or filter is active;
+  "Expand all"/"Collapse all" shorten to "Expand"/"Collapse" below 760px through `.btn-long`/`.btn-short` spans (the
+  desktop keeps a single text run, so its toolbar is pixel-identical); form fields are 16px to avoid iOS zoom-on-focus.
+- Three defects found and fixed while testing mobile:
+  - the evidence sheet sat *below* the scrim (`z-index` 25 vs 28), so it could not be tapped or scrolled at all — the
+    sheet is now `z-index: 32` in the overlay tier;
+  - `renderChainView` never cleared `has-selection`, so a selection made in one chain dimmed every node of the next
+    chain to 42% — the class is cleared on every render;
+  - the `prefers-reduced-motion` rule zeroed transition durations but not delays, leaving the closed sheet
+    `visibility: visible` for 220ms — `transition-delay: 0s` is now included.
+- Verification: `npm run validate` PASS (unchanged totals); desktop captures at 1920×1080 (`google-seo`, `bing-seo`,
+  deep link) and 1366×900 (`google-seo`) are pixel-identical (0 differing pixels) to commit `a2c688d`; mobile suite
+  across 320/375/390/414/768/1024/1366/1920 `TOTAL FAILURES: 0`; real-time DevTools-protocol touch suite (true
+  mobile viewport, 2×, raw touch taps and drags) at 320/375/390/414/768 `TOTAL FAILURES: 0` with no console errors;
+  six-chain smoke harness `TOTAL FAILURES: 0`. Screenshots reviewed at 320, 375, 390, 414 and 768.
 
 ### Milestone 3.2 — Illuminated glass panels, v0.2 node aesthetic restored (v0.3.2, complete, 2026-12-23)
 
@@ -171,7 +206,10 @@ categories 1–4) and step 2 (Google SEO categories 5–16) are complete, commit
 
 ## Remaining Work
 
-- Milestone 3.2: none blocking. Human visual approval in a real browser at desktop and mobile widths.
+- Milestone 3.3: none blocking. Optional human visual review of the mobile layout on a real handset.
+- Milestone 3.3 (optional, only on direction): the sidebar version chip still reads "Milestone 3 · Diagram v0.2"
+  (unchanged because the owner asked for the desktop appearance to be preserved); the mobile branch connectors still
+  fan from the platform's right edge as they do on desktop and are partly hidden behind the stacked nodes.
 - Milestone 3.2 (optional, only on direction): layout differences against `docs/design-reference/dashboard-north-star.webp`
   that are deliberately kept — topbar brand mark and chain switcher (not added), leading-icon-only node rows (ours
   keeps the expand chevron), shorter panel section labels (ours keeps the repository vocabulary), left-rail bracket
@@ -184,9 +222,9 @@ categories 1–4) and step 2 (Google SEO categories 5–16) are complete, commit
 
 ## Current Files Being Modified
 
-None — visual refinement v0.3.2 committed and pushed on 2026-12-23 (`assets/css/app.css` and the project memory /
-mandate docs: `AGENTS.md`, `.clinerules/20-visual-and-ux.md`, `docs/DECISIONS.md`; no data file, no `app.js`, no
-`evidence-panel.js`, no `chain-view.js`).
+None — mobile optimisation v0.4 committed and pushed on 2026-12-23 (`index.html`, `assets/css/app.css`,
+`assets/js/app.js`, `assets/js/chain-view.js` plus the project memory / mandate docs; no data file, no
+`evidence-panel.js`, no `research-view.js`, no `research-store.js`).
 
 ## Blockers
 
@@ -194,8 +232,9 @@ None.
 
 ## Next Immediate Action
 
-Human visual review of the v0.3.2 dashboard in a real browser at desktop and mobile widths. Do not resume Milestone 2
-until the user has approved the dashboard.
+Await the owner's review of the mobile layout (optionally on a real handset). Milestone 2 stays paused: Bing
+primary-source set, separate ChatGPT AEO / Claude AEO chains, the research register and the 7 suspected Google SEO
+nodes.
 
 ## Last Updated
 

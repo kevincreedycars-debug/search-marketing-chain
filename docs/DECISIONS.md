@@ -89,3 +89,32 @@ more subtle, illuminated neon surface. The v0.3 improvements that are not extrus
 light, head dots, larger arrowheads, node hierarchy, selection behaviour) were explicitly kept.
 **Consequence:** any future depth must come from rim light, glow and soft shadow; reintroducing top/side faces is a
 mandate change, not a local style tweak. `docs/CHANGELOG.md` and `AGENTS.md` record the reversal.
+
+## D-011 — Mobile optimisation is a responsive layer over the frozen desktop design (2026-12-23)
+
+**Decision:** the desktop design (v0.3.2) is frozen and the mobile work (v0.4) is confined to the `max-width: 1080px`,
+`760px`, `620px` and `360px` media queries plus mobile-only markup hooks (the labelled Menu / Evidence buttons in the
+topbar, the drawer close button and the evidence sheet bar). Changes:
+
+- The existing sticky top bar becomes the permanent mobile navigation bar: hamburger + **Menu**, the current section
+  name (`.crumb`, ellipsised), and the **Evidence** button. It stays sticky, is 59px tall and keeps its 44px buttons.
+- The sidebar stays a slide-out drawer; a dedicated close button was added beside the brand. The drawer and the sheet
+  are hidden with `visibility: hidden` as well as being translated off-screen, so their controls leave the tab order.
+- Tapping a research node, or following a deep link to a node, opens the evidence sheet on small screens
+  (`setSheet(true)` in `app.js`). `setDrawer` / `setSheet` ignore open requests above 1080px and a `resize` past the
+  breakpoint closes both overlays, so the mobile state cannot leak into the desktop layout.
+- The evidence panel keeps its bottom-sheet form but gains a fixed header (`#evidence` is a flex column: `.sheet-bar`
+  plus `#evidenceBody`), and `renderEvidence` now writes into `#evidenceBody`. `#evidenceBody` is the scroll container
+  (`overscroll-behavior: contain`), so the sheet scrolls independently of the page behind it.
+- **Bug fixes found during mobile testing:** (a) `.evidence` had a lower `z-index` (25) than the scrim (28), so the
+  bottom sheet was covered by the scrim and could not be tapped or scrolled at all — it is now `z-index: 32` in the
+  overlay tier; (b) `renderChainView` never removed `has-selection` from its container, so a selection made in one
+  chain dimmed every node of the next chain to 42% — the class is now cleared on every render; (c) under
+  `prefers-reduced-motion` the global rule zeroed transition durations but not delays, leaving the closed sheet
+  `visibility: visible` for 220ms — `transition-delay: 0s` is now part of the reduced-motion rule.
+- Chain display: single column below 760px, tighter view / stage padding (full width to the nodes: 239px of 320px at
+  the smallest phone), node labels 13px (12px at level 3), 44px node and toggle targets, 16px form fields to stop
+  iOS zoom-on-focus, "Expand"/"Collapse" short labels and a count note that only appears while a filter is active.
+- **Why:** the owner approved the desktop design and asked for the mobile experience to be improved without changing
+  it. **Consequence:** desktop captures at 1920×1080 and 1366×900 remain pixel-identical to commit `a2c688d`; new
+  mobile tweaks belong in the same media queries, and any new overlay must be stacked above the scrim.

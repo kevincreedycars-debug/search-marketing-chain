@@ -227,7 +227,10 @@ li { margin: 0 0 4px; }
   background: var(--raised); border: 1px solid var(--edge); color: var(--text-2); cursor: pointer;
 }
 .icon-btn:hover { color: var(--text); border-color: #33404D; }
+/* The mobile bar buttons carry a visible label; the drawer close button only exists in drawer mode. */
+.icon-btn .btn-label { font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em; }
 .menu-btn, .sheet-btn { display: none; }
+.drawer-close { display: none; }
 
 .view { padding: 20px 20px 60px; min-width: 0; outline: none; }
 
@@ -304,6 +307,8 @@ li { margin: 0 0 4px; }
 .btn-primary:hover { color: #fff; border-color: #10B981; }
 .btn-danger:hover { color: #FCA5A5; border-color: rgba(248,113,113,0.5); }
 .btn-sm { padding: 4px 8px; font-size: 11.5px; }
+/* Phones show the short label on the expand/collapse buttons; desktop keeps the full wording. */
+.btn-short { display: none; }
 
 .zoom { display: inline-flex; align-items: center; gap: 2px; padding: 2px; background: #0C1014; border: 1px solid var(--edge); border-radius: 9px; }
 .zoom-btn {
@@ -616,6 +621,9 @@ li { margin: 0 0 4px; }
 
 /* ---------- Evidence panel ---------- */
 
+/* Sheet header (grab handle + prominent close button): rendered only while the panel is a bottom sheet. */
+.sheet-bar { display: none; }
+
 .evidence {
   position: sticky; top: 0; align-self: start;
   height: 100vh; overflow-y: auto;
@@ -758,7 +766,7 @@ li { margin: 0 0 4px; }
 .toast.is-error { border-color: rgba(248,113,113,0.5); color: #FECACA; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-.scrim { position: fixed; inset: 0; background: rgba(3,5,7,0.6); z-index: 28; }
+.scrim { position: fixed; inset: 0; background: rgba(3,5,7,0.6); z-index: 28; touch-action: none; overscroll-behavior: contain; }
 .scrim[hidden] { display: none; }
 
 [hidden] { display: none !important; }
@@ -788,59 +796,148 @@ li { margin: 0 0 4px; }
 }
 
 @media (max-width: 1080px) {
+  /* ---- Mobile shell: sticky navigation bar, slide-out drawer, bottom-sheet evidence ---- */
   .app { grid-template-columns: minmax(0, 1fr); }
-  .sidebar {
-    position: fixed; top: 0; bottom: 0; left: 0; width: 274px; height: auto;
-    transform: translateX(-100%);
-    transition: transform 0.2s ease;
-    box-shadow: var(--shadow-2);
+
+  .topbar {
+    gap: 8px; padding: 7px 10px;
+    padding-top: calc(7px + env(safe-area-inset-top));
+    min-height: 58px;
   }
-  .app.drawer-open .sidebar { transform: none; }
-  .menu-btn, .sheet-btn { display: inline-flex; }
+  .menu-btn, .sheet-btn {
+    display: inline-flex; width: auto; height: 44px; padding: 0 12px; gap: 8px;
+    border-radius: 10px; color: var(--text);
+  }
+  .topbar-title { min-width: 0; }
+  .crumb { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .topbar-legend { display: none; }
-  .topbar { padding: 9px 12px; }
+
+  .sidebar {
+    position: fixed; top: 0; bottom: 0; left: 0; width: min(300px, 86vw); height: auto;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
+    box-shadow: var(--shadow-2);
+    overscroll-behavior: contain;
+    padding: calc(14px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom));
+  }
+  .app.drawer-open .sidebar {
+    transform: none; visibility: visible;
+    transition: transform 0.2s ease, visibility 0s;
+  }
+  .drawer-close { display: inline-flex; width: 40px; height: 40px; margin-left: auto; flex: none; }
+  .nav-link { min-height: 44px; padding: 10px 12px; }
   .view { padding: 16px 12px 48px; }
 
+  /* Evidence becomes a bottom sheet: a fixed header with the close button, then its own scroll region.
+     z-index above the scrim (28) so the sheet itself stays tappable and scrollable. */
   .evidence {
     position: fixed; left: 0; right: 0; bottom: 0; top: auto;
-    height: auto; max-height: 80vh; overflow-y: auto;
+    z-index: 32;
+    display: flex; flex-direction: column;
+    height: auto; max-height: 86vh; overflow: hidden;
     transform: translateY(102%);
-    transition: transform 0.22s ease;
+    visibility: hidden;
+    transition: transform 0.22s ease, visibility 0s linear 0.22s;
     border-left: 0; border-top: 1px solid #2B3742;
     border-radius: 16px 16px 0 0;
     box-shadow: 0 -18px 40px rgba(0,0,0,0.55);
-    padding: 18px 16px 34px;
+    padding: 0;
   }
-  .app.sheet-open .evidence { transform: none; }
-  .evidence::before {
-    content: ""; display: block; width: 42px; height: 4px; border-radius: 99px;
-    background: #2E3A46; margin: -8px auto 12px;
+  .app.sheet-open .evidence {
+    transform: none; visibility: visible;
+    transition: transform 0.22s ease, visibility 0s;
   }
+  .sheet-bar {
+    position: relative; flex: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 18px 12px 10px 16px;
+    background: #0B0F13; border-bottom: 1px solid var(--edge-soft);
+  }
+  .sheet-bar::before {
+    content: ""; position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+    width: 44px; height: 4px; border-radius: 99px; background: #2E3A46;
+  }
+  .sheet-label {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-2);
+  }
+  .sheet-close {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-width: 44px; height: 40px; padding: 0 13px; border-radius: 10px;
+    background: #18212A; border: 1px solid #34404D; color: var(--text);
+    font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .sheet-close:hover, .sheet-close:active { border-color: rgba(16,185,129,0.6); color: #fff; }
+  .evidence-body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto;
+    -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    padding: 14px 16px calc(28px + env(safe-area-inset-bottom));
+  }
+  .ev-link-btn { min-height: 44px; }
 
-  .chain-head { align-items: flex-start; }
+  /* Comfortable touch targets on drawer, nodes, toolbar and panel controls. */
+  .node, .node-l3 { min-height: 44px; }
+  .node-toggle { width: 40px; height: 40px; border-radius: 8px; }
+  .seg-btn { min-height: 38px; padding: 6px 12px; }
+  .zoom-btn { min-height: 36px; min-width: 36px; }
+  .btn { min-height: 38px; padding: 8px 12px; }
+
+  .chain-head { align-items: flex-start; gap: 12px 18px; padding-bottom: 12px; }
   .chain-progress { gap: 14px; }
-  .toolbar { gap: 8px; }
+  .toolbar { gap: 8px; padding: 12px 0 4px; }
   .search-wrap { max-width: none; }
-  .filter-note { margin-left: 0; width: 100%; }
+  .filter-note { margin-left: 0; }
   .stage-scroll { padding: 18px 14px 60px 2px; }
   .stage-inner { padding: 0 10px 0 4px; }
   .stage-group { grid-template-columns: 84px minmax(0, 1fr); column-gap: 14px; }
 }
 
 @media (max-width: 760px) {
-  .stage-group { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding-bottom: 14px; }
+  /* ---- Phones: compact header and toolbar, full-width single-column chain ---- */
+  .topbar-sub { display: none; }
+  .view { padding: 12px 10px 44px; }
+
+  .chain-head { gap: 10px 16px; padding-bottom: 10px; }
+  .chain-head h1 { font-size: 20px; }
+  .chain-tagline { font-size: 12.5px; margin-top: 3px; }
+  .chain-meta { gap: 5px; margin-top: 8px; }
+  .chain-meta .chip { font-size: 10.5px; padding: 2px 7px; }
+  .chain-progress { width: 100%; gap: 16px; }
+  .progress-item { flex: 1 1 0; min-width: 0; }
+
+  /* Toolbar rows: search, then filters + zoom, then expand/collapse beside the count note. */
+  .toolbar { gap: 7px; padding: 10px 0 2px; }
+  .search-wrap { flex: 1 1 100%; order: 0; min-width: 0; }
+  .search-input { min-height: 44px; font-size: 16px; }
+  .seg { order: 1; flex: 1 1 auto; min-width: 0; }
+  .seg-btn { flex: 1 1 auto; min-height: 40px; padding: 6px 8px; }
+  .zoom { order: 2; }
+  .zoom-btn { min-width: 32px; padding: 0 7px; }
+  .zoom-value { min-width: 40px; }
+  .btn[data-action="expand"], .btn[data-action="collapse"] { order: 3; min-height: 40px; padding: 8px 8px; }
+  .btn-long { display: none; }
+  .btn-short { display: inline; }
+  .filter-note { order: 4; flex: 1 1 auto; min-width: 0; text-align: right; }
+  /* The live count only earns its row on a phone while a search or filter is narrowing the chain. */
+  .filter-note:not(.is-active) { display: none; }
+  .input, .textarea, .select { font-size: 16px; }
+
+  .stage-scroll { padding: 14px 10px 44px 0; border-radius: 12px; }
+  .stage-inner { padding: 0 6px 0 2px; }
+  .stage-group { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding: 4px 0 14px; }
   .stage-rail { min-height: 0; }
   .rail-inner {
     position: static; inset: auto;
     flex-direction: row; align-items: center; gap: 10px;
   }
-  .rail-label { max-width: none; }
+  .rail-label { max-width: none; font-size: 9.5px; letter-spacing: 0.14em; }
   .rail-bracket {
     flex: 1 1 auto; min-height: 0; height: 0;
     border-right: 0; border-radius: 0;
     border-top: 1px solid rgba(57,233,145,0.32);
   }
-  .category { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding-bottom: 26px; }
+  .category { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding-bottom: 22px; }
   .category .primary { grid-column: 1; grid-row: 2; margin-right: 0; max-width: none; }
   .category .branches { grid-column: 1; grid-row: 3; max-width: none; }
   /* Stacked layout: the category waterfall would cross the node bars, so hide it. */
@@ -849,17 +946,39 @@ li { margin: 0 0 4px; }
     grid-column: 1; grid-row: 1; justify-self: start; align-self: end;
     padding: 0;
   }
-  .branches { padding-top: 0; }
-  .node { font-size: 12px; }
-  .node-children { margin-left: 2px; padding-left: 22px; }
+  .branches { gap: 10px; padding-top: 0; }
+  .primary { min-height: 56px; padding: 12px 13px 12px 12px; }
+  .primary-name { font-size: 15px; }
+  .node { font-size: 13px; }
+  .node-l3 { font-size: 12px; }
+  .node-toggle { width: 44px; height: 44px; }
+  .node-children { margin-left: 2px; padding-left: 16px; }
+  .node-children.is-open { gap: 10px; }
+  .sheet-close { height: 44px; }
 }
 
 @media (max-width: 620px) {
+  .view { padding: 10px 8px 40px; }
+  .crumb { font-size: 13.5px; }
+  .menu-btn, .sheet-btn { padding: 0 10px; gap: 6px; }
   .chain-head h1 { font-size: 19px; }
   .progress-value { font-size: 16px; }
-  .seg-btn { padding: 5px 9px; }
-  .toasts { left: 12px; right: 12px; bottom: 12px; }
+  .seg-btn { padding: 6px 7px; }
+  .stage-scroll { padding: 12px 8px 36px 0; }
+  .stage-inner { padding: 0 4px 0 0; }
+  .category { padding-bottom: 18px; }
+  .node-children { padding-left: 12px; }
+  .panel { padding: 12px; }
+  .toasts { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); }
   .toast { max-width: none; }
+}
+
+/* Very narrow phones (320px): tighten the bar and controls a little further. */
+@media (max-width: 360px) {
+  .zoom-btn { min-width: 30px; padding: 0 5px; }
+  .zoom-value { min-width: 34px; }
+  .sheet-label { letter-spacing: 0.08em; }
+  .btn[data-action="expand"], .btn[data-action="collapse"] { padding: 8px 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -867,6 +986,8 @@ li { margin: 0 0 4px; }
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    /* Keep the delay at zero too, so the drawer/sheet visibility flips immediately. */
+    transition-delay: 0s !important;
   }
   .conn-flow { animation: none; opacity: 0.45; }
 }

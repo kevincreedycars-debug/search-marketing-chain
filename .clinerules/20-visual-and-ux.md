@@ -36,5 +36,14 @@ The dashboard must read as search intelligence software, not a generic statistic
 
 - All interactive elements are real buttons/links with visible focus outlines and keyboard support.
 - Evidence status is never conveyed by colour alone: always pair with text ("Confirmed" / "Suspected").
-- Below 1080px the layout collapses to a single column with a toggleable navigation drawer and evidence sheet.
+- Below 1080px the layout collapses to a single column with a sticky navigation bar (labelled **Menu**, current
+  section name, labelled **Evidence**), a slide-out navigation drawer with its own close button, and an evidence
+  bottom sheet with a fixed header (grab handle, "Evidence panel", prominent **Close**) over an independently
+  scrolling body. Tapping a research node or opening a node deep link raises the sheet; the drawer and sheet close on
+  navigation, scrim tap or Escape, and both are ignored above the breakpoint.
+- The mobile sheet must stay above the scrim (`z-index 32` vs `28`); `.has-selection` is cleared whenever a chain
+  view is rendered so a previous selection cannot dim the next chain.
+- Phones (≤760px): 44px touch targets on nodes, branch toggles, drawer links and the sheet close button; node labels
+  13px; the toolbar is three rows (search, filters + zoom, expand/collapse) and the live count note only appears
+  while a search or filter is active.
 - No console errors and no external network dependency at runtime: no CDN scripts, fonts or images.

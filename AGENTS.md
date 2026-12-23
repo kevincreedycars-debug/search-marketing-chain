@@ -56,6 +56,25 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
   add evidence records as a side effect of presentation work; that needs an explicit instruction.
 - Keep the reference comparison and any residual differences recorded in `docs/SESSION_NOTES.md`.
 
+## Current mobile mandate (v0.4, 2026-12-23)
+
+- The approved desktop design (v0.3.2) is frozen: every mobile rule lives inside the `max-width: 1080px` /
+  `760px` / `620px` / `360px` media queries plus the two mobile-only markup hooks (labelled bar buttons, sheet bar).
+  A desktop capture must stay pixel-identical to commit `a2c688d`.
+- Below 1080px the sticky top bar is the permanent navigation bar: labelled **Menu** button, current section name,
+  labelled **Evidence** button. Menu opens the existing sidebar as a slide-out drawer with its own close button;
+  the drawer closes itself after navigation (or on scrim tap / Escape) and the current destination keeps
+  `aria-current="page"`.
+- Evidence is a bottom sheet: tapping a research node (or following a deep link) opens it, the sheet bar stays fixed
+  (grab handle, "Evidence panel" label, prominent **Close** button) and `#evidenceBody` scrolls on its own with
+  `overscroll-behavior: contain`. The sheet must sit above the scrim (`z-index 32` vs the scrim's `28`) so it stays
+  hit-testable. On desktop the sheet bar is `display: none` and the panel is the permanent column it always was.
+- Touch targets are at least 44px on phones (nodes, branch toggles, nav links, close button, search field) and 36–40px
+  minimum on the tablet tier; node labels stay at 13px (12px at level 3). The mobile toolbar keeps to three rows
+  (search, filters + zoom, expand/collapse) and only shows the live count note while a search or filter is active.
+- Mobile-only state must be inert on desktop: `setDrawer` / `setSheet` ignore open requests above 1080px, and a
+  `resize` back to desktop clears both overlays (`docs/DECISIONS.md` D-011).
+
 ## Core architecture rules
 
 1. **Data is separate from presentation.** Chains live in `data/chains/*.json`, evidence in `data/evidence.json`,
