@@ -94,8 +94,15 @@ Last updated: 2026-12-23
   `after-v03-1920-active.png`, `after-v03-1920-master.png`, `after-v03-1920-bing.png`, `after-v03-mobile-414x896.png`.
 - Not verified: human visual approval of the v0.3 dashboard in a real browser at desktop and mobile widths (all
   evidence is headless Edge plus screenshot review); connector redraw timing inside a throttled iframe (headless only).
-- Milestone 3.1 live verification: updated after the push — see the commit and the live DOM dump recorded in
-  `docs/SESSION_NOTES.md`.
+- Milestone 3.1 live verification (2026-12-23, commit `d15da39`): pushed to `main`;
+  `https://kevincreedycars-debug.github.io/search-marketing-chain/` returns HTTP 200 and serves `assets/css/app.css`
+  and `assets/js/chain-view.js` byte-identical to the committed blobs (38,758 and 31,808 bytes, carrying
+  `--surface-top-2`, `--rim-rgb`, `conn-halo` and `is-head`). A live headless DOM dump of
+  `#/google-seo/gseo-discovery-sitemaps` shows 5 stage groups, 16 categories, 37 nodes, 52 connectors, 52 connector
+  halos, 52 head dots, 2 active paths and `has-selection`. Live screenshots at 1920×1080 and 2560×1440 are
+  bit-identical to the local v0.3 captures (`screenshots/tmp/live-v03-1920x1080.png`,
+  `screenshots/tmp/live-v03-2560x1440.png`).
+
 
 ## Known state of the research content
 

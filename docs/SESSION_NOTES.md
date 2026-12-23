@@ -72,6 +72,19 @@ Temporary handoff memory — replaced each session. Authoritative state lives in
 - PowerShell mangles em dashes and long lines in captured output; write to a file with `Out-File -Encoding utf8` and
   print only the fields you need.
 
+### Live verification
+
+- Pushed `d15da39` to `main`. The first push attempt was rejected (HTTP 403): Git Credential Manager had the
+  `clickslicegit` GitHub account active, which has no write access to this repository. `gh auth switch --user
+  kevincreedycars-debug` fixed it (both accounts were already logged in with `repo` scope). Do **not** pin
+  `credential.https://github.com.username` locally — that made `gh`'s credential helper hang on a prompt instead.
+- Live checks: Pages URL HTTP 200; served `assets/css/app.css` (38,758 bytes) and `assets/js/chain-view.js`
+  (31,808 bytes) are byte-identical to `git show HEAD:` blobs and contain `--surface-top-2`, `--rim-rgb`,
+  `conn-halo`, `is-head`. Live DOM dump of `#/google-seo/gseo-discovery-sitemaps`: 5 stage groups, 16 categories,
+  37 nodes, 52 connectors, 52 halos, 52 head dots, 2 active paths, `has-selection`. Live screenshots
+  `live-v03-1920x1080.png` and `live-v03-2560x1440.png` are bit-identical (matching SHA-256) to the local
+  `after-v03-*` captures.
+
 ### Residual differences vs the north-star reference
 
 - Reference has a full app bar with brand mark, wordmark and a chain dropdown; ours keeps the brand in the sidebar and
