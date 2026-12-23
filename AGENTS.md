@@ -31,17 +31,25 @@ Load other documents only when relevant (`docs/ARCHITECTURE.md` for structure, `
 
 Preserve existing uncommitted user changes. Never rewrite history that has been pushed.
 
-## Current design mandate (v0.2, 2026-12-23)
+## Current design mandate (v0.3.2, 2026-12-23)
 
-- The dashboard must read as the north-star reference `docs/design-reference/dashboard-north-star.webp`: a 3D vertical
-  branching systems diagram of extruded graphite node bars, emerald for confirmed and amber for suspected, stage bands
-  down the left, branching module rows, flowing SVG connectors and a restyled contextual evidence panel. It must read
-  as search intelligence software, not a generic statistics dashboard.
-- v0.3 refinement (2026-12-23): the reference is **dark** with pale rim lighting. Node and connector colour comes only
-  from the per-status material tokens in `assets/css/app.css` (`--surface-top-2/--surface-top`, `--surface-hi/mid/lo/
-  deep`, `--surface-side`, `--rim-rgb`, `--face-edge`, `--face-glow`); never hardcode a status colour in a component
-  rule. `--depth-1/2/3` (12/8/5px) are read by `chain-view.js` for connector anchors, so change extrusion depth through
-  the tokens, not in one place.
+- The dashboard must read as the north-star reference `docs/design-reference/dashboard-north-star.webp`: a vertical
+  branching systems diagram of graphite node panels, emerald for confirmed and amber for suspected, stage bands down
+  the left, branching module rows, flowing SVG connectors and a restyled contextual evidence panel. It must read as
+  search intelligence software, not a generic statistics dashboard.
+- **v0.3.2 mandate (2026-12-23) — subtle neon illumination over heavy 3D extrusion.** The owner rejected the v0.3
+  solid 3D box treatment; the v0.2 node aesthetic (commit `0bab68c`) is the approved reference. Nodes are
+  **illuminated glass panels**: v0.2 soft rounded shapes, the v0.2 emerald and bright orange body gradients, subtle
+  illuminated borders, restrained neon glow and soft shadows for depth, with a slight dimensional lift. No solid top
+  faces, no clipped parallelogram pseudo-elements, no heavy metallic bevels and no obvious box-like side faces. Apply
+  the same treatment to primary, secondary and tertiary nodes.
+- Node and connector colour comes only from the per-status material tokens in `assets/css/app.css`
+  (`--surface-hi/lo/deep` for the body gradient, `--face-edge` for the accent, `--face-glow` for the border tint,
+  inner light and glow); never hardcode a status colour in a component rule. `--depth-1/2/3` (6/4/3px) are the small
+  panel lift values read by `chain-view.js` for connector anchors, so change them through the tokens, not in one
+  place, and never reintroduce top or side faces through them.
+- Preserved from v0.3: the branching diagram geometry, the illuminated connectors (halo, travelling light, head dots,
+  arrowheads), the node hierarchy and every interaction.
 - `stages` in the chain JSON files is presentation metadata only (see `docs/DECISIONS.md` D-008). Never derive research
   hierarchy, evidence or IDs from it.
 - Evidence adjudication (Milestone 2) is **paused**, not cancelled. Do not re-adjudicate claims, change node status or

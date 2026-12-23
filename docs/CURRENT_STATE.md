@@ -28,7 +28,15 @@ Last updated: 2026-12-23
     extruded slabs with a skewed top face and 12px side/bottom faces, evidence nodes a smaller version of the same
     slab (8px, 5px at level 3); connectors gained a halo layer, 2.1–4px strokes, filled head dots and larger stage
     arrowheads. Depth tokens `--depth-1/2/3` (12/8/5px) drive both the CSS faces and the SVG connector anchors.
-  - Design reference: `docs/design-reference/dashboard-north-star.webp`.
+  - v0.3.2 refinement (2026-12-23): the v0.3 solid-extrusion treatment was withdrawn after owner review; node surfaces
+    are back to the v0.2 illuminated-panel aesthetic (`6px 13px 13px 6px` / `4px 9px 9px 4px` radii, body gradient
+    `--surface-hi 0% → --surface-lo 58% → --surface-deep 100%`, emerald `#0A5033 → #04281A`, amber
+    `#6E4206 → #341E03`), with illuminated `rgba(var(--face-glow), …)` borders, a 3px `--face-edge` accent, restrained
+    neon glow, soft drop shadows and the `::after` under-glow. No top faces, clipped parallelograms, bevels or side
+    faces; `--depth-1/2/3` are 6/4/3px connector-anchor lift. All v0.3 connectivity work (connector halos, travelling
+    light, head dots, arrowheads) is kept. See `docs/DECISIONS.md` D-010 and the `AGENTS.md` design mandate.
+  - Design reference: `docs/design-reference/dashboard-north-star.webp` (layout and composition reference; node
+    surfaces follow the v0.2 aesthetic, D-010).
 - Research Inbox and Research Ingested backed by `localStorage` with JSON export/import.
 - `package.json` (`npm run validate`, `npm run serve`), `scripts/validate-data.mjs`, `README.md`.
 
@@ -119,6 +127,21 @@ Last updated: 2026-12-23
   restored `--rim-rgb: 255, 153, 0` (the old `211, 177, 131` rim is gone). A live screenshot of `#/bing-seo` at
   1920×1080 is bit-identical to the local post-change capture (`screenshots/tmp/live-v031-bing-1920x1080.png`), and a
   live DOM dump shows 47 connectors, 47 halos, 47 travelling lights, 47 head dots and 15 arrowheads.
+- Milestone 3.2 visual refinement v0.3.2 validation (2026-12-23): `npm run validate` PASS — 6 chains, 80 categories,
+  158 nodes (35 confirmed, 123 suspected), 25 evidence records (19 primary-checked), 0 errors, 1 expected warning
+  (empty repository register); `git diff --stat` = `assets/css/app.css` plus the mandate/memory docs only (no data, no
+  JS, no markup). The v0.3 extrusion is gone: `.primary::before` / `.node::before` top faces, the box-shadow side-face
+  stacks and the bevel insets are deleted, and the top/side-only tokens (`--surface-top`, `--surface-top-2`,
+  `--surface-mid`, `--surface-side`, `--rim-rgb`) are removed. Rendered scanlines (x = 0.32 of the frame) against the
+  v0.2 capture: google-seo primary `#22664A → #033120` under a `#598E77` rim (v0.2 `#1D5C42 → #04291C`, rim
+  `#50816D`); bing-seo primary `#80571E → #3D2301` under an `#A18156` rim (v0.2 `#774F1A → #382003`). Interactive smoke
+  harness across all six chains (headless Microsoft Edge): `TOTAL FAILURES: 0`. Width probes at 414×896, 620×900,
+  1080×900, 1366×900 and 1920×1080 all report `widest-overflow=none`, `faded-count=0`, document never wider than the
+  viewport. Top-level `#/bing-seo` dump: 47 connectors, 47 halos, 47 travelling lights, 47 head dots, 15 arrowheads —
+  identical to v0.3.1. Screenshots reviewed: `v032-before-*.png` against `v032-after-{google,bing,master,google-sel}.png`
+  at 1920×1080, 2× crops `crop-v032-{google,bing}-{primary,node}.png` beside the v0.2 crops, and
+  `v032-after-mobile-bing.png` at 414×896.
+- Not verified: human visual approval of the v0.3.2 panels in a real browser at desktop and mobile widths.
 
 
 ## Known state of the research content

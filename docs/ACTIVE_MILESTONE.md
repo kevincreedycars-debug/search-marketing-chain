@@ -6,16 +6,42 @@ Search Marketing Chain dashboard — public live proof of concept.
 
 ## Current Milestone
 
-Milestone 3.1 — Visual refinement v0.3 (3D nodes, illuminated connectors)
+Milestone 3.2 — Visual refinement v0.3.2 (v0.2 illuminated panel aesthetic restored)
 
 ## Status
 
-Complete (2026-12-23) — implemented, validated, smoke-tested and committed; awaiting human visual approval in a real
-browser. Milestone 2 (evidence adjudication) is paused, not cancelled: step 1 (Google SEO categories 1–4) and step 2
-(Google SEO categories 5–16) are complete, committed, deployed and live-verified (2026-12-21 / 2026-12-22); Bing, the
-AEO chains and the research register remain.
+Complete (2026-12-23) — implemented, validated, smoke-tested, committed, pushed and live-verified; awaiting human
+visual approval in a real browser. Milestone 2 (evidence adjudication) is paused, not cancelled: step 1 (Google SEO
+categories 1–4) and step 2 (Google SEO categories 5–16) are complete, committed, deployed and live-verified
+(2026-12-21 / 2026-12-22); Bing, the AEO chains and the research register remain.
 
 ## Completed Work
+
+### Milestone 3.2 — Illuminated glass panels, v0.2 node aesthetic restored (v0.3.2, complete, 2026-12-23)
+
+- Trigger: the owner reviewed v0.3 / v0.3.1 in a browser and did not approve the 3D box aesthetic — the v0.2
+  treatment (commit `0bab68c`) read as a more subtle, illuminated neon surface.
+- Change (`assets/css/app.css` only):
+  - Removed the v0.3 extrusion: `.primary::before` and `.node::before` clipped-parallelogram top faces, the
+    2px → 12px (1px → 8px on nodes) solid box-shadow side faces and the bevelled insets. `--face-h` and the
+    top/side-only tokens (`--surface-top`, `--surface-top-2`, `--surface-mid`, `--surface-side`, `--rim-rgb`) are gone.
+  - Restored the v0.2 shapes and gradients: radii `6px 13px 13px 6px` (primary) and `4px 9px 9px 4px` (nodes); body
+    gradient `--surface-hi 0% → --surface-lo 58% → --surface-deep 100%` with the v0.2 12% white sheen; confirmed
+    `#0A5033 / #063D28 / #04281A` (`--face-edge #39E991`), suspected `#6E4206 / #563204 / #341E03` (`#FFB347`),
+    neutral `#1E262E / #141A20 / #0D1216`.
+  - Depth now comes from an illuminated `rgba(var(--face-glow), 0.72)` border with a 3px left accent, a restrained
+    neon glow (`0 0 26px` primary, `0 0 14px` nodes), soft drop shadows and lit-rim insets; the `::after` under-glow
+    stays at the v0.2 size. Node bodies keep the v0.2 status wash over graphite (`#151C23 → #0E141A`).
+  - `--depth-1/2/3` are now 6 / 4 / 3px — the small connector-anchor lift `chain-view.js` reads; no JS change needed.
+- Kept from v0.3: the branching diagram, connector halos, travelling light, head dots, arrowhead sizes, node
+  hierarchy and sizes, all interaction behaviour, the sidebar, topbar, evidence panel and every data file.
+- Mandate updated: `AGENTS.md` ("Current design mandate (v0.3.2)"), `.clinerules/20-visual-and-ux.md` and
+  `docs/DECISIONS.md` D-010.
+- Verification: `npm run validate` PASS (158 nodes, 35 confirmed, 25 evidence records, 19 primary-checked); smoke
+  harness across all six chains `TOTAL FAILURES: 0`; width probes 414/620/1080/1366/1920 all `widest-overflow=none`,
+  `faded-count=0`; `#/bing-seo` dump 47 conn / 47 halo / 47 flow / 47 head dots / 15 arrows; scanlines confirm the
+  restored emerald (`#22664A → #033120`) and amber (`#80571E → #3D2301`) gradients; before/after screenshots and 2×
+  crops compared against the v0.2 crops.
 
 ### Milestone 3.1a — Suspected amber restored to v0.2 (v0.3.1, complete, 2026-12-23)
 
@@ -141,10 +167,11 @@ AEO chains and the research register remain.
 
 ## Remaining Work
 
-- Milestone 3.1: none blocking. Human visual approval in a real browser at desktop and mobile widths.
-- Milestone 3.1 (optional, only on direction): remaining reference differences — topbar brand mark and chain switcher
-  (deliberately not added), leading-icon-only node rows (ours keeps the expand chevron), shorter panel section labels
-  (ours keeps the repository vocabulary), left-rail bracket styling.
+- Milestone 3.2: none blocking. Human visual approval in a real browser at desktop and mobile widths.
+- Milestone 3.2 (optional, only on direction): layout differences against `docs/design-reference/dashboard-north-star.webp`
+  that are deliberately kept — topbar brand mark and chain switcher (not added), leading-icon-only node rows (ours
+  keeps the expand chevron), shorter panel section labels (ours keeps the repository vocabulary), left-rail bracket
+  styling. Node surfaces no longer follow the reference's extruded slabs (D-010: the v0.2 aesthetic is the target).
 - Milestone 2 (paused): build the Bing primary-source set and write separate ChatGPT AEO / Claude AEO chains.
 - Milestone 2 (paused): start `data/research/research-register.json` with real ingested research items.
 - Milestone 2 (paused): re-review the 7 suspected Google SEO nodes if Google publishes supporting documentation (query
@@ -153,8 +180,9 @@ AEO chains and the research register remain.
 
 ## Current Files Being Modified
 
-None — visual refinement v0.3 committed and pushed on 2026-12-23 (`assets/css/app.css`, `assets/js/chain-view.js` and
-the project memory docs; no data file, no `app.js`, no `evidence-panel.js`).
+None — visual refinement v0.3.2 committed and pushed on 2026-12-23 (`assets/css/app.css` and the project memory /
+mandate docs: `AGENTS.md`, `.clinerules/20-visual-and-ux.md`, `docs/DECISIONS.md`; no data file, no `app.js`, no
+`evidence-panel.js`, no `chain-view.js`).
 
 ## Blockers
 
@@ -162,8 +190,8 @@ None.
 
 ## Next Immediate Action
 
-Human visual review of the v0.3 dashboard against `docs/design-reference/dashboard-north-star.webp` at desktop and
-mobile widths. Do not resume Milestone 2 until the user has approved the dashboard.
+Human visual review of the v0.3.2 dashboard in a real browser at desktop and mobile widths. Do not resume Milestone 2
+until the user has approved the dashboard.
 
 ## Last Updated
 

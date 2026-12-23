@@ -72,3 +72,20 @@ empty state (`#/chain-id`). `renderChainView` exposes `clear()` and `refresh()` 
 same behaviour or a synchronous connector redraw.
 **Why:** previously there was no way to clear a selection once made, so a reader could not return to the neutral
 overview on a small screen. Toggle-off is the expected interaction for `aria-pressed` buttons.
+
+## D-010 — Node surfaces are illuminated glass panels, not extruded blocks (2026-12-23)
+
+**Decision:** the v0.3 extruded-slab treatment (lit top face via a clipped parallelogram `::before`, solid box-shadow
+extrusion stacks, bevelled insets) is withdrawn. Node and connector surfaces return to the v0.2 aesthetic of commit
+`0bab68c`: asymmetric rounded radii (`6px 13px 13px 6px` primary, `4px 9px 9px 4px` nodes), the v0.2 status gradients
+(`--surface-hi → --surface-lo` at 58% `→ --surface-deep`, emerald `#0A5033 / #063D28 / #04281A`, amber
+`#6E4206 / #563204 / #341E03`, neutral `#1E262E / #141A20 / #0D1216`), an illuminated `rgba(var(--face-glow), …)` border
+with a 3px `--face-edge` accent, restrained neon glow and soft drop shadows. The v0.3-only material tokens
+(`--surface-top`, `--surface-top-2`, `--surface-mid`, `--surface-side`, `--rim-rgb`) are removed because nothing
+consumes them; `--face-edge` and `--face-glow` remain the colour tokens. `--depth-1/2/3` stay as tokens (now 6/4/3px)
+because `chain-view.js` reads them for connector anchors.
+**Why:** the owner reviewed v0.3/v0.3.1 in a browser and rejected the 3D box aesthetic — the v0.2 treatment read as a
+more subtle, illuminated neon surface. The v0.3 improvements that are not extrusion (connector halos, travelling
+light, head dots, larger arrowheads, node hierarchy, selection behaviour) were explicitly kept.
+**Consequence:** any future depth must come from rim light, glow and soft shadow; reintroducing top/side faces is a
+mandate change, not a local style tweak. `docs/CHANGELOG.md` and `AGENTS.md` record the reversal.

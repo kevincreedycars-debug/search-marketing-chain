@@ -1,5 +1,50 @@
 # CHANGELOG
 
+## 2026-12-23 — Milestone 3.2: node aesthetic restored to illuminated glass panels (v0.3.2)
+
+### Changed
+
+- `assets/css/app.css` — the v0.3 extruded-slab treatment is withdrawn and the v0.2 node aesthetic (commit `0bab68c`)
+  is restored, keeping every v0.3 connectivity and interaction improvement.
+  - Tokens: `--surface-top`, `--surface-top-2`, `--surface-mid`, `--surface-side` and `--rim-rgb` removed (nothing
+    consumes them). `[data-status]` blocks carry the v0.2 gradient values again — confirmed `--surface-hi #0A5033`,
+    `--surface-lo #063D28`, `--surface-deep #04281A`, `--face-edge #39E991`, `--face-glow 0, 255, 136`,
+    `--on-surface #E6FFF3`; suspected unchanged from 3.1a (`#6E4206 / #563204 / #341E03`, `#FFB347`, `255, 153, 0`);
+    neutral `#1E262E / #141A20 / #0D1216`. `--depth-1/2/3` are now 6px / 4px / 3px (the small connector-anchor lift;
+    `chain-view.js` reads them, so no JS change was needed).
+  - `.primary`: soft rounded shape `6px 13px 13px 6px`, `rgba(var(--face-glow), 0.72)` illuminated border with a 3px
+    left accent, the v0.2 body gradient (`--surface-hi 0% → --surface-lo 58% → --surface-deep 100%`) under the v0.2
+    12% white sheen, and a soft shadow + restrained neon glow + lit-rim insets instead of the solid extrusion. The
+    clipped parallelogram `::before` top face and the 2px → 12px box-shadow side faces are deleted; the `::after`
+    under-glow is kept at the v0.2 size.
+  - `.node` and `.node-l3`: soft rounded shape `4px 9px 9px 4px`, `rgba(var(--face-glow), 0.34)` illuminated border
+    with the 3px `--face-edge` accent, the v0.2 horizontal status wash over graphite (`#151C23 → #0E141A`) plus a
+    light top sheen, soft shadow + restrained glow insets; the `::before` top face and the 1px → 8px side faces are
+    deleted. Hover and `aria-pressed` keep the v0.2 glow and selected wash, at the v0.3 lift.
+  - Connectors, halos, travelling light, head dots, arrowheads, the stage rail, sidebar, topbar, evidence panel,
+    controls and every node size/hierarchy value are untouched.
+- Permanent design mandate updated: `AGENTS.md` ("Current design mandate (v0.3.2)"), `.clinerules/20-visual-and-ux.md`
+  (Materials + non-negotiables) and `docs/DECISIONS.md` D-010 record that subtle neon illumination replaces heavy
+  three-dimensional extrusion.
+
+### Verification
+
+- `npm run validate`: PASS — 6 chains, 80 categories, 158 nodes (35 confirmed, 123 suspected), 25 evidence records
+  (19 primary-checked), 0 errors, 1 expected warning (empty repository register). `git diff --stat` = only
+  `assets/css/app.css` plus project memory and the mandate files — no data, script or markup change.
+- Scanlines (`screenshots/tmp/sample.html`, x = 0.32): google-seo primary `#22664A → #033120` under a `#598E77` rim
+  (v0.2 capture: `#1D5C42 → #04291C`, rim `#50816D`); bing-seo primary `#80571E → #3D2301` under an `#A18156` rim
+  (v0.2 capture `#774F1A → #382003`) — the emerald and bright orange gradients are back.
+- Smoke harness across all six chains (headless Microsoft Edge): `TOTAL FAILURES: 0`. Width probes at 414×896,
+  620×900, 1080×900, 1366×900 and 1920×1080 report `widest-overflow=none`, `faded-count=0`. Top-level `#/bing-seo`
+  dump: 47 connectors / 47 halos / 47 travelling lights / 47 head dots / 15 arrowheads (unchanged from v0.3.1).
+- Screenshots reviewed: `v032-before-{google,bing,master,google-sel}.png` against
+  `v032-after-{google,bing,master,google-sel}.png`, 2× crops `crop-v032-{google,bing}-{primary,node}.png` beside the
+  v0.2 crops (`crop-v02-primary.png`, `crop-v02-node.png`) and the v0.3.1 crop `crop-after-node.png`, plus
+  `v032-after-mobile-bing.png` at 414×896.
+- Note: evidence adjudication (Milestone 2) remains paused; no research claim, status, note or evidence record was
+  edited.
+
 ## 2026-12-23 — Milestone 3.1a: suspected amber restored to the v0.2 palette (v0.3.1)
 
 ### Changed

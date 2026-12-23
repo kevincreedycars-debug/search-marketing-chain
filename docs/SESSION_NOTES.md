@@ -3,6 +3,67 @@
 Temporary handoff memory — replaced each session. Authoritative state lives in `docs/CURRENT_STATE.md` and
 `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-23 — Milestone 3.2: illuminated glass panels (v0.3.2)
+
+### Done
+
+- **Owner decision:** the v0.3 solid 3D box aesthetic was rejected; the v0.2 look (commit `0bab68c`) was preferred for
+  its "more subtle, illuminated neon appearance". Recorded as `docs/DECISIONS.md` D-010 and as the `AGENTS.md` /
+  `.clinerules/20-visual-and-ux.md` design mandate.
+- `assets/css/app.css` (only code file changed):
+  - Deleted `.primary::before` and `.node::before` (clipped-parallelogram top faces), the 2px → 12px / 1px → 8px solid
+    box-shadow side faces, the bevel insets (`inset 3px 0 0`, `inset -3px 0 0`, `inset 0 -3px 0`, `inset -2px 0 0`)
+    and `--face-h`. Removed the now-unused tokens `--surface-top`, `--surface-top-2`, `--surface-mid`,
+    `--surface-side`, `--rim-rgb` from `:root` and the three `[data-status]` blocks, so nothing can silently consume
+    extrusion colours again.
+  - `[data-status]` restored to the v0.2 values verbatim: confirmed `--surface-hi #0A5033`, `--surface-lo #063D28`,
+    `--surface-deep #04281A`, `--face-edge #39E991`, `--face-glow 0, 255, 136`, `--on-surface #E6FFF3`; suspected
+    `#6E4206 / #563204 / #341E03`, `#FFB347`, `255, 153, 0`, `#FFF4E2` (unchanged from 3.1a); neutral
+    `#1E262E / #141A20 / #0D1216`, `#3C4854`, `120, 140, 160`. `:root` fallbacks `#1B2229 / #12181E / #0A0E12`.
+  - `.primary`: `border-radius: 6px 13px 13px 6px`, `border: 1px solid rgba(var(--face-glow), 0.72)` with
+    `border-left-width: 3px`, background = v0.2 12% white sheen over `--surface-hi 0% → --surface-lo 58% →
+    --surface-deep 100%`, box-shadow = `0 16px 28px rgba(0,0,0,0.55)` + `0 2px 5px rgba(0,0,0,0.5)` +
+    `0 0 26px rgba(face-glow, 0.22)` + lit top rim + bottom shade + `inset 0 0 20px rgba(face-glow, 0.10)`. `::after`
+    under-glow back to the v0.2 size (`left 8% / right 4% / bottom -18px / height 14px`, `0.3`, blur 5px).
+    `--depth-1` is now used only by `chain-view.js`.
+  - `.node`: `border-radius: 4px 9px 9px 4px`, `border: 1px solid rgba(var(--face-glow), 0.34)` +
+    `border-left: 3px solid var(--face-edge)`, background = v0.2 horizontal status wash
+    (`rgba(face-glow, 0.16)` → transparent 54%) + 7% top sheen + graphite `#151C23 → #0E141A`, box-shadow =
+    `0 10px 18px rgba(0,0,0,0.5)` + `0 1px 3px` + `0 0 14px rgba(face-glow, 0.14)` + rim insets. `.node-l3` gets the
+    tighter stack; hover and `aria-pressed` use the v0.2 glow/selected wash at the v0.3 lift.
+  - `--depth-1/2/3` = 6px / 4px / 3px (was 12/8/5). `chain-view.js` reads them for the stage arrow offset, the branch
+    fan start (`p.right + depth`) and the child-group start (`s.bottom + depthOf - 1`), so no JS change was needed.
+  - Untouched: every connector rule (halo / core / flow / dots / arrows), stage rail, sidebar, topbar, evidence panel,
+    toolbar, node sizes (`min-height: 66px`, 13px / 12px type), `.branches`/`.node-children` gaps, all data files.
+- The residual noted at the end of the 3.1a session (children carrying a vertical amber wash) is moot: children are back
+  to the v0.2 horizontal wash over graphite.
+- Mandate/memory updated: `AGENTS.md`, `.clinerules/20-visual-and-ux.md`, `docs/DECISIONS.md` (D-010), `CHANGELOG`,
+  `CURRENT_STATE`, `CURRENT_TASK`, `ACTIVE_MILESTONE`.
+
+### Verification
+
+- `npm run validate`: PASS — 158 nodes / 6 chains / 35 confirmed / 123 suspected / 25 evidence records (19
+  primary-checked), 0 errors, 1 expected warning (empty repository register).
+- Scanlines (`sample.html`, x = 0.32, y 0.25–0.34): after-google `#598E77` rim then `#22664A → #033120`; v0.2 capture
+  `#50816D` rim then `#1D5C42 → #04291C`. After-bing `#A18156` rim then `#80571E → #3D2301`; v0.2 `#774F1A → #382003`.
+- Smoke harness (`screenshots/tmp/smoke.html` via headless Edge `--dump-dom`, no `--user-data-dir`): `TOTAL FAILURES: 0`
+  on all six chains. Width probes (`probe.html#w=…&h=…&chain=…`): 414/620/1080/1366/1920 all `widest-overflow=none`,
+  `faded-count=0`. `#/bing-seo` dump: 47 conn / 47 halo / 47 flow / 94 dots (47 `is-head`) / 15 arrows.
+- Screenshots (gitignored `screenshots/tmp/`): `v032-before-{google,bing,master,google-sel}.png`,
+  `v032-after-{google,bing,master,google-sel}.png`, `v032-after-mobile-bing.png`, crops
+  `crop-v032-{google,bing}-{primary,node}.png` (via `crop.html` hash params) beside `crop-v02-primary.png`,
+  `crop-v02-node.png`, `crop-after-node.png`.
+- Harness notes: headless Edge `--dump-dom` produced no output when `--user-data-dir` was passed — omit it for dumps
+  (keep it only for screenshot runs if cache staleness matters).
+- Local preview server on port 4173 was still running from the previous session and was reused.
+
+### Next
+
+- Await owner visual approval of v0.3.2 in a real browser (desktop + mobile). Milestone 2 (Bing primary-source set,
+  ChatGPT/Claude AEO chains, research register, 7 suspected google-seo nodes) stays paused until then.
+- If further tweaks are requested, stay inside `--face-glow` / `--face-edge` / `--surface-hi|lo|deep` and the soft
+  shadow + glow recipe; do not reintroduce top or side faces (mandate, D-010).
+
 ## 2026-12-23 — Milestone 3.1a: suspected amber restored to the v0.2 palette (v0.3.1)
 
 ### Done
