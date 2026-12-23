@@ -6,16 +6,41 @@ Search Marketing Chain dashboard — public live proof of concept.
 
 ## Current Milestone
 
-Milestone 3 — Visual redesign v0.2 (north-star diagram)
+Milestone 3.1 — Visual refinement v0.3 (3D nodes, illuminated connectors)
 
 ## Status
 
-Complete (2026-12-23) — implemented, validated, screenshotted and smoke-tested. Milestone 2 (evidence adjudication)
-is paused, not cancelled: step 1 (Google SEO categories 1–4) and step 2 (Google SEO categories 5–16) are complete,
-committed, deployed and live-verified (2026-12-21 / 2026-12-22); Bing, the AEO chains and the research register
-remain.
+Complete (2026-12-23) — implemented, validated, smoke-tested and committed; awaiting human visual approval in a real
+browser. Milestone 2 (evidence adjudication) is paused, not cancelled: step 1 (Google SEO categories 1–4) and step 2
+(Google SEO categories 5–16) are complete, committed, deployed and live-verified (2026-12-21 / 2026-12-22); Bing, the
+AEO chains and the research register remain.
 
 ## Completed Work
+
+### Milestone 3.1 — Visual refinement v0.3 (complete, 2026-12-23)
+
+- Scope: close the remaining gap to `docs/design-reference/dashboard-north-star.webp` without redesigning the sidebar,
+  topbar, evidence panel or controls, and without touching research content. Evidence adjudication stayed paused.
+- Materials: every `[data-status]` now declares a full material (lit top face `--surface-top-2` → `--surface-top`,
+  front-face gradient `--surface-hi/mid/lo/deep`, extruded `--surface-side`, rim light `--rim-rgb`, glow
+  `--face-glow`), calibrated against pixel scanlines of the reference image (reference emerald front face
+  `#0E3823` → `#062715`, lit top face `#47685F` → `#AAD3C1`).
+- Three-dimensional nodes: `.primary` gained a lit top face (`::before` parallelogram), 12px extruded right/bottom
+  faces, bevelled edges, a restrained glow and a 66px slab; `.node` gained the same treatment at 6px (4px at level 3)
+  with 8px (5px) extrusion and a status-tinted body. Depth tokens `--depth-1/2/3` = 12px / 8px / 5px drive both the
+  CSS faces and the SVG connector anchors.
+- Illuminated connections: halo layer, 2.1px core stroke (2.8px stage-to-stage, 3.2–4px active), brighter travelling
+  light, filled `is-head` target dots, larger stage arrowheads, and stage connectors that land on the platform top face.
+- Hierarchy: primary 66px / 16px label versus 13px nodes and 12px level-3 nodes, branch column narrowed to 372px
+  (480px on ≥2200px canvases) and 40px category spacing, so the primary chain dominates the column.
+- Verification: `npm run validate` PASS with unchanged research totals (158 nodes, 35 confirmed, 25 evidence records,
+  19 primary-checked); smoke harness across six chains `TOTAL FAILURES: 0`; width probes 414/620/1080/1366/1920 all
+  `widest-overflow=none`; top-level deep-link dumps show equal connector/halo/dot/arrow counts on google-aeo,
+  claude-aeo and master-optimisation; before/after screenshots at 1920×1080 and 2560×1440 plus selected, amber,
+  master, bing and 414px captures reviewed.
+- Residual differences against the reference are recorded in `docs/SESSION_NOTES.md`.
+
+### Milestone 3 — Visual redesign v0.2 (complete, 2026-12-23)
 
 ### Milestone 3 — Visual redesign v0.2 (complete, 2026-12-23)
 
@@ -98,20 +123,20 @@ remain.
 
 ## Remaining Work
 
-- Milestone 3: none blocking. Optional polish recorded from the north-star comparison — deeper bar extrusion,
-  thicker connector strokes, topbar brand/chain switcher.
+- Milestone 3.1: none blocking. Human visual approval in a real browser at desktop and mobile widths.
+- Milestone 3.1 (optional, only on direction): remaining reference differences — topbar brand mark and chain switcher
+  (deliberately not added), leading-icon-only node rows (ours keeps the expand chevron), shorter panel section labels
+  (ours keeps the repository vocabulary), left-rail bracket styling.
 - Milestone 2 (paused): build the Bing primary-source set and write separate ChatGPT AEO / Claude AEO chains.
 - Milestone 2 (paused): start `data/research/research-register.json` with real ingested research items.
 - Milestone 2 (paused): re-review the 7 suspected Google SEO nodes if Google publishes supporting documentation (query
   understanding, language/locale retrieval, candidate set construction, intent classification, textual relevance,
   entity coverage, recrawl scheduling).
-- Human visual review at desktop and mobile widths.
 
 ## Current Files Being Modified
 
-None — visual redesign v0.2 committed and pushed on 2026-12-23 (`assets/css/app.css`, `assets/js/app.js`,
-`assets/js/chain-view.js`, `assets/js/evidence-panel.js`, the six chain JSON files with `stages`,
-`scripts/validate-data.mjs`, `docs/design-reference/dashboard-north-star.webp` and the project memory docs).
+None — visual refinement v0.3 committed and pushed on 2026-12-23 (`assets/css/app.css`, `assets/js/chain-view.js` and
+the project memory docs; no data file, no `app.js`, no `evidence-panel.js`).
 
 ## Blockers
 
@@ -119,8 +144,8 @@ None.
 
 ## Next Immediate Action
 
-Resume Milestone 2: build the Bing SEO primary-source set (Bing Webmaster Guidelines and related documentation) and
-adjudicate `data/chains/bing-seo.json` the same way.
+Human visual review of the v0.3 dashboard against `docs/design-reference/dashboard-north-star.webp` at desktop and
+mobile widths. Do not resume Milestone 2 until the user has approved the dashboard.
 
 ## Last Updated
 

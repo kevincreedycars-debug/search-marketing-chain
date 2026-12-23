@@ -1,87 +1,97 @@
-﻿# SESSION NOTES
+# SESSION NOTES
 
 Temporary handoff memory — replaced each session. Authoritative state lives in `docs/CURRENT_STATE.md` and
 `docs/ACTIVE_MILESTONE.md`.
 
-## 2026-12-23 — Milestone 3: visual redesign v0.2 (north-star diagram)
+## 2026-12-23 — Milestone 3.1: visual refinement v0.3 (3D nodes, illuminated connectors)
 
 ### Done
 
-- Rebuilt the chain diagram toward `docs/design-reference/dashboard-north-star.webp`: extruded graphite stage bars,
-branching modules, stage bands on the left, flowing SVG connectors, emerald (confirmed) / amber (suspected) status,
-and a restyled contextual evidence panel (breadcrumb, node title, status pill, Claim / Explanation / Evidence /
-Limitations / Open questions / Recommendations sections, source cards with PRIMARY CHECKED + review date).
-- New optional `stages` metadata in all six chain files groups the existing categories into five conceptual bands
-(id `gseo-stage-discovery` … `gseo-stage-output`, `bseo-…`, `gaeo-…`, `caeo-…`, `claeo-…`, `moc-…`). Presentation
-metadata only; research hierarchy untouched. `scripts/validate-data.mjs` validates it (slug IDs, unique IDs, every
-referenced category exists in the same chain, no category grouped twice) — see `docs/DECISIONS.md` D-008.
-- `assets/js/chain-view.js`: stage bands + stage-to-stage connectors tagged `kind: 'step'`; connector class builder
-accepts a `kind`; deselect toggle (click the selected node again, or Escape while focus is in the view) clears
-`has-selection`, `aria-pressed`, related-node highlighting and the evidence panel; API gained `clear()` and
-`refresh()` (synchronous connector redraw). See D-009.
-- `assets/js/app.js`: `onSelect(null)` renders the empty evidence panel and rewrites the hash back to `#/<chain>`.
-- `assets/css/app.css`: `.category` 3-column grid retuned to `minmax(160px,1.05fr) minmax(200px,1fr) auto` with a
-48px column gap; the 1340px breakpoint moved to 1420px (`minmax(140px,1.05fr) minmax(180px,1fr) auto`, 40px gap,
-primary max 236px); wide-canvas clamps at ≥1890px (category max 1080px) and ≥2200px (category max 1320px, primary
-420px, branches 560px); status badges retokenised (7px square, `var(--confirmed)` / `var(--suspected)`, evidence
-marker `#4A5764`); ≤760px: primary `max-width: none` and waterfall (`is-step`) connectors hidden.
-- `assets/js/evidence-panel.js`: evidence panel restyled to the reference layout (unchanged data contract).
+- **Materials calibrated from the reference, not guessed.** Sampled vertical scanlines of
+  `docs/design-reference/dashboard-north-star.webp` through the Discovery bar, the Crawl eligibility bar and the
+  "URL existence & signals" node, then the rendered page: reference emerald front face `#0E3823` → `#062715` with a
+  lit top face `#47685F` → `#AAD3C1`; amber front face `#4D3B1C` → `#2B2014` with a top face `#6D5C3B` → `#867252`;
+  emerald node body ≈ `#192F28` → `#0B1C16` with a `#6F9A8C` rim. The reference is **dark** with pale rim lighting —
+  the first v0.3 attempt (bright saturated faces) was wrong and was re-tokenised.
+- `assets/css/app.css`:
+  - `[data-status]` blocks now declare a full material: `--surface-top-2`/`--surface-top` (lit top face),
+    `--surface-hi`/`--surface-mid`/`--surface-lo`/`--surface-deep` (front-face gradient), `--surface-side` (extruded
+    face), `--rim-rgb` (desaturated rim light) and `--face-glow` (glow, unchanged). Neutral keeps the same shape.
+  - `--depth-1/2/3` = 12px / 8px / 5px (was 14/9/6). `chain-view.js` reads these for connector anchors, so the CSS
+    faces and the SVG anchors move together.
+  - `.primary`: 66px slab, 16px label, 22px icon, 24px status mark, 4px radius, `--rim-rgb` border, dark emerald/amber
+    front face with a 24% top sheen, `::before` lit top face as a clipped parallelogram
+    (`clip-path: polygon(0 100%, var(--depth-1) 0, 100% 0, calc(100% - var(--depth-1)) 100%)`), solid box-shadow
+    extrusion stack 2px → 12px in `--surface-side`/`--surface-deep`, bevelled insets, `0 0 30px` glow, `::after`
+    under-glow kept (now `z-index: -2`).
+  - `.node`: 3px radius, rim-light border plus the 3px `--face-edge` accent, status-tinted body from
+    `rgba(var(--face-glow), …)` over graphite, `::before` lit top face (`--face-h` 6px, 4px on `.node-l3`), solid
+    extrusion 1px → 8px (5px at level 3), brighter hover and `aria-pressed` states. Node type 12.5px → 13px (12px at
+    level 3); `.branches` gap 7px → 12px, `padding-top` 3px → 8px; `.node-children` gap 9px → 12px.
+  - Connectors: new `.conn-halo` layer; core 1.3px → 2.1px (2.8px `.is-step`, 3.2px active, 4px active step);
+    `.conn-flow` dash `7 33` (period 40, `@keyframes flow` → `-40`), 4.4s / 2.1s active; dots 1.6px stroke with filled
+    `.is-head` target dots; `.conn-arrow` 0.8 alpha with per-tone drop-shadow on the active path.
+  - Hierarchy: `.branches` max-width 420px → 372px (480px at ≥2200px), `.category` padding-bottom 34px → 40px,
+    1420px breakpoint primary 58px / 14.5px / 20px icon, ≤760px hides `.conn-halo.is-step` alongside the other step
+    layers, reduced-motion keeps `.conn-flow` at 0.45 opacity.
+- `assets/js/chain-view.js`: connector emitter gains the halo path and a `conn-dot is-head` target dot (control dot
+  r 3 → 3.4, head dot r 3.8 → 4.4); the stage connector now lands on the next platform's top face (`topY - 2`, was
+  `- 8`) with a bigger arrowhead (±7 wide, 14 tall).
+- Untouched on purpose: sidebar, topbar, evidence panel, toolbar, expand chevrons, `app.js`, `evidence-panel.js`,
+  every data file, the validator. No global application bar was added.
 
 ### Verification
 
-- `npm run validate`: PASS — 158 nodes across 6 chains, 35 confirmed, 25 evidence records (19 primary-checked),
-0 errors, 1 expected warning (empty repository register).
-- Interactive smoke harness `screenshots/tmp/smoke.html` (headless Edge, all six chains, iframe-hosted app):
-`TOTAL FAILURES: 0`. Checks per chain — node count and confirmed count equal the JSON, every node is a real
-`<button>`, no clipped node labels, search narrows and clears, suspected filter shows exactly the suspected count
-with no wrong tone, zoom in/reset returns 110%/100%, collapse/expand toggles `aria-expanded` while keeping children
-in the DOM, deep-linked selection sets `aria-pressed=true` + `has-selection` and highlights connectors, the evidence
-panel title equals the node name with ≥4 sections, re-click deselects (panel clears, hash returns), re-click
-re-selects.
-- Width probes (`screenshots/tmp/probe.html#w=&h=&chain=`): 1080×900, 620×900 and 414×896 on `google-seo`,
-`bing-seo` and `master-optimisation` — `widest-overflow=none`, `faded-count=0`, document width ≤ viewport at every
-width, `.category-index` never overlapping `.branches`.
-- Top-level deep-link DOM dumps (not iframe) confirm connector highlighting: `google-aeo` 35 connectors / 4 active,
-`claude-aeo` 35 / 4, `master-optimisation` 28 / 4, with `has-selection` on `main.view`.
-- Screenshots in `screenshots/tmp/` (gitignored): `final-1920x1080.png`, `final-1920x1080-selected.png`,
-`final-2560x1440.png`, `final-1366x768.png`, `final-1920x1080-bing.png`, `final-1920x1080-master.png`,
-`final-mobile-414x896.png`.
-
-### Live verification
-
-- Pushed `a334944` (redesign) and `3419100` (sidebar version chip). The live Pages site returns HTTP 200, serves the
-  committed `chain-view.js` (identical, 753 lines) and `data/chains/google-seo.json` (byte-identical, `stages`
-  present), and a headless live DOM dump of `#/google-seo/gseo-discovery-sitemaps` shows 5 stage groups, 16
-  categories, 37 nodes, 52 connectors (2 active), `has-selection` + `aria-pressed="true"` and the "XML sitemaps"
-  evidence panel with 8 sections. Live screenshot: `screenshots/tmp/live-1920x1080.png`.
-- The sidebar version chip in `index.html` read "Milestone 1 · PoC v0.1"; it now reads "Milestone 3 · Diagram v0.2".
+- `npm run validate`: PASS — 6 chains, 80 categories, 158 nodes (35 confirmed, 123 suspected), 25 evidence records
+  (19 primary-checked), 0 errors, 1 expected warning (empty repository register). `git diff --stat` = only
+  `assets/css/app.css` (+228/−117) and `assets/js/chain-view.js` — research content provably unchanged.
+- `node --check assets/js/chain-view.js` clean.
+- Smoke harness (`screenshots/tmp/smoke.html`, headless Edge, all six chains): `TOTAL FAILURES: 0`; google-seo 52
+  connectors / 52 flow / 52 halos, 2 `is-active` on deep-link selection, 8 evidence sections; bing 47 connectors.
+- Width probes (`screenshots/tmp/probe.html#w=&h=&chain=`): 414×896, 620×900, 1080×900, 1366×900, 1920×1080 on
+  google-seo plus 414×896 master-optimisation — all `widest-overflow=none`, `faded-count=0`, doc width ≤ viewport.
+- Top-level deep-link dumps (`#/<chain>/<first node>`): google-aeo 35 conn / 35 halo / 70 dot / 35 head / 11 arrow /
+  1 active; claude-aeo 35/35/70/35/11/1; master-optimisation 28/28/56/28/11/1; `has-selection` present in each.
+- Screenshots in `screenshots/tmp/` (gitignored): `before-v03-1920x1080.png`, `before-v03-2560x1440.png` (captured
+  from the live Pages URL before any edit), `after-v03-1920x1080.png`, `after-v03-2560x1440.png`,
+  `after-v03-1920-active.png` (selected XML sitemaps — active + related paths), `after-v03-1920-master.png` (all
+  amber), `after-v03-1920-bing.png`, `after-v03-mobile-414x896.png`.
 
 ### Environment notes
 
-- Headless Edge throttles `requestAnimationFrame` inside an iframe after the first chain, so connector redraws after
-selection may never run there; verify connector highlight with a top-level deep link (`--dump-dom` on
-`#/chain/node`) instead. The smoke harness notes this explicitly rather than failing.
-- Headless Edge returns before writing `--screenshot` output — poll for the file (up to ~20s) instead of checking
-immediately. Write screenshots to absolute paths.
-- Chromium clamps the headless browser window to ~500px wide, so 414px captures crop a wider layout: render the app
-in an exact-size iframe (`screenshots/tmp/mobile-probe.html#w=414&h=896&chain=google-seo`).
-- PowerShell console mangles em dashes in captured output (`ÔÇö`); write with `Out-File -Encoding utf8`. Output
-text captured from `<pre id="out">` needs `&amp;`/`&lt;`/`&gt;` decoding. Edge strips `?query` from the probe URL,
-so harness parameters go in the hash.
+- Local preview: `python -m http.server 4173 --bind 127.0.0.1` works for the probes and screenshots. Iframe harnesses
+  must be opened on the **same origin** as the app (`http://localhost:4173/screenshots/tmp/smoke.html`, app iframe
+  `http://localhost:4173/`) or every `contentWindow` access throws `SecurityError`; `127.0.0.1` vs `localhost` counts
+  as cross-origin.
+- Headless Edge strips `?query` from probe URLs — all harness parameters go in the hash
+  (`sample.html#src=./shot.png&vx=0.3&y0=0.25&y1=0.34&steps=44`).
+- `screenshots/tmp/sample.html` is a pixel-sampling harness: it draws an image into a canvas and prints `#rrggbb` rows
+  for a vertical scanline. Use it to compare the reference against rendered screenshots numerically instead of by eye.
+- `--dump-dom` returns before async `setTimeout` chains finish unless the harness completes inside the virtual time
+  budget; adding a `try/catch` that writes `HARNESS ERROR` into `<pre id="out">` is what surfaced the origin problem.
+- PowerShell mangles em dashes and long lines in captured output; write to a file with `Out-File -Encoding utf8` and
+  print only the fields you need.
 
 ### Residual differences vs the north-star reference
 
-- Reference has a full app bar with brand mark, wordmark and a chain dropdown; ours keeps the brand in the sidebar
-and the chain name + status legend in the topbar.
-- Reference stage bars are more dramatically extruded (visible top and side faces, stronger bloom); ours are flatter
-bevels.
-- Reference connector strokes are thicker with more glow; ours are thinner and brighter only on the active path.
-- Reference module rows show a leading status icon only; ours add a trailing chevron/caret for expandable branches.
-- Reference labels the panel sections Claim / Evidence / Unknowns / Optimisation actions; ours keeps the
-repository’s vocabulary (Claim / Explanation / Evidence / Limitations / Open questions / Recommendations).
+- Reference has a full app bar with brand mark, wordmark and a chain dropdown; ours keeps the brand in the sidebar and
+  the chain name + status legend in the topbar (deliberately — no global bar was to be added).
+- Reference node rows carry a leading status icon only; ours keeps the trailing expand chevron because it is the
+  only affordance for branches.
+- Reference panel labels its sections Claim / Evidence / Unknowns / Optimisation actions; ours keeps the repository
+  vocabulary (Claim / Explanation / Evidence / Limitations / Open questions / Recommendations).
+- Reference stage brackets are slim neutral lines; ours keeps the emerald-tinted bracket with the mono stage label.
+- Reference child nodes are narrower still (≈13% of canvas width) and their labels are short; ours are 372px wide
+  because the research node names are full claims.
+- Reference bars carry a slightly stronger outer bloom; ours keeps `0 0 30px rgba(glow, 0.20)` plus the under-glow so
+  text contrast stays comfortable.
+- Reference animates light packets more slowly and sparsely; ours runs a 7/33 dash at 4.4s (2.1s on the active path).
 
 ### Outstanding
 
+- Human visual approval of the v0.3 dashboard in a real browser at desktop and mobile widths — all evidence here is
+  headless Edge plus screenshot review.
 - Milestone 2 (paused, not cancelled): Bing primary-source set, separate ChatGPT AEO / Claude AEO chains, seeding
-`data/research/research-register.json`, and the 7 still-suspected Google SEO nodes.
-- Human visual review of the delivered pages at desktop and mobile widths.
+  `data/research/research-register.json`, and the 7 still-suspected Google SEO nodes. Do not resume until the user has
+  approved the dashboard.
+

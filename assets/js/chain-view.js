@@ -614,10 +614,11 @@ function drawConnectors() {
     const cls = 'is-' + spec.status + kind + extra;
     const delay = '-' + ((sequence % 9) * 0.45).toFixed(2) + 's';
     sequence += 1;
+    parts.push('<path class="conn-halo ' + cls + '" d="' + spec.d + '"></path>');
     parts.push('<path class="conn ' + cls + '" d="' + spec.d + '"></path>');
     parts.push('<path class="conn-flow ' + cls + '" d="' + spec.d + '" style="animation-delay:' + delay + '"></path>');
-    parts.push('<circle class="conn-dot ' + cls + '" cx="' + round(spec.x1) + '" cy="' + round(spec.y1) + '" r="3"></circle>');
-    parts.push('<circle class="conn-dot ' + cls + '" cx="' + round(spec.x2) + '" cy="' + round(spec.y2) + '" r="3.8"></circle>');
+    parts.push('<circle class="conn-dot ' + cls + '" cx="' + round(spec.x1) + '" cy="' + round(spec.y1) + '" r="3.4"></circle>');
+    parts.push('<circle class="conn-dot is-head ' + cls + '" cx="' + round(spec.x2) + '" cy="' + round(spec.y2) + '" r="4.4"></circle>');
     if (spec.arrow) parts.push('<path class="conn-arrow ' + cls + '" d="' + spec.arrow + '"></path>');
   };
 
@@ -672,15 +673,15 @@ function drawConnectors() {
       const x1 = previous.centreX;
       const y1 = previous.bottom + 2;
       const x2 = centreX;
-      const y2 = topY - 8;
+      const y2 = topY - 2;
       const bend = Math.max(18, Math.abs(y2 - y1) * 0.6);
       push({
         d: 'M ' + round(x1) + ' ' + round(y1) +
           ' C ' + round(x1) + ' ' + round(y1 + bend) + ' ' + round(x2) + ' ' + round(y2 - bend) +
           ' ' + round(x2) + ' ' + round(y2),
         x1, y1: y1 - 1, x2, y2, status: tone, kind: 'step', a: previous.id, b: categoryId,
-        arrow: 'M ' + round(x2 - 4.6) + ' ' + round(y2 - 7) + ' L ' + round(x2 + 4.6) + ' ' + round(y2 - 7) +
-          ' L ' + round(x2) + ' ' + round(y2 + 1.5) + ' Z'
+        arrow: 'M ' + round(x2 - 7) + ' ' + round(y2 - 11) + ' L ' + round(x2 + 7) + ' ' + round(y2 - 11) +
+          ' L ' + round(x2) + ' ' + round(y2 + 3) + ' Z'
       });
     }
 

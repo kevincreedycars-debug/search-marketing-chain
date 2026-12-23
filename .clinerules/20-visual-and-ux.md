@@ -9,6 +9,17 @@ The dashboard must read as search intelligence software, not a generic statistic
 - Suspected: amber `#F59E0B` / orange `#FB923C`.
 - Text: `#E8EEF3` primary, `#93A1AF` secondary, `#5F6C79` muted.
 
+## Materials
+
+- Node and connector colour is derived only from the per-status material tokens in `assets/css/app.css`
+  (`--surface-top-2` → `--surface-top` for the lit top face, `--surface-hi/mid/lo/deep` for the front face,
+  `--surface-side` for the extruded face, `--rim-rgb` for rim light, `--face-edge` and `--face-glow` for the accent and
+  glow). Never hardcode a status colour in a component rule.
+- `--depth-1/2/3` are the extrusion depths (primary 12px, level-2 8px, level-3 5px); `chain-view.js` reads them for
+  connector anchors, so depth changes happen through the tokens.
+- The reference `docs/design-reference/dashboard-north-star.webp` is dark with pale rim lighting: depth comes from face
+  contrast and rim light, not from brighter fills.
+
 ## Non-negotiables
 
 - Keep the interactive vertical chain the dominant element of the centre column.

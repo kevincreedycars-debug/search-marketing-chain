@@ -37,6 +37,11 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
   branching systems diagram of extruded graphite node bars, emerald for confirmed and amber for suspected, stage bands
   down the left, branching module rows, flowing SVG connectors and a restyled contextual evidence panel. It must read
   as search intelligence software, not a generic statistics dashboard.
+- v0.3 refinement (2026-12-23): the reference is **dark** with pale rim lighting. Node and connector colour comes only
+  from the per-status material tokens in `assets/css/app.css` (`--surface-top-2/--surface-top`, `--surface-hi/mid/lo/
+  deep`, `--surface-side`, `--rim-rgb`, `--face-edge`, `--face-glow`); never hardcode a status colour in a component
+  rule. `--depth-1/2/3` (12/8/5px) are read by `chain-view.js` for connector anchors, so change extrusion depth through
+  the tokens, not in one place.
 - `stages` in the chain JSON files is presentation metadata only (see `docs/DECISIONS.md` D-008). Never derive research
   hierarchy, evidence or IDs from it.
 - Evidence adjudication (Milestone 2) is **paused**, not cancelled. Do not re-adjudicate claims, change node status or

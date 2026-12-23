@@ -23,6 +23,11 @@ Last updated: 2026-12-23
   - v0.2 north-star redesign (2026-12-23): extruded graphite stage bars, branching module rows, stage bands drawn
     from the optional `stages` metadata in each chain file, flowing SVG connectors, emerald/amber status badges and a
     restyled contextual evidence panel. Re-clicking the selected node (or Escape) clears the selection and the panel.
+  - v0.3 refinement (2026-12-23): each status now carries a full 3D material (lit top face, front-face gradient,
+    extruded side face, rim light, glow) taken from pixel samples of the reference; primary platforms are 66px
+    extruded slabs with a skewed top face and 12px side/bottom faces, evidence nodes a smaller version of the same
+    slab (8px, 5px at level 3); connectors gained a halo layer, 2.1–4px strokes, filled head dots and larger stage
+    arrowheads. Depth tokens `--depth-1/2/3` (12/8/5px) drive both the CSS faces and the SVG connector anchors.
   - Design reference: `docs/design-reference/dashboard-north-star.webp`.
 - Research Inbox and Research Ingested backed by `localStorage` with JSON export/import.
 - `package.json` (`npm run validate`, `npm run serve`), `scripts/validate-data.mjs`, `README.md`.
@@ -74,6 +79,23 @@ Last updated: 2026-12-23
   DOM dump of `#/google-seo/gseo-discovery-sitemaps` shows 5 stage groups, 16 categories, 37 nodes, 52 connectors
   (2 active), `has-selection` with `aria-pressed="true"`, and an evidence panel titled "XML sitemaps" with 8 sections
   and the primary-checked source card.
+- Milestone 3.1 visual refinement v0.3 validation (2026-12-23): `npm run validate` PASS — 6 chains, 80 categories,
+  158 nodes (35 confirmed, 123 suspected), 25 evidence records (19 primary-checked), 0 errors, 1 expected warning
+  (empty repository register); `git diff --stat` touches only `assets/css/app.css` and `assets/js/chain-view.js`.
+  Materials were calibrated against pixel scanlines of `docs/design-reference/dashboard-north-star.webp`
+  (emerald front face `#0E3823` → `#062715`, lit top face `#47685F` → `#AAD3C1`; amber front face `#4D3B1C` →
+  `#2B2014`, lit top face `#6D5C3B` → `#867252`). Interactive smoke harness across all six chains (headless
+  Microsoft Edge): `TOTAL FAILURES: 0`, google-seo 52 connectors / 52 flow / 52 halos with 2 `is-active` on a
+  deep-linked selection. Width probes at 414×896, 620×900, 1080×900, 1366×900 and 1920×1080 all report
+  `widest-overflow=none`, `faded-count=0`, document never wider than the viewport. Top-level deep-link DOM dumps:
+  `google-aeo` 35 connectors / 35 halos / 70 dots / 35 head dots / 11 arrows / 1 active, `claude-aeo` 35/35/70/35/11/1,
+  `master-optimisation` 28/28/56/28/11/1. Screenshots captured and reviewed — before (live) `before-v03-1920x1080.png`,
+  `before-v03-2560x1440.png`; after `after-v03-1920x1080.png`, `after-v03-2560x1440.png`,
+  `after-v03-1920-active.png`, `after-v03-1920-master.png`, `after-v03-1920-bing.png`, `after-v03-mobile-414x896.png`.
+- Not verified: human visual approval of the v0.3 dashboard in a real browser at desktop and mobile widths (all
+  evidence is headless Edge plus screenshot review); connector redraw timing inside a throttled iframe (headless only).
+- Milestone 3.1 live verification: updated after the push — see the commit and the live DOM dump recorded in
+  `docs/SESSION_NOTES.md`.
 
 ## Known state of the research content
 

@@ -1,5 +1,49 @@
 # CHANGELOG
 
+## 2026-12-23 — Milestone 3.1: visual refinement v0.3 (3D nodes, illuminated connectors)
+
+### Changed
+
+- `assets/css/app.css` — materials rebuilt from pixel samples of `docs/design-reference/dashboard-north-star.webp`.
+  Each `[data-status]` (confirmed / suspected / neutral) now declares the full material: lit top face
+  (`--surface-top-2` → `--surface-top`, e.g. emerald `#4B7D63` → `#B4DCCB`), front-face gradient
+  (`--surface-hi` → `--surface-mid` → `--surface-lo` → `--surface-deep`, e.g. `#10422A` → `#031A0E`), extruded side
+  face (`--surface-side`), rim-light RGB (`--rim-rgb`) and glow RGB (`--face-glow`). The surfaces are darker and more
+  saturated than v0.2, with the depth carried by rim light and face contrast rather than brightness.
+- `.primary` category platforms: 66px tall, 16px label, a real lit top face (`::before`, skewed parallelogram using
+  `--depth-1`), extruded right/bottom faces from a solid `box-shadow` stack (2px → 12px), bevelled edges
+  (2px top highlight, 3px bottom shade, side bevels), a restrained outer glow and the existing under-glow (`::after`).
+- `.node` evidence blocks: smaller version of the same slab — lit top face (`::before`, 6px; 4px for level-3 nodes),
+  extruded right/bottom faces (1px → 8px; 5px for level 3), status-tinted body derived from `--face-glow`, rim-light
+  border and brighter hover/selected treatments. Row gap raised to 12px and node type to 13px (12px at level 3).
+- Illuminated connections: new `.conn-halo` glow layer behind every connector; core stroke 2.1px (2.8px for
+  stage-to-stage `is-step`, 3.2–4px active); travelling `.conn-flow` light (`7 33` dash, 4.4s; 2.1s when active);
+  status-toned endpoint dots with a filled `is-head` target dot; larger stage arrowheads.
+- Layout: `.branches` max-width 420px → 372px (480px at ≥2200px), `.category` bottom padding 34px → 40px, so the
+  primary platform reads as the dominant element; the 1420px breakpoint keeps a 58px/14.5px primary.
+- `assets/js/chain-view.js`: connectors now emit a halo path, a head-marked target dot, and a larger arrowhead; the
+  stage connector now lands directly on the next platform's top face (`topY - 2`). Connector geometry still reads
+  `--depth-1/2/3` from the CSS, so the extrusion and the connector anchors stay in step.
+- Sidebar, topbar, evidence panel, toolbar controls, expand chevrons and all keyboard/aria behaviour are unchanged.
+  No global application bar was added.
+
+### Verification
+
+- `npm run validate`: PASS — 6 chains, 80 categories, 158 nodes (35 confirmed, 123 suspected), 25 evidence records
+  (19 primary-checked), 0 errors, 1 expected warning (empty repository register). `git diff --stat` touches only
+  `assets/css/app.css` and `assets/js/chain-view.js` — no data file changed.
+- Interactive smoke harness across all six chains (headless Microsoft Edge): `TOTAL FAILURES: 0`; google-seo reports
+  52 connectors / 52 flow / 52 halos and 2 `is-active` connectors on a deep-linked selection.
+- Width probes at 414×896, 620×900, 1080×900, 1366×900 and 1920×1080: `widest-overflow=none`, `faded-count=0`,
+  document never wider than the viewport.
+- Top-level deep-link DOM dumps: `google-aeo` 35 connectors / 35 halos / 70 dots / 35 head dots / 11 arrows,
+  `claude-aeo` 35 / 35 / 70 / 35 / 11, `master-optimisation` 28 / 28 / 56 / 28 / 11, each with one active path.
+- Screenshots captured before (live) and after at 1920×1080 and 2560×1440, plus selected, amber-category, master
+  optimisation, bing-seo and 414×896 captures; pixel scanlines of the reference and of the rendered bars were compared
+  numerically.
+- Note: evidence adjudication (Milestone 2) remains paused; no research claim, status, note or evidence record was
+  edited for visual purposes.
+
 ## 2026-12-23 — Milestone 3: visual redesign v0.2 (north-star diagram)
 
 ### Changed
