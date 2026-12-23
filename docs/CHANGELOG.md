@@ -41,6 +41,8 @@
   drags) at 320, 375, 390, 414 and 768: `TOTAL FAILURES: 0`, no console errors — including the sheet dragging 205px
   while the page behind stayed put.
 - Six-chain smoke harness: `TOTAL FAILURES: 0`.
+- Live verification (commit `5695fed`): Pages serves the four changed assets byte-identical to the committed blobs,
+  HTTP 200; the real-touch suite against the live URL at 320/390/414 reports `TOTAL FAILURES: 0`.
 - Screenshots (gitignored `screenshots/tmp/`): `m04-{320,375,390,414}-01-chain.png`, `-02-drawer.png`,
   `-04-sheet.png`, `-05-sheet-scrolled.png`, `-06-inbox.png`, `m04-768-01-chain.png`.
 - Note: evidence adjudication (Milestone 2) remains paused; no research content was edited.

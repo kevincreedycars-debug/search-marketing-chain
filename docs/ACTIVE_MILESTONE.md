@@ -51,6 +51,10 @@ research register remain.
   across 320/375/390/414/768/1024/1366/1920 `TOTAL FAILURES: 0`; real-time DevTools-protocol touch suite (true
   mobile viewport, 2×, raw touch taps and drags) at 320/375/390/414/768 `TOTAL FAILURES: 0` with no console errors;
   six-chain smoke harness `TOTAL FAILURES: 0`. Screenshots reviewed at 320, 375, 390, 414 and 768.
+- Live verification (commit `5695fed`, 2026-12-23): GitHub Pages serves `assets/css/app.css` (`2c73eced…`,
+  42,326 bytes), `assets/js/app.js` (`3698dfc5…`, 9,526 bytes), `assets/js/chain-view.js` (`905267ce…`, 32,229 bytes)
+  and `index.html` (`91455bb0…`, 7,824 bytes) byte-identical to the committed blobs, HTTP 200; the real-touch suite
+  run against the live URL at 320/390/414 → `TOTAL FAILURES: 0`; live captures `live-m04-{320,390,414}-*.png`.
 
 ### Milestone 3.2 — Illuminated glass panels, v0.2 node aesthetic restored (v0.3.2, complete, 2026-12-23)
 

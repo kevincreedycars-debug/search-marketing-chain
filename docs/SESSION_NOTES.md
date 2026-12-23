@@ -56,6 +56,10 @@ Temporary handoff memory — replaced each session. Authoritative state lives in
   drag scrolled `#evidenceBody` 205px with page scroll unchanged; toolbar 3 rows on phones, 2 on tablets, 2 at 1366,
   1 at 1920.
 - Six-chain smoke harness (`screenshots/tmp/smoke.html`): `TOTAL FAILURES: 0`.
+- **Live verification** (commit `5695fed`): Pages served `assets/css/app.css` (`2c73eced…`), `assets/js/app.js`
+  (`3698dfc5…`), `assets/js/chain-view.js` (`905267ce…`) and `index.html` (`91455bb0…`) byte-identical to the committed
+  blobs (git hash-object vs git rev-parse), HTTP 200. `screenshots/tmp/cdp-live.mjs` (same touch suite, live BASE) at
+  320/390/414 → `TOTAL FAILURES: 0`; live captures `live-m04-{320,390,414}-*.png`.
 - Screenshots (gitignored `screenshots/tmp/`): `m04-{320,375,390,414}-01-chain.png`, `-02-drawer.png`, `-03-bing.png`,
   `-04-sheet.png`, `-05-sheet-scrolled.png`, `-06-inbox.png`, `m04-768-01-chain.png`, plus crops `crop-390-nodes.png`,
   `crop-390-toolbar.png`.

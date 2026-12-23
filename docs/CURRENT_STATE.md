@@ -177,6 +177,13 @@ Last updated: 2026-12-23
   sequence uncovered and verified the three fixes (sheet above the scrim: `elementFromPoint` inside `#evidenceBody`
   returns the sheet, not the scrim; no stale `has-selection` after navigation; node labels render `#E8EEF3` at full
   colour on every phone capture). Six-chain smoke harness: `TOTAL FAILURES: 0`.
+- Milestone 3.3 live verification (2026-12-23, commit `5695fed`): pushed to `main`;
+  `https://kevincreedycars-debug.github.io/search-marketing-chain/` returns HTTP 200 and serves `assets/css/app.css`
+  (`2c73eced…`, 42,326 bytes), `assets/js/app.js` (`3698dfc5…`, 9,526 bytes), `assets/js/chain-view.js` (`905267ce…`,
+  32,229 bytes) and `index.html` (`91455bb0…`, 7,824 bytes) byte-identical to the committed blobs. The real-time
+  DevTools-protocol touch suite run against the live URL at 320×568, 390×844 and 414×896 reports `TOTAL FAILURES: 0`
+  (Menu → drawer, drawer navigation, node tap → sheet, independent sheet scroll, Close, scrim, research destination,
+  no stale selection, no console errors); live captures `screenshots/tmp/live-m04-{320,390,414}-*.png`.
 - Not verified: human visual review of the mobile layout on a real handset; iOS Safari safe-area behaviour (the
   `env(safe-area-inset-*)` paddings evaluate to 0 under headless Edge).
 
