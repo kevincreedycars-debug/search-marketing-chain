@@ -47,6 +47,15 @@ width, `.category-index` never overlapping `.branches`.
 `final-2560x1440.png`, `final-1366x768.png`, `final-1920x1080-bing.png`, `final-1920x1080-master.png`,
 `final-mobile-414x896.png`.
 
+### Live verification
+
+- Pushed `a334944` (redesign) and `3419100` (sidebar version chip). The live Pages site returns HTTP 200, serves the
+  committed `chain-view.js` (identical, 753 lines) and `data/chains/google-seo.json` (byte-identical, `stages`
+  present), and a headless live DOM dump of `#/google-seo/gseo-discovery-sitemaps` shows 5 stage groups, 16
+  categories, 37 nodes, 52 connectors (2 active), `has-selection` + `aria-pressed="true"` and the "XML sitemaps"
+  evidence panel with 8 sections. Live screenshot: `screenshots/tmp/live-1920x1080.png`.
+- The sidebar version chip in `index.html` read "Milestone 1 · PoC v0.1"; it now reads "Milestone 3 · Diagram v0.2".
+
 ### Environment notes
 
 - Headless Edge throttles `requestAnimationFrame` inside an iframe after the first chain, so connector redraws after

@@ -67,6 +67,13 @@ Last updated: 2026-12-23
   Screenshots reviewed at 1366×768, 1920×1080 (default and selected), 2560×1440 and 414×896.
 - Not verified: human visual review in a real browser at desktop and mobile widths; connector redraw timing inside a
   throttled iframe (headless only).
+- Milestone 3 live verification (2026-12-23): pushed `a334944` (redesign) and `3419100` (sidebar version chip
+  "Milestone 3 · Diagram v0.2"). `https://kevincreedycars-debug.github.io/search-marketing-chain/` returns HTTP 200;
+  live `assets/js/chain-view.js` matches the committed file line-for-line (753 lines) and contains `clearSelection`;
+  live `data/chains/google-seo.json` matches the committed file byte-for-byte with `stages` present; a headless live
+  DOM dump of `#/google-seo/gseo-discovery-sitemaps` shows 5 stage groups, 16 categories, 37 nodes, 52 connectors
+  (2 active), `has-selection` with `aria-pressed="true"`, and an evidence panel titled "XML sitemaps" with 8 sections
+  and the primary-checked source card.
 
 ## Known state of the research content
 
