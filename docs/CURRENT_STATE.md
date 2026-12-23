@@ -142,6 +142,16 @@ Last updated: 2026-12-23
   at 1920×1080, 2× crops `crop-v032-{google,bing}-{primary,node}.png` beside the v0.2 crops, and
   `v032-after-mobile-bing.png` at 414×896.
 - Not verified: human visual approval of the v0.3.2 panels in a real browser at desktop and mobile widths.
+- Milestone 3.2 live verification (2026-12-23, commit `a2c688d`): pushed to `main` (the push needed
+  `gh auth switch --user kevincreedycars-debug` — the active gh account had reverted to `clickslicegit` and the push was
+  refused with 403). `https://kevincreedycars-debug.github.io/search-marketing-chain/assets/css/app.css` is
+  byte-identical to the committed blob (`git hash-object` = `03469de8f6ef6a71efb07592be81594d040a1910`, 36,492 bytes,
+  sha256 `623d9bb6…`), carrying `#0A5033`, `#39E991`, `#E6FFF3`, `6px 13px 13px 6px`, `4px 9px 9px 4px` and
+  `--depth-1: 6px`, with `--rim-rgb`, `--surface-top`, `--surface-side`, `clip-path: polygon` and `.primary::before`
+  all absent. Live screenshots of `#/bing-seo` and `#/google-seo` at 1920×1080 are bit-identical to the local v0.3.2
+  captures (`screenshots/tmp/live-v032-bing-1920x1080.png` sha256 `1ffaa161891b57e8…`,
+  `screenshots/tmp/live-v032-google-1920x1080.png` sha256 `66278b9f…`), and a live `#/bing-seo` DOM dump shows
+  47 connectors, 47 halos, 47 travelling lights, 47 head dots, 15 arrowheads and 32 level-2 nodes; `index.html` HTTP 200.
 
 
 ## Known state of the research content

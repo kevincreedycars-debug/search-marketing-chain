@@ -56,6 +56,14 @@ Temporary handoff memory — replaced each session. Authoritative state lives in
 - Harness notes: headless Edge `--dump-dom` produced no output when `--user-data-dir` was passed — omit it for dumps
   (keep it only for screenshot runs if cache staleness matters).
 - Local preview server on port 4173 was still running from the previous session and was reused.
+- Live verification (commit `a2c688d`): GitHub Pages CSS byte-identical to the committed blob (`git hash-object` =
+  `03469de8f6ef6a71efb07592be81594d040a1910`, 36,492 bytes, sha256 `623d9bb6c44e0b6f…`); live `#/bing-seo` and
+  `#/google-seo` screenshots bit-identical to the local captures; live DOM 47 conn / 47 halo / 47 flow / 47 head dots /
+  15 arrows. Gotchas hit this session: (1) the active `gh` account had reverted to `clickslicegit`, so `git push` failed
+  with 403 until `gh auth switch --user kevincreedycars-debug`; (2) comparing Pages output with a temp copy made via
+  `git cat-file … | Set-Content` gives a false mismatch because PowerShell rewrites LF as CRLF — compare with
+  `git rev-parse 'HEAD:assets/css/app.css'` vs `git hash-object <live file>` instead; Pages took ~30–40 s to serve the
+  new CSS.
 
 ### Next
 

@@ -42,6 +42,10 @@ categories 1–4) and step 2 (Google SEO categories 5–16) are complete, commit
   `faded-count=0`; `#/bing-seo` dump 47 conn / 47 halo / 47 flow / 47 head dots / 15 arrows; scanlines confirm the
   restored emerald (`#22664A → #033120`) and amber (`#80571E → #3D2301`) gradients; before/after screenshots and 2×
   crops compared against the v0.2 crops.
+- Live verification (commit `a2c688d`, 2026-12-23): GitHub Pages serves `assets/css/app.css` byte-identical to the
+  committed blob (`03469de8…`, 36,492 bytes, sha256 `623d9bb6…`); live `#/bing-seo` and `#/google-seo` screenshots at
+  1920×1080 are bit-identical to the local captures; live DOM 47 connectors / 47 halos / 47 flow / 47 head dots /
+  15 arrows. The push required `gh auth switch --user kevincreedycars-debug` (the active gh account had reverted).
 
 ### Milestone 3.1a — Suspected amber restored to v0.2 (v0.3.1, complete, 2026-12-23)
 
