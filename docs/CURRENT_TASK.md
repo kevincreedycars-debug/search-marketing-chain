@@ -25,7 +25,12 @@ was edited. The only files changed are `assets/css/app.css` and `assets/js/chain
 
 ## Status
 
-Complete on 2026-12-23 (see `docs/ACTIVE_MILESTONE.md` → "Milestone 3.1 — Visual refinement v0.3").
+Complete on 2026-12-23 (see `docs/ACTIVE_MILESTONE.md` → "Milestone 3.1 — Visual refinement v0.3"), with one
+follow-up correction the same day: **Milestone 3.1a (v0.3.1)** restored the suspected amber material and suspected
+connector colours to the v0.2 palette from commit `0bab68c`, because visual review found the v0.3 amber reading brown /
+bronze. Only `[data-status="suspected"]` tokens and `.is-susp` / `.is-related` connector colours changed; every v0.3
+improvement (extrusion, bevelled edges, lit top faces, illuminated connectors, travelling light, head dots, arrowheads,
+node dimensions, hierarchy) and the emerald confirmed material were kept.
 
 Next: human visual approval of the dashboard in a real browser at desktop and mobile widths — Milestone 2 stays paused
 until that approval. Then, on direction: Bing primary-source set, separate ChatGPT AEO / Claude AEO chains, research

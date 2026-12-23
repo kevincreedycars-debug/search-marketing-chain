@@ -3,6 +3,51 @@
 Temporary handoff memory — replaced each session. Authoritative state lives in `docs/CURRENT_STATE.md` and
 `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-23 — Milestone 3.1a: suspected amber restored to the v0.2 palette (v0.3.1)
+
+### Done
+
+- **Values retrieved from Git, not re-invented.** `git show 0bab68c:assets/css/app.css` (v0.2, `d15da39^`) holds
+  `[data-status="suspected"] { --surface-hi #6E4206; --surface-lo #563204; --surface-deep #341E03; --face-edge #FFB347;
+  --face-glow 255,153,0; --on-surface #FFF4E2 }`, and the v0.2 border was `rgba(var(--face-glow), 0.72)`. v0.2 connector
+  tone was `#FFB347` (flow / dots / active) with `rgba(255,179,71,…)` cores and `255,153,0` glow — v0.3's amber
+  connectors were already drifting pale (`#FFCF8A`, `#FFBE62`, `#FFB54C`, `#FFD08A`).
+- `assets/css/app.css` (only file changed, +29/−21):
+  - `[data-status="suspected"]` → `--surface-top #FFB347`, `--surface-top-2 #F59E0B`, `--surface-hi #6E4206`,
+    `--surface-mid #603905`, `--surface-lo #563204`, `--surface-side #563204`, `--surface-deep #341E03`,
+    `--rim-rgb 255, 153, 0`, `--face-edge #FFB347`, `--face-glow 255, 153, 0`, `--on-surface #FFF4E2`. Tokens v0.2
+    never had are mapped, not invented: `--surface-mid` is the v0.2 hi→lo ramp at this file's 34% stop, `--surface-side`
+    is the v0.2 lo face (confirmed uses the same side≈lo relationship), `--surface-top/-2` use the v0.2 highlight
+    orange `#FFB347` and brand amber `#F59E0B`, `--rim-rgb` is the v0.2 glow triplet that drew the v0.2 border.
+  - Suspected connectors: `.conn.is-susp` / `.conn.is-related` / `.conn.is-active.is-susp` → `rgba(255,179,71,…)`;
+    `.conn-flow.is-susp`, `.conn-dot.is-susp`, `.conn-dot.is-related`, `.conn-dot.is-head.is-susp` (stroke `#FFF4E2`),
+    `.conn-dot.is-active.is-head.is-susp` and `.conn-arrow.is-active.is-susp` → `#FFB347`; `.conn-arrow.is-susp` →
+    `rgba(255,179,71,0.78)`. Halos already used `255,153,0`.
+  - `.node::before` top face and `.primary` border now inherit the orange `--rim-rgb`, so the beige/bronze top face is
+    gone. No structural rule, size, depth token or gradient stop was touched.
+- Untouched: emerald confirmed block, neutral block, `chain-view.js` (assigns only `is-ok`/`is-susp`, holds no
+  colours), `app.js`, `evidence-panel.js`, all data files, sidebar/topbar/evidence panel/controls.
+
+### Verification
+
+- `npm run validate`: PASS — 6 chains, 80 categories, 158 nodes (35 confirmed, 123 suspected), 25 evidence records
+  (19 primary-checked), 0 errors, 1 expected warning.
+- Scanline of the rebuilt bing-seo capture (`sample.html`, x = 0.3646 of the frame): top face `#FDB54B`, face
+  `#724913 → #5C3604 → #3A2202`, extrusion `#563204` / `#432702`. v0.2 master capture at the same x: `#774F1A →
+  #382003`, extrusion `#3D2302` — same hue (~34°) and saturation (~0.91), brightness at or above v0.2.
+- Smoke harness, all six chains: `TOTAL FAILURES: 0`. Top-level dump of `#/bing-seo`: 47 conn / 47 halo / 47 flow /
+  47 head dots / 15 arrows.
+- Screenshots (gitignored `screenshots/tmp/`): `amberfix-before-{bing,master,google}.png`,
+  `amberfix-after-{bing,master,google}.png`, `amberfix-sel-{bing,google-susp}.png`, `amberfix-mobile-bing.png`, plus
+  `crop-after-primary.png`, `crop-after-node.png` against `crop-v02-primary.png`, `crop-v02-node.png` (2× crops via
+  the new `screenshots/tmp/crop.html`, same-origin server required).
+- Google SEO stays visually identical; only its 7 suspected nodes and their connectors moved.
+
+### Next
+
+- Await human approval of the amber in a real browser. Milestone 2 (Bing primary-source set, ChatGPT/Claude AEO
+  chains, research register, the 7 suspected google-seo nodes) stays paused until then.
+
 ## 2026-12-23 — Milestone 3.1: visual refinement v0.3 (3D nodes, illuminated connectors)
 
 ### Done

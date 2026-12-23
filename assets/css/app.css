@@ -58,18 +58,25 @@
   --face-glow: 0, 255, 136;
   --on-surface: #ECFFF6;
 }
+/* Suspected material: the v0.2 amber palette, restored verbatim from 0bab68c
+   (--surface-hi #6E4206, --surface-lo #563204, --surface-deep #341E03, --face-edge #FFB347,
+   --face-glow 255,153,0, --on-surface #FFF4E2). The tokens v0.2 did not have are mapped from those
+   values rather than re-invented: --surface-mid is the v0.2 hi→lo ramp evaluated at this file's 34%
+   gradient stop, --surface-side takes the v0.2 lo face (the same side-to-deep relationship the
+   confirmed slab uses), --surface-top/-2 use the v0.2 highlight orange #FFB347 and brand amber
+   #F59E0B, and --rim-rgb is the v0.2 glow triplet that drew the v0.2 border rgba(face-glow, 0.72). */
 [data-status="suspected"] {
-  --surface-top: #CDAC7F;
-  --surface-top-2: #6D5C3B;
-  --surface-hi: #4F3712;
-  --surface-mid: #3D2A0F;
-  --surface-lo: #2C1E0A;
-  --surface-side: #35240C;
-  --surface-deep: #140C02;
-  --rim-rgb: 211, 177, 131;
-  --face-edge: #FFC566;
-  --face-glow: 255, 160, 20;
-  --on-surface: #FFF6E8;
+  --surface-top: #FFB347;
+  --surface-top-2: #F59E0B;
+  --surface-hi: #6E4206;
+  --surface-mid: #603905;
+  --surface-lo: #563204;
+  --surface-side: #563204;
+  --surface-deep: #341E03;
+  --rim-rgb: 255, 153, 0;
+  --face-edge: #FFB347;
+  --face-glow: 255, 153, 0;
+  --on-surface: #FFF4E2;
 }
 [data-status="neutral"] {
   --surface-top: #8493A1;
@@ -376,13 +383,13 @@ li { margin: 0 0 4px; }
 
 .conn { fill: none; stroke: rgba(147,161,175,0.3); stroke-width: 2.1; stroke-linecap: round; }
 .conn.is-ok { stroke: rgba(52,230,150,0.6); }
-.conn.is-susp { stroke: rgba(255,176,64,0.55); }
-.conn.is-related { stroke: rgba(255,186,84,0.78); stroke-width: 2.6; }
+.conn.is-susp { stroke: rgba(255,179,71,0.55); }
+.conn.is-related { stroke: rgba(255,179,71,0.78); stroke-width: 2.6; }
 .conn.is-dim { opacity: 0.18; }
 .conn.is-step { stroke-width: 2.8; }
 .conn.is-active { stroke-width: 3.2; stroke: #A8BACB; filter: drop-shadow(0 0 7px rgba(160,190,220,0.5)); }
 .conn.is-active.is-ok { stroke: rgba(90,255,180,0.96); filter: drop-shadow(0 0 9px rgba(0,255,136,0.8)); }
-.conn.is-active.is-susp { stroke: rgba(255,196,104,0.96); filter: drop-shadow(0 0 9px rgba(255,153,0,0.72)); }
+.conn.is-active.is-susp { stroke: rgba(255,179,71,0.96); filter: drop-shadow(0 0 9px rgba(255,153,0,0.72)); }
 .conn.is-active.is-step { stroke-width: 4; }
 
 .conn-flow {
@@ -390,7 +397,8 @@ li { margin: 0 0 4px; }
   stroke-dasharray: 7 33; opacity: 0.62; animation: flow 4.4s linear infinite;
 }
 .conn-flow.is-ok { stroke: #86FFC9; }
-.conn-flow.is-susp { stroke: #FFCF8A; }
+/* Suspected tone keeps the v0.2 amber pair (#FFB347 stroke / 255,153,0 glow) at the v0.3 widths and opacities. */
+.conn-flow.is-susp { stroke: #FFB347; }
 .conn-flow.is-related { opacity: 0.85; }
 .conn-flow.is-active { opacity: 1; stroke-width: 3.2; animation-duration: 2.1s; }
 .conn-flow.is-dim { opacity: 0.08; }
@@ -398,22 +406,22 @@ li { margin: 0 0 4px; }
 
 .conn-dot { fill: #060B0D; stroke: rgba(147,161,175,0.6); stroke-width: 1.6; }
 .conn-dot.is-ok { stroke: #4CF5AC; }
-.conn-dot.is-susp { stroke: #FFBE62; }
-.conn-dot.is-related { stroke: #FFBE62; }
+.conn-dot.is-susp { stroke: #FFB347; }
+.conn-dot.is-related { stroke: #FFB347; }
 .conn-dot.is-dim { opacity: 0.26; }
 .conn-dot.is-head.is-ok { fill: #38EA9F; stroke: #C8FFE4; }
-.conn-dot.is-head.is-susp { fill: #FFB54C; stroke: #FFE8C6; }
+.conn-dot.is-head.is-susp { fill: #FFB347; stroke: #FFF4E2; }
 .conn-dot.is-head.is-dim { opacity: 0.4; }
 .conn-dot.is-active { stroke-width: 2.2; }
 .conn-dot.is-active.is-head.is-ok { fill: #7CFFC6; filter: drop-shadow(0 0 6px rgba(0,255,136,0.85)); }
-.conn-dot.is-active.is-head.is-susp { fill: #FFD08A; filter: drop-shadow(0 0 6px rgba(255,153,0,0.8)); }
+.conn-dot.is-active.is-head.is-susp { fill: #FFB347; filter: drop-shadow(0 0 6px rgba(255,153,0,0.8)); }
 
 .conn-arrow { stroke: none; }
 .conn-arrow.is-ok { fill: rgba(70,246,162,0.8); }
-.conn-arrow.is-susp { fill: rgba(255,182,74,0.78); }
+.conn-arrow.is-susp { fill: rgba(255,179,71,0.78); }
 .conn-arrow.is-dim { opacity: 0.28; }
 .conn-arrow.is-active.is-ok { fill: #6BFFBC; filter: drop-shadow(0 0 6px rgba(0,255,136,0.75)); }
-.conn-arrow.is-active.is-susp { fill: #FFCE86; filter: drop-shadow(0 0 6px rgba(255,153,0,0.7)); }
+.conn-arrow.is-active.is-susp { fill: #FFB347; filter: drop-shadow(0 0 6px rgba(255,153,0,0.7)); }
 @keyframes flow { to { stroke-dashoffset: -40; } }
 
 /* ---------- Stages: rail + body ---------- */

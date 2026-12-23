@@ -17,6 +17,24 @@ AEO chains and the research register remain.
 
 ## Completed Work
 
+### Milestone 3.1a — Suspected amber restored to v0.2 (v0.3.1, complete, 2026-12-23)
+
+- Trigger: human visual review of v0.3 reported the suspected nodes reading too dark/brown (front face `#4F3712` →
+  `#2C1E0A`, lit top face `#CDAC7F`, rim `211,177,131`).
+- Change (`assets/css/app.css` only): `[data-status="suspected"]` restored to the v0.2 amber values taken from commit
+  `0bab68c` — `--surface-hi #6E4206`, `--surface-lo #563204`, `--surface-deep #341E03`, `--face-edge #FFB347`,
+  `--face-glow 255,153,0`, `--on-surface #FFF4E2` — with the v0.3-only tokens mapped from them (`--surface-mid #603905`,
+  `--surface-side #563204`, `--surface-top #FFB347`, `--surface-top-2 #F59E0B`, `--rim-rgb 255, 153, 0`). Suspected
+  connector tone back to `#FFB347` / `rgba(255,179,71,…)` at v0.3 widths and opacities.
+- Rendered result: suspected platforms `#724913 → #5C3604 → #3A2202` under a `#FDB54B` top face (v0.2 capture at the
+  same scanline: `#774F1A → #382003`).
+- Kept: extrusion, bevelled edges, lit top faces, `--depth-1/2/3`, illuminated connectors, travelling light, head dots,
+  arrowheads, node dimensions and hierarchy, the emerald confirmed material, neutral material, sidebar/topbar/evidence
+  panel and controls. No research data touched; Milestone 2 stays paused.
+- Verification: `npm run validate` PASS (158 nodes, 35 confirmed, 25 evidence records, 19 primary-checked); smoke
+  harness across all six chains `TOTAL FAILURES: 0`; `#/bing-seo` dump 47 conn / 47 halo / 47 flow / 47 head dots /
+  15 arrows; before/after screenshots and 2× crops compared against v0.2 captures.
+
 ### Milestone 3.1 — Visual refinement v0.3 (complete, 2026-12-23)
 
 - Scope: close the remaining gap to `docs/design-reference/dashboard-north-star.webp` without redesigning the sidebar,

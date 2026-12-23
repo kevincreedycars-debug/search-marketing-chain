@@ -1,5 +1,45 @@
 # CHANGELOG
 
+## 2026-12-23 — Milestone 3.1a: suspected amber restored to the v0.2 palette (v0.3.1)
+
+### Changed
+
+- `assets/css/app.css` — the `[data-status="suspected"]` material carries the v0.2 amber palette again, retrieved from
+  commit `0bab68c` (`d15da39^`) instead of being re-derived: `--surface-hi #6E4206`, `--surface-lo #563204`,
+  `--surface-deep #341E03`, `--face-edge #FFB347`, `--face-glow 255,153,0`, `--on-surface #FFF4E2`. The tokens v0.2
+  never had are mapped from those values: `--surface-mid #603905` (the v0.2 hi→lo ramp evaluated at this file's 34%
+  gradient stop), `--surface-side #563204` (the v0.2 lo face — the same side-to-deep relationship the confirmed slab
+  uses), `--surface-top #FFB347` / `--surface-top-2 #F59E0B` (the v0.2 highlight orange and brand amber) and
+  `--rim-rgb 255, 153, 0` (the v0.2 glow triplet that drew the v0.2 border `rgba(face-glow, 0.72)`).
+- Rendered result on the suspected platforms: front face `#724913 → #5C3604 → #3A2202` (was `#4F3712 → #2C1E0A`)
+  under a lit top face `#FDB54B` (was `#CDAC7F`), so suspected nodes read orange/amber instead of bronze/brown.
+  Measured against the v0.2 capture `final-1920x1080-master.png` (`#774F1A → #382003`), the restored face is at or
+  above the v0.2 brightness and matches its hue and saturation (H ≈ 34°, S ≈ 0.91).
+- Connector tone: suspected paths return to the v0.2 amber pair while keeping the v0.3 widths, halos and opacities —
+  `.conn.is-susp`, `.conn.is-related`, `.conn.is-active.is-susp`, `.conn-arrow.is-susp` use `rgba(255,179,71,…)`;
+  `.conn-flow.is-susp`, `.conn-dot.is-susp`, `.conn-dot.is-related`, `.conn-dot.is-head.is-susp` (stroke `#FFF4E2`)
+  and `.conn-arrow.is-active.is-susp` use `#FFB347`. Halos already used the v0.2 glow triplet `255,153,0`.
+- Unchanged: every v0.3 improvement (extruded slabs, lit top faces, bevelled edges, `--depth-1/2/3`, connector halos,
+  travelling light, head dots, arrowheads, node dimensions and hierarchy), the emerald confirmed material, the neutral
+  material, the sidebar, topbar, evidence panel, toolbar controls and all research data. `assets/js/chain-view.js`
+  needed no edit — it assigns only `is-ok` / `is-susp` classes and holds no status colours.
+
+### Verification
+
+- `npm run validate`: PASS — 6 chains, 80 categories, 158 nodes (35 confirmed, 123 suspected), 25 evidence records
+  (19 primary-checked), 0 errors, 1 expected warning (empty repository register). `git diff --stat` = only
+  `assets/css/app.css` — no data, script or presentation-structure change.
+- Pixel scanlines (`screenshots/tmp/sample.html`) of the rebuilt capture vs the v0.2 capture confirm the restoration:
+  top face `#FDB54B`, face `#724913 → #5C3604 → #3A2202`, extrusion `#563204` / `#432702`.
+- Smoke harness across all six chains (headless Microsoft Edge): `TOTAL FAILURES: 0`. Top-level deep-link dump of
+  `#/bing-seo`: 47 connectors / 47 halos / 47 travelling lights / 47 head dots / 15 arrowheads.
+- Screenshots reviewed: `amberfix-before-*.png` / `amberfix-after-*.png` for bing-seo, master-optimisation and
+  google-seo at 1920×1080, selected-state captures for `google-seo` and `bing-seo`, 414×896 bing-seo, and 2× crops of
+  a primary platform and a suspected node against the v0.2 crops (`crop-v02-primary.png`, `crop-v02-node.png`).
+  Google SEO (emerald) is visually unchanged; only its 7 suspected nodes and their connectors moved.
+- Note: evidence adjudication (Milestone 2) remains paused; no research claim, status, note or evidence record was
+  edited for visual purposes.
+
 ## 2026-12-23 — Milestone 3.1: visual refinement v0.3 (3D nodes, illuminated connectors)
 
 ### Changed

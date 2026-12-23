@@ -102,6 +102,17 @@ Last updated: 2026-12-23
   halos, 52 head dots, 2 active paths and `has-selection`. Live screenshots at 1920×1080 and 2560×1440 are
   bit-identical to the local v0.3 captures (`screenshots/tmp/live-v03-1920x1080.png`,
   `screenshots/tmp/live-v03-2560x1440.png`).
+- Milestone 3.1a — suspected amber restored (v0.3.1, 2026-12-23): visual review of v0.3 found the suspected material
+  had drifted brown/bronze (front face `#4F3712` → `#2C1E0A`, top face `#CDAC7F`, rim `211,177,131`). The
+  `[data-status="suspected"]` material in `assets/css/app.css` now carries the v0.2 amber values retrieved from commit
+  `0bab68c` (`--surface-hi #6E4206`, `--surface-lo #563204`, `--surface-deep #341E03`, `--face-edge #FFB347`,
+  `--face-glow 255,153,0`, `--on-surface #FFF4E2`), with the v0.3-only tokens mapped from them (`--surface-mid #603905`,
+  `--surface-side #563204`, `--surface-top #FFB347`, `--surface-top-2 #F59E0B`, `--rim-rgb 255, 153, 0`) and the
+  suspected connector tone reset to `#FFB347` / `rgba(255,179,71,…)` at the v0.3 widths and opacities. Rendered
+  result: suspected platforms `#724913 → #5C3604 → #3A2202` under a `#FDB54B` top face. Only the suspected material
+  and suspected connector colours changed — `git diff --stat` = `assets/css/app.css` alone; emerald confirmed, neutral,
+  `chain-view.js`, every data file, the sidebar/topbar/evidence panel and controls are untouched. **Not verified:**
+  human visual approval in a real browser.
 
 
 ## Known state of the research content
