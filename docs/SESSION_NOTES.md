@@ -1,7 +1,7 @@
 # SESSION NOTES
 
-Temporary handoff memory — replaced each session. Authoritative state lives in `docs/CURRENT_STATE.md` and
-`docs/ACTIVE_MILESTONE.md`.
+Temporary handoff memory — the newest session entry comes first and earlier entries are kept below it as history.
+Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.md`.
 
 ## 2026-12-26 — Milestone 4: research repositories (v0.5)
 
