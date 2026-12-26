@@ -33,7 +33,9 @@ was edited, and no collected record is linked to a node.
 
 ## Status
 
-Complete on 2026-12-26 (see `docs/ACTIVE_MILESTONE.md` → "Milestone 4 — Research repositories"). New files:
+Complete on 2026-12-26 — committed as `5f0fa09`, pushed to `main` and verified live on GitHub Pages (served assets
+hash-identical to the committed blobs; desktop harness re-run against the live URL → `TOTAL FAILURES: 0`). See
+`docs/ACTIVE_MILESTONE.md` → "Milestone 4 — Research repositories". New files:
 `assets/js/research-repository.js`, `scripts/collect-sources.mjs`, `data/research/sources.json` and the seven records
 files; edited `index.html`, `assets/js/app.js`, `assets/js/data.js`, `assets/css/app.css`,
 `scripts/validate-data.mjs`. Research chains, evidence and the register are untouched (6 chains, 80 categories,

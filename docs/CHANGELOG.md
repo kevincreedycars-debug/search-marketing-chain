@@ -57,6 +57,10 @@
   algorithm leaks and Google documentation; kind filters and the pager 44px, search field 43px, 13.5px record
   titles; the drawer lists all 15 destinations (7 repositories with their counts) at 44px, and closes again.
   `TOTAL FAILURES: 0`.
+- Live verification (commit `5f0fa09`): `https://kevincreedycars-debug.github.io/search-marketing-chain/` serves
+  `index.html`, `assets/css/app.css`, `assets/js/{app,data,research-repository}.js`, `data/research/sources.json` and
+  all seven records files with SHA-256 hashes identical to the committed blobs, and the desktop harness re-run against
+  the live URL reports `TOTAL FAILURES: 0`. Full hash list in `docs/CURRENT_STATE.md`.
 
 ## 2026-12-23 — Milestone 3.3: mobile optimisation (v0.4)
 

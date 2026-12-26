@@ -55,6 +55,16 @@ Temporary handoff memory — replaced each session. Authoritative state lives in
   (13/74/0/9/321/24/5) at ≥44px and closes again; no console errors.
 - Screenshots reviewed: `m04b-research-{updates,google-docs,leaks,patents,court-cases,papers}.png` and
   `m04b-m-research-court-cases.png`.
+- **Commit + live verification.** Committed as `5f0fa09` ("Milestone 4: research repositories (v0.5)") and pushed to
+  `main`. After ~45s the live site served `index.html` (`52e762af`, 9,965 bytes), `assets/css/app.css` (`4b3566b4`,
+  44,342), `assets/js/app.js` (`1db9683f`, 10,899), `assets/js/data.js` (`155012e1`, 4,659),
+  `assets/js/research-repository.js` (`fce74999`, 14,582), `data/research/sources.json` (`914d5d66`, 28,273) and all
+  seven records files with SHA-256 hashes identical to the LF-normalised committed blobs (local working copies are
+  CRLF, so the comparison hashes the CRLF→LF normalised text). The harness gained `SMC_BASE` + a `live-` output prefix
+  so it can be pointed at the live URL without overwriting the local captures; the live run reported
+  `TOTAL FAILURES: 0` (captures `live-m04b-research-*.png`, result `cdp-repo-result-live.txt`).
+- Note: PNG captures of the same view are not byte-stable between runs (animation/timing), so only the served file
+  hashes and DOM assertions are used as evidence, never screenshot hashes.
 
 ### Notes / gotchas
 

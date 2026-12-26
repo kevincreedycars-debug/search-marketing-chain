@@ -28,8 +28,8 @@ Delivered: the seven commit-backed repositories as first-class destinations, 14 
 connection status and 446 collected records (read-only). See `docs/ACTIVE_MILESTONE.md` and `docs/DECISIONS.md`
 D-012. Optional follow-ups, only on direction:
 
-- Refresh the repositories by re-running `npm run collect` (`node scripts/collect-sources.mjs`); the four blocked sources stay blocked
-  until a permitted retrieval route exists.
+- Refresh the repositories by re-running `npm run collect` (`node scripts/collect-sources.mjs`); the four blocked
+  sources stay blocked until a permitted retrieval route exists.
 - A record → research-node link (adjudication), which needs Milestone 2 and is the only path from a record to green.
 
 ## Milestone 5 — Automation (design only for now)

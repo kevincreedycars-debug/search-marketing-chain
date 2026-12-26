@@ -11,10 +11,10 @@ Milestone 4 — Research repositories (v0.5)
 ## Status
 
 Complete (2026-12-26) — the seven commit-backed research repositories are first-class nav destinations with their
-collected records (read-only) and measured source health; validated, tested at desktop and 390×844, and awaiting the
-commit + live verification step. Milestone 2 (evidence adjudication) is still paused, not cancelled: Google SEO
-categories 1–16 are adjudicated; the Bing source set, the AEO chains and `research-register.json` remain. No chain,
-node, claim, status or evidence record changed in Milestone 4.
+collected records (read-only) and measured source health; validated, tested at desktop and 390×844, committed as
+`5f0fa09` and verified live on GitHub Pages. Milestone 2 (evidence adjudication) is still paused, not cancelled:
+Google SEO categories 1–16 are adjudicated; the Bing source set, the AEO chains and `research-register.json` remain.
+No chain, node, claim, status or evidence record changed in Milestone 4.
 
 ## Completed Work
 
@@ -42,6 +42,11 @@ node, claim, status or evidence record changed in Milestone 4.
   to its idle prompt, harness pins those exact numbers); mobile harness
   `screenshots/tmp/cdp-repo-mobile.mjs` at 390×844 (2×) → `TOTAL FAILURES: 0` (no horizontal overflow, 44px filters,
   pager and drawer links, 43px search field, drawer lists the 7 repositories with counts and closes).
+- Live verification (2026-12-26, commit `5f0fa09`): the live site serves `index.html`, `assets/css/app.css`,
+  `assets/js/{app,data,research-repository}.js`, `data/research/sources.json` and all seven records files with SHA-256
+  hashes identical to the committed blobs, and the desktop harness re-run against the live URL
+  (`SMC_BASE=…`) reports `TOTAL FAILURES: 0` (captures `screenshots/tmp/live-m04b-research-*.png`). Details in
+  `docs/CURRENT_STATE.md`.
 - Defects found and fixed while verifying: `.record-meta .chip` inherited `white-space: nowrap` and a full source title
   pushed the meta row 105px past a 390px viewport (chips now wrap); the records panel was moved above the registered-
   sources panel; kind limitations moved from the description paragraph into a `.source-limits` list; `claimsCount`
@@ -243,10 +248,10 @@ node, claim, status or evidence record changed in Milestone 4.
   Diagram v0.2").
 - Milestone 4 (optional, only on direction): a "Review" control on a collected record (which would open a research
   record in the Inbox) — deliberately not built, because records are read-only until adjudication exists.
-- Milestone 4 (optional, only on direction): re-run `npm run collect` (`node scripts/collect-sources.mjs`) to refresh records and
-  connection status; the four blocked sources (the two Search Engine Land leak reports, the Google Patents site search
-  endpoint and the arXiv API) stay blocked until a permitted retrieval route exists, and Google Patents Public Data is
-  registered but not configured.
+- Milestone 4 (optional, only on direction): re-run `npm run collect` (`node scripts/collect-sources.mjs`) to refresh
+  records and connection status; the four blocked sources (the two Search Engine Land leak reports, the Google Patents
+  site search endpoint and the arXiv API) stay blocked until a permitted retrieval route exists, and Google Patents
+  Public Data is registered but not configured.
 - Milestone 4 (optional, only on direction): the mobile harness ran at 390×844 only; 320/375/414 are unverified for the
   repository views (the chain layout is already covered at those widths).
 - Milestone 3.3 (optional, only on direction): the mobile branch connectors still fan from the platform's right edge

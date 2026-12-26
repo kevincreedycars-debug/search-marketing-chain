@@ -217,6 +217,19 @@ Last updated: 2026-12-26
   `TOTAL FAILURES: 0` — no horizontal overflow on court cases, algorithm leaks and Google documentation, kind filters
   44px, pager 44px, search field 43px, record titles 13.5px, drawer lists the 15 destinations with all 7
   repository counts and closes again.
+- Milestone 4 live verification (2026-12-26, commit `5f0fa09`): pushed to `main`;
+  `https://kevincreedycars-debug.github.io/search-marketing-chain/` serves `index.html` (`52e762af`, 9,965 bytes),
+  `assets/css/app.css` (`4b3566b4`, 44,342 bytes), `assets/js/app.js` (`1db9683f`, 10,899 bytes),
+  `assets/js/data.js` (`155012e1`, 4,659 bytes), `assets/js/research-repository.js` (`fce74999`, 14,582 bytes),
+  `data/research/sources.json` (`914d5d66`, 28,273 bytes) and all seven records files
+  (`algorithm-updates` `b675e58b`, `google-documentation` `81b6b7d2`, `algorithm-leaks` `aab563f0`, `google-patents`
+  `271d64c3`, `google-court-cases` `ad7602f1`, `research-papers` `d53fa85a`, `research-tasks` `5e34509a`) with SHA-256
+  hashes identical to the committed blobs. The desktop DevTools-protocol harness re-run against the live URL
+  (`SMC_BASE=https://kevincreedycars-debug.github.io/search-marketing-chain/`) reports `TOTAL FAILURES: 0`: all seven
+  repository destinations render with the same crumbs, nav counts (13/74/0/9/321/24/5), source badges and zero
+  overflow, the court-case pager/filter/search checks pass, and `#/google-seo` is still 37 nodes / 16 categories with
+  the evidence panel reset; live captures `screenshots/tmp/live-m04b-*.png`. The mobile harness ran against the local
+  preview only (390×844).
 - Not verified: human visual review of the repository views at desktop and phone widths; the repository views at
   320/375/414 (the mobile harness ran at 390×844 only).
 
