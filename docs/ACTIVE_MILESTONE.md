@@ -14,7 +14,8 @@ In progress (2026-12-26) — **M5.1 (scheduled collection and the run log)** is 
 pushed (commit `18f7153`) and live-verified against the Pages URL; the only open item is the workflow file itself,
 which GitHub refuses to accept because the `gh` token has no `workflow` scope (see Blockers). **M5.2 (expanded source
 coverage: Industry News feeds, two more DOJ case pages, patent forward-citation discovery)** is code-complete,
-validated and browser-verified, and is committed in this session (see Blockers for the untracked workflow file).
+validated and browser-verified, committed and pushed as `83c6940`, and live-verified against the Pages URL (see Blockers
+for the untracked workflow file).
 M5.3–M5.5 are not started. Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, node status,
 evidence record or register entry changed.
 
@@ -69,7 +70,12 @@ evidence record or register entry changed.
   "7 of 7 registered sources connected", all records `industry-post`, kind filter hidden, 16 nav links, nav counts
   95 / 407 / 45, all four DOJ sources listed with Connected badges, 36 "Cited by" chips, no console errors; captures
   `m52-news.png`, `m52-court.png`, `m52-patents.png`). `#/google-seo` unaffected.
-- Not verified: nothing live — this milestone is committed but the workflow-driven run is still blocked (see Blockers).
+- Live verification (commit `83c6940`, 2026-12-26, pushed to `main`): the live Pages site serves
+  `data/research/industry-news.json` (HTTP 200, 95 records), `google-patents.json` 45 and `google-court-cases.json` 407,
+  `collection-status.json` newest run `run-20261226T214455Z` with 3 runs, and `index.html` carries the
+  `#/research-news` link and the "Milestone 5 · Research automation" chip.
+- Not verified: the workflow-driven run — the file is still untracked, so the run log holds local runs only
+  (see Blockers).
 
 #### Milestone 5.1 — Scheduled collection and the run log (code complete, 2026-12-26)
 
@@ -361,7 +367,7 @@ evidence record or register entry changed.
 
 None committed-and-dirty. The M5.1 work is in `18f7153` (new `scripts/collect-sources.mjs` run log, `data/research/collection-status.json`,
 `assets/js/research-repository.js` collection panel, `assets/js/data.js`, `scripts/validate-data.mjs`, plus the project
-memory docs). The M5.2 work is committed in this session: `scripts/collect-sources.mjs`, `scripts/validate-data.mjs`,
+memory docs). The M5.2 work is in `83c6940`: `scripts/collect-sources.mjs`, `scripts/validate-data.mjs`,
 `assets/js/research-repository.js`, `index.html`, `data/research/sources.json`, the new `data/research/industry-news.json`,
 the regrown `google-court-cases.json` / `google-patents.json` / `collection-status.json`, and the project memory docs.
 One **untracked** file remains: `.github/workflows/collect-sources.yml` — complete and waiting for a `workflow`-scoped

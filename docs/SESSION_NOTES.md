@@ -53,8 +53,12 @@ Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.
   **no kind-filter buttons** (single-kind repository), 16 nav links, nav counts 95 / 407 / 45, all four DOJ sources
   listed with `Connected` badges, 36 "Cited by" chips on Google Patents, zero overflow, no console errors. Captures:
   `screenshots/tmp/m52-news.png`, `m52-court.png`, `m52-patents.png`.
-- Not verified: nothing live. The live Pages site was **not** re-checked for M5.2, and the workflow still cannot be
-  pushed (same blocker as M5.1, below).
+- **Live verification (commit `83c6940`).** Pushed to `main`; the live Pages site serves
+  `data/research/industry-news.json` (HTTP 200, 95 records), `google-patents.json` 45, `google-court-cases.json` 407,
+  `collection-status.json` newest run `run-20261226T214455Z` with 3 runs, and `index.html` carries the `#/research-news`
+  nav link and the chip "Milestone 5 · Research automation".
+- Not verified: the workflow-driven run — `.github/workflows/collect-sources.yml` is still untracked (same blocker as
+  M5.1, below), so the run log holds local runs only.
 
 ### Notes / gotchas (for the next session)
 

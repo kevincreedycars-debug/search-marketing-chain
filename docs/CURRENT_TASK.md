@@ -36,7 +36,8 @@ edits a record's `reviewStatus`, `nodeIds` or `firstSeen`. Evidence adjudication
 ## Status
 
 Complete on 2026-12-26: code, registry, records, docs and the browser harness all pass, `npm run validate` is clean
-(0 errors, 1 pre-existing warning) and the milestone is committed (not pushed live — the live site was not re-checked).
+(0 errors, 1 pre-existing warning), the milestone is committed (`83c6940`) and the live GitHub Pages site serves it
+(`industry-news.json` 95 records, patents 45, court 407, newest run `run-20261226T214455Z`, 16 nav links).
 
 Two owner items remain open and are **not** part of this milestone's code: the `workflow` scope needed to push
 `.github/workflows/collect-sources.yml` (see `docs/SESSION_NOTES.md` → "Blocked: the workflow file is not on GitHub

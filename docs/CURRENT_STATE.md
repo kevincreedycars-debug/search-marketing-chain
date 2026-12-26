@@ -294,8 +294,12 @@ Last updated: 2026-12-26
   record `industry-post`, no kind-filter buttons (single-kind repository), 16 nav links, nav counts 95 / 407 / 45, all
   four DOJ sources listed with `Connected` badges, 36 "Cited by" chips on Google Patents, zero overflow, no console
   errors; captures `screenshots/tmp/m52-{news,court,patents}.png`.
-- **Not verified for M5.2:** nothing live — M5.2 was verified against the local preview only; the live site was not
-  re-checked and the workflow still cannot be pushed, so the run log still holds local runs only.
+- **Live verification for M5.2 (commit `83c6940`, 2026-12-26):** pushed to `main` and checked on the live GitHub Pages
+  URL — `data/research/industry-news.json` HTTP 200 with 95 records, `google-patents.json` 45, `google-court-cases.json`
+  407, `collection-status.json` newest run `run-20261226T214455Z` with 3 runs, `index.html` carries the
+  `#/research-news` nav link and the chip "Milestone 5 · Research automation".
+- **Not verified for M5.2:** the workflow-driven collection run — `.github/workflows/collect-sources.yml` is still
+  untracked (no `workflow` scope), so the run log holds local runs only.
 - Milestone 5.2 decision: `discovery.maxWatch` stays at **45**. The watch list is saturated (45/45), so patent
   discovery adds nothing further until the cap is raised deliberately; the saturation is recorded in that source's
   `limitations` (6 entries) rather than hidden.

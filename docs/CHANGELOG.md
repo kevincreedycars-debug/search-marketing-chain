@@ -46,8 +46,11 @@
   is raised deliberately. The saturation is recorded in that source's `limitations` (6 entries).
 - No chain file, `data/master-optimisation.json`, `data/evidence.json` or `data/research/research-register.json` was
   touched: every record is still `reviewStatus: "unreviewed"` with `nodeIds: []`. Evidence adjudication stays paused.
-- Verified locally only: `npm run validate` PASS (0 errors, 1 pre-existing warning) and `screenshots/tmp/cdp-m52.mjs`
-  → ALL CHECKS PASSED. The live site was not re-checked and the workflow file remains untracked (no `workflow` scope).
+- Verified locally (`npm run validate` PASS, 0 errors, 1 pre-existing warning; `screenshots/tmp/cdp-m52.mjs` → ALL CHECKS
+  PASSED) and then live: commit `83c6940` pushed to `main`, and the live Pages site serves `industry-news.json`
+  (95 records), `google-patents.json` 45, `google-court-cases.json` 407, newest run `run-20261226T214455Z` and the
+  `#/research-news` nav link. The workflow file remains untracked (no `workflow` scope), so the run log holds local runs
+  only.
 
 ## 2026-12-26 — Milestone 5.1: scheduled collection and the run log
 
