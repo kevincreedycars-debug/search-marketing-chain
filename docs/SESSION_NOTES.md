@@ -58,8 +58,36 @@ Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.
   `m51-collection-panel.png`, `m51-sources-panel.png`.
 - Mobile CDP harness (`screenshots/tmp/cdp-m51-mobile.mjs`, 390×844, dpr 2): `TOTAL FAILURES: 0`, no wide rows, no
   horizontal overflow; capture reviewed `m51m-collection-panel.png`.
-- Not verified yet at the time of writing: the workflow itself (dispatch, bot commit, Pages rebuild via API, live
-  `runId`) — see below.
+- **Live verification (commit `18f7153`, 2026-12-26).** Pushed to `main`; the live Pages site serves
+  `data/research/collection-status.json` (the committed local run `run-20261226T190750Z`, trigger `local`) and the
+  desktop CDP harness re-run against the live URL (`SMC_BASE=https://kevincreedycars-debug.github.io/search-marketing-chain/`)
+  reports `TOTAL FAILURES: 0` — all seven repository destinations render the "Collection runs" panel (5 run rows and
+  the 2 "manual-only repository" notes), the header chip "Last collected 2026-12-26 19:08 UTC", the run chips
+  (`7 of 8 sources connected`, `1 robots check only`, `+0 new`, `0 revised`) and the per-source outcome chips, with no
+  console errors and `#/google-seo` still 37 nodes / 16 categories. This proves the run log renders live; it does
+  **not** prove the workflow, because the live file still serves the local run.
+
+### Blocked: the workflow file is not on GitHub yet
+
+`.github/workflows/collect-sources.yml` is written and complete locally, but GitHub rejects the push:
+`refusing to allow an OAuth App to create or update workflow '.github/workflows/collect-sources.yml' without
+'workflow' scope`. The `gh` token in use (`kevincreedycars-debug`) carries only `gist`, `read:org`, `repo`;
+`gh auth refresh -h github.com -s workflow` was started three times and each device code expired before the browser
+confirmation page was approved, and there is no SSH key on this machine to fall back on. The commit (`94711d2`) was
+therefore unwound with `git reset --soft 18f7153` — an unpushable ancestor would have blocked every later docs commit —
+and the file is left untracked in the working tree.
+
+To close M5.1 later, do **one** of these, then `git add .github/workflows/collect-sources.yml && git commit -m
+"Milestone 5.1: daily collection workflow" && git push origin main`:
+
+1. `gh auth refresh -h github.com -s workflow` — approve the green **Authorize github** button on the second screen,
+   not just the code-entry page, then check `gh auth status` lists `workflow`.
+2. Create `.github/workflows/collect-sources.yml` in the GitHub web UI and paste the local file.
+3. Log in with a classic PAT that has `workflow` scope (`gh auth login --with-token`).
+
+Then dispatch `Collect research sources` (`dry_run` first, then a full run) and confirm the bot commit, the
+`POST /pages/builds` rebuild and the live `runId`. Until the file is on GitHub the daily schedule does not exist: the
+run log only grows when someone runs `npm run collect` locally.
 
 ## 2026-12-26 — Milestone 4: research repositories (v0.5)
 

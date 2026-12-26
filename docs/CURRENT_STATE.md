@@ -24,7 +24,8 @@ Last updated: 2026-12-26
     `google-court-cases` 321, `research-papers` 24, `research-tasks` 5), all `reviewStatus: "unreviewed"` with
     `nodeIds: []`. `industry-research` is browser-local (Research Inbox) and has no records file. Connection status is
     measured by `scripts/collect-sources.mjs`, never assumed.
-  - Collection automation (Milestone 5.1): `.github/workflows/collect-sources.yml` collects daily at 05:17 UTC and on
+  - Collection automation (Milestone 5.1): `.github/workflows/collect-sources.yml` (written, **not yet on GitHub** —
+    the `gh` token lacks the `workflow` scope, see Verification) collects daily at 05:17 UTC and on
     `workflow_dispatch` (`only`, `force`, `dry_run`), commits the changed research files and requests a Pages rebuild.
     `data/research/collection-status.json` (`smc.collection-status.v1`) logs the runs — newest first, capped at 30 —
     and each source in the registry carries `lastRunOutcome`, `lastRunRecords` and `consecutiveFailures`. The
@@ -253,8 +254,22 @@ Last updated: 2026-12-26
   Algorithm Leaks and Research Tasks), the "Last collected" chip and the per-source outcome chips, zero overflow, no
   console errors, `#/google-seo` still 37 nodes / 16 categories. Mobile harness (`screenshots/tmp/cdp-m51-mobile.mjs`,
   390×844, dpr 2): `TOTAL FAILURES: 0`, no wide rows.
-- **Not verified yet:** the workflow has not been dispatched — no bot commit, no Pages rebuild through
-  `POST /pages/builds` and no live `runId` check has been observed at the time of writing.
+- Milestone 5.1 live verification (2026-12-26, commit `18f7153`): pushed to `main`;
+  `https://kevincreedycars-debug.github.io/search-marketing-chain/` serves
+  `data/research/collection-status.json` (the committed local run `run-20261226T190750Z`, trigger `local`) and the
+  desktop DevTools-protocol harness re-run against the live URL reports `TOTAL FAILURES: 0` — all seven repository
+  destinations render the "Collection runs" panel (5 run rows, 2 manual-only notes), the header chip
+  "Last collected 2026-12-26 19:08 UTC", the run chips and the per-source outcome chips, zero overflow, no console
+  errors, `#/google-seo` still 37 nodes / 16 categories. This verifies the run log renders live; it is **not** proof
+  of the workflow, since the live file still serves the local run.
+- **Not verified (blocked):** the workflow has never been dispatched — no bot commit, no Pages rebuild through
+  `POST /pages/builds` and no live workflow `runId`. `.github/workflows/collect-sources.yml` is written but GitHub
+  refuses the push (`OAuth App ... without 'workflow' scope`); the `gh` token carries only `gist`, `read:org`, `repo`
+  and the device-code refresh was never confirmed. The commit was unwound (`git reset --soft 18f7153`) so ordinary
+  docs pushes keep working, and the file sits untracked in the working tree. Fix: `gh auth refresh -h github.com -s
+  workflow` and approve the **Authorize github** button (or paste the file through the GitHub web UI, or use a classic
+  PAT with `workflow` scope), then `git add .github/workflows/collect-sources.yml && git commit && git push origin main`.
+  Until then the daily schedule does not exist on GitHub.
 
 
 ## Known state of the research content

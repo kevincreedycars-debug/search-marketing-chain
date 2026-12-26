@@ -10,10 +10,11 @@ Milestone 5 — Research Intelligence Automation (M5.1 → M5.5)
 
 ## Status
 
-In progress (2026-12-26) — **M5.1 (scheduled collection and the run log)** is code-complete, validated and tested at
-desktop and 390×844; commit, push, first workflow dispatch and live verification are the remaining steps. M5.2–M5.5 are
-not started. Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, node status, evidence record
-or register entry changed.
+In progress (2026-12-26) — **M5.1 (scheduled collection and the run log)** is code-complete, validated, committed and
+pushed (commit `18f7153`) and live-verified against the Pages URL; the only open item is the workflow file itself,
+which GitHub refuses to accept because the `gh` token has no `workflow` scope (see Blockers). M5.2–M5.5 are not
+started. Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, node status, evidence record or
+register entry changed.
 
 ## Completed Work
 
@@ -47,7 +48,12 @@ or register entry changed.
 - Verification: `npm run validate` PASS (158 nodes, 14 sources, 446 records, 1 run logged, 0 errors, 1 known warning);
   merge/refresh scratch test passes; desktop harness `screenshots/tmp/cdp-m51.mjs` → `TOTAL FAILURES: 0`; mobile harness
   `screenshots/tmp/cdp-m51-mobile.mjs` (390×844) → `TOTAL FAILURES: 0`; `#/google-seo` still 37 nodes.
-- **Not verified yet:** the workflow itself (first dispatch, bot commit, Pages rebuild, live `runId`).
+- **Live verification (commit `18f7153`, 2026-12-26):** the live Pages site serves
+  `data/research/collection-status.json` and the desktop harness re-run against the live URL reports
+  `TOTAL FAILURES: 0` (seven repository destinations, run panel, header chip, per-source outcome chips, `#/google-seo`
+  still 37 nodes / 16 categories).
+- **Not verified:** the workflow itself (first dispatch, bot commit, Pages rebuild, live `runId`). The file is written
+  but cannot be pushed — see Blockers.
 
 ### Milestone 4 — Research repositories (v0.5, complete, 2026-12-26)
 
@@ -299,21 +305,34 @@ or register entry changed.
 
 ## Current Files Being Modified
 
-None — Milestone 4 committed and pushed on 2026-12-26: new `assets/js/research-repository.js`,
-`scripts/collect-sources.mjs`, `data/research/sources.json` and the seven records files; edited `index.html`,
-`assets/js/app.js`, `assets/js/data.js`, `assets/css/app.css`, `scripts/validate-data.mjs`, plus the project memory
-docs (`AGENTS.md`, `.clinerules/*`, `docs/*`). No chain file, `data/master-optimisation.json`,
-`data/evidence.json` or `data/research/research-register.json` was touched. The two CDP harnesses
-(`screenshots/tmp/cdp-repo.mjs`, `screenshots/tmp/cdp-repo-mobile.mjs`) are verification scripts, not shipped code.
+None committed-and-dirty. The M5.1 work is in `18f7153` (new `scripts/collect-sources.mjs` run log, `data/research/collection-status.json`,
+`assets/js/research-repository.js` collection panel, `assets/js/data.js`, `scripts/validate-data.mjs`, plus the project
+memory docs). One **untracked** file remains: `.github/workflows/collect-sources.yml` — complete and waiting for a
+`workflow`-scoped credential (see Blockers). No chain file, `data/master-optimisation.json`, `data/evidence.json` or
+`data/research/research-register.json` was touched. The CDP harnesses (`screenshots/tmp/cdp-m51.mjs`,
+`cdp-m51-mobile.mjs`, `cdp-repo*.mjs`) are verification scripts, not shipped code.
 
 ## Blockers
 
-None.
+- **The M5.1 workflow file is not on GitHub (owner action).** `.github/workflows/collect-sources.yml` is complete in
+  the working tree (untracked), but GitHub rejects the push: `refusing to allow an OAuth App to create or update
+  workflow ... without 'workflow' scope`. The `gh` token for `kevincreedycars-debug` carries only `gist`, `read:org`,
+  `repo`; three `gh auth refresh -h github.com -s workflow` attempts expired before the **Authorize github**
+  confirmation page was approved, and there is no SSH key here. Because an unpushable ancestor blocks every later
+  commit, the workflow commit was unwound with `git reset --soft 18f7153`. Fix: approve the refresh (or paste the file
+  through the GitHub web UI, or log in with a classic PAT carrying `workflow`), then
+  `git add .github/workflows/collect-sources.yml && git commit -m "Milestone 5.1: daily collection workflow" && git push origin main`.
+  Until then the daily schedule does not exist and the run log only grows from a local `npm run collect`.
+- Known permanent source failures for M5.2 (not blockers): Search Engine Land 403, the SparkToro leak article 404 and
+  the Bing Webmaster blog RSS 404 — these get recorded as manual-entry sources rather than retried blindly.
 
 ## Next Immediate Action
 
-Await the owner's review of the seven repository destinations. Milestone 2 stays paused: the Bing primary-source set,
-separate ChatGPT AEO / Claude AEO chains, `data/research/research-register.json` and the 7 suspected Google SEO nodes.
+Land the workflow file (owner auth step above), dispatch `Collect research sources` (`dry_run` first, then live) and
+verify the bot commit, the Pages rebuild and the live `runId`. In parallel the next build work is **Milestone 5.2**:
+register the additional working sources (Search Engine Journal feed, Ahrefs, Moz, the remaining successful probes, DOJ
+exhibits), add Google-patent citation / similar-document discovery with assignee filtering, and record the 403/404
+sources as manual entry. Milestone 2 (evidence adjudication) stays paused.
 
 ## Last Updated
 
