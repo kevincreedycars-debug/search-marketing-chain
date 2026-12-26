@@ -22,7 +22,8 @@ assets/
   js/data.js              data loading + derived progress counters
 index.html                single page shell (hash routing)
 scripts/validate-data.mjs offline data integrity validator (npm run validate)
-scripts/collect-sources.mjs source collector: fetches, writes records files + connection status
+scripts/collect-sources.mjs source collector: fetches, writes records files, connection status + collection run log
+.github/workflows/collect-sources.yml  daily collector run (05:17 UTC) + manual dispatch, commits, then rebuilds Pages
 ```
 
 ## Data model
@@ -165,6 +166,56 @@ scripts/collect-sources.mjs source collector: fetches, writes records files + co
 
 Records are **read-only pointers**. Presenting a record never changes a chain node's `status` or adds an evidence
 record; `nodeIds` stays empty until an adjudication pass (Milestone 2) links it.
+
+### Collection run log (`data/research/collection-status.json`)
+
+```jsonc
+{
+  "version": 1,
+  "schema": "smc.collection-status.v1",
+  "updated": "2026-12-26",                     // date of the newest run
+  "collectedAt": "2026-12-26T19:07:50Z",       // newest run start
+  "runId": "run-20261226T190750Z",             // newest run (run-YYYYMMDDTHHMMSSZ, unique, permanent)
+  "trigger": "local",                          // schedule | workflow_dispatch | local | push
+  "workflowRunUrl": null,                      // GitHub Actions run URL when a workflow triggered it
+  "startedAt": "…", "finishedAt": "…",
+  "lastSuccessAt": "2026-12-26T19:08:06Z",     // newest full run with at least one connected source
+  "totals": {
+    "sources": 14, "automated": 7, "attempted": 8, "checkOnly": 1, "skippedNotDue": 0,
+    "uncollectable": 6, "succeeded": 7, "failed": 0, "added": 0, "revised": 0, "records": 446
+  },
+  "runs": [                                    // newest first, capped at 30
+    {
+      "runId": "run-20261226T190750Z",
+      "trigger": "local", "partial": false, "only": null,   // partial = a --only= single-source refresh
+      "startedAt": "…", "finishedAt": "…", "workflowRunUrl": null,
+      "attempted": 8, "checkOnly": 1, "skippedNotDue": 0, "succeeded": 7, "failed": 0,
+      "added": 0, "revised": 0,
+      "repositories": [
+        { "repository": "google-documentation", "total": 74, "added": 0, "revised": 0, "written": false }
+      ],
+      "failures": [{ "sourceId": "src-…", "outcome": "blocked", "message": "…" }]
+    }
+  ]
+}
+```
+
+The run log is a record of what the collector attempted and what changed. It never edits a node, an evidence record or
+a record's `reviewStatus`; the repository views show the runs beside the sources and `docs/DECISIONS.md` D-013 records
+the rules (due-gating, per-source health fields, the Pages rebuild the workflow requests after committing).
+
+Counting vocabulary, kept identical in the collector, the validator and the views:
+
+- `totals.sources` — every source in the registry (14).
+- `totals.automated` — sources flagged `automated: true` (7): the ones the collector is expected to fetch records from.
+- `attempted` — every source the run actually called this time (8): the automated ones plus a check-only robots
+  verification such as the Google Patents site search (`src-google-patents-query`), which never yields records.
+- `checkOnly` — attempted sources that only verified access (1); `succeeded` — attempted sources that returned records;
+  `failed` — attempted sources that did not (outcome blocked / error / disconnected); `skippedNotDue` — automated
+  sources whose `collectionFrequency` had not elapsed; `uncollectable` — registry sources with no parser (manual,
+  not-configured and browser-local ones).
+- `added` / `revised` — new records and existing records whose reported details changed; `totals.records` — the record
+  count across the repository files after the run.
 
 ## Rendering approach
 

@@ -38,6 +38,23 @@ const REVIEW_BADGES = {
   excluded: { label: 'Excluded', badge: 'badge-evidence' }
 };
 
+// What the collector recorded for a source's last attempted run (M5.1). "check-only" means
+// the collector only re-read robots.txt; it never fetched anything from that source.
+const RUN_OUTCOMES = {
+  connected: 'last run connected',
+  blocked: 'last run blocked',
+  disconnected: 'last run failed',
+  error: 'last run errored',
+  'check-only': 'robots check only'
+};
+
+const RUN_TRIGGERS = {
+  schedule: 'Scheduled',
+  workflow_dispatch: 'Manual refresh',
+  local: 'Local run',
+  push: 'Repository push'
+};
+
 let controller = null;
 const view = { repositoryId: null, kind: 'all', query: '', limit: PAGE_SIZE };
 
@@ -51,6 +68,27 @@ function formatDate(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return String(value);
   return date.toISOString().slice(0, 10);
+}
+
+// Collector timestamps are UTC to the second; the views show date and time so two runs on
+// the same day stay distinguishable.
+function formatMoment(value) {
+  if (!value) return 'not recorded';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value);
+  return date.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+}
+
+// The runs that concerned this repository: either a run that wrote it, or a single-source
+// manual refresh of one of its sources.
+function runsForRepository(repo, sources) {
+  const status = state.collectionStatus;
+  const runs = status && Array.isArray(status.runs) ? status.runs : [];
+  const sourceIds = new Set(sources.map((source) => source.id));
+  return runs.filter((run) => {
+    if (run.partial && sourceIds.has(run.only)) return true;
+    return (run.repositories || []).some((entry) => entry.repository === repo.id);
+  });
 }
 
 function chipValue(value, suffix) {
@@ -117,6 +155,8 @@ function headerMarkup(repo, doc, records, sources) {
   ];
   if (doc && doc.updated) chips.push('<span class="chip">Records updated ' + esc(doc.updated) + '</span>');
   else chips.push('<span class="chip">No records file committed</span>');
+  const runs = runsForRepository(repo, sources);
+  if (runs.length) chips.push('<span class="chip">Last collected ' + esc(formatMoment(runs[0].finishedAt)) + '</span>');
 
   return (
     '<header class="chain-head">' +
@@ -144,6 +184,13 @@ function sourceRowMarkup(source) {
   ];
   if (source.lastSuccessfulCheck) meta.push('<span class="chip">Last good check ' + esc(source.lastSuccessfulCheck) + '</span>');
   else if (source.lastAttemptedCheck) meta.push('<span class="chip">Last attempt ' + esc(source.lastAttemptedCheck) + '</span>');
+  if (source.lastRunOutcome) meta.push('<span class="chip">' + esc(RUN_OUTCOMES[source.lastRunOutcome] || source.lastRunOutcome) + '</span>');
+  if (Number.isInteger(source.lastRunRecords) && source.lastRunRecords > 0) {
+    meta.push('<span class="chip">' + esc(String(source.lastRunRecords)) + ' record' + (source.lastRunRecords === 1 ? '' : 's') + ' on the last run</span>');
+  }
+  if (Number(source.consecutiveFailures) > 0) {
+    meta.push('<span class="chip">' + esc(String(source.consecutiveFailures)) + ' consecutive failed attempt' + (source.consecutiveFailures === 1 ? '' : 's') + '</span>');
+  }
 
   const limitations = (source.limitations || []).length
     ? '<ul class="source-limits">' + source.limitations.map((text) => '<li>' + esc(text) + '</li>').join('') + '</ul>'
@@ -180,6 +227,99 @@ function sourcesMarkup(sources) {
     '</section>'
   );
 }
+
+const RUN_HISTORY_LIMIT = 5;
+
+function collectionRowMarkup(run, repo, sources) {
+  const entry = (run.repositories || []).find((item) => item.repository === repo.id) || null;
+  const trigger = RUN_TRIGGERS[run.trigger] || run.trigger;
+  const meta = [
+    '<span class="chip">' + esc(formatMoment(run.finishedAt)) + '</span>',
+    '<span class="chip">' + esc(String(run.succeeded)) + ' of ' + esc(String(run.attempted)) + ' sources connected</span>'
+  ];
+  if (run.checkOnly) meta.push('<span class="chip">' + esc(String(run.checkOnly)) + ' robots check only</span>');
+  if (run.skippedNotDue) meta.push('<span class="chip">' + esc(String(run.skippedNotDue)) + ' not due</span>');
+  if (entry) {
+    meta.push('<span class="chip">' + esc(String(entry.total)) + ' records in this repository</span>');
+    meta.push('<span class="chip">+' + esc(String(entry.added)) + ' new</span>');
+    meta.push('<span class="chip">' + esc(String(entry.revised)) + ' revised</span>');
+  } else {
+    meta.push('<span class="chip">+' + esc(String(run.added)) + ' new</span>');
+    meta.push('<span class="chip">' + esc(String(run.revised)) + ' revised</span>');
+  }
+  if (run.failed) meta.push('<span class="chip">' + esc(String(run.failed)) + ' failed</span>');
+
+  const sourceIds = new Set(sources.map((source) => source.id));
+  const failures = (run.failures || []).filter((failure) => sourceIds.has(failure.sourceId));
+  const failureList = failures.length
+    ? '<ul class="source-errors">' +
+      failures
+        .map((failure) => '<li>' + esc(failure.sourceId) + ' (' + esc(failure.outcome) + ') — ' + esc(failure.message || 'no message recorded') + '</li>')
+        .join('') +
+      '</ul>'
+    : '';
+
+  return (
+    '<li class="source-row" data-run="' + esc(run.runId) + '">' +
+      '<div class="source-head">' +
+        '<span class="record-id">' + esc(run.runId) + '</span>' +
+        '<span class="badge badge-evidence">' + esc(trigger) + '</span>' +
+        (run.partial ? '<span class="badge badge-evidence">Single source ' + esc(run.only) + '</span>' : '') +
+        (run.workflowRunUrl
+          ? '<a class="source-name" href="' + esc(run.workflowRunUrl) + '" target="_blank" rel="noopener noreferrer">Workflow run</a>'
+          : '') +
+      '</div>' +
+      '<div class="source-meta">' + meta.join('') + '</div>' +
+      failureList +
+    '</li>'
+  );
+}
+
+// The collection run log for one repository. It reports what the collector attempted and
+// what changed; it is not evidence, and nothing in it promotes a claim.
+function collectionMarkup(repo, sources) {
+  const status = state.collectionStatus;
+  if (!status || !Array.isArray(status.runs) || !status.runs.length) return '';
+  const runs = runsForRepository(repo, sources);
+  if (!runs.length) {
+    const automated = sources.filter((source) => source.automated === true).length;
+    return (
+      '<section class="panel" aria-labelledby="collection-heading">' +
+        '<h2 id="collection-heading">Collection runs</h2>' +
+        '<p class="panel-note">' +
+          (automated
+            ? 'No collection run has reported this repository yet. Run <code>npm run collect</code> or dispatch the ' +
+              'Collect research sources workflow, and the next run will be listed here.'
+            : 'None of the sources registered for this repository is automated, so the collector never fetches it. ' +
+              'Records here arrive through the Research Inbox or by hand, and no run log applies.') +
+        '</p>' +
+      '</section>'
+    );
+  }
+
+  const totals = status.totals || {};
+  const rows = runs.slice(0, RUN_HISTORY_LIMIT).map((run) => collectionRowMarkup(run, repo, sources)).join('');
+  const hidden = runs.length > RUN_HISTORY_LIMIT
+    ? '<p class="panel-note">' + esc(String(runs.length - RUN_HISTORY_LIMIT)) + ' older run(s) are recorded in <code>data/research/collection-status.json</code>.</p>'
+    : '';
+
+  return (
+    '<section class="panel" aria-labelledby="collection-heading">' +
+      '<h2 id="collection-heading">Collection runs</h2>' +
+      '<p class="panel-note">Each row is one collector run written by <code>scripts/collect-sources.mjs</code>: how many ' +
+        'sources answered, what was new or revised and what failed. A run records what a source served. It does not ' +
+        'review a record or change the status of any node.</p>' +
+      '<div class="source-meta">' +
+        '<span class="chip">Newest run ' + esc(formatMoment(status.finishedAt || status.collectedAt)) + '</span>' +
+        (status.lastSuccessAt ? '<span class="chip">Last successful run ' + esc(formatMoment(status.lastSuccessAt)) + '</span>' : '') +
+        (Number.isInteger(totals.records) ? '<span class="chip">' + esc(String(totals.records)) + ' records across all repositories</span>' : '') +
+      '</div>' +
+      '<ul class="source-list">' + rows + '</ul>' +
+      hidden +
+    '</section>'
+  );
+}
+
 
 function filterBarMarkup(records) {
   const counts = new Map();
@@ -335,7 +475,8 @@ export function renderRepositoryView(container, options) {
       '<div data-record-list></div>' +
       '<div class="form-actions" data-list-foot></div>' +
     '</section>' +
-    sourcesMarkup(sources);
+    sourcesMarkup(sources) +
+    collectionMarkup(repo, sources);
 
   renderList(container, records, sourceNames, emptyText);
   bind(container, records, sourceNames, emptyText);

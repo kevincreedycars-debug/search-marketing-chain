@@ -147,3 +147,30 @@ file, and their records are presented read-only.
   weakening the evidence rule that green requires a primary source checked by the researcher. **Consequence:** loading
   the registry or a records file must never break the dashboard (`loadRepositories()` warns and continues), and
   `scripts/validate-data.mjs` now enforces registry, records and count consistency.
+## D-013 — Collection runs are logged in one status file, never treated as evidence (2026-12-26)
+
+Milestone 5.1 makes the collector run on a schedule (`.github/workflows/collect-sources.yml`, daily 05:17 UTC plus
+`workflow_dispatch`) and records what each run did.
+
+- `data/research/collection-status.json` (`schema: "smc.collection-status.v1"`) holds `runs[]`, newest first and capped
+  at 30, each with `runId` (`run-YYYYMMDDTHHMMSSZ`), `trigger` (`schedule` | `workflow_dispatch` | `local`), `partial`
+  / `only`, `startedAt`, `finishedAt`, `attempted`, `succeeded`, `failed`, `skippedNotDue`, `checkOnly`, `added`,
+  `revised`, per-repository `repositories[]` (`repository`, `added`, `revised`, `total`) and `failures[]`
+  (`sourceId`, `outcome`, `message`), plus `workflowRunUrl`. Top level carries `lastSuccessAt`, `totals` and
+  `updated` / `collectedAt`.
+- Per-source health stays in the registry (`lastRunOutcome`, `lastRunRecords`, `consecutiveFailures`,
+  `lastAttemptedCheck`, `lastSuccessfulCheck`) and is written only after a real fetch.
+- **Due-gating.** A source is fetched when `FREQUENCY_HOURS[collectionFrequency]` has elapsed since
+  `lastSuccessfulCheck`. `--force` (workflow input `force`) and `--only=` bypass it; a skipped source is counted in
+  `skippedNotDue` and never marked failed. This keeps the daily cron polite to sources registered weekly or monthly.
+- **A run is a log, not a judgement.** Nothing in the status file changes a record's `reviewStatus`, a node's `status`
+  or the evidence register; the dashboard shows the run history beside the sources and says so in the panel note.
+- **Deploy after a bot commit.** Commits pushed with `GITHUB_TOKEN` do not trigger a GitHub Pages build, so the
+  workflow's `deploy` job requests one (`POST /repos/{repo}/pages/builds`) and then polls the committed
+  `collection-status.json` on the live URL until its newest `runId` matches the run, so a "collected" claim is never
+  made without checking the live site.
+- **Why:** the owner wants research collected on a schedule with a visible record of what happened, while the evidence
+  rule (green only for a primary source checked by the researcher) stays untouched. **Consequence:** the validator
+  enforces the status schema, run-id uniqueness and ordering, count consistency and that `totals.sources` matches the
+  registry; the dashboard loads the file optionally, so a missing status file cannot break a repository view.
+

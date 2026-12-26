@@ -48,6 +48,7 @@ export const state = {
   register: [],
   registerUpdated: null,
   registry: { updated: null, repositories: [], sources: [] },
+  collectionStatus: null,
   repositories: new Map()
 };
 
@@ -81,6 +82,15 @@ async function loadRepositories() {
   withRecords.forEach((repo, index) => {
     if (loaded[index]) state.repositories.set(repo.id, loaded[index]);
   });
+
+  // The collection run log (M5.1) is optional: without it the repository views still render,
+  // they just cannot say when a source was last collected.
+  try {
+    state.collectionStatus = await fetchJson('data/research/collection-status.json');
+  } catch (error) {
+    state.collectionStatus = null;
+    console.warn('Collection status unavailable:', error);
+  }
 }
 
 export async function loadAll() {

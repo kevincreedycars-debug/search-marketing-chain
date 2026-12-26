@@ -129,8 +129,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
-      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
+      "lastSuccessfulCheck": "2026-12-26T19:07:50Z",
       "discoveredRecords": 13,
       "errors": [],
       "limitations": [
@@ -138,7 +138,10 @@
         "The dashboard only carries the incidents it currently publishes. Incidents that drop off the feed stay in this repository, but this source cannot backfill history it never served.",
         "A ranking incident is Google acknowledging disruption, not evidence for how ranking works."
       ],
-      "notes": "Incident records keep the dashboard's timeline of updates (created, when, status, text) so a pre-announcement, a rollout note and the completion notice stay distinguishable."
+      "notes": "Incident records keep the dashboard's timeline of updates (created, when, status, text) so a pre-announcement, a rollout note and the completion notice stay distinguishable.",
+      "lastRunOutcome": "connected",
+      "lastRunRecords": 13,
+      "consecutiveFailures": 0
     },
     {
       "id": "src-google-search-docs-updates",
@@ -154,8 +157,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
-      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
+      "lastSuccessfulCheck": "2026-12-26T19:07:50Z",
       "discoveredRecords": 64,
       "errors": [],
       "limitations": [
@@ -163,7 +166,10 @@
         "Descriptions are HTML-escaped summaries written by Google; the underlying documentation page is the primary source to read before any claim is trusted.",
         "The feed reports that documentation changed. It does not say which ranking system is affected."
       ],
-      "notes": "robots.txt on developers.google.com disallows only authuser query strings and the YouTube partner area, so the feed is collectable."
+      "notes": "robots.txt on developers.google.com disallows only authuser query strings and the YouTube partner area, so the feed is collectable.",
+      "lastRunOutcome": "connected",
+      "lastRunRecords": 64,
+      "consecutiveFailures": 0
     },
     {
       "id": "src-google-search-blog",
@@ -179,8 +185,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
-      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
+      "lastSuccessfulCheck": "2026-12-26T19:07:50Z",
       "discoveredRecords": 10,
       "errors": [],
       "limitations": [
@@ -188,7 +194,10 @@
         "Posts announce a change and Google's rationale for it; they are Google's own account, not an independent test of the effect.",
         "Older announcements are not backfilled from the index page by this source."
       ],
-      "notes": "The feed is RSS 2.0 (item elements), not Atom; an earlier probe that only matched entry elements found nothing."
+      "notes": "The feed is RSS 2.0 (item elements), not Atom; an earlier probe that only matched entry elements found nothing.",
+      "lastRunOutcome": "connected",
+      "lastRunRecords": 10,
+      "consecutiveFailures": 0
     },
     {
       "id": "src-sel-search-documentation-leak",
@@ -260,8 +269,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
-      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
+      "lastSuccessfulCheck": "2026-12-26T19:07:50Z",
       "discoveredRecords": 9,
       "errors": [],
       "watch": [
@@ -280,7 +289,10 @@
         "Family data (family identifier, per-country status) is exposed only by the search endpoint that robots.txt disallows, so family information is not captured.",
         "A patent is a mechanism an applicant chose to claim at a point in time. It does not show that the mechanism was deployed, that it still exists, or how much weight it would carry."
       ],
-      "notes": "Watch numbers were chosen during the 2026-12-26 investigation and are re-verified here from the robots-permitted document pages: title, assignee, inventors, priority, filing and publication dates, abstract and the first claim. Every record is stored as suspected evidence about a described mechanism, never as proof of deployment."
+      "notes": "Watch numbers were chosen during the 2026-12-26 investigation and are re-verified here from the robots-permitted document pages: title, assignee, inventors, priority, filing and publication dates, abstract and the first claim. Every record is stored as suspected evidence about a described mechanism, never as proof of deployment.",
+      "lastRunOutcome": "connected",
+      "lastRunRecords": 9,
+      "consecutiveFailures": 0
     },
     {
       "id": "src-google-patents-query",
@@ -296,7 +308,7 @@
       "robotsPolicy": "disallowed",
       "access": "public",
       "connectionStatus": "blocked",
-      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
+      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
       "lastSuccessfulCheck": null,
       "discoveredRecords": 0,
       "errors": [
@@ -307,7 +319,8 @@
         "It is an internal endpoint of the site's own front end, with no published terms, key or rate limits.",
         "The collector re-checks robots.txt instead of the endpoint and records whether automated discovery is permitted."
       ],
-      "notes": "Recorded so the reason automated patent discovery is unavailable is visible in the registry rather than silently missing."
+      "notes": "Recorded so the reason automated patent discovery is unavailable is visible in the registry rather than silently missing.",
+      "lastRunOutcome": "check-only"
     },
     {
       "id": "src-google-patents-public-data",
@@ -350,8 +363,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
-      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
+      "lastSuccessfulCheck": "2026-12-26T19:07:50Z",
       "discoveredRecords": 97,
       "errors": [],
       "limitations": [
@@ -359,7 +372,10 @@
         "A filing is a party's position and an opinion is a court's finding. The record states which document exists and when it was filed; it does not interpret either.",
         "Several documents are redacted public versions, and the section headings are the department's own."
       ],
-      "notes": "robots.txt on justice.gov disallows /core/ and /profiles/ assets only; the case pages and their PDFs are allowed. The 2026-12-26 check found 97 distinct documents: each is linked twice on the page, once in the filing table with its date and section and once in a download widget without either, so the two are merged by URL and the dated listing is kept."
+      "notes": "robots.txt on justice.gov disallows /core/ and /profiles/ assets only; the case pages and their PDFs are allowed. The 2026-12-26 check found 97 distinct documents: each is linked twice on the page, once in the filing table with its date and section and once in a download widget without either, so the two are merged by URL and the dated listing is kept.",
+      "lastRunOutcome": "connected",
+      "lastRunRecords": 97,
+      "consecutiveFailures": 0
     },
     {
       "id": "src-doj-google-trial-exhibits-2020",
@@ -375,8 +391,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
-      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
+      "lastSuccessfulCheck": "2026-12-26T19:07:50Z",
       "discoveredRecords": 224,
       "errors": [],
       "limitations": [
@@ -384,7 +400,10 @@
         "Exhibits are party submissions. An exhibit being listed says nothing about whether the court accepted its contents.",
         "Exhibit identifiers are reproduced as published (for example PSX00075, UPXD003) and are not renumbered."
       ],
-      "notes": "The largest automated source: the 2026-12-26 check found 224 exhibit rows (identifier, description, listing date) plus a header row. The index had 173 rows when it was first probed, so it is still growing and the collector re-reads it weekly. The descriptions are the department's own one-line labels and are reproduced as printed."
+      "notes": "The largest automated source: the 2026-12-26 check found 224 exhibit rows (identifier, description, listing date) plus a header row. The index had 173 rows when it was first probed, so it is still growing and the collector re-reads it weekly. The descriptions are the department's own one-line labels and are reproduced as printed.",
+      "lastRunOutcome": "connected",
+      "lastRunRecords": 224,
+      "consecutiveFailures": 0
     },
     {
       "id": "src-owner-research-inbox",
@@ -425,8 +444,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
-      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
+      "lastSuccessfulCheck": "2026-12-26T19:07:50Z",
       "discoveredRecords": 24,
       "errors": [],
       "queries": [
@@ -441,7 +460,10 @@
         "A paper reports its authors' method and result on their own data. Nothing here is evidence about how any production search or answer system ranks.",
         "OpenAlex serves anonymous callers from a shared free daily budget; a key or polite-pool mailto address is an open question, so requests stay few and slow."
       ],
-      "notes": "robots.txt on api.openalex.org is 'Allow: /'. arXiv was evaluated and excluded: robots.txt on export.arxiv.org is 'Disallow: /' (see src-arxiv-api)."
+      "notes": "robots.txt on api.openalex.org is 'Allow: /'. arXiv was evaluated and excluded: robots.txt on export.arxiv.org is 'Disallow: /' (see src-arxiv-api).",
+      "lastRunOutcome": "connected",
+      "lastRunRecords": 24,
+      "consecutiveFailures": 0
     },
     {
       "id": "src-arxiv-api",

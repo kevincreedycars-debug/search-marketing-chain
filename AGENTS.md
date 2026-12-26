@@ -96,6 +96,26 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
 - Evidence adjudication (Milestone 2) is still **paused**. Do not re-adjudicate claims, change node status or add
   evidence records as a side effect of repository work.
 
+## Current research automation mandate (M5.1, 2026-12-26)
+
+- Collection runs on a schedule: `.github/workflows/collect-sources.yml` (daily `17 5 * * *` UTC plus
+  `workflow_dispatch` with `only`, `force`, `dry_run`) runs `npm run validate`, the collector, `npm run validate`
+  again, commits the changed research files to `main`, then requests a Pages build and polls the live
+  `data/research/collection-status.json` until the new `runId` is served. Commits made with `GITHUB_TOKEN` do not
+  trigger a build, which is why the deploy job requests one explicitly.
+- Every run is appended to `data/research/collection-status.json` (`smc.collection-status.v1`, newest first, capped at
+  30 runs) with its trigger, timings, attempted / connected / failed / check-only counts, per-repository added,
+  revised and total records, and the failure messages. Per-source health (`lastRunOutcome`, `lastRunRecords`,
+  `consecutiveFailures`, `lastAttemptedCheck`, `lastSuccessfulCheck`) stays in `data/research/sources.json` and is
+  only written after a real fetch.
+- A source is fetched only when its registered `collectionFrequency` is due (`FREQUENCY_HOURS`); `--force` and
+  `--only=` bypass the gate. A source that is not due is counted in `skippedNotDue`, never as a failure.
+- A run is a **log, not adjudication**. It never changes a node `status`, adds an evidence record, edits
+  `research-register.json` or overwrites a record's `reviewStatus`, `nodeIds` or `firstSeen`. `docs/DECISIONS.md`
+  D-013 records the schema and the reasoning.
+- The dashboard loads the run log optionally (`data.js`): the repository views show the runs that concerned their own
+  sources plus each source's last outcome, and render without the log if it is missing.
+
 ## Core architecture rules
 
 1. **Data is separate from presentation.** Chains live in `data/chains/*.json`, evidence in `data/evidence.json`,

@@ -10,9 +10,17 @@
 //   * nothing is requested from a path robots.txt disallows (patents.google.com/xhr/query);
 //   * a source is marked "connected" only after a successful fetch that produced records;
 //   * reviewStatus, nodeIds and firstSeen of an existing record are never overwritten;
-//   * only plain HTTPS GET is used: no credentials, no paid service, no dependency.
+//   * only plain HTTPS GET is used: no credentials, no paid service, no dependency;
+//   * a source is only requested when its own collectionFrequency says it is due, unless
+//     --force or --only names it (M5.1);
+//   * every run appends one entry to data/research/collection-status.json, so the
+//     dashboard can show the latest collection, its failures and its per-source health.
 //
-// Usage: node scripts/collect-sources.mjs [--dry] [--only=<sourceId>]
+// Usage: node scripts/collect-sources.mjs [--dry] [--force] [--only=<sourceId>]
+//
+// Environment (set by .github/workflows/collect-sources.yml, optional locally):
+//   SMC_TRIGGER    schedule | workflow_dispatch | local (default)
+//   SMC_RUN_URL    link to the workflow run that produced the collection
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,21 +29,37 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const REGISTRY = 'data/research/sources.json';
+const STATUS_FILE = 'data/research/collection-status.json';
 
 const ARGS = process.argv.slice(2);
 const ONLY_ARG = ARGS.find((a) => a.startsWith('--only='));
 const ONLY = ONLY_ARG ? ONLY_ARG.slice('--only='.length) : null;
 const DRY = ARGS.includes('--dry');
+const FORCE = ARGS.includes('--force');
+const TRIGGER = collapseEnv('SMC_TRIGGER') || 'local';
+const WORKFLOW_RUN_URL = collapseEnv('SMC_RUN_URL') || null;
+
+function collapseEnv(name) {
+  const value = process.env[name];
+  return typeof value === 'string' && value.trim() ? value.trim() : '';
+}
 
 const NOW = new Date();
 const TODAY = NOW.toISOString().slice(0, 10);
 const ISO_NOW = NOW.toISOString().replace(/\.\d+Z$/, 'Z');
+const RUN_ID = 'run-' + ISO_NOW.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
 
 const USER_AGENT =
   'SearchMarketingChainBot/1.0 (+https://github.com/kevincreedycars-debug/search-marketing-chain)';
 const FETCH_TIMEOUT_MS = 30000;
 const POLITE_DELAY_MS = 900;
 const MAX_ERRORS = 4;
+const MAX_RUNS = 30;
+const MAX_REVISIONS = 3;
+
+// How long a source waits between attempts, taken from its own collectionFrequency.
+// "continuous" is floored at six hours so a scheduled run cannot hammer a feed.
+const FREQUENCY_HOURS = { continuous: 6, daily: 20, weekly: 144, manual: Infinity, none: Infinity };
 
 // Limitation stated once per record kind in the repository file, so a claim is never
 // stored without the sentence that says what it cannot prove.
@@ -189,6 +213,19 @@ function makeRecord(parts) {
     firstSeen: TODAY,
     lastSeen: TODAY,
   };
+}
+
+// ---------------------------------------------------------------- schedule
+
+// A source is due when its own collectionFrequency has elapsed since the last attempt.
+// Sources declared "manual" or "none" are never fetched on a schedule.
+function isDue(source, now, force) {
+  if (force) return true;
+  const hours = FREQUENCY_HOURS[source.collectionFrequency];
+  if (hours === undefined || !Number.isFinite(hours)) return false;
+  const last = Date.parse(source.lastAttemptedCheck || '');
+  if (!Number.isFinite(last)) return true;
+  return now.getTime() - last >= hours * 3600 * 1000;
 }
 
 // ---------------------------------------------------------------- http + robots
@@ -852,30 +889,76 @@ function pushError(source, message) {
 
 // A record's identity is its id. Re-collection refreshes the collected facts but never
 // overwrites what a person decided (reviewStatus, nodeIds) or when it was first seen.
-function mergeRecords(existing, incoming) {
+//
+// Revision detection (M5.1): when a collected fact differs from the stored one, the
+// difference is appended to the record's "revisions" history (oldest dropped after
+// MAX_REVISIONS), lastChanged is stamped and revisionCount is bumped. Nothing is
+// deleted: an unpublished or corrected item keeps its id, its firstSeen and its history.
+const COLLECTED_FACT_FIELDS = ['title', 'summary', 'url', 'publishedAt', 'kind', 'sourceId'];
+
+function recordChanges(previous, record) {
+  const changes = {};
+  for (const key of COLLECTED_FACT_FIELDS) {
+    const before = previous[key] === undefined ? null : previous[key];
+    const after = record[key] === undefined ? null : record[key];
+    if (JSON.stringify(before) === JSON.stringify(after)) continue;
+    changes[key] = { from: shorten(before), to: shorten(after) };
+  }
+  const before = previous.details || {};
+  const after = record.details || {};
+  // Only keys the source reported this time are compared: a key that is simply absent from
+  // the new record keeps its stored value, so it is not a revision.
+  for (const key of Object.keys(after)) {
+    if (JSON.stringify(before[key] ?? null) === JSON.stringify(after[key] ?? null)) continue;
+    changes['details.' + key] = { from: shorten(before[key] ?? null), to: shorten(after[key] ?? null) };
+  }
+  return changes;
+}
+
+function shorten(value) {
+  if (value === null || value === undefined) return null;
+  const text = typeof value === 'string' ? value : JSON.stringify(value);
+  return truncate(text, 160);
+}
+
+function mergeRecords(existing, incoming, today) {
+  const stamp = today || TODAY;
   const byId = new Map((existing || []).map((record) => [record.id, record]));
-  let added = 0;
+  const addedIds = [];
+  const revisedIds = [];
   let updated = 0;
   for (const record of incoming) {
     const previous = byId.get(record.id);
     if (!previous) {
       byId.set(record.id, record);
-      added += 1;
+      addedIds.push(record.id);
       continue;
     }
+    const changes = recordChanges(previous, record);
+    const revised = Object.keys(changes).length > 0;
     const next = {
       ...previous,
       ...record,
       firstSeen: previous.firstSeen || record.firstSeen,
-      lastSeen: TODAY,
+      lastSeen: stamp,
       reviewStatus: previous.reviewStatus || record.reviewStatus || 'unreviewed',
       nodeIds: Array.isArray(previous.nodeIds) && previous.nodeIds.length ? previous.nodeIds : record.nodeIds || [],
-      details: { ...(record.details || {}), ...(previous.details || {}), ...(record.details || {}) },
+      details: { ...(previous.details || {}), ...(record.details || {}) },
     };
+    if (revised) {
+      const history = Array.isArray(previous.revisions) ? previous.revisions.slice() : [];
+      history.push({ at: stamp, changes });
+      next.revisions = history.slice(-MAX_REVISIONS);
+      next.revisionCount = (Number(previous.revisionCount) || 0) + 1;
+      next.lastChanged = stamp;
+      revisedIds.push(record.id);
+    } else if (previous.revisions) {
+      next.revisions = previous.revisions;
+    }
     if (JSON.stringify(next) !== JSON.stringify(previous)) updated += 1;
     byId.set(record.id, next);
   }
-  return { records: [...byId.values()], added, updated };
+  return { records: [...byId.values()], added: addedIds.length, updated, addedIds, revisedIds };
 }
 
 const REVIEW_STATUSES = ['unreviewed', 'reviewed', 'promoted', 'excluded'];
@@ -894,9 +977,33 @@ function writeRepository(repo, registry, collected) {
   if (!repo.recordsFile || repo.submission === 'owner') return null;
   const incoming = collected.filter((record) => record.repository === repo.id);
   const before = exists(repo.recordsFile) ? readJson(repo.recordsFile) : null;
-  if (!incoming.length && before) return { repo: repo.id, total: (before.records || []).length, added: 0, updated: 0, written: false };
+  if (!incoming.length && before) {
+    return {
+      repo: repo.id,
+      total: (before.records || []).length,
+      added: 0,
+      updated: 0,
+      revised: 0,
+      written: false,
+      addedBySource: {},
+      revisedBySource: {},
+    };
+  }
 
-  const { records: merged, added, updated } = mergeRecords(before ? before.records : [], incoming);
+  const { records: merged, added, updated, addedIds, revisedIds } = mergeRecords(before ? before.records : [], incoming);
+  // Which source produced each new or revised record, so the run summary can report
+  // added and revised counts per source rather than only per repository.
+  const sourceOf = new Map(incoming.map((record) => [record.id, record.sourceId]));
+  const tally = (ids) => {
+    const out = {};
+    for (const id of ids) {
+      const sourceId = sourceOf.get(id) || 'unknown';
+      out[sourceId] = (out[sourceId] || 0) + 1;
+    }
+    return out;
+  };
+  const addedBySource = tally(addedIds);
+  const revisedBySource = tally(revisedIds);
   const records = merged.sort(
     (a, b) => String(b.publishedAt || '').localeCompare(String(a.publishedAt || '')) || a.id.localeCompare(b.id)
   );
@@ -927,10 +1034,42 @@ function writeRepository(repo, registry, collected) {
     JSON.stringify(before.kindLimitations) === JSON.stringify(doc.kindLimitations) &&
     JSON.stringify(before.counts) === JSON.stringify(doc.counts);
 
-  if (unchanged) return { repo: repo.id, total: records.length, added, updated, written: false };
-  if (DRY) return { repo: repo.id, total: records.length, added, updated, written: false, dry: true };
+  if (unchanged) {
+    return {
+      repo: repo.id,
+      total: records.length,
+      added,
+      updated,
+      revised: revisedIds.length,
+      written: false,
+      addedBySource,
+      revisedBySource,
+    };
+  }
+  if (DRY) {
+    return {
+      repo: repo.id,
+      total: records.length,
+      added,
+      updated,
+      revised: revisedIds.length,
+      written: false,
+      dry: true,
+      addedBySource,
+      revisedBySource,
+    };
+  }
   writeJson(repo.recordsFile, doc);
-  return { repo: repo.id, total: records.length, added, updated, written: true };
+  return {
+    repo: repo.id,
+    total: records.length,
+    added,
+    updated,
+    revised: revisedIds.length,
+    written: true,
+    addedBySource,
+    revisedBySource,
+  };
 }
 
 // ---------------------------------------------------------------- main
@@ -939,7 +1078,11 @@ async function main() {
   const registry = readJson(REGISTRY);
   const log = [];
   const collected = [];
+  const sourceRuns = [];
   let attempted = 0;
+  let checkOnlyCount = 0;
+  let skippedNotDue = 0;
+  let uncollectable = 0;
 
   if (ONLY && !registry.sources.some((source) => source.id === ONLY)) {
     console.error(`unknown source id: ${ONLY}`);
@@ -950,6 +1093,7 @@ async function main() {
   for (const source of registry.sources) {
     if (ONLY && source.id !== ONLY) continue;
     if (!source.parser) {
+      uncollectable += 1;
       log.push(`skip    ${source.id} — ${source.connectionStatus}, no parser declared`);
       continue;
     }
@@ -957,6 +1101,14 @@ async function main() {
     if (!parser) {
       pushError(source, `no parser named "${source.parser}" exists in scripts/collect-sources.mjs`);
       log.push(`error   ${source.id} — unknown parser "${source.parser}"`);
+      sourceRuns.push({ sourceId: source.id, outcome: 'error', message: `unknown parser "${source.parser}"` });
+      continue;
+    }
+    if (!ONLY && !isDue(source, NOW, FORCE)) {
+      skippedNotDue += 1;
+      log.push(
+        `skip    ${source.id} — not due (${source.collectionFrequency}, last attempted ${source.lastAttemptedCheck || 'never'})`
+      );
       continue;
     }
 
@@ -989,6 +1141,25 @@ async function main() {
       source.connectionStatus = previouslyConnected ? 'error' : 'disconnected';
     }
 
+    // Per-source health written back to the registry: what the last run did, how many
+    // records it produced and how many attempts in a row have now failed.
+    if (result.checkOnly) {
+      checkOnlyCount += 1;
+      source.lastRunOutcome = 'check-only';
+      sourceRuns.push({ sourceId: source.id, outcome: 'check-only', checkOnly: true, records: 0, message: result.note || null });
+    } else {
+      const connected = source.connectionStatus === 'connected';
+      source.lastRunOutcome = source.connectionStatus;
+      source.lastRunRecords = (result.records || []).length;
+      source.consecutiveFailures = connected ? 0 : (Number(source.consecutiveFailures) || 0) + 1;
+      sourceRuns.push({
+        sourceId: source.id,
+        outcome: source.connectionStatus,
+        records: (result.records || []).length,
+        message: connected ? null : (source.errors && source.errors[0]) || `connection status ${source.connectionStatus}`,
+      });
+    }
+
     if (result.note) log.push(`note    ${source.id} — ${result.note}`);
     log.push(
       `${(source.connectionStatus || 'unknown').padEnd(14)} ${source.id} — robots ${source.robotsPolicy}, ${(result.records || []).length} records`
@@ -996,19 +1167,152 @@ async function main() {
   }
 
   const writes = registry.repositories.map((repo) => writeRepository(repo, registry, collected)).filter(Boolean);
+  const addedBySource = {};
+  const revisedBySource = {};
+  for (const write of writes) {
+    for (const [sourceId, count] of Object.entries(write.addedBySource || {})) {
+      addedBySource[sourceId] = (addedBySource[sourceId] || 0) + count;
+    }
+    for (const [sourceId, count] of Object.entries(write.revisedBySource || {})) {
+      revisedBySource[sourceId] = (revisedBySource[sourceId] || 0) + count;
+    }
+  }
+  for (const run of sourceRuns) {
+    run.added = addedBySource[run.sourceId] || 0;
+    run.revised = revisedBySource[run.sourceId] || 0;
+  }
+
+  const finishedAt = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+  const succeeded = sourceRuns.filter((run) => run.outcome === 'connected').length;
+  const failures = sourceRuns
+    .filter((run) => !run.checkOnly && run.outcome !== 'connected')
+    .map((run) => ({ sourceId: run.sourceId, outcome: run.outcome, message: run.message || null }));
+  const added = writes.reduce((sum, write) => sum + write.added, 0);
+  const revised = writes.reduce((sum, write) => sum + write.revised, 0);
+
+  const runEntry = {
+    runId: RUN_ID,
+    trigger: TRIGGER,
+    partial: Boolean(ONLY),
+    only: ONLY || null,
+    startedAt: ISO_NOW,
+    finishedAt,
+    workflowRunUrl: WORKFLOW_RUN_URL,
+    attempted,
+    checkOnly: checkOnlyCount,
+    skippedNotDue,
+    succeeded,
+    failed: attempted - succeeded - checkOnlyCount,
+    added,
+    revised,
+    repositories: writes.map((write) => ({
+      repository: write.repo,
+      total: write.total,
+      added: write.added,
+      revised: write.revised,
+      written: Boolean(write.written),
+    })),
+    failures,
+  };
+
+  const previousStatus = safeReadJson(STATUS_FILE);
+  const previousRuns = previousStatus && Array.isArray(previousStatus.runs) ? previousStatus.runs : [];
+  const storedRecords = registry.repositories.reduce((sum, repo) => {
+    if (!repo.recordsFile || !exists(repo.recordsFile)) return sum;
+    const doc = safeReadJson(repo.recordsFile);
+    const total = doc && doc.counts && Number.isInteger(doc.counts.total) ? doc.counts.total : null;
+    return sum + (total === null ? 0 : total);
+  }, 0);
+
+  const statusDoc = {
+    version: 1,
+    schema: 'smc.collection-status.v1',
+    description:
+      'One entry per collection run written by scripts/collect-sources.mjs. It records what was attempted, ' +
+      'what was added or revised and what failed. Counts describe collection, not evidence: a collected ' +
+      'record is an unreviewed pointer and changes no node status.',
+    updated: TODAY,
+    collectedAt: ISO_NOW,
+    runId: RUN_ID,
+    trigger: TRIGGER,
+    workflowRunUrl: WORKFLOW_RUN_URL,
+    startedAt: ISO_NOW,
+    finishedAt,
+    lastSuccessAt: !ONLY && succeeded > 0 ? finishedAt : (previousStatus && previousStatus.lastSuccessAt) || null,
+    totals: {
+      sources: registry.sources.length,
+      automated: registry.sources.filter((source) => source.automated === true).length,
+      attempted,
+      checkOnly: checkOnlyCount,
+      skippedNotDue,
+      uncollectable,
+      succeeded,
+      failed: attempted - succeeded - checkOnlyCount,
+      added,
+      revised,
+      records: storedRecords,
+    },
+    runs: [runEntry, ...previousRuns].slice(0, MAX_RUNS),
+  };
 
   if (!DRY) {
     if (!ONLY && attempted > 0) registry.updated = TODAY;
     writeJson(REGISTRY, registry);
+    writeJson(STATUS_FILE, statusDoc);
   }
 
   console.log(log.join('\n'));
   for (const write of writes) {
     const state = write.written ? 'wrote    ' : write.dry ? 'dry-run  ' : 'unchanged';
-    console.log(`${state} ${write.repo}: ${write.total} records (+${write.added} new, ${write.updated} changed)`);
+    console.log(
+      `${state} ${write.repo}: ${write.total} records (+${write.added} new, ${write.revised} revised, ${write.updated} touched)`
+    );
   }
+  console.log(
+    `run     ${RUN_ID} (${TRIGGER}): ${succeeded}/${attempted} sources connected, ${added} new, ${revised} revised, ` +
+      `${failures.length} failed, ${skippedNotDue} not due`
+  );
+  for (const failure of failures) console.log(`failure ${failure.sourceId} — ${failure.message}`);
   if (DRY) console.log('dry run: the registry and the repository files were not written');
-  console.log(`collect finished ${ISO_NOW}`);
+  console.log(`collect finished ${finishedAt}`);
+  writeStepSummary(statusDoc, runEntry, log);
+}
+
+function safeReadJson(rel) {
+  try {
+    return exists(rel) ? readJson(rel) : null;
+  } catch (error) {
+    console.error(`${rel}: ${(error && error.message) || error}`);
+    return null;
+  }
+}
+
+// A short Markdown summary for the GitHub Actions job page, so a scheduled or manual run
+// can be read without opening the data files.
+function writeStepSummary(statusDoc, run, log) {
+  if (!process.env.GITHUB_STEP_SUMMARY) return;
+  const lines = [
+    '## Search Marketing Chain collection ' + run.runId,
+    '',
+    `- trigger: ${run.trigger}${run.partial ? ' (single source: ' + run.only + ')' : ''}`,
+    `- sources connected: ${run.succeeded} of ${run.attempted} attempted`,
+    `- skipped (not due): ${run.skippedNotDue}`,
+    `- new records: ${run.added}, revised records: ${run.revised}`,
+    `- failed sources: ${run.failed}`,
+    `- committed records in all repositories: ${statusDoc.totals.records}`,
+    '',
+  ];
+  if (run.failures.length) {
+    lines.push('### Failures', '');
+    for (const failure of run.failures) lines.push(`- \`${failure.sourceId}\` (${failure.outcome}) — ${failure.message}`);
+    lines.push('');
+  }
+  lines.push('### Log', '', '```', ...log, '```', '');
+  try {
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n', 'utf8');
+  } catch {
+    /* the step summary is optional */
+  }
 }
 
 const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
@@ -1021,5 +1325,5 @@ if (invokedDirectly) {
 }
 
 // Exported so a test or a one-off check can call a single parser without running a collection.
-export { PARSERS, main };
+export { PARSERS, main, isDue, mergeRecords, recordChanges, countRecords, FREQUENCY_HOURS };
 

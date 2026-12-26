@@ -45,6 +45,23 @@ Chain prefixes: `gseo`, `bseo`, `gaeo`, `caeo` (ChatGPT AEO), `claeo` (Claude AE
 - Destinations, counters and lists are derived from the registry at render time; never hardcode a repository name,
   record count or connection status in a view or in `app.js`.
 
+## Collection runs (M5.1)
+
+- Run log: `data/research/collection-status.json` (`smc.collection-status.v1`) — `runs[]` newest first, capped at 30,
+  each with a permanent `runId` (`run-YYYYMMDDTHHMMSSZ`), `trigger`, `partial`/`only`, timings, `attempted`,
+  `succeeded`, `failed`, `checkOnly`, `skippedNotDue`, `added`, `revised`, per-repository `repositories[]` and
+  `failures[]`; plus top-level `lastSuccessAt`, `totals` and `updated`/`collectedAt`. The collector writes it; nothing
+  else edits it. `scripts/validate-data.mjs` enforces the schema, run-id uniqueness, ordering and count consistency.
+- Per-source health lives in `data/research/sources.json`: `lastRunOutcome` (`connected` | `blocked` | `disconnected`
+  | `error` | `check-only`), `lastRunRecords`, `consecutiveFailures`, `lastAttemptedCheck`, `lastSuccessfulCheck`.
+  Written only from a real fetch — never inferred from a listed URL.
+- Due-gating: a source is fetched only when `collectionFrequency` has elapsed; `--force` and `--only=` bypass it.
+  A source that is not due is `skippedNotDue`, not a failure.
+- A run is a log, not evidence. It must never change a node `status`, add an evidence record, edit
+  `research-register.json` or overwrite a record's `reviewStatus`, `nodeIds` or `firstSeen`.
+- Presentation reads the run log optionally (`data.js` → `state.collectionStatus`). Never hardcode a run id, run
+  count, timestamp or per-source outcome in a view.
+
 ## Compatibility
 
 Any schema change must be backward compatible or include a migration in `assets/js/research-store.js`

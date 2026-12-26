@@ -24,6 +24,12 @@ Last updated: 2026-12-26
     `google-court-cases` 321, `research-papers` 24, `research-tasks` 5), all `reviewStatus: "unreviewed"` with
     `nodeIds: []`. `industry-research` is browser-local (Research Inbox) and has no records file. Connection status is
     measured by `scripts/collect-sources.mjs`, never assumed.
+  - Collection automation (Milestone 5.1): `.github/workflows/collect-sources.yml` collects daily at 05:17 UTC and on
+    `workflow_dispatch` (`only`, `force`, `dry_run`), commits the changed research files and requests a Pages rebuild.
+    `data/research/collection-status.json` (`smc.collection-status.v1`) logs the runs — newest first, capped at 30 —
+    and each source in the registry carries `lastRunOutcome`, `lastRunRecords` and `consecutiveFailures`. The
+    collector fetches a source only when its `collectionFrequency` is due (`--force` / `--only=` bypass) and never
+    changes a node status, an evidence record or a record's `reviewStatus`.
 - Dashboard: `index.html`, `assets/css/app.css`, seven ES modules in `assets/js/` (`app.js`, `chain-view.js`,
   `evidence-panel.js`, `research-store.js`, `research-view.js`, `research-repository.js`, `data.js`).
   - v0.2 north-star redesign (2026-12-23): extruded graphite stage bars, branching module rows, stage bands drawn
@@ -60,8 +66,12 @@ Last updated: 2026-12-26
     counters come from the registry via `repositoryForDest()`; records are read-only pointers (`docs/DECISIONS.md`
     D-012).
 - Research Inbox and Research Ingested backed by `localStorage` with JSON export/import.
+- v0.5.1 collection automation (2026-12-26): `scripts/collect-sources.mjs` gained due-gating and per-source health,
+  run aggregation, a `GITHUB_STEP_SUMMARY` table and the run log; `.github/workflows/collect-sources.yml` runs it on a
+  schedule; `assets/js/research-repository.js` shows a "Collection runs" panel, a "Last collected" header chip and
+  per-source outcome chips (`docs/DECISIONS.md` D-013).
 - `package.json` (`npm run validate`, `npm run collect`, `npm run serve`), `scripts/validate-data.mjs`,
-  `scripts/collect-sources.mjs`, `README.md`.
+  `scripts/collect-sources.mjs`, `.github/workflows/collect-sources.yml`, `README.md`.
 
 ## Verification (2026-12-21)
 
@@ -232,6 +242,19 @@ Last updated: 2026-12-26
   preview only (390×844).
 - Not verified: human visual review of the repository views at desktop and phone widths; the repository views at
   320/375/414 (the mobile harness ran at 390×844 only).
+- Milestone 5.1 collection automation validation (2026-12-26): `npm run validate` PASS — 158 nodes across 6 chains,
+  14 registered sources (7 connected, 4 blocked, 1 not-configured, 2 manual), 446 collector records, 1 collection run
+  logged, 0 errors, 1 expected warning. Local run `node scripts/collect-sources.mjs --force`: 8 sources attempted
+  (7 already automated + the check-only Google Patents query), 7 connected, 1 check-only, 0 failed, 0 added, 0 revised,
+  `run-20261226T190750Z`. Merge/refresh scratch test (`screenshots/tmp/m51-merge-test.mjs`) passed: add, no-op refresh,
+  revision detection, `reviewStatus`/`nodeIds`/`firstSeen` preserved, history capped, `details` merged, `isDue` gate.
+  Desktop harness (`screenshots/tmp/cdp-m51.mjs`, 1366×900): `TOTAL FAILURES: 0` — all seven repositories show the
+  "Collection runs" panel (a run row for the five that have automated sources, the no-automated-source note for
+  Algorithm Leaks and Research Tasks), the "Last collected" chip and the per-source outcome chips, zero overflow, no
+  console errors, `#/google-seo` still 37 nodes / 16 categories. Mobile harness (`screenshots/tmp/cdp-m51-mobile.mjs`,
+  390×844, dpr 2): `TOTAL FAILURES: 0`, no wide rows.
+- **Not verified yet:** the workflow has not been dispatched — no bot commit, no Pages rebuild through
+  `POST /pages/builds` and no live `runId` check has been observed at the time of writing.
 
 
 ## Known state of the research content
@@ -260,5 +283,7 @@ Last updated: 2026-12-26
 ## Deployment
 
 Live. GitHub Pages serves `main` from the repository root (legacy build, status `built` on 2026-12-21) at
-https://kevincreedycars-debug.github.io/search-marketing-chain/. Any push to `main` redeploys automatically;
-re-verify the URL after each push.
+https://kevincreedycars-debug.github.io/search-marketing-chain/. Any push to `main` from a user account redeploys
+automatically; a commit pushed by a workflow with `GITHUB_TOKEN` does **not** trigger a build, so the collection
+workflow requests one itself (`POST /repos/{repo}/pages/builds`) and polls the live `collection-status.json`.
+Re-verify the URL after each push.

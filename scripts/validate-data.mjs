@@ -376,6 +376,7 @@ const SOURCE_ACCESS = ['public', 'registration-required'];
 const SUBMISSION = ['collector', 'watchlist', 'owner'];
 const STORAGE = ['repository', 'browser-local'];
 const MOMENT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
+const RUN_OUTCOME = ['connected', 'blocked', 'disconnected', 'error', 'check-only'];
 
 const isMoment = (value) => typeof value === 'string' && MOMENT.test(value) && !Number.isNaN(Date.parse(value));
 const isUrl = (value) => typeof value === 'string' && /^https:\/\/\S+$/.test(value);
@@ -483,6 +484,30 @@ if (registryDoc) {
     }
     if (source.connectionStatus !== 'connected' && source.lastSuccessfulCheck) {
       err(at + ': lastSuccessfulCheck is set but connectionStatus is "' + source.connectionStatus + '"');
+    }
+
+    // Collector health (M5.1): what the last attempted run did, written by
+    // scripts/collect-sources.mjs. It never replaces the measured connectionStatus.
+    if (source.lastRunOutcome !== undefined && !RUN_OUTCOME.includes(source.lastRunOutcome)) {
+      err(at + ': lastRunOutcome must be one of ' + RUN_OUTCOME.join(', '));
+    }
+    if (source.lastRunRecords !== undefined && (!Number.isInteger(source.lastRunRecords) || source.lastRunRecords < 0)) {
+      err(at + ': lastRunRecords must be a non-negative integer');
+    }
+    if (
+      source.consecutiveFailures !== undefined &&
+      (!Number.isInteger(source.consecutiveFailures) || source.consecutiveFailures < 0)
+    ) {
+      err(at + ': consecutiveFailures must be a non-negative integer');
+    }
+    if (source.lastRunOutcome !== undefined && source.lastRunOutcome !== 'check-only' && source.automated !== true) {
+      err(at + ': only an automated source records lastRunOutcome "' + source.lastRunOutcome + '"');
+    }
+    if (source.connectionStatus === 'connected' && Number(source.consecutiveFailures) > 0) {
+      err(at + ': consecutiveFailures must be 0 while connectionStatus is "connected"');
+    }
+    if (source.lastRunOutcome === 'connected' && source.connectionStatus !== 'connected') {
+      err(at + ': lastRunOutcome "connected" contradicts connectionStatus "' + source.connectionStatus + '"');
     }
 
     registryStats.sources += 1;
@@ -608,6 +633,156 @@ for (const repo of repoIndex.values()) {
   registryStats.unreviewed += doc.records.filter((record) => record.reviewStatus === 'unreviewed').length;
 }
 
+// ------------------------------------------------------ collection status (M5.1)
+
+// data/research/collection-status.json is the run log written by scripts/collect-sources.mjs:
+// one entry per collection run, newest first, capped at 30. It describes collection only. A
+// collected record is an unreviewed pointer, so nothing here can mark a claim as evidenced.
+const RUN_ID_PATTERN = /^run-\d{8}T\d{6}Z$/;
+const MAX_RUNS = 30;
+const statusDoc = readJson('data/research/collection-status.json');
+const statusStats = { runs: 0, lastRunId: 'none', lastFinishedAt: 'none' };
+
+if (statusDoc) {
+  const label = 'data/research/collection-status.json';
+  const at = label;
+  if (statusDoc.version !== 1) err(at + ': "version" must be 1');
+  if (statusDoc.schema !== 'smc.collection-status.v1') err(at + ': "schema" must be smc.collection-status.v1');
+  if (!text(statusDoc.description)) err(at + ': "description" must be a non-empty string');
+  if (!isoDate(statusDoc.updated)) err(at + ': "updated" must be YYYY-MM-DD');
+  if (!isMoment(statusDoc.collectedAt)) err(at + ': "collectedAt" must be an ISO UTC timestamp');
+  if (statusDoc.lastSuccessAt !== null && !isMoment(statusDoc.lastSuccessAt)) {
+    err(at + ': "lastSuccessAt" must be an ISO UTC timestamp or null');
+  }
+  if (statusDoc.workflowRunUrl !== null && statusDoc.workflowRunUrl !== undefined && !isUrl(statusDoc.workflowRunUrl)) {
+    err(at + ': "workflowRunUrl" must be an absolute https URL or null');
+  }
+
+  const runs = Array.isArray(statusDoc.runs) ? statusDoc.runs : null;
+  if (!runs || runs.length === 0) {
+    err(at + ': "runs" must be a non-empty array');
+    statusStats.runs = 0;
+  } else {
+    if (runs.length > MAX_RUNS) err(at + ': "runs" holds ' + runs.length + ' entries, the cap is ' + MAX_RUNS);
+    const seenRuns = new Set();
+    let previousFinished = null;
+
+    runs.forEach((run, index) => {
+      const runAt = at + ' runs[' + index + '] (' + ((run && run.runId) || 'no runId') + ')';
+      if (!text(run.runId) || !RUN_ID_PATTERN.test(run.runId)) err(runAt + ': runId must match run-YYYYMMDDTHHMMSSZ');
+      else if (seenRuns.has(run.runId)) err(runAt + ': duplicate runId');
+      else seenRuns.add(run.runId);
+      if (!text(run.trigger)) err(runAt + ': "trigger" must be a non-empty string');
+      if (!isMoment(run.startedAt)) err(runAt + ': "startedAt" must be an ISO UTC timestamp');
+      if (!isMoment(run.finishedAt)) err(runAt + ': "finishedAt" must be an ISO UTC timestamp');
+      if (isMoment(run.startedAt) && isMoment(run.finishedAt) && Date.parse(run.finishedAt) < Date.parse(run.startedAt)) {
+        err(runAt + ': finishedAt is earlier than startedAt');
+      }
+      if (previousFinished !== null && isMoment(run.finishedAt) && Date.parse(run.finishedAt) > previousFinished) {
+        err(runAt + ': runs must be ordered newest first');
+      }
+      if (isMoment(run.finishedAt)) previousFinished = Date.parse(run.finishedAt);
+      if (run.workflowRunUrl !== null && run.workflowRunUrl !== undefined && !isUrl(run.workflowRunUrl)) {
+        err(runAt + ': "workflowRunUrl" must be an absolute https URL or null');
+      }
+      if (typeof run.partial !== 'boolean') err(runAt + ': "partial" must be true or false');
+      if (run.partial === true && !text(run.only)) err(runAt + ': a partial run must name the source in "only"');
+      if (run.partial === false && run.only !== null && run.only !== undefined) {
+        err(runAt + ': "only" must be null unless the run was partial');
+      }
+      ['attempted', 'checkOnly', 'skippedNotDue', 'succeeded', 'failed', 'added', 'revised'].forEach((key) => {
+        if (!Number.isInteger(run[key]) || run[key] < 0) err(runAt + ': ' + key + ' must be a non-negative integer');
+      });
+      if (
+        Number.isInteger(run.attempted) &&
+        Number.isInteger(run.succeeded) &&
+        Number.isInteger(run.failed) &&
+        Number.isInteger(run.checkOnly) &&
+        run.attempted !== run.succeeded + run.failed + run.checkOnly
+      ) {
+        err(runAt + ': attempted must equal succeeded + failed + checkOnly');
+      }
+
+      const runRepos = Array.isArray(run.repositories) ? run.repositories : null;
+      if (!runRepos) err(runAt + ': "repositories" must be an array');
+      else {
+        let repoAdded = 0;
+        let repoRevised = 0;
+        runRepos.forEach((entry, entryIndex) => {
+          const entryAt = runAt + ' repositories[' + entryIndex + ']';
+          if (!repoIndex.has(entry.repository)) err(entryAt + ': repository "' + entry.repository + '" is not registered');
+          ['total', 'added', 'revised'].forEach((key) => {
+            if (!Number.isInteger(entry[key]) || entry[key] < 0) err(entryAt + ': ' + key + ' must be a non-negative integer');
+          });
+          if (typeof entry.written !== 'boolean') err(entryAt + ': "written" must be true or false');
+          repoAdded += Number(entry.added) || 0;
+          repoRevised += Number(entry.revised) || 0;
+        });
+        if (Number.isInteger(run.added) && run.added !== repoAdded) {
+          err(runAt + ': added is ' + run.added + ', the repository entries give ' + repoAdded);
+        }
+        if (Number.isInteger(run.revised) && run.revised !== repoRevised) {
+          err(runAt + ': revised is ' + run.revised + ', the repository entries give ' + repoRevised);
+        }
+      }
+
+      const runFailures = Array.isArray(run.failures) ? run.failures : null;
+      if (!runFailures) err(runAt + ': "failures" must be an array');
+      else {
+        runFailures.forEach((failure, failIndex) => {
+          const failAt = runAt + ' failures[' + failIndex + ']';
+          if (!sourceIndex.has(failure.sourceId)) err(failAt + ': source "' + failure.sourceId + '" is not registered');
+          if (!RUN_OUTCOME.includes(failure.outcome)) err(failAt + ': outcome must be one of ' + RUN_OUTCOME.join(', '));
+          if (failure.outcome === 'connected' || failure.outcome === 'check-only') {
+            err(failAt + ': a failure cannot have outcome "' + failure.outcome + '"');
+          }
+          if (!text(failure.message)) err(failAt + ': a failure must record the message it failed with');
+        });
+        if (Number.isInteger(run.failed) && run.failed < runFailures.length) {
+          err(runAt + ': failed is ' + run.failed + ' but ' + runFailures.length + ' failures are listed');
+        }
+      }
+    });
+
+    const newest = runs[0];
+    if (statusDoc.runId !== newest.runId) err(at + ': "runId" must be the newest run (' + newest.runId + ')');
+    if (statusDoc.startedAt !== undefined && !isMoment(statusDoc.startedAt)) {
+      err(at + ': "startedAt" must be an ISO UTC timestamp');
+    }
+    if (statusDoc.finishedAt !== undefined && !isMoment(statusDoc.finishedAt)) {
+      err(at + ': "finishedAt" must be an ISO UTC timestamp');
+    }
+    if (statusDoc.trigger !== undefined && statusDoc.trigger !== newest.trigger) {
+      err(at + ': "trigger" must match the newest run');
+    }
+
+    const totals = statusDoc.totals;
+    if (!totals || typeof totals !== 'object' || Array.isArray(totals)) {
+      err(at + ': "totals" must be an object');
+    } else {
+      ['sources', 'automated', 'attempted', 'checkOnly', 'skippedNotDue', 'uncollectable', 'succeeded', 'failed', 'added', 'revised', 'records'].forEach((key) => {
+        if (!Number.isInteger(totals[key]) || totals[key] < 0) err(at + ': totals.' + key + ' must be a non-negative integer');
+      });
+      ['attempted', 'checkOnly', 'skippedNotDue', 'succeeded', 'failed', 'added', 'revised'].forEach((key) => {
+        if (totals[key] !== newest[key]) err(at + ': totals.' + key + ' does not match the newest run');
+      });
+      if (totals.sources !== sourceIndex.size) {
+        err(at + ': totals.sources is ' + totals.sources + ', the registry has ' + sourceIndex.size + ' sources');
+      }
+      if (totals.records !== registryStats.records) {
+        warn(
+          at + ': totals.records is ' + totals.records + ', the repository files hold ' + registryStats.records +
+            ' records (it is the count at the newest run; run the collector to refresh it)'
+        );
+      }
+    }
+
+    statusStats.runs = runs.length;
+    statusStats.lastRunId = newest.runId;
+    statusStats.lastFinishedAt = newest.finishedAt;
+  }
+}
+
 // -------------------------------------------------------------------- report
 
 const primaryChecked = [...evidence.values()].filter((record) => record.primaryChecked === true).length;
@@ -635,6 +810,10 @@ console.log(
 );
 console.log(
   '  ' + registryStats.records + ' collector record(s), ' + registryStats.unreviewed + ' unreviewed'
+);
+console.log(
+  '  collection status: ' + statusStats.runs + ' run(s) logged, newest ' + statusStats.lastRunId +
+    ' finished ' + statusStats.lastFinishedAt
 );
 console.log('');
 

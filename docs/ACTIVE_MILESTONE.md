@@ -6,17 +6,48 @@ Search Marketing Chain dashboard — public live proof of concept.
 
 ## Current Milestone
 
-Milestone 4 — Research repositories (v0.5)
+Milestone 5 — Research Intelligence Automation (M5.1 → M5.5)
 
 ## Status
 
-Complete (2026-12-26) — the seven commit-backed research repositories are first-class nav destinations with their
-collected records (read-only) and measured source health; validated, tested at desktop and 390×844, committed as
-`5f0fa09` and verified live on GitHub Pages. Milestone 2 (evidence adjudication) is still paused, not cancelled:
-Google SEO categories 1–16 are adjudicated; the Bing source set, the AEO chains and `research-register.json` remain.
-No chain, node, claim, status or evidence record changed in Milestone 4.
+In progress (2026-12-26) — **M5.1 (scheduled collection and the run log)** is code-complete, validated and tested at
+desktop and 390×844; commit, push, first workflow dispatch and live verification are the remaining steps. M5.2–M5.5 are
+not started. Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, node status, evidence record
+or register entry changed.
 
 ## Completed Work
+
+### Milestone 5 — Research Intelligence Automation
+
+#### Milestone 5.1 — Scheduled collection and the run log (code complete, 2026-12-26)
+
+- Trigger: the owner asked for the collector to run on a schedule, report what it did, and surface that in the
+  dashboard, extending the existing collector/validator/repository views rather than rebuilding them.
+- `scripts/collect-sources.mjs`: due-gating via `isDue` + `FREQUENCY_HOURS` (`--force` and `--only=<source-id>` bypass;
+  a source that is not due is `skippedNotDue`, not a failure), per-source run records with outcome
+  (connected / blocked / error / disconnected / check-only), record count and message, per-source health written to the
+  registry (`lastRunOutcome`, `lastRunRecords`, `consecutiveFailures`), run aggregation, a `GITHUB_STEP_SUMMARY` table
+  and the run log `data/research/collection-status.json` (`smc.collection-status.v1`, newest first, 30-run cap). The
+  log is written only after the registry has been re-read, so a failed registry write cannot leave a misleading entry.
+  `recordChanges` now compares only the `details` keys the incoming record reports and merges them, so an absent key is
+  preserved instead of counted as a revision.
+- `.github/workflows/collect-sources.yml`: daily `17 5 * * *` UTC plus `workflow_dispatch` (`only`, `force`,
+  `dry_run`), `permissions: contents: write`, `concurrency: collect-research-sources`. `collect` job: validate →
+  collect (`SMC_TRIGGER` / `SMC_RUN_URL`) → validate → commit and push the changed research files to `main`.
+  `deploy` job: request a Pages build (`POST /pages/builds`), wait for the built commit, then poll the live
+  `data/research/collection-status.json` until the new `runId` is served — required because commits pushed with
+  `GITHUB_TOKEN` do not trigger a build and Pages here is a legacy `main` build.
+- `scripts/validate-data.mjs`: per-source health fields (`RUN_OUTCOME`) and the whole run log — schema, `runId`
+  format and uniqueness, timestamp ordering, count arithmetic, repository/failure consistency, `totals` against the
+  newest run and `totals.sources` against the registry.
+- Dashboard: `data.js` loads the run log optionally into `state.collectionStatus`; `research-repository.js` renders a
+  "Collection runs" panel for the runs that concerned that repository, a "Last collected" header chip and per-source
+  "last run connected" / "robots check only" / record-count / consecutive-failure chips. Repositories with no automated
+  source say so in one line; no new CSS was needed.
+- Verification: `npm run validate` PASS (158 nodes, 14 sources, 446 records, 1 run logged, 0 errors, 1 known warning);
+  merge/refresh scratch test passes; desktop harness `screenshots/tmp/cdp-m51.mjs` → `TOTAL FAILURES: 0`; mobile harness
+  `screenshots/tmp/cdp-m51-mobile.mjs` (390×844) → `TOTAL FAILURES: 0`; `#/google-seo` still 37 nodes.
+- **Not verified yet:** the workflow itself (first dispatch, bot commit, Pages rebuild, live `runId`).
 
 ### Milestone 4 — Research repositories (v0.5, complete, 2026-12-26)
 

@@ -71,9 +71,11 @@ data/master-optimisation.json optimisation actions with cross-engine links
 data/evidence.json           evidence records cited by nodes
 data/research/research-register.json committed, validated research
 data/research/sources.json   source registry: repositories and sources with connection status
+data/research/collection-status.json  collection run log (newest first, 30 runs)
 data/research/<repo>.json    collected records for one repository (read-only pointers)
 scripts/validate-data.mjs    data integrity validator
-scripts/collect-sources.mjs  source collector: writes records files and connection status
+scripts/collect-sources.mjs  source collector: writes records files, connection status and the run log
+.github/workflows/collect-sources.yml  daily collection run (05:17 UTC), manual dispatch, Pages rebuild
 docs/, .clinerules/, AGENTS.md  project memory and development harness
 ```
 
@@ -108,6 +110,22 @@ docs/, .clinerules/, AGENTS.md  project memory and development harness
   (`url`, `publishedAt`, `provenance`) with `reviewStatus: "unreviewed"` and empty `nodeIds` until adjudication.
 - The dashboard renders them read-only: kind filters, search, 60 records per page and the source cards. Nothing there
   edits research data, and `npm run validate` checks the registry, the records and their counts.
+
+## Automated collection (Milestone 5)
+
+- `.github/workflows/collect-sources.yml` runs the collector daily at 05:17 UTC and on demand (`workflow_dispatch`
+  inputs: `only`, `force`, `dry_run`). It validates the data, collects, validates again, commits and pushes to `main`,
+  then asks GitHub Pages to rebuild and polls the live `collection-status.json` until the new `runId` is served.
+- Each run is logged in `data/research/collection-status.json` (newest first, capped at 30): trigger, timings,
+  sources attempted/connected/failed, robots check-only count, records added or revised per repository and the
+  failure messages. Each source also carries `lastRunOutcome`, `lastRunRecords` and `consecutiveFailures` in
+  `data/research/sources.json`.
+- Sources are fetched only when their registered `collectionFrequency` is due; `force` (or `--force`) overrides that
+  and `only` (or `--only=<source-id>`) refreshes a single source.
+- Collector runs are a log, not adjudication: no run changes a node's `status`, adds an evidence record or edits a
+  record's `reviewStatus`.
+- The repository views show the runs for their own sources ("Collection runs" panel) and each source card shows its
+  last outcome and record count.
 
 ## Project memory
 

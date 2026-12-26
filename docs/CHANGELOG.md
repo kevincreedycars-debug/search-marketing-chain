@@ -1,5 +1,47 @@
 # CHANGELOG
 
+## 2026-12-26 — Milestone 5.1: scheduled collection and the run log
+
+### Added
+
+- `.github/workflows/collect-sources.yml` — daily collection at 05:17 UTC plus `workflow_dispatch` (`only`, `force`,
+  `dry_run`). It validates, collects (`SMC_TRIGGER` / `SMC_RUN_URL` in the environment), validates again, commits the
+  changed research files to `main`, then requests a GitHub Pages build and polls the live
+  `data/research/collection-status.json` until the new `runId` is served.
+- `data/research/collection-status.json` — the collection run log (`smc.collection-status.v1`): `runs[]` newest first,
+  capped at 30, each with `runId`, `trigger`, `partial`/`only`, timings, `attempted`, `succeeded`, `failed`,
+  `checkOnly`, `skippedNotDue`, `added`, `revised`, per-repository `repositories[]` and `failures[]`; top level carries
+  `lastSuccessAt`, `totals` and the newest run's `runId`/timings.
+- Per-source health in `data/research/sources.json`: `lastRunOutcome`, `lastRunRecords`, `consecutiveFailures`
+  (`lastAttemptedCheck` and `lastSuccessfulCheck` continue to be written from the real fetch).
+- "Collection runs" panel in the repository view (`assets/js/research-repository.js`): the newest runs that concerned
+  that repository (date, trigger badge, workflow-run link, connected/check-only/not-due/failed chips, records in the
+  repository, added/revised, failures for its sources), a "Last collected" header chip and, on each source card,
+  "last run connected" / "robots check only" with the record count and consecutive failures. Repositories with no
+  automated source say so instead of showing an empty log.
+
+### Changed
+
+- `scripts/collect-sources.mjs` — `main()` rewritten around due-gating (`isDue`, `FREQUENCY_HOURS`; `--force` and
+  `--only=` bypass it), per-source run records, run aggregation, a `GITHUB_STEP_SUMMARY` table and the run log.
+  `writeRepository` now returns `revised` plus `addedBySource` / `revisedBySource`; `recordChanges` compares only the
+  `details` keys the new record reports, and merges `{...previous.details, ...record.details}` so an absent key is
+  preserved rather than counted as a revision. New exports: `isDue`, `mergeRecords`, `recordChanges`, `countRecords`,
+  `FREQUENCY_HOURS`.
+- `scripts/validate-data.mjs` — validates the new per-source health fields (`RUN_OUTCOME`) and the whole run log:
+  schema, `runId` format and uniqueness, ordering, count arithmetic, repository/failure consistency, `totals` against
+  the newest run and `totals.sources` against the registry (warns on `totals.records` drift); the report prints a
+  collection-status line.
+- `assets/js/data.js` — loads `data/research/collection-status.json` into `state.collectionStatus`; a missing file only
+  warns, so the repository views still render.
+- Docs: `AGENTS.md` (automation mandate), `.clinerules/10-data-and-evidence.md` (collection-run rules),
+  `docs/DECISIONS.md` D-013, `docs/ARCHITECTURE.md` (run-log schema), `README.md` ("Automated collection").
+
+### Notes
+
+- Nothing in a collector run changes a node `status`, adds an evidence record or edits a record's `reviewStatus`,
+  `nodeIds` or `firstSeen`; the run log is collection telemetry, not evidence. Evidence adjudication stays paused.
+
 ## 2026-12-26 — Milestone 4: research repositories (v0.5)
 
 ### Added

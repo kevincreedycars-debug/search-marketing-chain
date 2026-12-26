@@ -3,6 +3,64 @@
 Temporary handoff memory — the newest session entry comes first and earlier entries are kept below it as history.
 Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-26 — Milestone 5.1: scheduled collection and the run log
+
+### Done
+
+- **Collector (`scripts/collect-sources.mjs`).** `main()` now gates each source on `isDue` (`FREQUENCY_HOURS` since
+  `lastSuccessfulCheck`; `--force` and `--only=` bypass it), records a per-source outcome (connected / blocked / error /
+  disconnected / check-only with its record count and message), and writes per-source health back to the registry
+  (`lastRunOutcome`, `lastRunRecords`, `consecutiveFailures`, on top of `lastAttemptedCheck` / `lastSuccessfulCheck`).
+  `writeRepository` returns `revised` plus `addedBySource` / `revisedBySource`; `recordChanges` compares only the
+  `details` keys the incoming record reports and merges `{...previous.details, ...record.details}` so an absent key is
+  preserved, not treated as a revision. Each run is appended to `data/research/collection-status.json`
+  (`smc.collection-status.v1`, newest first, 30-run cap, `lastSuccessAt`, `totals`, per-repository
+  `added`/`revised`/`total`/`written`, `failures[]`), and a `GITHUB_STEP_SUMMARY` table is written when the variable is
+  set. Exports: `isDue, mergeRecords, recordChanges, countRecords, FREQUENCY_HOURS`.
+- **Workflow (`.github/workflows/collect-sources.yml`).** Daily `17 5 * * *` UTC plus `workflow_dispatch` (`only`,
+  `force`, `dry_run`), `permissions: contents: write`, `concurrency: collect-research-sources`. `collect` job:
+  validate → collect with `SMC_TRIGGER` / `SMC_RUN_URL` → validate → commit and push the research files to `main`
+  (outputs `changed`, `commit`, `run_id`). `deploy` job: `POST /repos/{repo}/pages/builds`, poll `pages/builds/latest`
+  until the built commit matches, then poll the live `collection-status.json` until its newest `runId` matches — so a
+  green run is never claimed without the live file agreeing. Needed because GitHub Pages here is `build_type: legacy`
+  from `main` `/` and commits pushed with `GITHUB_TOKEN` do not trigger a build.
+- **Validator (`scripts/validate-data.mjs`).** `RUN_OUTCOME` set, per-source health field checks, and a full
+  `collection-status.json` block: schema, `runId` format/uniqueness, timestamp ordering, count arithmetic,
+  repository/failure consistency, `totals` against the newest run, `totals.sources` against the registry (warns on
+  `totals.records` drift); report line "collection status: N run(s) logged, newest …".
+- **Dashboard.** `data.js` loads the run log optionally into `state.collectionStatus` (a missing file only warns).
+  `research-repository.js` gained `RUN_OUTCOMES`, `RUN_TRIGGERS`, `formatMoment`, `runsForRepository`,
+  `collectionRowMarkup`, `collectionMarkup` and `RUN_HISTORY_LIMIT = 5`: a "Collection runs" panel (newest-run chips,
+  up to five runs relevant to the repository — a run that wrote it, or a `--only` refresh of one of its sources —
+  with trigger badge, workflow link, connected/check-only/not-due/failed chips, repository total, added/revised, and
+  the failure messages for its own sources), a "Last collected …" header chip, and per-source chips "last run
+  connected" / "robots check only", "N records on the last run", "N consecutive failed attempts". Repositories with
+  no automated source show a one-line note instead of an empty list. No new CSS: the panel reuses `.panel`,
+  `.source-list`, `.source-row`, `.source-head`, `.source-meta`, `.chip`, `.badge`, `.source-errors`.
+- **Docs.** `AGENTS.md` (automation mandate), `.clinerules/10-data-and-evidence.md` (collection-run rules),
+  `docs/DECISIONS.md` D-013, `docs/ARCHITECTURE.md` (file tree + run-log schema), `README.md` ("Automated
+  collection"), `docs/CHANGELOG.md`, `docs/CURRENT_TASK.md`, `docs/CURRENT_STATE.md`, `docs/ACTIVE_MILESTONE.md`.
+
+### Verification
+
+- Scratch test `screenshots/tmp/m51-merge-test.mjs`: add / no-op refresh / revision detection, `reviewStatus`,
+  `nodeIds` and `firstSeen` preserved, history capped at 3, `details` preserved, `isDue` gating.
+- Local collector run `node scripts/collect-sources.mjs --force`: 7/8 attempted sources connected, 1 check-only
+  (Google Patents query), 0 new, 0 revised, 0 failed, 1 run logged.
+- `npm run validate`: PASS — 158 nodes, 6 chains, 14 registered sources, 446 collector records, 1 run logged, 0
+  errors, 1 pre-existing warning (no repository-backed research ingested).
+- Desktop CDP harness (`screenshots/tmp/cdp-m51.mjs`, 1366×900): `TOTAL FAILURES: 0` — all seven repositories render
+  the panel (a run row for the five automated ones, the "no automated source" note for Algorithm Leaks and Research
+  Tasks), header chip "Last collected 2026-12-26 19:08 UTC", run chips (`7 of 8 sources connected`,
+  `1 robots check only`, `N records in this repository`, `+0 new`, `0 revised`) and source chips (`last run
+  connected`, `13 records on the last run`, `robots check only` for the patents query), zero overflow, no console
+  errors, `#/google-seo` still 37 nodes / 16 categories. Screenshots reviewed: `m51-google-docs.png`,
+  `m51-collection-panel.png`, `m51-sources-panel.png`.
+- Mobile CDP harness (`screenshots/tmp/cdp-m51-mobile.mjs`, 390×844, dpr 2): `TOTAL FAILURES: 0`, no wide rows, no
+  horizontal overflow; capture reviewed `m51m-collection-panel.png`.
+- Not verified yet at the time of writing: the workflow itself (dispatch, bot commit, Pages rebuild via API, live
+  `runId`) — see below.
+
 ## 2026-12-26 — Milestone 4: research repositories (v0.5)
 
 ### Done
