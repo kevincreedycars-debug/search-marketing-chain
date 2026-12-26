@@ -22,7 +22,17 @@
 - Per-engine audit checklists derived from confirmed nodes.
 - Import/export merge review UI (diff between local `localStorage` research and the repository register).
 
-## Milestone 4 — Automation (design only for now)
+## Milestone 4 — Research repositories (complete, v0.5, 2026-12-26)
+
+Delivered: the seven commit-backed repositories as first-class destinations, 14 registered sources with measured
+connection status and 446 collected records (read-only). See `docs/ACTIVE_MILESTONE.md` and `docs/DECISIONS.md`
+D-012. Optional follow-ups, only on direction:
+
+- Refresh the repositories by re-running `npm run collect` (`node scripts/collect-sources.mjs`); the four blocked sources stay blocked
+  until a permitted retrieval route exists.
+- A record → research-node link (adjudication), which needs Milestone 2 and is the only path from a record to green.
+
+## Milestone 5 — Automation (design only for now)
 
 - Article retrieval and extraction into draft research records for Astra review.
 - Evidence adjudication workflow with Astra sign-off.

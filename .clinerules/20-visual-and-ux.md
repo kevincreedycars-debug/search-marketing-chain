@@ -31,6 +31,10 @@ The dashboard must read as search intelligence software, not a generic statistic
 - Express nodes as illuminated, layered architectural panels; do not rebuild the page as a grid of stat cards.
 - Animate connections subtly (flowing illumination), never as decoration.
 - Avoid matrix text, hacker terminals, heavy neon, stock art, template dashboards.
+- Research repository views (v0.5) use the same graphite surfaces: a records panel of bordered `.record.record-collected`
+  cards with the summary clamped to three lines, kind filters as `aria-pressed` buttons, and a registered-sources panel
+  of `.source-row` cards whose status badge pairs colour with text (Connected / Blocked / Manual entry / Not configured).
+  Limits and recorded errors read as real lists, not footnotes.
 
 ## Accessibility and responsiveness
 

@@ -75,6 +75,27 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
 - Mobile-only state must be inert on desktop: `setDrawer` / `setSheet` ignore open requests above 1080px, and a
   `resize` back to desktop clears both overlays (`docs/DECISIONS.md` D-011).
 
+## Current research repository mandate (v0.5, 2026-12-26)
+
+- The seven commit-backed repositories (Algorithm Updates, Google Documentation, Algorithm Leaks, Google Patents,
+  Google Court Cases, Research Papers, Research Tasks) are **first-class nav destinations** under Research, rendered
+  from `data/research/sources.json` (registry) plus `data/research/<repository-id>.json` (records). The sidebar now
+  lists 15 destinations, so older "eight destinations" notes are historical.
+- `industry-research` is browser-local (owner submissions through Research Inbox) and stays registered without a
+  records file; the Research Inbox / Research Ingested views remain its home.
+- **Records are read-only pointers.** A repository view shows collected records and the measured health of the sources
+  that feed them. It never changes a node `status`, adds an evidence record or writes to
+  `data/research/research-register.json`; `reviewStatus` stays `unreviewed` and `nodeIds` stays empty until Milestone 2
+  adjudication links a record to research nodes.
+- `connectionStatus` (`connected` | `blocked` | `manual` | `not-configured`) is written by
+  `scripts/collect-sources.mjs` (`npm run collect`) from a real fetch. Never mark a source connected because its URL is
+  listed, and never invent a record, URL, date or quote to fill a repository.
+- Adding or changing a repository is a **data edit**: `app.js` resolves destinations from the registry
+  (`repositoryForDest`), counters come from the record counts, and `scripts/validate-data.mjs` enforces the registry,
+  records and count consistency. The seven `index.html` nav links are the only presentation coupling.
+- Evidence adjudication (Milestone 2) is still **paused**. Do not re-adjudicate claims, change node status or add
+  evidence records as a side effect of repository work.
+
 ## Core architecture rules
 
 1. **Data is separate from presentation.** Chains live in `data/chains/*.json`, evidence in `data/evidence.json`,

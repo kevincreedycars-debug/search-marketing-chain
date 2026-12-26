@@ -8,6 +8,9 @@ data/                     research content (source of truth, edited by agents/As
   master-optimisation.json optimisation actions + cross-engine links
   evidence.json           evidence records referenced by node.evidence
   research/               repository-backed validated research register
+    research-register.json validated research entries (app-allocated RES-#### ids)
+    sources.json          source registry: repositories[] + sources[] with measured connection status
+    <repository-id>.json   collected records for one repository (counts, kindLimitations, records[])
 assets/
   css/app.css             design system
   js/app.js               router, shell, sidebar counters, drawer/sheet, toasts
@@ -15,9 +18,11 @@ assets/
   js/evidence-panel.js    right-hand contextual evidence panel
   js/research-store.js    localStorage research store + export/import
   js/research-view.js     Research Inbox and Research Ingested views
+  js/research-repository.js read-only repository view (collected records + registered sources)
   js/data.js              data loading + derived progress counters
 index.html                single page shell (hash routing)
 scripts/validate-data.mjs offline data integrity validator (npm run validate)
+scripts/collect-sources.mjs source collector: fetches, writes records files + connection status
 ```
 
 ## Data model
@@ -81,6 +86,85 @@ scripts/validate-data.mjs offline data integrity validator (npm run validate)
   "notes": "…"
 }
 ```
+
+```jsonc
+// data/research/sources.json — registry
+{
+  "version": 1,
+  "updated": "2026-12-26",
+  "repositories": [
+    {
+      "id": "google-patents",
+      "name": "Google Patents",
+      "dest": "research-patents",        // hash destination (#/research-patents)
+      "recordPrefix": "gpat",            // record id prefix (never re-used)
+      "kinds": ["patent"],
+      "recordsFile": "data/research/google-patents.json",
+      "storage": "repository",           // repository | browser-local
+      "submission": "watchlist",         // collector | watchlist | owner
+      "tagline": "…",
+      "description": "…"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-google-patents-document-pages",
+      "name": "Google Patents document pages",
+      "publisher": "Google Patents",
+      "repository": "google-patents",
+      "url": "https://patents.google.com/…",
+      "collectionMethod": "…",
+      "collectionFrequency": "…",
+      "automated": true,
+      "parser": "…",
+      "robotsPolicy": "…",
+      "access": "…",
+      "connectionStatus": "connected",   // connected | blocked | not-configured | manual — measured, never assumed
+      "lastAttemptedCheck": "2026-12-26",
+      "lastSuccessfulCheck": "2026-12-26",
+      "discoveredRecords": 9,
+      "errors": [],
+      "limitations": ["…"],
+      "notes": "…"
+    }
+  ]
+}
+```
+
+```jsonc
+// data/research/google-patents.json — one repository's collected records
+{
+  "version": 1,
+  "repository": "google-patents",
+  "name": "Google Patents",
+  "prefix": "gpat",
+  "recordKinds": ["patent"],
+  "sourceIds": ["src-google-patents-document-pages"],
+  "updated": "2026-12-26",
+  "collectedAt": "2026-12-26T16:22:09Z",
+  "counts": { "total": 9, "unreviewed": 9, "reviewed": 0, "promoted": 0, "excluded": 0, "kinds": { "patent": 9 } },
+  "kindLimitations": { "patent": "A patent describes a mechanism its applicant chose to claim. …" },
+  "records": [
+    {
+      "id": "gpat-us20260339967a1",       // permanent, never re-used
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Distance Based Search Ranking Demotion",
+      "summary": "…",
+      "url": "https://patents.google.com/patent/US20260339967A1/en",
+      "publishedAt": "2026-10-29",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",       // unreviewed | reviewed | promoted | excluded
+      "nodeIds": [],                      // adjudication links a record to research nodes; always [] until reviewed
+      "details": { "publicationNumber": "US20260339967A1", "assignees": ["Google LLC"], "claimsCount": 20 }
+    }
+  ]
+}
+```
+
+Records are **read-only pointers**. Presenting a record never changes a chain node's `status` or adds an evidence
+record; `nodeIds` stays empty until an adjudication pass (Milestone 2) links it.
 
 ## Rendering approach
 

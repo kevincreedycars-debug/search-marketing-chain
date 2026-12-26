@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "repository": "algorithm-leaks",
+  "name": "Algorithm Leaks",
+  "prefix": "gleak",
+  "recordKinds": [
+    "leak-report"
+  ],
+  "sourceIds": [
+    "src-sel-search-documentation-leak",
+    "src-sel-google-response-to-leak"
+  ],
+  "updated": "2026-12-26",
+  "counts": {
+    "total": 0,
+    "unreviewed": 0,
+    "reviewed": 0,
+    "promoted": 0,
+    "excluded": 0,
+    "kinds": {}
+  },
+  "kindLimitations": {
+    "leak-report": "A leak report describes documents the reporter says are internal and quotes or characterises fields from them. It establishes what was reported; it does not establish that the mechanism is used, how it is weighted, or that the quoted wording is current."
+  },
+  "repositoryNote": "No records are committed yet. Both registered sources block automated retrieval (HTTP 403 to the collector, HTTP 429 from the Internet Archive), so the report has to be read in a browser by the owner and entered by hand. See the open task task-read-sel-leak-report in data/research/research-tasks.json. Nothing is recorded here from memory or from second-hand summaries.",
+  "records": []
+}

@@ -5,6 +5,7 @@ import { state, loadAll, getChain } from './data.js';
 import { renderChainView } from './chain-view.js';
 import { initEvidencePanel, renderEvidence, renderEvidenceEmpty } from './evidence-panel.js';
 import { renderResearchView, destroyResearchView } from './research-view.js';
+import { renderRepositoryView, destroyRepositoryView } from './research-repository.js';
 import * as store from './research-store.js';
 
 const DEFAULT_DEST = 'google-seo';
@@ -53,6 +54,22 @@ function updateCounts() {
   const counts = store.counts(store.loadRecords());
   setCount('research-inbox', counts.pending + counts.underReview, counts.pending + ' pending · ' + counts.underReview + ' under review');
   setCount('research-ingested', counts.ingested, counts.ingested + ' marked ingested in this browser');
+  (state.registry.repositories || []).forEach((repo) => {
+    const doc = state.repositories.get(repo.id);
+    if (!doc) return;
+    const records = Array.isArray(doc.records) ? doc.records : [];
+    const total = doc.counts && typeof doc.counts.total === 'number' ? doc.counts.total : records.length;
+    const unreviewed = doc.counts && typeof doc.counts.unreviewed === 'number'
+      ? doc.counts.unreviewed
+      : records.filter((record) => record.reviewStatus === 'unreviewed').length;
+    setCount(repo.dest, total, total + ' collected record' + (total === 1 ? '' : 's') + ' · ' + unreviewed + ' unreviewed');
+  });
+}
+
+// Research destinations that show a commit-backed repository are declared by their
+// `dest` in data/research/sources.json, not in this file.
+function repositoryForDest(dest) {
+  return (state.registry.repositories || []).find((repo) => repo.dest === dest) || null;
 }
 
 function markActiveNav(dest) {
@@ -140,6 +157,7 @@ function renderRoute() {
     activeCleanup = null;
   }
   destroyResearchView();
+  destroyRepositoryView();
 
   const research = RESEARCH_DESTS[dest];
   if (research) {
@@ -149,6 +167,18 @@ function renderRoute() {
     renderEvidenceEmpty(els.evidenceBody);
     renderResearchView(els.view, { mode: research.mode, onToast: toast, onChange: updateCounts });
     activeCleanup = () => destroyResearchView();
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  const repo = repositoryForDest(dest);
+  if (repo) {
+    markActiveNav(dest);
+    setHead(repo.name, repo.tagline || '', repo.name);
+    els.view.innerHTML = '';
+    renderEvidenceEmpty(els.evidenceBody);
+    renderRepositoryView(els.view, { repositoryId: repo.id });
+    activeCleanup = () => destroyRepositoryView();
     window.scrollTo(0, 0);
     return;
   }

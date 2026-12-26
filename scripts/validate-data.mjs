@@ -366,6 +366,248 @@ for (const id of evidence.keys()) {
   if (!usedEvidence.has(id)) warn('data/evidence.json: "' + id + '" is not cited by any node');
 }
 
+// --------------------------------------------------------- source registry
+
+const SOURCE_STATUS = ['connected', 'blocked', 'not-configured', 'manual'];
+const ROBOTS_POLICY = ['allowed', 'disallowed', 'unknown', 'not-applicable'];
+const COLLECTION_METHOD = ['http-json', 'http-rss', 'http-html', 'http-xml', 'document-page', 'owner-submitted', 'none'];
+const COLLECTION_FREQUENCY = ['continuous', 'daily', 'weekly', 'manual', 'none'];
+const SOURCE_ACCESS = ['public', 'registration-required'];
+const SUBMISSION = ['collector', 'watchlist', 'owner'];
+const STORAGE = ['repository', 'browser-local'];
+const MOMENT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
+
+const isMoment = (value) => typeof value === 'string' && MOMENT.test(value) && !Number.isNaN(Date.parse(value));
+const isUrl = (value) => typeof value === 'string' && /^https:\/\/\S+$/.test(value);
+
+const registryDoc = readJson('data/research/sources.json');
+const sourceIndex = new Map();
+const repoIndex = new Map();
+const registryStats = { sources: 0, byStatus: {}, repositories: 0, records: 0, unreviewed: 0 };
+
+if (registryDoc) {
+  const regLabel = 'data/research/sources.json';
+  if (!Number.isInteger(registryDoc.version)) err(regLabel + ': "version" must be an integer');
+  if (!isoDate(registryDoc.updated)) err(regLabel + ': "updated" must be YYYY-MM-DD');
+  if (!text(registryDoc.description)) err(regLabel + ': "description" must be a non-empty string');
+
+  const repositories = Array.isArray(registryDoc.repositories) ? registryDoc.repositories : [];
+  if (!repositories.length) err(regLabel + ': "repositories" must be a non-empty array');
+
+  repositories.forEach((repo, index) => {
+    const at = regLabel + ' repositories[' + index + '] (' + ((repo && repo.id) || 'no id') + ')';
+    if (!text(repo.id) || !SLUG.test(repo.id)) err(at + ': id must be a lowercase slug');
+    else if (repoIndex.has(repo.id)) err(at + ': duplicate repository id');
+    else repoIndex.set(repo.id, repo);
+
+    ['name', 'tagline', 'description'].forEach((key) => {
+      if (!text(repo[key])) err(at + ': "' + key + '" must be a non-empty string');
+    });
+    if (!text(repo.dest) || !SLUG.test(repo.dest)) err(at + ': dest must be a lowercase slug');
+    if (!STORAGE.includes(repo.storage)) err(at + ': storage must be one of ' + STORAGE.join(', '));
+    if (!SUBMISSION.includes(repo.submission)) err(at + ': submission must be one of ' + SUBMISSION.join(', '));
+
+    const kindsList = Array.isArray(repo.kinds) ? repo.kinds : [];
+    if (repo.kinds !== undefined && !Array.isArray(repo.kinds)) err(at + ': "kinds" must be an array when present');
+    if (repo.storage === 'repository' && kindsList.length === 0) {
+      err(at + ': a repository-stored chain needs at least one record kind');
+    }
+    kindsList.forEach((kind) => {
+      if (!text(kind) || !SLUG.test(kind)) err(at + ': kind "' + kind + '" must be a lowercase slug');
+    });
+
+    if (repo.storage === 'repository') {
+      if (!text(repo.recordPrefix)) err(at + ': a repository-stored chain needs a recordPrefix');
+      if (!text(repo.recordsFile)) err(at + ': a repository-stored chain needs a recordsFile');
+      else if (!repo.recordsFile.startsWith('data/research/')) err(at + ': recordsFile must live in data/research/');
+    } else if (repo.recordsFile !== null && repo.recordsFile !== undefined) {
+      err(at + ': a browser-local chain must not declare a recordsFile');
+    }
+    if (repo.submission === 'collector' && !text(repo.recordsFile)) {
+      err(at + ': submission "collector" needs a recordsFile');
+    }
+  });
+
+  const sources = Array.isArray(registryDoc.sources) ? registryDoc.sources : [];
+  if (!sources.length) err(regLabel + ': "sources" must be a non-empty array');
+
+  registryStats.repositories = repoIndex.size;
+
+  sources.forEach((source, index) => {
+    const at = regLabel + ' sources[' + index + '] (' + ((source && source.id) || 'no id') + ')';
+    if (!text(source.id) || !/^src-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(source.id)) err(at + ': id must match src-<slug>');
+    else if (sourceIndex.has(source.id)) err(at + ': duplicate source id');
+    else sourceIndex.set(source.id, source);
+
+    ['name', 'publisher', 'notes'].forEach((key) => {
+      if (!text(source[key])) err(at + ': "' + key + '" must be a non-empty string');
+    });
+    if (!repoIndex.has(source.repository)) err(at + ': repository "' + source.repository + '" is not registered');
+    if (!isUrl(source.url)) err(at + ': url must be an absolute https URL');
+    if (source.homepage !== undefined && !isUrl(source.homepage)) err(at + ': homepage must be an absolute https URL');
+    if (!COLLECTION_METHOD.includes(source.collectionMethod)) {
+      err(at + ': collectionMethod must be one of ' + COLLECTION_METHOD.join(', '));
+    }
+    if (!COLLECTION_FREQUENCY.includes(source.collectionFrequency)) {
+      err(at + ': collectionFrequency must be one of ' + COLLECTION_FREQUENCY.join(', '));
+    }
+    if (!SOURCE_ACCESS.includes(source.access)) err(at + ': access must be one of ' + SOURCE_ACCESS.join(', '));
+    if (!ROBOTS_POLICY.includes(source.robotsPolicy)) {
+      err(at + ': robotsPolicy must be one of ' + ROBOTS_POLICY.join(', '));
+    }
+    if (!SOURCE_STATUS.includes(source.connectionStatus)) {
+      err(at + ': connectionStatus must be one of ' + SOURCE_STATUS.join(', '));
+    }
+    if (typeof source.automated !== 'boolean') err(at + ': automated must be true or false');
+    if (source.automated === true && !text(source.parser)) err(at + ': an automated source must name its parser');
+    if (!Number.isInteger(source.discoveredRecords) || source.discoveredRecords < 0) {
+      err(at + ': discoveredRecords must be a non-negative integer');
+    }
+    ['lastAttemptedCheck', 'lastSuccessfulCheck'].forEach((key) => {
+      const value = source[key];
+      if (value !== null && value !== undefined && !isMoment(value)) {
+        err(at + ': ' + key + ' must be an ISO UTC timestamp or null');
+      }
+    });
+    const reasons = stringList(at, source, 'errors');
+    stringList(at, source, 'limitations');
+
+    // Connection status is a measured claim, so it must match what the record says was measured.
+    if (source.connectionStatus === 'connected') {
+      if (!isMoment(source.lastSuccessfulCheck)) err(at + ': "connected" requires a lastSuccessfulCheck timestamp');
+      if (source.robotsPolicy === 'disallowed') err(at + ': "connected" cannot be claimed while robotsPolicy is disallowed');
+      if (source.discoveredRecords === 0) err(at + ': "connected" requires at least one discovered record');
+    }
+    if ((source.connectionStatus === 'blocked' || source.connectionStatus === 'not-configured') && reasons.length === 0) {
+      err(at + ': "' + source.connectionStatus + '" must record the reason in "errors"');
+    }
+    if (source.connectionStatus !== 'connected' && source.lastSuccessfulCheck) {
+      err(at + ': lastSuccessfulCheck is set but connectionStatus is "' + source.connectionStatus + '"');
+    }
+
+    registryStats.sources += 1;
+    registryStats.byStatus[source.connectionStatus] = (registryStats.byStatus[source.connectionStatus] || 0) + 1;
+  });
+}
+
+// ------------------------------------------------------ repository records
+
+const PROVENANCE = ['auto-collected', 'owner-authored'];
+const REVIEW_STATUS = ['unreviewed', 'reviewed', 'promoted', 'excluded'];
+const recordIds = new Set();
+
+function countRecords(records) {
+  return {
+    total: records.length,
+    unreviewed: records.filter((record) => record.reviewStatus === 'unreviewed').length,
+    reviewed: records.filter((record) => record.reviewStatus === 'reviewed').length,
+    promoted: records.filter((record) => record.reviewStatus === 'promoted').length,
+    excluded: records.filter((record) => record.reviewStatus === 'excluded').length
+  };
+}
+
+for (const repo of repoIndex.values()) {
+  if (!text(repo.recordsFile)) continue;
+  const doc = readJson(repo.recordsFile);
+  if (!doc) continue;
+  const label = repo.recordsFile;
+
+  if (doc.version !== 1) err(label + ': "version" must be 1');
+  if (doc.repository !== repo.id) err(label + ': repository is "' + doc.repository + '", expected "' + repo.id + '"');
+  if (doc.name !== repo.name) err(label + ': name is "' + doc.name + '", expected "' + repo.name + '"');
+  if (doc.prefix !== repo.recordPrefix) err(label + ': prefix is "' + doc.prefix + '", expected "' + repo.recordPrefix + '"');
+  if (!isoDate(doc.updated)) err(label + ': "updated" must be YYYY-MM-DD');
+  if (doc.collectedAt !== undefined && !isMoment(doc.collectedAt)) {
+    err(label + ': collectedAt must be an ISO UTC timestamp');
+  }
+
+  const kinds = Array.isArray(doc.recordKinds) ? doc.recordKinds : [];
+  if (kinds.join(',') !== (repo.kinds || []).join(',')) {
+    err(label + ': recordKinds must match the registry kinds (' + (repo.kinds || []).join(', ') + ')');
+  }
+  const declaredSources = stringList(label, doc, 'sourceIds');
+  declaredSources.forEach((id) => {
+    const source = sourceIndex.get(id);
+    if (!source) err(label + ': sourceIds entry "' + id + '" is not a registered source');
+    else if (source.repository !== repo.id) err(label + ': sourceIds entry "' + id + '" belongs to repository "' + source.repository + '"');
+  });
+  (repo.kinds || []).forEach((kind) => {
+    if (!text((doc.kindLimitations || {})[kind])) {
+      err(label + ': kindLimitations must state what a "' + kind + '" record cannot prove');
+    }
+  });
+
+  if (!Array.isArray(doc.records)) {
+    err(label + ': "records" must be an array');
+    continue;
+  }
+
+  const kindCounts = {};
+  doc.records.forEach((record, index) => {
+    const at = label + ' records[' + index + '] (' + (record.id || 'no id') + ')';
+    if (!text(record.id) || !SLUG.test(record.id)) err(at + ': id must be a lowercase slug');
+    else {
+      if (!record.id.startsWith(repo.recordPrefix + '-')) err(at + ': id must start with "' + repo.recordPrefix + '-"');
+      if (recordIds.has(record.id)) err(at + ': duplicate record id');
+      recordIds.add(record.id);
+    }
+    if (record.repository !== repo.id) err(at + ': repository must be "' + repo.id + '"');
+    if (!kinds.includes(record.kind)) err(at + ': kind must be one of ' + kinds.join(', '));
+    else kindCounts[record.kind] = (kindCounts[record.kind] || 0) + 1;
+    if (!text(record.title)) err(at + ': title is required');
+    if (!text(record.summary)) err(at + ': summary is required');
+    if (!isUrl(record.url)) err(at + ': url must be an absolute https URL');
+    if (record.publishedAt !== undefined && record.publishedAt !== null && !isoDate(record.publishedAt)) {
+      err(at + ': publishedAt must be YYYY-MM-DD or null');
+    }
+    if (!PROVENANCE.includes(record.provenance)) err(at + ': provenance must be one of ' + PROVENANCE.join(', '));
+    if (!REVIEW_STATUS.includes(record.reviewStatus)) err(at + ': reviewStatus must be one of ' + REVIEW_STATUS.join(', '));
+    if (!isoDate(record.firstSeen)) err(at + ': firstSeen must be YYYY-MM-DD');
+    if (!isoDate(record.lastSeen)) err(at + ': lastSeen must be YYYY-MM-DD');
+    if (record.details === null || typeof record.details !== 'object' || Array.isArray(record.details)) {
+      err(at + ': "details" must be an object');
+    }
+    stringList(at, record, 'nodeIds').forEach((id) => {
+      if (!globalNodes.has(id)) err(at + ': nodeIds entry "' + id + '" is not a known node');
+    });
+
+    if (record.provenance === 'auto-collected') {
+      const source = sourceIndex.get(record.sourceId);
+      if (!declaredSources.includes(record.sourceId)) err(at + ': sourceId "' + record.sourceId + '" is not declared in sourceIds');
+      if (!source) err(at + ': an auto-collected record needs a registered source');
+      else if (source.connectionStatus !== 'connected') {
+        err(at + ': auto-collected records cannot come from a "' + source.connectionStatus + '" source (' + source.id + ')');
+      }
+    } else if (record.sourceId !== undefined && !declaredSources.includes(record.sourceId)) {
+      err(at + ': sourceId "' + record.sourceId + '" is not declared in sourceIds');
+    }
+  });
+
+  if (doc.counts && typeof doc.counts === 'object') {
+    const actual = countRecords(doc.records);
+    Object.keys(actual).forEach((key) => {
+      if (doc.counts[key] !== actual[key]) {
+        err(label + ': counts.' + key + ' is ' + doc.counts[key] + ', the records give ' + actual[key]);
+      }
+    });
+    const recordedKinds = doc.counts.kinds || {};
+    const allKinds = new Set([...Object.keys(recordedKinds), ...Object.keys(kindCounts)]);
+    allKinds.forEach((kind) => {
+      if ((recordedKinds[kind] || 0) !== (kindCounts[kind] || 0)) {
+        err(label + ': counts.kinds.' + kind + ' does not match the records');
+      }
+    });
+  } else {
+    err(label + ': "counts" is required');
+  }
+
+  if (repo.submission === 'collector' && doc.records.length === 0) {
+    warn(label + ': a collected repository has no records yet');
+  }
+  registryStats.records += doc.records.length;
+  registryStats.unreviewed += doc.records.filter((record) => record.reviewStatus === 'unreviewed').length;
+}
+
 // -------------------------------------------------------------------- report
 
 const primaryChecked = [...evidence.values()].filter((record) => record.primaryChecked === true).length;
@@ -387,6 +629,13 @@ console.log(
 );
 console.log('  ' + evidence.size + ' evidence records (' + primaryChecked + ' primary-checked)');
 console.log('  ' + registerCount + ' ingested research record(s) in the repository register');
+console.log(
+  '  ' + registryStats.sources + ' registered source(s) across ' + registryStats.repositories + ' repositories (' +
+  Object.keys(registryStats.byStatus).map((key) => registryStats.byStatus[key] + ' ' + key).join(', ') + ')'
+);
+console.log(
+  '  ' + registryStats.records + ' collector record(s), ' + registryStats.unreviewed + ' unreviewed'
+);
 console.log('');
 
 if (warnings.length) {

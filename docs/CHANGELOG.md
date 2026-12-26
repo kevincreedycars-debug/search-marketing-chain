@@ -1,5 +1,63 @@
 # CHANGELOG
 
+## 2026-12-26 — Milestone 4: research repositories (v0.5)
+
+### Added
+
+- `data/research/sources.json` — the central source registry: 8 repositories (7 of them showing collected records) and
+  14 sources, each with repository, publisher, collection method and frequency, robots policy, discovered-record
+  count, measured connection status, limitations and recorded errors.
+- `data/research/{algorithm-updates,google-documentation,algorithm-leaks,google-patents,google-court-cases,research-papers,research-tasks}.json`
+  — 446 collected records (13 / 74 / 0 / 9 / 321 / 24 / 5), all `reviewStatus: "unreviewed"`, each with `id`,
+  `repository`, `kind`, `sourceId`, `title`, `summary`, `url`, `publishedAt`, `provenance`, `nodeIds` and a `details`
+  object; repository-level `counts`, `kindLimitations`, `sourceIds`, `updated` and `collectedAt`.
+- `scripts/collect-sources.mjs` — the collector that writes those files and records the real fetch result per source.
+- `assets/js/research-repository.js` — read-only repository view: header (records, unreviewed, connected sources, kinds),
+  the collected-records panel (description, kind limitations, kind filter buttons, search, `PAGE_SIZE = 60`
+  pagination) and the registered-sources panel (status badge, metadata chips, note, limitations, recorded errors).
+- Seven first-class navigation destinations under Research: Algorithm Updates, Google Documentation, Algorithm Leaks,
+  Google Patents, Google Court Cases, Research Papers, Research Tasks (sidebar now lists 15 destinations).
+
+### Changed
+
+- `assets/js/data.js` — `state.registry` and `state.repositories` are loaded by `loadRepositories()` after the chains;
+  a missing registry or records file only warns, so the chain views always still render.
+- `assets/js/app.js` — repository destinations are routed from the registry (`repositoryForDest`), `updateCounts()`
+  writes each repository's record total into its nav counter, and `destroyRepositoryView()` is called on every route
+  change so the view's listeners cannot leak.
+- `scripts/validate-data.mjs` — validates the registry, each repository entry, each records file and every record
+  (stable IDs, unique IDs, known `kind`/`reviewStatus`, resolvable `sourceId`, counts consistency); `kinds` on a chain
+  is now optional.
+- `assets/css/app.css` — new "Research repositories" block (source cards, record cards with a three-line summary clamp,
+  kind filters, empty state) and `.nav-dot[data-engine="repo"]`; on phones the kind filters and the pager button are
+  44px.
+- `index.html` — the seven nav links and the sidebar version chip ("Milestone 4 · Research engine").
+
+### Fixed during verification
+
+- A record chip carrying a full source title (`white-space: nowrap`) pushed the meta row 105px past the 390px viewport;
+  record chips now wrap inside the card.
+- The collected-records panel now comes before the registered-sources panel (the records are the reason the page
+  exists), and the repository description moved with it.
+- Kind limitations render as their own bulleted list instead of being appended to the description paragraph, and the
+  `claimsCount` chip reads "20 claims" rather than a bare number.
+
+### Verification
+
+- `npm run validate`: PASS — 6 chains, 80 categories, 158 nodes (35 confirmed, 123 suspected), 25 evidence records
+  (19 primary-checked), 14 registered sources across 8 repositories (7 connected, 4 blocked, 1 not-configured,
+  2 manual), 446 collector records (446 unreviewed), 0 errors, 1 known warning (no repository-backed research
+  ingested yet). No chain, node, claim, status or evidence record changed.
+- DevTools-protocol harness at 1366×900 (`screenshots/tmp/cdp-repo.mjs`): all seven destinations render with the right
+  crumb, `aria-current`, nav count and registered-source badges, zero horizontal overflow, no console errors; court
+  cases 60 → 120 records after "Show more", the Trial exhibit filter narrows to 224, search "Status Report" narrows to
+  18, clearing restores 60; `#/google-seo` still renders 37 nodes / 16 categories with the evidence panel reset and no
+  repository panel (the harness pins those exact counts and the idle evidence text). `TOTAL FAILURES: 0`.
+- Mobile harness at 390×844 (2×) (`screenshots/tmp/cdp-repo-mobile.mjs`): no horizontal overflow on court cases,
+  algorithm leaks and Google documentation; kind filters and the pager 44px, search field 43px, 13.5px record
+  titles; the drawer lists all 15 destinations (7 repositories with their counts) at 44px, and closes again.
+  `TOTAL FAILURES: 0`.
+
 ## 2026-12-23 — Milestone 3.3: mobile optimisation (v0.4)
 
 ### Changed

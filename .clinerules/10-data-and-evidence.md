@@ -28,6 +28,23 @@ Chain prefixes: `gseo`, `bseo`, `gaeo`, `caeo` (ChatGPT AEO), `claeo` (Claude AE
 - Never invent URLs, quotes, dates, patents or test results. If unsure, record an outstanding question instead.
 - New nodes default to `"suspected"` with `lastReviewed` set to the date they were added.
 
+## Research repositories (v0.5)
+
+- Source registry: `data/research/sources.json` — `repositories[]` (id, name, `dest`, `recordPrefix`, `kinds`,
+  `recordsFile`, `storage`, `submission`, tagline, description) and `sources[]` (publisher, collection method and
+  frequency, robots policy, access, connection status, last attempted/successful check, discovered records, errors,
+  limitations, notes).
+- Collected records: `data/research/<repository-id>.json` — `counts`, `kindLimitations`, `sourceIds`, `updated`,
+  `collectedAt`, `records[]`. Record IDs use the repository `recordPrefix` (`alu`, `gdoc`, `gleak`, `gpat`, `gcourt`,
+  `rpap`, `task`) and are permanent. `industry-research` is browser-local (`dest: research-industry`, owner
+  submissions through the Research Inbox), so it has no `recordsFile` and no `recordPrefix`.
+- `connectionStatus` is measured by `scripts/collect-sources.mjs` from a real fetch (`connected`, `blocked`,
+  `manual`, `not-configured`). Never mark a source connected because its URL is listed.
+- Records are **read-only pointers**. Presenting a record must not change a node `status`, add an evidence record or
+  touch `research-register.json`. `reviewStatus` stays `unreviewed` and `nodeIds` stays empty until adjudication.
+- Destinations, counters and lists are derived from the registry at render time; never hardcode a repository name,
+  record count or connection status in a view or in `app.js`.
+
 ## Compatibility
 
 Any schema change must be backward compatible or include a migration in `assets/js/research-store.js`

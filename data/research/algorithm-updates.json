@@ -1,0 +1,575 @@
+{
+  "version": 1,
+  "repository": "algorithm-updates",
+  "name": "Algorithm Updates",
+  "prefix": "alu",
+  "recordKinds": [
+    "incident"
+  ],
+  "sourceIds": [
+    "src-google-search-status"
+  ],
+  "updated": "2026-12-26",
+  "collectedAt": "2026-12-26T16:22:09Z",
+  "counts": {
+    "total": 13,
+    "unreviewed": 13,
+    "reviewed": 0,
+    "promoted": 0,
+    "excluded": 0,
+    "kinds": {
+      "incident": 13
+    }
+  },
+  "kindLimitations": {
+    "incident": "The dashboard names the affected product and states that an incident occurred. It does not name the ranking system involved, the cause or the size of the effect."
+  },
+  "records": [
+    {
+      "id": "alu-fu879n8nogsgvaqh2dqp",
+      "repository": "algorithm-updates",
+      "kind": "incident",
+      "sourceId": "src-google-search-status",
+      "title": "January 2027 core update",
+      "summary": "Preannounced the January 2027 core update, which focuses on improving how our systems evaluate content, including freshness, especially when people ask longer, more complex questions. This core update applies to all locations and languages where Google Search is available, and our guidance about general core updates <https://developers.google.com/search/docs/appearance/core-updates> applies. This update is scheduled to be released in January 2027.",
+      "url": "https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp",
+      "publishedAt": "2026-12-16",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "incidentId": "fU879N8NogSGvAqh2dqp",
+        "incidentNumber": "17963337876287681655",
+        "serviceName": "Ranking",
+        "serviceKey": "rGHU1u87FJnkP6W2GwMi",
+        "statusImpact": "SERVICE_INFORMATION",
+        "severity": "low",
+        "affectedProducts": [
+          "Ranking"
+        ],
+        "beganAt": "2026-12-16T18:00:00+00:00",
+        "createdAt": "2026-12-16T22:51:05+00:00",
+        "modifiedAt": "2026-12-16T22:51:06+00:00",
+        "latestStatus": "SERVICE_INFORMATION",
+        "timeline": [
+          {
+            "when": "2026-12-16T22:51:05+00:00",
+            "status": "SERVICE_INFORMATION",
+            "text": "Preannounced the January 2027 core update, which focuses on improving how our systems evaluate content, including freshness, especially when people ask longer, more complex questions. This core update applies to all locations and languages where Google Search is available, and our guidance about general core updates <https://developers.google.com/search/docs/appearance/core-updates> applies. This update is scheduled to be released in January 2027."
+          }
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alu-heo3ha3qq3rnmjqxfw5z",
+      "repository": "algorithm-updates",
+      "kind": "incident",
+      "sourceId": "src-google-search-status",
+      "title": "December 2026 spam update",
+      "summary": "The rollout was complete as of December 9, 2026.",
+      "url": "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z",
+      "publishedAt": "2026-12-08",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "incidentId": "heo3hA3QQ3rnMjqxFW5z",
+        "incidentNumber": "7918336713067335046",
+        "serviceName": "Ranking",
+        "serviceKey": "rGHU1u87FJnkP6W2GwMi",
+        "statusImpact": "SERVICE_INFORMATION",
+        "severity": "low",
+        "affectedProducts": [
+          "Ranking"
+        ],
+        "beganAt": "2026-12-08T08:29:00+00:00",
+        "createdAt": "2026-12-08T08:29:34+00:00",
+        "modifiedAt": "2026-12-09T12:43:26+00:00",
+        "latestStatus": "AVAILABLE",
+        "timeline": [
+          {
+            "when": "2026-12-08T08:29:34+00:00",
+            "status": "SERVICE_INFORMATION",
+            "text": "Released the December 2026 spam update <https://developers.google.com/search/docs/appearance/spam-updates>, which applies globally and to all languages. The rollout may take up to a week to complete."
+          },
+          {
+            "when": "2026-12-09T12:43:06+00:00",
+            "status": "AVAILABLE",
+            "text": "The rollout was complete as of December 9, 2026."
+          }
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alu-axrqxxxdtsjj3672ux7x",
+      "repository": "algorithm-updates",
+      "kind": "incident",
+      "sourceId": "src-google-search-status",
+      "title": "December 2026 core update",
+      "summary": "The rollout was complete as of December 18, 2026. If you'd like to submit feedback on this update <https://developers.google.com/search/docs/ranking/submit-feedback>, include this hashtag in your submission: #December2026CoreUpdate.",
+      "url": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
+      "publishedAt": "2026-11-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "incidentId": "AXrqxXXdtSjj3672ux7X",
+        "incidentNumber": "7395363611541562617",
+        "serviceName": "Ranking",
+        "serviceKey": "rGHU1u87FJnkP6W2GwMi",
+        "statusImpact": "SERVICE_INFORMATION",
+        "severity": "low",
+        "affectedProducts": [
+          "Ranking"
+        ],
+        "beganAt": "2026-11-24T15:02:00+00:00",
+        "createdAt": "2026-11-24T15:03:11+00:00",
+        "modifiedAt": "2026-12-18T10:10:19+00:00",
+        "latestStatus": "AVAILABLE",
+        "timeline": [
+          {
+            "when": "2026-11-24T15:03:11+00:00",
+            "status": "SERVICE_INFORMATION",
+            "text": "Preannounced the December 2026 core update, which focuses on multiple improvements to how our systems understand and rank relevant content (including for longer and more complex questions), as well as improving personalized results for people who have personalization turned on. This core update applies to all locations and languages where Google Search is available, and our guidance about general core updates <https://developers.google.com/search/docs/appearance/core-updates> applies. This update is scheduled to be released in December 2026."
+          },
+          {
+            "when": "2026-12-16T16:35:47+00:00",
+            "status": "SERVICE_INFORMATION",
+            "text": "Released the December 2026 core update on December 2, 2026. This core update applies to all locations and languages where Google Search is available. Our guidance about general core updates <https://developers.google.com/search/updates/core-updates> applies. The rollout may take up to 3 weeks to complete."
+          },
+          {
+            "when": "2026-12-18T10:09:53+00:00",
+            "status": "AVAILABLE",
+            "text": "The rollout was complete as of December 18, 2026. If you'd like to submit feedback on this update <https://developers.google.com/search/docs/ranking/submit-feedback>, include this hashtag in your submission: #December2026CoreUpdate."
+          }
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alu-wlxcjyc6jmwmfryxskmc",
+      "repository": "algorithm-updates",
+      "kind": "incident",
+      "sourceId": "src-google-search-status",
+      "title": "November 2026 core update",
+      "summary": "The rollout was complete as of November 24, 2026.",
+      "url": "https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc",
+      "publishedAt": "2026-11-10",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "incidentId": "WLxcJyC6jMWMfryxsKMc",
+        "incidentNumber": "6567352038624654547",
+        "serviceName": "Ranking",
+        "serviceKey": "rGHU1u87FJnkP6W2GwMi",
+        "statusImpact": "SERVICE_INFORMATION",
+        "severity": "low",
+        "affectedProducts": [
+          "Ranking"
+        ],
+        "beganAt": "2026-11-10T18:06:00+00:00",
+        "createdAt": "2026-11-10T18:07:10+00:00",
+        "modifiedAt": "2026-11-24T14:38:00+00:00",
+        "latestStatus": "AVAILABLE",
+        "timeline": [
+          {
+            "when": "2026-11-10T18:07:10+00:00",
+            "status": "SERVICE_INFORMATION",
+            "text": "Released the November 2026 core update <https://developers.google.com/search/docs/appearance/core-updates>, which applies globally and to all languages. The rollout may take up to 2 weeks to complete."
+          },
+          {
+            "when": "2026-11-24T14:03:26+00:00",
+            "status": "AVAILABLE",
+            "text": "The rollout was complete as of November 24, 2026."
+          }
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alu-xhudxp7a67ihcd2kmbvu",
+      "repository": "algorithm-updates",
+      "kind": "incident",
+      "sourceId": "src-google-search-status",
+      "title": "September 2026 spam update",
+      "summary": "The rollout was complete as of October 8, 2026.",
+      "url": "https://status.search.google.com/incidents/XhUDXP7A67iHCD2kmbVu",
+      "publishedAt": "2026-09-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "incidentId": "XhUDXP7A67iHCD2kmbVu",
+        "incidentNumber": "5986798205446974932",
+        "serviceName": "Ranking",
+        "serviceKey": "rGHU1u87FJnkP6W2GwMi",
+        "statusImpact": "SERVICE_INFORMATION",
+        "severity": "low",
+        "affectedProducts": [
+          "Ranking"
+        ],
+        "beganAt": "2026-09-24T16:15:00+00:00",
+        "createdAt": "2026-09-24T16:15:47+00:00",
+        "modifiedAt": "2026-10-08T08:37:28+00:00",
+        "latestStatus": "AVAILABLE",
+        "timeline": [
+          {
+            "when": "2026-09-24T16:15:47+00:00",
+            "status": "SERVICE_INFORMATION",
+            "text": "Released the September 2026 spam update <https://developers.google.com/search/docs/appearance/spam-updates>, which applies globally and to all languages. The rollout may take up to two weeks to complete."
+          },
+          {
+            "when": "2026-10-08T08:37:09+00:00",
+            "status": "AVAILABLE",
+            "text": "The rollout was complete as of October 8, 2026."
+          }
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alu-leubpcm2octf2umqcfke",
+      "repository": "algorithm-updates",
+      "kind": "incident",
+      "sourceId": "src-google-search-status",
+      "title": "August 2026 spam update",
+      "summary": "The rollout was complete as of August 21, 2026.",
+      "url": "https://status.search.google.com/incidents/LEubPCm2octf2uMqCFKE",
+      "publishedAt": "2026-08-18",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "incidentId": "LEubPCm2octf2uMqCFKE",
+        "incidentNumber": "453832737276420062",
+        "serviceName": "Ranking",
+        "serviceKey": "rGHU1u87FJnkP6W2GwMi",
+        "statusImpact": "SERVICE_INFORMATION",
+        "severity": "low",
+        "affectedProducts": [
+          "Ranking"
+        ],
+        "beganAt": "2026-08-18T16:27:00+00:00",
+        "createdAt": "2026-08-18T16:28:47+00:00",
+        "modifiedAt": "2026-08-21T08:50:34+00:00",
+        "latestStatus": "AVAILABLE",
+        "timeline": [
+          {
+            "when": "2026-08-18T16:28:47+00:00",
+            "status": "SERVICE_INFORMATION",
+            "text": "Released the August 2026 spam update <https://developers.google.com/search/docs/appearance/spam-updates>, which applies globally and to all languages. The rollout may take a few days to complete."
+          },
+          {
+            "when": "2026-08-21T08:49:58+00:00",
+            "status": "AVAILABLE",
+            "text": "The rollout was complete as of August 21, 2026."
+          }
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alu-yux1pehev5a4fkxldiuq",
+      "repository": "algorithm-updates",
+      "kind": "incident",
+      "sourceId": "src-google-search-status",
+      "title": "June 2026 spam update",
+      "summary": "The rollout was complete as of June 26, 2026.",
+      "url": "https://status.search.google.com/incidents/YUX1peHev5a4fkxLDiUQ",
+      "publishedAt": "2026-06-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "incidentId": "YUX1peHev5a4fkxLDiUQ",
+        "incidentNumber": "2381576199721870042",
+        "serviceName": "Ranking",
+        "serviceKey": "rGHU1u87FJnkP6W2GwMi",
+        "statusImpact": "SERVICE_INFORMATION",
+        "severity": "low",
+        "affectedProducts": [
+          "Ranking"
+        ],
+        "beganAt": "2026-06-24T16:00:00+00:00",
+        "createdAt": "2026-06-24T16:03:11+00:00",
+        "modifiedAt": "2026-06-26T17:58:18+00:00",
+        "latestStatus": "AVAILABLE",
+        "timeline": [
+          {
+            "when": "2026-06-24T16:03:11+00:00",
+            "status": "SERVICE_INFORMATION",
+            "text": "Released the June 2026 spam update <https://developers.google.com/search/docs/appearance/spam-updates>, which applies globally and to all languages. The rollout may take a few days to complete."
+          },
+          {
+            "when": "2026-06-26T17:58:02+00:00",
+            "status": "AVAILABLE",
+            "text": "The rollout was complete as of June 26, 2026."
+          }
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alu-wdaxjk6lrrihejpzeewe",
+      "repository": "algorithm-updates",
+      "kind": "incident",
+      "sourceId": "src-google-search-status",
+      "title": "May 2026 core update",
+      "summary": "The rollout was complete as of June 2, 2026.",
+      "url": "https://status.search.google.com/incidents/wdAXJk6LRRihEjpzEeWE",
+      "publishedAt": "2026-05-21",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "incidentId": "wdAXJk6LRRihEjpzEeWE",
+        "incidentNumber": "16339707297824723546",
+        "serviceName": "Ranking",
+        "serviceKey": "rGHU1u87FJnkP6W2GwMi",
+        "statusImpact": "SERVICE_INFORMATION",
+        "severity": "low",
+        "affectedProducts": [
+          "Ranking"
+        ],
+        "beganAt": "2026-05-21T15:40:00+00:00",
+        "createdAt": "2026-05-21T15:43:28+00:00",
+        "modifiedAt": "2026-06-02T12:44:24+00:00",
+        "latestStatus": "AVAILABLE",
+        "timeline": [
+          {
+            "when": "2026-05-21T15:43:28+00:00",
+            "status": "SERVICE_INFORMATION",
+            "text": "Released the May 2026 core update <https://developers.google.com/search/updates/core-updates>. The rollout may take up to 2 weeks to complete."
+          },
+          {
+            "when": "2026-06-02T12:43:57+00:00",
+            "status": "AVAILABLE",
+            "text": "The rollout was complete as of June 2, 2026."
+          }
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alu-7etbaa2jwdtolkrazj5y",
+      "repository": "algorithm-updates",
+      "kind": "incident",
+      "sourceId": "src-google-search-status",
+      "title": "March 2026 core update",
+      "summary": "The rollout was complete as of April 8, 2026.",
+      "url": "https://status.search.google.com/incidents/7eTbAa2jWdToLkraZj5y",
+      "publishedAt": "2026-03-27",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "incidentId": "7eTbAa2jWdToLkraZj5y",
+        "incidentNumber": "13289721749890919295",
+        "serviceName": "Ranking",
+        "serviceKey": "rGHU1u87FJnkP6W2GwMi",
+        "statusImpact": "SERVICE_INFORMATION",
+        "severity": "low",
+        "affectedProducts": [
+          "Ranking"
+        ],
+        "beganAt": "2026-03-27T09:00:00+00:00",
+        "createdAt": "2026-03-27T09:14:16+00:00",
+        "modifiedAt": "2026-04-08T13:12:36+00:00",
+        "latestStatus": "AVAILABLE",
+        "timeline": [
+          {
+            "when": "2026-03-27T09:14:16+00:00",
+            "status": "SERVICE_INFORMATION",
+            "text": "Released the March 2026 core update <https://developers.google.com/search/updates/core-updates>. The rollout may take up to 2 weeks to complete."
+          },
+          {
+            "when": "2026-04-08T13:12:36+00:00",
+            "status": "AVAILABLE",
+            "text": "The rollout was complete as of April 8, 2026."
+          }
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alu-vbnsxah4smecxptx4ysd",
+      "repository": "algorithm-updates",
+      "kind": "incident",
+      "sourceId": "src-google-search-status",
+      "title": "March 2026 spam update",
+      "summary": "The rollout was complete as of March 25, 2026.",
+      "url": "https://status.search.google.com/incidents/VbnSXAH4SmEcxPtx4YSD",
+      "publishedAt": "2026-03-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "incidentId": "VbnSXAH4SmEcxPtx4YSD",
+        "incidentNumber": "13414367078126622091",
+        "serviceName": "Ranking",
+        "serviceKey": "rGHU1u87FJnkP6W2GwMi",
+        "statusImpact": "SERVICE_INFORMATION",
+        "severity": "low",
+        "affectedProducts": [
+          "Ranking"
+        ],
+        "beganAt": "2026-03-24T19:00:00+00:00",
+        "createdAt": "2026-03-24T19:18:08+00:00",
+        "modifiedAt": "2026-03-25T14:39:46+00:00",
+        "latestStatus": "AVAILABLE",
+        "timeline": [
+          {
+            "when": "2026-03-24T19:18:08+00:00",
+            "status": "SERVICE_INFORMATION",
+            "text": "Released the March 2026 spam update <https://developers.google.com/search/docs/appearance/spam-updates>, which applies globally and to all languages. The rollout may take a few days to complete."
+          },
+          {
+            "when": "2026-03-25T14:39:33+00:00",
+            "status": "AVAILABLE",
+            "text": "The rollout was complete as of March 25, 2026."
+          }
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alu-tzf4plmbzfdobpp6o3iv",
+      "repository": "algorithm-updates",
+      "kind": "incident",
+      "sourceId": "src-google-search-status",
+      "title": "Serving was experiencing an issue",
+      "summary": "We fixed the issue with serving search results. There will be no more updates.",
+      "url": "https://status.search.google.com/incidents/TZF4pLmbzFdoBPP6o3iv",
+      "publishedAt": "2026-02-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "incidentId": "TZF4pLmbzFdoBPP6o3iv",
+        "incidentNumber": "8891693348028902943",
+        "serviceName": "Serving",
+        "serviceKey": "pKUD9XkLn3TBLquSpQMD",
+        "statusImpact": "SERVICE_DISRUPTION",
+        "severity": "medium",
+        "affectedProducts": [
+          "Serving"
+        ],
+        "beganAt": "2026-02-25T03:55:00+00:00",
+        "createdAt": "2026-02-25T06:33:39+00:00",
+        "modifiedAt": "2026-02-25T06:34:29+00:00",
+        "latestStatus": "AVAILABLE",
+        "timeline": [
+          {
+            "when": "2026-02-25T06:33:39+00:00",
+            "status": "SERVICE_DISRUPTION",
+            "text": "Serving was experiencing an issue."
+          },
+          {
+            "when": "2026-02-25T06:34:29+00:00",
+            "status": "AVAILABLE",
+            "text": "We fixed the issue with serving search results. There will be no more updates."
+          }
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alu-mybntqv1ytdc2fa8huz4",
+      "repository": "algorithm-updates",
+      "kind": "incident",
+      "sourceId": "src-google-search-status",
+      "title": "February 2026 Discover update",
+      "summary": "The rollout was complete as of February 27, 2026.",
+      "url": "https://status.search.google.com/incidents/mYbNTqV1ytDc2fA8hUz4",
+      "publishedAt": "2026-02-05",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "incidentId": "mYbNTqV1ytDc2fA8hUz4",
+        "incidentNumber": "5843514163606495786",
+        "serviceName": "Ranking",
+        "serviceKey": "rGHU1u87FJnkP6W2GwMi",
+        "statusImpact": "SERVICE_INFORMATION",
+        "severity": "low",
+        "affectedProducts": [
+          "Ranking"
+        ],
+        "beganAt": "2026-02-05T17:00:00+00:00",
+        "createdAt": "2026-02-05T17:03:04+00:00",
+        "modifiedAt": "2026-02-27T10:03:01+00:00",
+        "latestStatus": "AVAILABLE",
+        "timeline": [
+          {
+            "when": "2026-02-05T17:03:04+00:00",
+            "status": "SERVICE_INFORMATION",
+            "text": "Released the February 2026 Discover core update <https://developers.google.com/search/blog/2026/02/discover-core-update> for English language users in the US (will look to expand it to all countries and languages in the future). This update is designed to improve the quality of Discover overall. Our guidance about general core updates <https://developers.google.com/search/docs/appearance/core-updates> and Discover <https://developers.google.com/search/docs/appearance/google-discover> applies. The rollout may take up to 2 weeks to complete."
+          },
+          {
+            "when": "2026-02-27T10:02:36+00:00",
+            "status": "AVAILABLE",
+            "text": "The rollout was complete as of February 27, 2026."
+          }
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alu-dsirqj1gpprgvqeccprv",
+      "repository": "algorithm-updates",
+      "kind": "incident",
+      "sourceId": "src-google-search-status",
+      "title": "December 2025 core update",
+      "summary": "The rollout was complete as of December 29, 2025.",
+      "url": "https://status.search.google.com/incidents/DsirqJ1gpPRgVQeccPRv",
+      "publishedAt": "2025-12-11",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "incidentId": "DsirqJ1gpPRgVQeccPRv",
+        "incidentNumber": "2777525196159791873",
+        "serviceName": "Ranking",
+        "serviceKey": "rGHU1u87FJnkP6W2GwMi",
+        "statusImpact": "SERVICE_INFORMATION",
+        "severity": "low",
+        "affectedProducts": [
+          "Ranking"
+        ],
+        "beganAt": "2025-12-11T17:25:00+00:00",
+        "createdAt": "2025-12-11T17:25:48+00:00",
+        "modifiedAt": "2025-12-29T19:05:57+00:00",
+        "latestStatus": "AVAILABLE",
+        "timeline": [
+          {
+            "when": "2025-12-11T17:25:48+00:00",
+            "status": "SERVICE_INFORMATION",
+            "text": "Released the December 2025 core update <https://developers.google.com/search/updates/core-updates>. The rollout may take up to 3 weeks to complete."
+          },
+          {
+            "when": "2025-12-29T19:05:33+00:00",
+            "status": "AVAILABLE",
+            "text": "The rollout was complete as of December 29, 2025."
+          }
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    }
+  ]
+}

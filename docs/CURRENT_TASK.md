@@ -2,43 +2,44 @@
 
 ## Task
 
-Milestone 3.3 — Mobile optimisation (v0.4): keep the approved desktop design (v0.3.2) exactly as it is and improve
-the mobile experience only.
+Milestone 4 — Research repositories (v0.5): surface the collected research repositories as first-class destinations
+with their records and their source health.
 
-- **Mobile navigation:** a permanently visible, sticky mobile navigation bar with a clearly visible hamburger + "Menu"
-  label, the current engine or research section name, and an evidence-panel button. Menu opens the existing sidebar as
-  a slide-out drawer; all eight destinations stay accessible; the current destination is highlighted and the drawer
-  closes automatically after navigation.
-- **Mobile chain display:** use the available screen width, keep the emerald/amber illuminated nodes, branching and
-  animations, readable node labels, no unintended horizontal scrolling and accessible touch targets.
-- **Evidence panel:** keep the bottom-sheet approach; tapping a research node opens its evidence panel with a prominent
-  close button and independent scrolling.
-- **Mobile controls:** optimise the placement and spacing of search, evidence filters, zoom and expand/collapse without
-  wasting vertical space or overcrowding.
+- **Seven new destinations:** Algorithm Updates, Google Documentation, Algorithm Leaks, Google Patents, Google Court
+  Cases, Research Papers, Research Tasks, listed under Research in the sidebar (15 destinations in total).
+- **Registered source health:** `data/research/sources.json` declares 8 repositories and 14 sources with their
+  publisher, collection method and frequency, robots policy, access, connection status, last attempted/successful
+  check, discovered records, limitations and recorded errors. Status is measured by `scripts/collect-sources.mjs` from
+  a real fetch — a source is never marked connected because its URL is listed.
+- **Collected records, read-only:** seven records files hold 446 records (13 / 74 / 0 / 9 / 321 / 24 / 5), all
+  `reviewStatus: "unreviewed"`. The view pages them 60 at a time, filters by kind, searches record id / title / summary
+  / URL, sorts newest `publishedAt` first, and links each record to its primary source. Nothing in the view writes to
+  a chain, a node, `evidence.json` or the register.
 
 Evidence adjudication (Milestone 2) is **paused**, not cancelled: no claim, status, note, evidence record or node ID
-was edited.
+was edited, and no collected record is linked to a node.
 
 ## Definition of done
 
-- Sticky mobile bar (Menu label, section name, Evidence button); drawer with all eight destinations, current-destination
-  highlight, auto-close after navigation, close button, scrim and Escape.
-- Node tap (and node deep link) opens the evidence bottom sheet; fixed sheet header with a prominent Close button and an
-  independently scrolling body; focus handled on open and close.
-- Three-row mobile toolbar (search | filters + zoom | Expand/Collapse) with no wasted rows; 44px touch targets; node
-  labels at 13px.
-- No horizontal overflow or clipped labels at 320 / 375 / 390 / 414 / 768 / 1024 / 1366 / 1920.
-- Desktop captures pixel-identical to v0.3.2 (commit `a2c688d`); six-chain smoke harness passes; `npm run validate`
-  PASS; project memory, mandate and changelog updated; pushed and live-verified on GitHub Pages.
+- `data/research/sources.json` + seven records files, validated by `npm run validate` (registry, records, kinds,
+  `sourceId` resolution, counts) with no errors.
+- Repository routing and nav counters derived from the registry (`app.js`, `data.js`), seven nav links in `index.html`,
+  a repository view in `assets/js/research-repository.js`, styled in `assets/css/app.css`.
+- Desktop CDP harness passes for all seven destinations (header, `aria-current`, nav count, source badges, paging,
+  kind filter, search, clear, zero overflow, no console errors) and `#/google-seo` still renders 37 nodes.
+- Mobile (390×844) harness passes: no horizontal overflow, 44px filters and pager, 43px search field, drawer lists
+  the seven repositories with counts and closes.
+- Project memory, mandate rules and changelog updated; committed, pushed and live-verified on GitHub Pages.
 
 ## Status
 
-Complete on 2026-12-23 (see `docs/ACTIVE_MILESTONE.md` → "Milestone 3.3 — Mobile optimisation"). Code changed:
-`index.html`, `assets/css/app.css`, `assets/js/app.js`, `assets/js/chain-view.js`; research data untouched
-(6 chains, 80 categories, 158 nodes, 35 confirmed / 123 suspected, 25 evidence records). Three defects were fixed
-along the way: the sheet was stacked below the scrim, `has-selection` leaked into the next chain, and the
-reduced-motion rule left a transition delay.
+Complete on 2026-12-26 (see `docs/ACTIVE_MILESTONE.md` → "Milestone 4 — Research repositories"). New files:
+`assets/js/research-repository.js`, `scripts/collect-sources.mjs`, `data/research/sources.json` and the seven records
+files; edited `index.html`, `assets/js/app.js`, `assets/js/data.js`, `assets/css/app.css`,
+`scripts/validate-data.mjs`. Research chains, evidence and the register are untouched (6 chains, 80 categories,
+158 nodes, 35 confirmed / 123 suspected, 25 evidence records). Fixed while verifying: record chips wrapping on
+phones, records panel placed above the sources panel, kind limitations as a list, `claimsCount` unit suffix.
 
-Next: the owner's review of the mobile layout; Milestone 2 stays paused (Bing primary-source set, separate ChatGPT AEO
-/ Claude AEO chains, research register, 7 suspected `google-seo` nodes).
+Next: the owner's review of the seven repository destinations; Milestone 2 stays paused (Bing primary-source set,
+separate ChatGPT AEO / Claude AEO chains, `data/research/research-register.json`, 7 suspected `google-seo` nodes).
 See `docs/ACTIVE_MILESTONE.md` and `docs/CHANGELOG.md`.

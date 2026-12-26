@@ -31,13 +31,24 @@ questions, recommendations, related nodes and (for optimisation actions) the eng
 | Claude AEO | Visibility in Claude answers that use web search. |
 | Master Optimisation | Cross-engine optimisation actions linked to the engine nodes that supply the reasoning. |
 | Research Inbox | Browser-local capture, dedupe, triage and note-taking for sources. |
+| Algorithm Updates | Google Search status incidents — core, spam and ranking disruptions as announced. |
+| Google Documentation | Google Search Central documentation and blog changes from Google's own feeds. |
+| Algorithm Leaks | Published reporting on leaked internal search documentation, with its provenance. |
+| Google Patents | Watched Google patent documents on search ranking and retrieval. |
+| Google Court Cases | DOJ antitrust filings, opinions and the 2020 trial exhibit index. |
+| Research Papers | Scholarly works on retrieval, ranking and generative search (OpenAlex). |
+| Research Tasks | Owner-authored open research questions and next checks. |
 | Research Ingested | Browser records marked ingested, plus the committed repository research register. |
+
+The seven repository destinations show collected records **read-only** together with the measured health of the
+sources that feed them; no record changes a node's claim or status.
 
 ## Run locally
 
 ```bash
 npm run serve      # npx serve on http://localhost:4173
 npm run validate   # offline data integrity check (node scripts/validate-data.mjs)
+npm run collect    # re-fetch the registered sources into data/research/*.json (network)
 ```
 
 Serve the folder over HTTP. Opening `index.html` from disk does not work, because the app loads ES modules and
@@ -53,12 +64,16 @@ assets/js/chain-view.js      chain stage, connectors, search, filters, zoom, nod
 assets/js/evidence-panel.js  contextual evidence panel
 assets/js/research-store.js  localStorage research store, export/import
 assets/js/research-view.js   Research Inbox and Research Ingested views
+assets/js/research-repository.js read-only repository view (records + registered sources)
 assets/js/data.js            data loading and derived counters
 data/chains/*.json           one file per engine chain
 data/master-optimisation.json optimisation actions with cross-engine links
 data/evidence.json           evidence records cited by nodes
 data/research/research-register.json committed, validated research
+data/research/sources.json   source registry: repositories and sources with connection status
+data/research/<repo>.json    collected records for one repository (read-only pointers)
 scripts/validate-data.mjs    data integrity validator
+scripts/collect-sources.mjs  source collector: writes records files and connection status
 docs/, .clinerules/, AGENTS.md  project memory and development harness
 ```
 
@@ -82,6 +97,17 @@ docs/, .clinerules/, AGENTS.md  project memory and development harness
   and dates, and can be exported and imported as versioned JSON.
 - Marking a record ingested in the browser is a workflow state, not proof that it entered repository data. Validated
   research lives in `data/research/research-register.json` and only changes through commits.
+
+## Research repositories
+
+- `data/research/sources.json` declares every repository and source: publisher, collection method and frequency,
+  robots policy, access, connection status, last check dates, discovered counts, limitations and recorded errors.
+- `connectionStatus` (`connected` / `blocked` / `manual` / `not-configured`) is written by
+  `node scripts/collect-sources.mjs` from a real fetch attempt — a listed URL is never assumed to work.
+- Each repository's records live in `data/research/<repository-id>.json`; they are pointers to primary sources
+  (`url`, `publishedAt`, `provenance`) with `reviewStatus: "unreviewed"` and empty `nodeIds` until adjudication.
+- The dashboard renders them read-only: kind filters, search, 60 records per page and the source cards. Nothing there
+  edits research data, and `npm run validate` checks the registry, the records and their counts.
 
 ## Project memory
 

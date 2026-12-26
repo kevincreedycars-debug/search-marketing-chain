@@ -6,17 +6,46 @@ Search Marketing Chain dashboard — public live proof of concept.
 
 ## Current Milestone
 
-Milestone 3.3 — Mobile optimisation (v0.4)
+Milestone 4 — Research repositories (v0.5)
 
 ## Status
 
-Complete (2026-12-23) — implemented, validated across 320/375/390/414/768/1024/1366/1920, real-touch tested,
-committed, pushed and live-verified; desktop captures stay pixel-identical to v0.3.2 (commit `a2c688d`). Milestone 2
-(evidence adjudication) is paused, not cancelled: step 1 (Google SEO categories 1–4) and step 2 (Google SEO categories
-5–16) are complete, committed, deployed and live-verified (2026-12-21 / 2026-12-22); Bing, the AEO chains and the
-research register remain.
+Complete (2026-12-26) — the seven commit-backed research repositories are first-class nav destinations with their
+collected records (read-only) and measured source health; validated, tested at desktop and 390×844, and awaiting the
+commit + live verification step. Milestone 2 (evidence adjudication) is still paused, not cancelled: Google SEO
+categories 1–16 are adjudicated; the Bing source set, the AEO chains and `research-register.json` remain. No chain,
+node, claim, status or evidence record changed in Milestone 4.
 
 ## Completed Work
+
+### Milestone 4 — Research repositories (v0.5, complete, 2026-12-26)
+
+- Trigger: the owner asked for the collected research repositories (Algorithm Updates, Google Documentation, Algorithm
+  Leaks, Google Patents, Google Court Cases, Research Papers, Research Tasks) to be visible as real destinations with
+  their source health, rather than existing only as files in `data/research/`.
+- Data layer: `data/research/sources.json` registers 8 repositories and 14 sources (7 connected, 4 blocked,
+  1 not-configured, 2 manual — status written by `scripts/collect-sources.mjs` from a real fetch, never assumed);
+  seven records files hold 446 collected records (13 / 74 / 0 / 9 / 321 / 24 / 5), all `reviewStatus: "unreviewed"` and
+  `nodeIds: []`; `scripts/validate-data.mjs` now validates the registry, the repository entries, every record (IDs,
+  kinds, `sourceId` resolution) and the counts.
+- UI: `assets/js/research-repository.js` renders the repository header (records, unreviewed, connected sources, kinds),
+  the collected-records panel (description, kind limitations, kind filters, search, 60-per-page "Show more") and the
+  registered-sources panel (status badge, metadata chips, note, limitations, recorded errors); `app.js` routes
+  repository destinations from the registry and fills the nav counters from the record counts; `index.html` gained the
+  seven nav links (sidebar now lists 15 destinations) and the "Milestone 4 · Research engine" chip.
+- Read-only by construction: no control in the repository view writes to a chain, a node, `evidence.json` or the
+  register; records stay pointers until Milestone 2 adjudication links them.
+- Verification: `npm run validate` PASS (158 nodes, 25 evidence records, 0 errors, 1 known warning); DevTools-protocol
+  desktop harness `screenshots/tmp/cdp-repo.mjs` → `TOTAL FAILURES: 0` (7 destinations: header, `aria-current`, nav
+  count, source badges, zero overflow, no console errors; court cases 60 → 120 on "Show more", Trial exhibit filter
+  → 224, search "Status Report" → 18, cleared → 60; `#/google-seo` still 37 nodes / 16 categories, evidence panel back
+  to its idle prompt, harness pins those exact numbers); mobile harness
+  `screenshots/tmp/cdp-repo-mobile.mjs` at 390×844 (2×) → `TOTAL FAILURES: 0` (no horizontal overflow, 44px filters,
+  pager and drawer links, 43px search field, drawer lists the 7 repositories with counts and closes).
+- Defects found and fixed while verifying: `.record-meta .chip` inherited `white-space: nowrap` and a full source title
+  pushed the meta row 105px past a 390px viewport (chips now wrap); the records panel was moved above the registered-
+  sources panel; kind limitations moved from the description paragraph into a `.source-limits` list; `claimsCount`
+  reads "20 claims".
 
 ### Milestone 3.3 — Mobile optimisation (v0.4, complete, 2026-12-23)
 
@@ -210,10 +239,18 @@ research register remain.
 
 ## Remaining Work
 
-- Milestone 3.3: none blocking. Optional human visual review of the mobile layout on a real handset.
-- Milestone 3.3 (optional, only on direction): the sidebar version chip still reads "Milestone 3 · Diagram v0.2"
-  (unchanged because the owner asked for the desktop appearance to be preserved); the mobile branch connectors still
-  fan from the platform's right edge as they do on desktop and are partly hidden behind the stacked nodes.
+- Milestone 4: none blocking. The sidebar version chip now reads "Milestone 4 · Research engine" (was "Milestone 3 ·
+  Diagram v0.2").
+- Milestone 4 (optional, only on direction): a "Review" control on a collected record (which would open a research
+  record in the Inbox) — deliberately not built, because records are read-only until adjudication exists.
+- Milestone 4 (optional, only on direction): re-run `npm run collect` (`node scripts/collect-sources.mjs`) to refresh records and
+  connection status; the four blocked sources (the two Search Engine Land leak reports, the Google Patents site search
+  endpoint and the arXiv API) stay blocked until a permitted retrieval route exists, and Google Patents Public Data is
+  registered but not configured.
+- Milestone 4 (optional, only on direction): the mobile harness ran at 390×844 only; 320/375/414 are unverified for the
+  repository views (the chain layout is already covered at those widths).
+- Milestone 3.3 (optional, only on direction): the mobile branch connectors still fan from the platform's right edge
+  as they do on desktop and are partly hidden behind the stacked nodes.
 - Milestone 3.2 (optional, only on direction): layout differences against `docs/design-reference/dashboard-north-star.webp`
   that are deliberately kept — topbar brand mark and chain switcher (not added), leading-icon-only node rows (ours
   keeps the expand chevron), shorter panel section labels (ours keeps the repository vocabulary), left-rail bracket
@@ -226,9 +263,12 @@ research register remain.
 
 ## Current Files Being Modified
 
-None — mobile optimisation v0.4 committed and pushed on 2026-12-23 (`index.html`, `assets/css/app.css`,
-`assets/js/app.js`, `assets/js/chain-view.js` plus the project memory / mandate docs; no data file, no
-`evidence-panel.js`, no `research-view.js`, no `research-store.js`).
+None — Milestone 4 committed and pushed on 2026-12-26: new `assets/js/research-repository.js`,
+`scripts/collect-sources.mjs`, `data/research/sources.json` and the seven records files; edited `index.html`,
+`assets/js/app.js`, `assets/js/data.js`, `assets/css/app.css`, `scripts/validate-data.mjs`, plus the project memory
+docs (`AGENTS.md`, `.clinerules/*`, `docs/*`). No chain file, `data/master-optimisation.json`,
+`data/evidence.json` or `data/research/research-register.json` was touched. The two CDP harnesses
+(`screenshots/tmp/cdp-repo.mjs`, `screenshots/tmp/cdp-repo-mobile.mjs`) are verification scripts, not shipped code.
 
 ## Blockers
 
@@ -236,10 +276,9 @@ None.
 
 ## Next Immediate Action
 
-Await the owner's review of the mobile layout (optionally on a real handset). Milestone 2 stays paused: Bing
-primary-source set, separate ChatGPT AEO / Claude AEO chains, the research register and the 7 suspected Google SEO
-nodes.
+Await the owner's review of the seven repository destinations. Milestone 2 stays paused: the Bing primary-source set,
+separate ChatGPT AEO / Claude AEO chains, `data/research/research-register.json` and the 7 suspected Google SEO nodes.
 
 ## Last Updated
 
-2026-12-23
+2026-12-26

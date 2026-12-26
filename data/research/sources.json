@@ -1,0 +1,499 @@
+{
+  "version": 1,
+  "updated": "2026-12-26",
+  "description": "Central source registry for the Search Marketing Chain research engine. Every automated or owner-submitted source is declared here with its repository, collection method, access rules and measured connection status. Connection status is written by scripts/collect-sources.mjs from a real fetch result: a source is never marked connected because its URL is listed.",
+  "repositories": [
+    {
+      "id": "algorithm-updates",
+      "name": "Algorithm Updates",
+      "dest": "research-updates",
+      "recordPrefix": "alu",
+      "kinds": [
+        "incident"
+      ],
+      "recordsFile": "data/research/algorithm-updates.json",
+      "storage": "repository",
+      "submission": "collector",
+      "tagline": "Google Search status incidents — core updates, spam updates, ranking and serving disruptions, recorded as the publisher announces them.",
+      "description": "Google publishes ranking incidents on the Search Status Dashboard as a machine-readable feed. Each incident is stored as its own record with the dashboard's wording, its timeline of updates and the products it names. The dashboard says that something happened; it does not name the ranking system involved or the weight of the effect."
+    },
+    {
+      "id": "google-documentation",
+      "name": "Google Documentation",
+      "dest": "research-google-docs",
+      "recordPrefix": "gdoc",
+      "kinds": [
+        "documentation-update",
+        "blog-post"
+      ],
+      "recordsFile": "data/research/google-documentation.json",
+      "storage": "repository",
+      "submission": "collector",
+      "tagline": "Changes to Google Search Central documentation and blog guidance, taken from Google's own feeds.",
+      "description": "Documentation and blog changes published by Google Search Central. Documentation updates state that guidance changed; blog posts announce a change and its rationale. Neither feed reproduces the documentation itself, so a record here is a pointer to be read, not a claim to be trusted."
+    },
+    {
+      "id": "algorithm-leaks",
+      "name": "Algorithm Leaks",
+      "dest": "research-leaks",
+      "recordPrefix": "gleak",
+      "kinds": [
+        "leak-report"
+      ],
+      "recordsFile": "data/research/algorithm-leaks.json",
+      "storage": "repository",
+      "submission": "owner",
+      "tagline": "Reported leaks of internal search documentation, with their provenance: who published what, when, and what the reporting cannot prove.",
+      "description": "Material about leaked internal search documentation. The leaked documents themselves are not republished here; records hold published reporting and its provenance, entered by the owner because the publisher blocks automated retrieval. A field name reported second-hand stays a scoped, suspected claim."
+    },
+    {
+      "id": "google-patents",
+      "name": "Google Patents",
+      "dest": "research-patents",
+      "recordPrefix": "gpat",
+      "kinds": [
+        "patent"
+      ],
+      "recordsFile": "data/research/google-patents.json",
+      "storage": "repository",
+      "submission": "watchlist",
+      "tagline": "Google-assigned patent documents on search ranking and retrieval, read from the patent pages themselves. A patent describes a claimed mechanism; it is not proof of deployment.",
+      "description": "Patent documents assigned to Google that describe search ranking, query augmentation and result demotion mechanisms. Metadata, abstract and the first claim are read from the public patent page for each watched publication number. Discovery of new patents is limited to the watch list because the site's search endpoint is disallowed by robots.txt."
+    },
+    {
+      "id": "google-court-cases",
+      "name": "Google Court Cases",
+      "dest": "research-court-cases",
+      "recordPrefix": "gcourt",
+      "kinds": [
+        "court-filing",
+        "trial-exhibit"
+      ],
+      "recordsFile": "data/research/google-court-cases.json",
+      "storage": "repository",
+      "submission": "collector",
+      "tagline": "Primary court documents from the U.S. Department of Justice antitrust case against Google, including the 2020 trial exhibit index.",
+      "description": "Filings, opinions and the trial exhibit index published by the Antitrust Division of the U.S. Department of Justice. These are primary documents: what a filing alleges is a party's position, and what an opinion states is a court finding. The repository records the existence, date and link of each document; it does not summarise their legal effect."
+    },
+    {
+      "id": "industry-research",
+      "name": "Industry Research",
+      "dest": "research-industry",
+      "recordsFile": null,
+      "storage": "browser-local",
+      "submission": "owner",
+      "tagline": "Owner-submitted industry material — single and multiple URLs, X posts, Substack articles, PDFs and references, personal notes and RSS subscriptions.",
+      "description": "Industry material the owner chooses to capture. Records live in this browser (localStorage, decision D-004) until they are exported as JSON and committed; RSS subscriptions are stored here too. The scheduled collector only reads feeds listed in the source registry, so promoting a subscription means adding it to data/research/sources.json."
+    },
+    {
+      "id": "research-papers",
+      "name": "Research Papers",
+      "dest": "research-papers",
+      "recordPrefix": "rpap",
+      "kinds": [
+        "paper"
+      ],
+      "recordsFile": "data/research/research-papers.json",
+      "storage": "repository",
+      "submission": "collector",
+      "tagline": "Scholarly work on retrieval, ranking and generative search, collected from the OpenAlex index of research works.",
+      "description": "Research papers found through the OpenAlex search API for a small set of standing queries. Each record holds the bibliographic facts OpenAlex returns — title, authors, venue, publication date, identifiers and the abstract it indexes — and the query that surfaced it. A paper reports its authors' method and result on their data; it is never a description of a production ranking system."
+    },
+    {
+      "id": "research-tasks",
+      "name": "Research Tasks",
+      "dest": "research-tasks",
+      "recordPrefix": "task",
+      "kinds": [
+        "task"
+      ],
+      "recordsFile": "data/research/research-tasks.json",
+      "storage": "repository",
+      "submission": "owner",
+      "tagline": "Open research questions and the next checks to run, written by the owner and committed with the repository.",
+      "description": "The queue of questions the research still has to answer: a claim to verify, a source to read, a node whose status cannot move until something is found. Tasks are authored in the data file and committed, so the queue has a history in git. The collector never writes this file."
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-google-search-status",
+      "name": "Google Search Status Dashboard — incident feed",
+      "publisher": "Google",
+      "repository": "algorithm-updates",
+      "url": "https://status.search.google.com/incidents.json",
+      "homepage": "https://status.search.google.com/",
+      "collectionMethod": "http-json",
+      "collectionFrequency": "daily",
+      "automated": true,
+      "parser": "googleStatusIncidents",
+      "robotsPolicy": "allowed",
+      "access": "public",
+      "connectionStatus": "connected",
+      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
+      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "discoveredRecords": 13,
+      "errors": [],
+      "limitations": [
+        "The feed names the affected products (for example Ranking and Serving) and carries Google's own incident wording; it does not name the ranking system involved, the cause or the strength of the effect.",
+        "The dashboard only carries the incidents it currently publishes. Incidents that drop off the feed stay in this repository, but this source cannot backfill history it never served.",
+        "A ranking incident is Google acknowledging disruption, not evidence for how ranking works."
+      ],
+      "notes": "Incident records keep the dashboard's timeline of updates (created, when, status, text) so a pre-announcement, a rollout note and the completion notice stay distinguishable."
+    },
+    {
+      "id": "src-google-search-docs-updates",
+      "name": "Google Search Central — documentation updates feed",
+      "publisher": "Google",
+      "repository": "google-documentation",
+      "url": "https://developers.google.com/search/updates/search_docs_updates.rss",
+      "homepage": "https://developers.google.com/search/updates",
+      "collectionMethod": "http-rss",
+      "collectionFrequency": "daily",
+      "automated": true,
+      "parser": "googleDocsUpdatesRss",
+      "robotsPolicy": "allowed",
+      "access": "public",
+      "connectionStatus": "connected",
+      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
+      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "discoveredRecords": 64,
+      "errors": [],
+      "limitations": [
+        "Feed items link to a monthly anchor on the updates page rather than to an individual change note, so the record links to the month and keeps the item title as the claim.",
+        "Descriptions are HTML-escaped summaries written by Google; the underlying documentation page is the primary source to read before any claim is trusted.",
+        "The feed reports that documentation changed. It does not say which ranking system is affected."
+      ],
+      "notes": "robots.txt on developers.google.com disallows only authuser query strings and the YouTube partner area, so the feed is collectable."
+    },
+    {
+      "id": "src-google-search-blog",
+      "name": "Google Search Central Blog",
+      "publisher": "Google",
+      "repository": "google-documentation",
+      "url": "https://developers.google.com/static/search/blog/feed.xml",
+      "homepage": "https://developers.google.com/search/blog",
+      "collectionMethod": "http-rss",
+      "collectionFrequency": "daily",
+      "automated": true,
+      "parser": "googleSearchBlogFeed",
+      "robotsPolicy": "allowed",
+      "access": "public",
+      "connectionStatus": "connected",
+      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
+      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "discoveredRecords": 10,
+      "errors": [],
+      "limitations": [
+        "The blog index is HTML; the collector reads the RSS 2.0 feed the blog exposes instead, which carries recent posts only.",
+        "Posts announce a change and Google's rationale for it; they are Google's own account, not an independent test of the effect.",
+        "Older announcements are not backfilled from the index page by this source."
+      ],
+      "notes": "The feed is RSS 2.0 (item elements), not Atom; an earlier probe that only matched entry elements found nothing."
+    },
+    {
+      "id": "src-sel-search-documentation-leak",
+      "name": "Search Engine Land — report on the leaked Google Search documentation",
+      "publisher": "Search Engine Land",
+      "repository": "algorithm-leaks",
+      "url": "https://searchengineland.com/google-search-document-leak-ranking-442617",
+      "homepage": "https://searchengineland.com/",
+      "collectionMethod": "owner-submitted",
+      "collectionFrequency": "manual",
+      "automated": false,
+      "parser": null,
+      "robotsPolicy": "unknown",
+      "access": "public",
+      "connectionStatus": "blocked",
+      "lastAttemptedCheck": null,
+      "lastSuccessfulCheck": null,
+      "discoveredRecords": 0,
+      "errors": [
+        "2026-12-26: automated fetch from the workspace returned HTTP 403 (bot protection), so the article text could not be read by the collector.",
+        "2026-12-26: the Internet Archive availability API reports a snapshot of this URL, but the snapshot itself returned HTTP 429 to automated retrieval the same day."
+      ],
+      "limitations": [
+        "Secondary reporting. The leaked internal documents are not published by this source; every field name or attribute quoted in the article is the reporter's account and stays a scoped, suspected claim until a primary document is available.",
+        "The publisher blocks automated retrieval, so this record is entered by the owner and must be re-checked in a browser. No automatic collection is attempted.",
+        "Reporting date and wording are recorded as the owner reads them; the collector cannot verify the page itself."
+      ],
+      "notes": "Registered because the milestone brief names this report as the public entry point to the 2024 search documentation leak. It is not marked connected: the automation path is blocked."
+    },
+    {
+      "id": "src-sel-google-response-to-leak",
+      "name": "Search Engine Land — Google's response to the documentation leak",
+      "publisher": "Search Engine Land",
+      "repository": "algorithm-leaks",
+      "url": "https://searchengineland.com/google-responds-to-leak-documentation-lacks-context-442705",
+      "homepage": "https://searchengineland.com/",
+      "collectionMethod": "owner-submitted",
+      "collectionFrequency": "manual",
+      "automated": false,
+      "parser": null,
+      "robotsPolicy": "unknown",
+      "access": "public",
+      "connectionStatus": "blocked",
+      "lastAttemptedCheck": null,
+      "lastSuccessfulCheck": null,
+      "discoveredRecords": 0,
+      "errors": [
+        "2026-12-26: automated fetch from the workspace returned HTTP 403 (bot protection).",
+        "2026-12-26: the Internet Archive snapshot of this URL returned HTTP 429 to automated retrieval."
+      ],
+      "limitations": [
+        "Second-hand account of a company statement. It is not the statement itself, so it cannot confirm what Google said.",
+        "Owner-entered and browser-checked only; no automatic collection is attempted while the publisher returns 403.",
+        "Any statement quoted here needs the original Google statement or documentation as its primary evidence."
+      ],
+      "notes": "Paired with src-sel-search-documentation-leak so the leak report and the reported response stay distinguishable in the repository."
+    },
+    {
+      "id": "src-google-patents-document-pages",
+      "name": "Google Patents — patent document pages",
+      "publisher": "Google",
+      "repository": "google-patents",
+      "url": "https://patents.google.com/",
+      "documentUrlPattern": "https://patents.google.com/patent/{publicationNumber}/en",
+      "collectionMethod": "document-page",
+      "collectionFrequency": "weekly",
+      "automated": true,
+      "parser": "patentDocuments",
+      "robotsPolicy": "allowed",
+      "access": "public",
+      "connectionStatus": "connected",
+      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
+      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "discoveredRecords": 9,
+      "errors": [],
+      "watch": [
+        "US9916366B1",
+        "US8024326B2",
+        "US8171048B2",
+        "US8868548B2",
+        "US9852191B2",
+        "US8510294B2",
+        "US10394908B1",
+        "US20190155948A1",
+        "US20260339967A1"
+      ],
+      "limitations": [
+        "Only documents whose publication number is already known are read. patents.google.com robots.txt is 'Disallow: /*' with Allow only for /, /advanced, /patent/ and /sitemap/, so searching the site is off limits and new numbers must come from the owner or a published list.",
+        "Family data (family identifier, per-country status) is exposed only by the search endpoint that robots.txt disallows, so family information is not captured.",
+        "A patent is a mechanism an applicant chose to claim at a point in time. It does not show that the mechanism was deployed, that it still exists, or how much weight it would carry."
+      ],
+      "notes": "Watch numbers were chosen during the 2026-12-26 investigation and are re-verified here from the robots-permitted document pages: title, assignee, inventors, priority, filing and publication dates, abstract and the first claim. Every record is stored as suspected evidence about a described mechanism, never as proof of deployment."
+    },
+    {
+      "id": "src-google-patents-query",
+      "name": "Google Patents — site search endpoint",
+      "publisher": "Google",
+      "repository": "google-patents",
+      "url": "https://patents.google.com/xhr/query",
+      "homepage": "https://patents.google.com/",
+      "collectionMethod": "http-json",
+      "collectionFrequency": "manual",
+      "automated": false,
+      "parser": "robotsCheck",
+      "robotsPolicy": "disallowed",
+      "access": "public",
+      "connectionStatus": "blocked",
+      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
+      "lastSuccessfulCheck": null,
+      "discoveredRecords": 0,
+      "errors": [
+        "2026-12-26: robots.txt still disallows /xhr/query (rule: /*); the endpoint was not requested"
+      ],
+      "limitations": [
+        "robots.txt on patents.google.com disallows this path ('Disallow: /*' with Allow only for /, /advanced, /patent/ and /sitemap/), so the collector never requests the endpoint, even though it answers with JSON.",
+        "It is an internal endpoint of the site's own front end, with no published terms, key or rate limits.",
+        "The collector re-checks robots.txt instead of the endpoint and records whether automated discovery is permitted."
+      ],
+      "notes": "Recorded so the reason automated patent discovery is unavailable is visible in the registry rather than silently missing."
+    },
+    {
+      "id": "src-google-patents-public-data",
+      "name": "Google Patents Public Data (BigQuery / Google Cloud Storage)",
+      "publisher": "Google",
+      "repository": "google-patents",
+      "url": "https://github.com/google/patents-public-data",
+      "homepage": "https://github.com/google/patents-public-data",
+      "collectionMethod": "none",
+      "collectionFrequency": "none",
+      "automated": false,
+      "parser": null,
+      "robotsPolicy": "not-applicable",
+      "access": "registration-required",
+      "connectionStatus": "not-configured",
+      "lastAttemptedCheck": null,
+      "lastSuccessfulCheck": null,
+      "discoveredRecords": 0,
+      "errors": [
+        "2026-12-26: not configured. Reading the dataset means querying a Google Cloud project with billing enabled, or downloading from Cloud Storage with a Google Cloud project — an external account, which the repository safety rules exclude."
+      ],
+      "limitations": [
+        "The data is free to read but the access path needs a Google Cloud project with billing enabled.",
+        "Using it would put a paid-capable external account between the repository and its evidence, which the project's safety rules do not allow.",
+        "Scope is far wider than needed: the dataset is world patents, so a search-relevant subset would still have to be selected and justified."
+      ],
+      "notes": "Kept in the registry as the documented bulk option, with the cost and account findings recorded rather than assumed."
+    },
+    {
+      "id": "src-doj-google-case-2020",
+      "name": "U.S. Department of Justice — U.S. and Plaintiff States v. Google LLC [2020] case documents",
+      "publisher": "U.S. Department of Justice, Antitrust Division",
+      "repository": "google-court-cases",
+      "url": "https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc",
+      "homepage": "https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc",
+      "collectionMethod": "http-html",
+      "collectionFrequency": "weekly",
+      "automated": true,
+      "parser": "dojCaseDocuments",
+      "robotsPolicy": "allowed",
+      "access": "public",
+      "connectionStatus": "connected",
+      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
+      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "discoveredRecords": 97,
+      "errors": [],
+      "limitations": [
+        "The collector reads the document links, their titles and the dates printed beside them from the department's filing table. It does not read the PDFs.",
+        "A filing is a party's position and an opinion is a court's finding. The record states which document exists and when it was filed; it does not interpret either.",
+        "Several documents are redacted public versions, and the section headings are the department's own."
+      ],
+      "notes": "robots.txt on justice.gov disallows /core/ and /profiles/ assets only; the case pages and their PDFs are allowed. The 2026-12-26 check found 97 distinct documents: each is linked twice on the page, once in the filing table with its date and section and once in a download widget without either, so the two are merged by URL and the dated listing is kept."
+    },
+    {
+      "id": "src-doj-google-trial-exhibits-2020",
+      "name": "U.S. Department of Justice — U.S. and Plaintiff States v. Google LLC [2020] trial exhibits",
+      "publisher": "U.S. Department of Justice, Antitrust Division",
+      "repository": "google-court-cases",
+      "url": "https://www.justice.gov/atr/us-and-plaintiff-states-v-google-llc-2020-trial-exhibits",
+      "homepage": "https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc",
+      "collectionMethod": "http-html",
+      "collectionFrequency": "weekly",
+      "automated": true,
+      "parser": "dojTrialExhibits",
+      "robotsPolicy": "allowed",
+      "access": "public",
+      "connectionStatus": "connected",
+      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
+      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "discoveredRecords": 224,
+      "errors": [],
+      "limitations": [
+        "The index table carries an exhibit identifier, a one-line description and a listing date per row; the exhibit itself is inside the linked PDF and is not read, so a record is a pointer to primary material.",
+        "Exhibits are party submissions. An exhibit being listed says nothing about whether the court accepted its contents.",
+        "Exhibit identifiers are reproduced as published (for example PSX00075, UPXD003) and are not renumbered."
+      ],
+      "notes": "The largest automated source: the 2026-12-26 check found 224 exhibit rows (identifier, description, listing date) plus a header row. The index had 173 rows when it was first probed, so it is still growing and the collector re-reads it weekly. The descriptions are the department's own one-line labels and are reproduced as printed."
+    },
+    {
+      "id": "src-owner-research-inbox",
+      "name": "Search Marketing Chain — Industry Research capture (owner submissions)",
+      "publisher": "Repository owner",
+      "repository": "industry-research",
+      "url": "https://kevincreedycars-debug.github.io/search-marketing-chain/#/research-inbox",
+      "homepage": "https://kevincreedycars-debug.github.io/search-marketing-chain/",
+      "collectionMethod": "owner-submitted",
+      "collectionFrequency": "continuous",
+      "automated": false,
+      "parser": null,
+      "robotsPolicy": "not-applicable",
+      "access": "public",
+      "connectionStatus": "manual",
+      "lastAttemptedCheck": null,
+      "lastSuccessfulCheck": null,
+      "discoveredRecords": 0,
+      "errors": [],
+      "limitations": [
+        "There is no server: submissions live in this browser's localStorage (D-004) until exported as JSON and committed.",
+        "RSS subscriptions added in the Industry Research view are browser-local. The scheduled collector only reads feeds that are listed in this registry.",
+        "Nothing captured here has any evidential weight until it is reviewed and committed with its primary source checked."
+      ],
+      "notes": "Owner-submitted material is a source in its own right: the registry records where it comes from, while the records themselves stay browser-local by design."
+    },
+    {
+      "id": "src-openalex-works",
+      "name": "OpenAlex — scholarly works search API",
+      "publisher": "OurResearch (OpenAlex)",
+      "repository": "research-papers",
+      "url": "https://api.openalex.org/works",
+      "homepage": "https://openalex.org/",
+      "collectionMethod": "http-json",
+      "collectionFrequency": "weekly",
+      "automated": true,
+      "parser": "openAlexWorks",
+      "robotsPolicy": "allowed",
+      "access": "public",
+      "connectionStatus": "connected",
+      "lastAttemptedCheck": "2026-12-26T16:25:37Z",
+      "lastSuccessfulCheck": "2026-12-26T16:25:37Z",
+      "discoveredRecords": 24,
+      "errors": [],
+      "queries": [
+        "generative engine optimization",
+        "AI Overviews citation selection",
+        "large language model search result ranking"
+      ],
+      "perQuery": 8,
+      "limitations": [
+        "The search API returns an index of bibliographic metadata, not the publisher's full text; abstracts are reconstructed from the inverted index OpenAlex stores and can be missing or truncated.",
+        "Queries are a small standing list chosen by the owner. Coverage of a topic is whatever those queries rank highest, not a systematic review.",
+        "A paper reports its authors' method and result on their own data. Nothing here is evidence about how any production search or answer system ranks.",
+        "OpenAlex serves anonymous callers from a shared free daily budget; a key or polite-pool mailto address is an open question, so requests stay few and slow."
+      ],
+      "notes": "robots.txt on api.openalex.org is 'Allow: /'. arXiv was evaluated and excluded: robots.txt on export.arxiv.org is 'Disallow: /' (see src-arxiv-api)."
+    },
+    {
+      "id": "src-arxiv-api",
+      "name": "arXiv — API and export endpoints",
+      "publisher": "Cornell University (arXiv)",
+      "repository": "research-papers",
+      "url": "https://export.arxiv.org/api/query",
+      "homepage": "https://arxiv.org/",
+      "collectionMethod": "http-xml",
+      "collectionFrequency": "none",
+      "automated": false,
+      "parser": null,
+      "robotsPolicy": "disallowed",
+      "access": "public",
+      "connectionStatus": "blocked",
+      "lastAttemptedCheck": null,
+      "lastSuccessfulCheck": null,
+      "discoveredRecords": 0,
+      "errors": [
+        "2026-12-26: robots.txt on export.arxiv.org is 'User-agent: *' followed by 'Disallow: /', so no automated request for the API or for export.arxiv.org PDFs is attempted."
+      ],
+      "limitations": [
+        "The arXiv API asks callers to stay under one request every three seconds and disallows crawling in robots.txt; the collector obeys robots.txt and therefore does not automate it.",
+        "Preprints are not peer reviewed; a version read today may be revised later.",
+        "Mathematical and computer-science preprints overlap the OpenAlex index, so arXiv-only value here is small."
+      ],
+      "notes": "Recorded so the exclusion is visible and reversible: if arXiv changes its robots.txt the collector's robotsCheck can be reused to re-evaluate it."
+    },
+    {
+      "id": "src-owner-research-tasks",
+      "name": "Search Marketing Chain — Research Tasks (owner authored)",
+      "publisher": "Repository owner",
+      "repository": "research-tasks",
+      "url": "https://kevincreedycars-debug.github.io/search-marketing-chain/#/research-tasks",
+      "homepage": "https://kevincreedycars-debug.github.io/search-marketing-chain/",
+      "collectionMethod": "owner-submitted",
+      "collectionFrequency": "continuous",
+      "automated": false,
+      "parser": null,
+      "robotsPolicy": "not-applicable",
+      "access": "public",
+      "connectionStatus": "manual",
+      "lastAttemptedCheck": null,
+      "lastSuccessfulCheck": null,
+      "discoveredRecords": 0,
+      "errors": [],
+      "limitations": [
+        "Tasks are written by the owner in the data file and committed; there is no server and no automatic creation.",
+        "A task carries no evidential weight. It records what is not yet known, not what is true.",
+        "The collector never writes this file: its records are not produced by a fetch."
+      ],
+      "notes": "The queue that keeps the research honest: a node may not be promoted to confirmed while the task that records its missing primary source is still open."
+    }
+  ]
+}

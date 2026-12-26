@@ -46,8 +46,42 @@ export const state = {
   evidence: new Map(),
   evidenceOrder: [],
   register: [],
-  registerUpdated: null
+  registerUpdated: null,
+  registry: { updated: null, repositories: [], sources: [] },
+  repositories: new Map()
 };
+
+// Loads the source registry (data/research/sources.json) and then every committed
+// repository records file it lists. A missing registry or records file is logged and
+// skipped: it must never stop the chain views from rendering.
+async function loadRepositories() {
+  let registryDoc = null;
+  try {
+    registryDoc = await fetchJson('data/research/sources.json');
+  } catch (error) {
+    console.warn('Source registry unavailable:', error);
+    return;
+  }
+
+  state.registry = {
+    updated: registryDoc.updated || null,
+    repositories: Array.isArray(registryDoc.repositories) ? registryDoc.repositories : [],
+    sources: Array.isArray(registryDoc.sources) ? registryDoc.sources : []
+  };
+
+  const withRecords = state.registry.repositories.filter(
+    (repo) => typeof repo.recordsFile === 'string' && repo.recordsFile
+  );
+  const loaded = await Promise.all(withRecords.map((repo) => fetchJson(repo.recordsFile).catch((error) => {
+    console.warn('Research repository unavailable:', repo.recordsFile, error);
+    return null;
+  })));
+
+  state.repositories = new Map();
+  withRecords.forEach((repo, index) => {
+    if (loaded[index]) state.repositories.set(repo.id, loaded[index]);
+  });
+}
 
 export async function loadAll() {
   const [evidenceDoc, registerDoc, ...chainDocs] = await Promise.all([
@@ -69,6 +103,8 @@ export async function loadAll() {
 
   state.register = Array.isArray(registerDoc.records) ? registerDoc.records : [];
   state.registerUpdated = registerDoc.updated || null;
+
+  await loadRepositories();
   return state;
 }
 

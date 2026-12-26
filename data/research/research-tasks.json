@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "repository": "research-tasks",
+  "name": "Research Tasks",
+  "prefix": "task",
+  "recordKinds": [
+    "task"
+  ],
+  "sourceIds": [
+    "src-owner-research-tasks"
+  ],
+  "updated": "2026-12-26",
+  "counts": {
+    "total": 5,
+    "unreviewed": 5,
+    "reviewed": 0,
+    "promoted": 0,
+    "excluded": 0,
+    "kinds": {
+      "task": 5
+    }
+  },
+  "kindLimitations": {
+    "task": "A task records that a question is open. Completing it means reading the source and writing a separate record; the task itself is not evidence for anything."
+  },
+  "records": [
+    {
+      "id": "task-read-sel-leak-report",
+      "repository": "research-tasks",
+      "kind": "task",
+      "title": "Read the Search Engine Land leak report in a browser and record its provenance",
+      "summary": "The registered leak report and the reported Google response both returned HTTP 403 to the collector, and the Internet Archive snapshot returned HTTP 429. The article text has therefore never been read by this project, so no leak record exists. Read it, note the publication date, the author and exactly what the report says the documents contain, then add a gleak- record. Do not change any node status from a leak report alone.",
+      "url": "https://searchengineland.com/google-search-document-leak-ranking-442617",
+      "provenance": "owner-authored",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "state": "open",
+        "nextStep": "Open the article in a browser, then commit a gleak- record with its provenance in data/research/algorithm-leaks.json.",
+        "blockedBy": [
+          "src-sel-search-documentation-leak",
+          "src-sel-google-response-to-leak"
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "task-confirm-patent-discovery-path",
+      "repository": "research-tasks",
+      "kind": "task",
+      "title": "Re-check whether Google Patents search may be read automatically",
+      "summary": "robots.txt on patents.google.com disallows /xhr/query, so new patents cannot be discovered automatically and collection is limited to the nine watched publication numbers. Re-read robots.txt before assuming that is still true. If the path becomes allowed, a discovery parser can be written against the permitted endpoint; if it does not, the watch list stays the scope and new numbers are added by hand.",
+      "url": "https://patents.google.com/robots.txt",
+      "provenance": "owner-authored",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "state": "open",
+        "nextStep": "Read robots.txt and update the robotsPolicy and errors of src-google-patents-query if it has changed.",
+        "blockedBy": [
+          "src-google-patents-query"
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "task-supply-openalex-contact",
+      "repository": "research-tasks",
+      "kind": "task",
+      "title": "Supply a contact address for the OpenAlex polite pool",
+      "summary": "OpenAlex asks API callers to identify themselves with a contact address in the mailto parameter. No address belongs in this public repository, so requests currently go out unidentified. Once the owner supplies an address the collector can add it to every OpenAlex request, which is the documented way to stay in the polite pool.",
+      "url": "https://openalex.org/",
+      "provenance": "owner-authored",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "state": "open",
+        "nextStep": "Owner supplies the address; the collector reads it from a GitHub Actions secret rather than a committed file.",
+        "blockedBy": []
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "task-recheck-arxiv-policy",
+      "repository": "research-tasks",
+      "kind": "task",
+      "title": "Re-check the arXiv robots.txt exclusion",
+      "summary": "robots.txt on export.arxiv.org answers every user agent with Disallow: /, so no request is made to the arXiv API or to arXiv PDFs. The exclusion is recorded in the registry so it can be reversed if the policy changes: if it does, the shared robotsCheck helper can be pointed at it again and a parser written.",
+      "url": "https://export.arxiv.org/robots.txt",
+      "provenance": "owner-authored",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "state": "open",
+        "nextStep": "Read robots.txt; if it allows an API path, add a parser and clear the blocked status on src-arxiv-api.",
+        "blockedBy": [
+          "src-arxiv-api"
+        ]
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "task-verify-actions-push",
+      "repository": "research-tasks",
+      "kind": "task",
+      "title": "Verify the GitHub Actions schedule can commit to the repository",
+      "summary": "The collector writes records and source status back into the repository, so a scheduled run needs write access. Before the workflow schedule is enabled, confirm locally that gh is authenticated and that the workflow token is permitted to push to this repository. Until then collection stays a local command the owner runs and commits by hand.",
+      "url": "https://github.com/kevincreedycars-debug/search-marketing-chain/actions",
+      "provenance": "owner-authored",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "state": "open",
+        "nextStep": "Run gh auth status, then enable the workflow schedule and watch the first run in the Actions tab.",
+        "blockedBy": []
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    }
+  ]
+}

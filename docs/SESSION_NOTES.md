@@ -3,6 +3,73 @@
 Temporary handoff memory — replaced each session. Authoritative state lives in `docs/CURRENT_STATE.md` and
 `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-26 — Milestone 4: research repositories (v0.5)
+
+### Done
+
+- **Data layer.** `scripts/collect-sources.mjs` fetches the registered sources (robots.txt first, 900ms politeness
+  delay, `--dry` and `--only=` flags) and writes `data/research/sources.json` (8 repositories, 14 sources, measured
+  `connectionStatus` — 7 connected, 4 blocked, 1 not-configured, 2 manual) plus seven records files with 446 records
+  (`algorithm-updates` 13, `google-documentation` 74, `algorithm-leaks` 0, `google-patents` 9, `google-court-cases`
+  321, `research-papers` 24, `research-tasks` 5). Every record is `reviewStatus: "unreviewed"` with `nodeIds: []`;
+  existing `reviewStatus`, `nodeIds` and `firstSeen` are never overwritten on a re-run.
+- **Validation.** `scripts/validate-data.mjs` now checks the registry (repository ids, dests, prefixes, kinds,
+  `recordsFile`), each records file (record ids, unique ids, kind in the repository kinds, `sourceId` resolves,
+  `reviewStatus` known, `counts` consistent) and keeps the chain checks; `kinds` on a chain is optional.
+- **UI.** New `assets/js/research-repository.js`: repository header (records / unreviewed / connected sources / kinds),
+  collected-records panel (description, `kindLimitations` list, kind filter buttons when ≥2 kinds, search over
+  id/title/summary/URL, sort newest `publishedAt` first, `PAGE_SIZE = 60` with "Show more"), registered-sources panel
+  (status badge, publisher/method/frequency/robots/found/last-check chips, note, limitations, recorded errors).
+  Kind-specific `details` become chips via `DETAIL_CHIPS`, with `DETAIL_SUFFIX` (" claims") for bare numbers.
+  `app.js`: `repositoryForDest()` routes from the registry, `updateCounts()` writes the record totals into the nav,
+  `destroyRepositoryView()` runs on every route change. `data.js`: `loadRepositories()` loads the registry then the
+  records files and only warns on failure, so chain views always still render. `index.html`: seven nav links under
+  Research plus the "Milestone 4 · Research engine" chip (sidebar now 15 destinations).
+- **CSS.** `/* Research repositories */` block (`.source-list/.source-row/.source-meta/.source-limits/.source-errors`,
+  `.record-collected[data-kind]`, three-line `.record-summary` clamp, `.filter-row`, `.list-empty`,
+  `.kind-limits`), `.nav-dot[data-engine="repo"]`, and 44px `.filter-row .btn` / `[data-list-foot] .btn` on phones.
+- **Docs.** `AGENTS.md` (v0.5 mandate), `.clinerules/10-data-and-evidence.md` (repository data rules),
+  `.clinerules/20-visual-and-ux.md` (repository panel language), `DECISIONS.md` D-012, `ARCHITECTURE.md` (file tree +
+  registry/records schema), `NEXT_STEPS.md` (Milestone 4 renamed to research repositories, automation becomes
+  Milestone 5), `README.md` (destinations, layout, `npm run collect`, repositories section), `CHANGELOG.md`,
+  `CURRENT_TASK.md`, `CURRENT_STATE.md`, `ACTIVE_MILESTONE.md`. `package.json` gained `npm run collect`.
+
+### Verification
+
+- `npm run validate`: PASS — 6 chains, 80 categories, 158 nodes (35 confirmed, 123 suspected), 25 evidence records
+  (19 primary-checked), 14 registered sources across 8 repositories, 446 collector records (446 unreviewed), 0 errors,
+  1 expected warning (no repository-backed research ingested). No chain, node, claim, status or evidence record was
+  edited.
+- **Desktop CDP harness** (`screenshots/tmp/cdp-repo.mjs`, 1366×900): `TOTAL FAILURES: 0`. All seven destinations
+  render with matching crumb/h1, `aria-current`, nav count (13/74/0/9/321/24/5), source badges
+  (`[Connected, Connected]` for court cases, `[Blocked, Blocked]` for leaks, `[Connected, Blocked, Not configured]`
+  for patents) and `overflow=0`; kind filter bars only where a repository has ≥2 kinds (court cases, docs);
+  court cases 60 → 120 after "Show more", Trial exhibit filter → 224 records (0 wrong kind, `aria-pressed` moved),
+  search "Status Report" → 18, clearing → 60; `#/google-seo` still 37 nodes / 16 categories with no repository panel
+  and the evidence panel reset to its idle prompt; no console errors. The last two chain checks now pin
+  `nodes === 37`, `primaries === 16` and the idle `#evidenceBody` text (previously only `nodes > 10`), matching the
+  validator's google-seo line.
+- **Mobile CDP harness** (`screenshots/tmp/cdp-repo-mobile.mjs`, 390×844, dpr 2): `TOTAL FAILURES: 0` — court cases,
+  algorithm leaks and Google documentation all `overflow=0`, wide nodes 0, `filterH 44`, `moreH 44`, `searchH 43`,
+  record titles 13.5px, Menu/Evidence buttons present; drawer lists 15 destinations with the seven repository counts
+  (13/74/0/9/321/24/5) at ≥44px and closes again; no console errors.
+- Screenshots reviewed: `m04b-research-{updates,google-docs,leaks,patents,court-cases,papers}.png` and
+  `m04b-m-research-court-cases.png`.
+
+### Notes / gotchas
+
+- Test waits must key on nav `aria-current="page"` plus `[data-record-list]`: a repository render keeps the previous
+  view in `#view` briefly, so waiting on `#view .chain-head` alone produced false race failures.
+- `.chip { white-space: nowrap }` inherited from the register list pushed a long source-title chip 105px past a 390px
+  viewport; `.record-meta .chip` now wraps.
+- The preview server must be started fresh (`python -m http.server 4180 --bind 127.0.0.1` from the repo root) and the
+  CDP `--user-data-dir` profiles deleted between runs; stale profiles caused confusing results.
+- `--screenshot` CLI writes were unreliable in this environment; use CDP `Page.captureScreenshot`.
+
+---
+
+### History
+
 ## 2026-12-23 — Milestone 3.3: mobile optimisation (v0.4)
 
 ### Done

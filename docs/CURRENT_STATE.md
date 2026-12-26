@@ -1,6 +1,6 @@
 # CURRENT STATE — Search Marketing Chain
 
-Last updated: 2026-12-23
+Last updated: 2026-12-26
 
 ## Repository
 
@@ -18,8 +18,14 @@ Last updated: 2026-12-23
   - 6 chains, 80 categories, 158 nodes — 35 confirmed, 123 suspected.
   - 25 evidence records, 19 primary-checked.
   - Repository register: header only, `records: []` by design.
-- Dashboard: `index.html`, `assets/css/app.css`, six ES modules in `assets/js/` (`app.js`, `chain-view.js`,
-  `evidence-panel.js`, `research-store.js`, `research-view.js`, `data.js`).
+  - Research repositories (v0.5): `data/research/sources.json` registers 8 repositories and 14 sources — 7 connected,
+    4 blocked, 1 not-configured, 2 manual — and seven records files hold 446 collected records
+    (`algorithm-updates` 13, `google-documentation` 74, `algorithm-leaks` 0, `google-patents` 9,
+    `google-court-cases` 321, `research-papers` 24, `research-tasks` 5), all `reviewStatus: "unreviewed"` with
+    `nodeIds: []`. `industry-research` is browser-local (Research Inbox) and has no records file. Connection status is
+    measured by `scripts/collect-sources.mjs`, never assumed.
+- Dashboard: `index.html`, `assets/css/app.css`, seven ES modules in `assets/js/` (`app.js`, `chain-view.js`,
+  `evidence-panel.js`, `research-store.js`, `research-view.js`, `research-repository.js`, `data.js`).
   - v0.2 north-star redesign (2026-12-23): extruded graphite stage bars, branching module rows, stage bands drawn
     from the optional `stages` metadata in each chain file, flowing SVG connectors, emerald/amber status badges and a
     restyled contextual evidence panel. Re-clicking the selected node (or Escape) clears the selection and the panel.
@@ -45,8 +51,17 @@ Last updated: 2026-12-23
     toolbar, 13px node labels, 44px node/toggle targets, 16px form fields, `viewport-fit=cover`. Fixed: sheet stacked
     below the scrim, `has-selection` leaking into the next chain, reduced-motion transition delay
     (`docs/DECISIONS.md` D-011).
+  - v0.5 research repositories (2026-12-26): the seven commit-backed repositories are first-class destinations under
+    Research (sidebar now 15 destinations). `assets/js/research-repository.js` renders a repository header (records,
+    unreviewed, connected sources, kinds), a collected-records panel (description, kind limitations, kind filters,
+    search over id/title/summary/URL, newest first, 60 per page with "Show more"; the kind filter bar only appears
+    when a repository has more than one kind) and a registered-sources panel (status badge plus publisher, method,
+    frequency, robots, found-count and last-check chips, note, limitations, recorded errors). Destinations and nav
+    counters come from the registry via `repositoryForDest()`; records are read-only pointers (`docs/DECISIONS.md`
+    D-012).
 - Research Inbox and Research Ingested backed by `localStorage` with JSON export/import.
-- `package.json` (`npm run validate`, `npm run serve`), `scripts/validate-data.mjs`, `README.md`.
+- `package.json` (`npm run validate`, `npm run collect`, `npm run serve`), `scripts/validate-data.mjs`,
+  `scripts/collect-sources.mjs`, `README.md`.
 
 ## Verification (2026-12-21)
 
@@ -186,6 +201,24 @@ Last updated: 2026-12-23
   no stale selection, no console errors); live captures `screenshots/tmp/live-m04-{320,390,414}-*.png`.
 - Not verified: human visual review of the mobile layout on a real handset; iOS Safari safe-area behaviour (the
   `env(safe-area-inset-*)` paddings evaluate to 0 under headless Edge).
+- Milestone 4 research repositories v0.5 validation (2026-12-26): `npm run validate` PASS — 6 chains, 80 categories,
+  158 nodes (35 confirmed, 123 suspected), 25 evidence records (19 primary-checked), 14 registered sources across
+  8 repositories (7 connected, 4 blocked, 1 not-configured, 2 manual), 446 collector records (446 unreviewed),
+  0 errors, 1 expected warning (no repository-backed research ingested). `git diff --stat` = `index.html`,
+  `assets/css/app.css`, `assets/js/app.js`, `assets/js/data.js`, `scripts/validate-data.mjs` plus the new
+  `assets/js/research-repository.js`, `scripts/collect-sources.mjs` and `data/research/*` — no chain file,
+  `data/evidence.json` or `research-register.json` touched. **Desktop harness** (DevTools protocol, 1366×900,
+  `screenshots/tmp/cdp-repo.mjs`): `TOTAL FAILURES: 0` — all seven destinations render with matching crumb,
+  `aria-current`, nav count, registered-source badges and zero horizontal overflow, no console errors; court cases
+  60 → 120 on "Show more", Trial exhibit filter → 224 records with `aria-pressed` moved, search "Status Report" → 18,
+  clearing → 60; `#/google-seo` still renders 37 nodes / 16 categories with no repository panel and the evidence panel
+  reset (the harness pins those exact counts and the idle evidence text). **Mobile harness** (DevTools protocol,
+  390×844, dpr 2, `screenshots/tmp/cdp-repo-mobile.mjs`):
+  `TOTAL FAILURES: 0` — no horizontal overflow on court cases, algorithm leaks and Google documentation, kind filters
+  44px, pager 44px, search field 43px, record titles 13.5px, drawer lists the 15 destinations with all 7
+  repository counts and closes again.
+- Not verified: human visual review of the repository views at desktop and phone widths; the repository views at
+  320/375/414 (the mobile harness ran at 390×844 only).
 
 
 ## Known state of the research content

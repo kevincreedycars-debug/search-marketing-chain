@@ -118,3 +118,32 @@ topbar, the drawer close button and the evidence sheet bar). Changes:
 - **Why:** the owner approved the desktop design and asked for the mobile experience to be improved without changing
   it. **Consequence:** desktop captures at 1920×1080 and 1366×900 remain pixel-identical to commit `a2c688d`; new
   mobile tweaks belong in the same media queries, and any new overlay must be stacked above the scrim.
+
+## D-012 — Research repositories are a registry plus read-only collected records (2026-12-26)
+
+**Decision:** the seven research repositories (Algorithm Updates, Google Documentation, Algorithm Leaks, Google Patents,
+Google Court Cases, Research Papers, Research Tasks) are surfaced as first-class destinations from a single registry
+file, and their records are presented read-only.
+
+- `data/research/sources.json` is the registry: `repositories[]` (id, name, `dest`, `recordPrefix`, `kinds`,
+  `recordsFile`, `storage`, `submission`, tagline, description) and `sources[]` (publisher, `collectionMethod`,
+  `collectionFrequency`, `robotsPolicy`, `access`, `connectionStatus`, `lastAttemptedCheck`, `lastSuccessfulCheck`,
+  `discoveredRecords`, `errors`, `limitations`).
+- Each repository's records live in its own file (`data/research/<repository-id>.json`) holding `counts`,
+  `kindLimitations`, `sourceIds`, `updated`, `collectedAt` and `records[]`. A record is a pointer: `id`, `repository`,
+  `kind`, `sourceId`, `title`, `summary`, `url`, `publishedAt`, `provenance`, `reviewStatus`, `nodeIds` and a
+  `details` object whose readable fields the view surfaces as chips (`DETAIL_CHIPS` per kind, `DETAIL_SUFFIX` for
+  units).
+- **Connection status is measured, not asserted.** `scripts/collect-sources.mjs` writes `connectionStatus` from a real
+  fetch attempt; listing a URL never marks a source connected. Blocked sources (robots-disallowed or client-rendered
+  pages) stay registered and visible with their limitation recorded.
+- **Routes come from the data.** `app.js` resolves a repository destination via `repositoryForDest(dest)` reading
+  `state.registry.repositories`, and `updateCounts()` writes the record totals into `[data-count]`. Adding a
+  repository is a data edit, not a code edit; the seven `index.html` nav links are the only presentation coupling.
+- **Read-only by design.** A collected record has `reviewStatus: "unreviewed"`, empty `nodeIds` and no path to change a
+  chain node's `status` or add an evidence record. Adjudication (Milestone 2) remains the only route from a record to
+  a confirmed claim, and it is still paused.
+- **Why:** the owner wants the collected repositories visible as real destinations with their source health, without
+  weakening the evidence rule that green requires a primary source checked by the researcher. **Consequence:** loading
+  the registry or a records file must never break the dashboard (`loadRepositories()` warns and continues), and
+  `scripts/validate-data.mjs` now enforces registry, records and count consistency.
