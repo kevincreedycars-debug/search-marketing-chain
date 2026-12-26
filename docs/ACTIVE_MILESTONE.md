@@ -12,13 +12,64 @@ Milestone 5 — Research Intelligence Automation (M5.1 → M5.5)
 
 In progress (2026-12-26) — **M5.1 (scheduled collection and the run log)** is code-complete, validated, committed and
 pushed (commit `18f7153`) and live-verified against the Pages URL; the only open item is the workflow file itself,
-which GitHub refuses to accept because the `gh` token has no `workflow` scope (see Blockers). M5.2–M5.5 are not
-started. Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, node status, evidence record or
-register entry changed.
+which GitHub refuses to accept because the `gh` token has no `workflow` scope (see Blockers). **M5.2 (expanded source
+coverage: Industry News feeds, two more DOJ case pages, patent forward-citation discovery)** is code-complete,
+validated and browser-verified, and is committed in this session (see Blockers for the untracked workflow file).
+M5.3–M5.5 are not started. Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, node status,
+evidence record or register entry changed.
 
 ## Completed Work
 
 ### Milestone 5 — Research Intelligence Automation
+
+#### Milestone 5.2 — Source expansion: Industry News, DOJ pages, patent citation discovery (code complete, 2026-12-26)
+
+- Trigger: after M5.1 the owner asked for broader automated coverage — publisher industry news as its own repository,
+  the remaining working DOJ Google case pages, and patent discovery through citations, with connection status still
+  measured and the records still read-only.
+- New repository `industry-news` (`dest: research-news`, nav label "Industry News", `recordPrefix: ind`, kind
+  `industry-post`, `data/research/industry-news.json`, `submission: collector`): seven publisher RSS feeds, one registry
+  source each (`src-sej-feed`, `src-seroundtable-feed`, `src-ahrefs-blog-feed`, `src-semrush-blog-feed`,
+  `src-wordstream-blog-feed`, `src-bing-webmaster-blog`, `src-moz-blog-feed`), each with its own `idPrefix`
+  (`ind-sej`, `ind-srt`, `ind-ahrefs`, `ind-semrush`, `ind-wordstream`, `ind-bing`, `ind-moz`) so ids from two feeds
+  cannot collide. A record is the publisher's own headline, summary, author, categories, printed URL and date — never the
+  article text; the 10 Moz `feedpress` URLs and the 30 "… appeared first on …" footers are stored as printed and
+  explained in those sources' `limitations`.
+- Collector (`scripts/collect-sources.mjs`): new `industryFeed` parser (RSS/Atom, `idPrefix`, digest entries skipped),
+  `KIND_LIMITS.industry-post` (commentary, cannot confirm a node), patent forward-citation discovery
+  (`patentForwardReferences` / `patentDocuments`): only the "Cited By" rows printed on the watched document pages are
+  read, only rows whose printed assignee matches `discovery.assigneeFilter` are kept, the watch list grows up to
+  `discovery.maxWatch` one generation per run, and a discovered record keeps
+  `details.discoveredFrom { publicationNumber, relation, citedByAssignee }`. Measured failure is written back:
+  `connectionStatus` may now be `error` (a source that used to answer stopped) or `disconnected` (never produced
+  records), both requiring `consecutiveFailures >= 1` and a recorded reason.
+- Registry: 13 new sources (7 feeds, `src-doj-google-case-2023`, `src-doj-google-remedies-exhibits-2020`, plus the
+  status/health fields above) — **24 sources across 9 repositories** (16 connected, 4 blocked, 1 not-configured,
+  3 manual). `src-google-patents-document-pages` now carries `watch[]` and
+  `discovery: { relation: "forwardReferences", assigneeFilter: "Google", maxWatch: 45 }`.
+- Validator (`scripts/validate-data.mjs`): accepts `error`/`disconnected` (only with `consecutiveFailures >= 1` and a
+  reason in `errors`), validates `watch[]`, `discovery` and `idPrefix`, and downgrades `totals.sources` drift to a
+  warning (`docs/DECISIONS.md` D-014) — `totals.sources` is a snapshot of the registry at the newest run, so registering
+  a source makes it smaller until the next collect; it is only an error when larger.
+- Collections: `run-20261226T214341Z` — 9 attempted, 9 connected, 0 failures, +181 records (court +86 → 407 with the
+  two new DOJ sources, news +95); `run-20261226T214455Z` (`--only=src-google-patents-document-pages`) — patents 9 → 45
+  (+36, all with `details.discoveredFrom`). Record totals: 663 (`algorithm-updates` 13, `google-documentation` 74,
+  `algorithm-leaks` 0, `google-patents` 45, `google-court-cases` 407 — court-filing 113 / trial-exhibit 294,
+  `research-papers` 24, `research-tasks` 5, `industry-news` 95 — SEJ 20, Search Engine Roundtable 15, Semrush 20,
+  Ahrefs 10, WordStream 10, Bing 10, Moz 10). 95/95 industry ids unique; published range 2021-09-01 → 2026-12-25. Every
+  record still `reviewStatus: "unreviewed"` with `nodeIds: []`.
+- Front-end: `index.html` gains the `#/research-news` nav link (16 sidebar destinations) and the version chip now reads
+  "Milestone 5 · Research automation"; `assets/js/research-repository.js` gains the `industry-post` kind label,
+  `disconnected`/`error` status badges and the "Cited by &lt;publication number&gt;" chip for a discovered patent. A
+  single-kind repository (Industry News) correctly renders no kind-filter buttons.
+- Decision: `maxWatch` stays at **45** (no raise); the saturation is documented in that source's `limitations`
+  (6 entries) so the cap is visible rather than silent.
+- Verification: `npm run validate` PASS (158 nodes, 24 sources, 663 records, 3 runs, 0 errors, 1 pre-existing warning);
+  browser harness `screenshots/tmp/cdp-m52.mjs` → ALL CHECKS PASSED (60 cards per page on Industry News, header
+  "7 of 7 registered sources connected", all records `industry-post`, kind filter hidden, 16 nav links, nav counts
+  95 / 407 / 45, all four DOJ sources listed with Connected badges, 36 "Cited by" chips, no console errors; captures
+  `m52-news.png`, `m52-court.png`, `m52-patents.png`). `#/google-seo` unaffected.
+- Not verified: nothing live — this milestone is committed but the workflow-driven run is still blocked (see Blockers).
 
 #### Milestone 5.1 — Scheduled collection and the run log (code complete, 2026-12-26)
 
@@ -281,14 +332,17 @@ register entry changed.
 
 ## Remaining Work
 
-- Milestone 4: none blocking. The sidebar version chip now reads "Milestone 4 · Research engine" (was "Milestone 3 ·
-  Diagram v0.2").
+- Milestone 4/5: none blocking. The sidebar version chip now reads "Milestone 5 · Research automation" (was
+  "Milestone 4 · Research engine", before that "Milestone 3 · Diagram v0.2").
 - Milestone 4 (optional, only on direction): a "Review" control on a collected record (which would open a research
   record in the Inbox) — deliberately not built, because records are read-only until adjudication exists.
-- Milestone 4 (optional, only on direction): re-run `npm run collect` (`node scripts/collect-sources.mjs`) to refresh
+- Milestone 5.2 (optional, only on direction): re-run `npm run collect` (`node scripts/collect-sources.mjs`) to refresh
   records and connection status; the four blocked sources (the two Search Engine Land leak reports, the Google Patents
   site search endpoint and the arXiv API) stay blocked until a permitted retrieval route exists, and Google Patents
-  Public Data is registered but not configured.
+  Public Data is registered but not configured. `src-google-patents-document-pages` is saturated at 45/45 watch
+  entries — discovery adds nothing further until `discovery.maxWatch` is raised deliberately.
+- Milestone 5.2 (owner): the SparkToro leak article returns 404 and stays a manual-entry source
+  (`src-sparktoro-document-leak`, 0 records) until the owner submits the record through the Research Inbox.
 - Milestone 4 (optional, only on direction): the mobile harness ran at 390×844 only; 320/375/414 are unverified for the
   repository views (the chain layout is already covered at those widths).
 - Milestone 3.3 (optional, only on direction): the mobile branch connectors still fan from the platform's right edge
@@ -307,10 +361,13 @@ register entry changed.
 
 None committed-and-dirty. The M5.1 work is in `18f7153` (new `scripts/collect-sources.mjs` run log, `data/research/collection-status.json`,
 `assets/js/research-repository.js` collection panel, `assets/js/data.js`, `scripts/validate-data.mjs`, plus the project
-memory docs). One **untracked** file remains: `.github/workflows/collect-sources.yml` — complete and waiting for a
-`workflow`-scoped credential (see Blockers). No chain file, `data/master-optimisation.json`, `data/evidence.json` or
+memory docs). The M5.2 work is committed in this session: `scripts/collect-sources.mjs`, `scripts/validate-data.mjs`,
+`assets/js/research-repository.js`, `index.html`, `data/research/sources.json`, the new `data/research/industry-news.json`,
+the regrown `google-court-cases.json` / `google-patents.json` / `collection-status.json`, and the project memory docs.
+One **untracked** file remains: `.github/workflows/collect-sources.yml` — complete and waiting for a `workflow`-scoped
+credential (see Blockers). No chain file, `data/master-optimisation.json`, `data/evidence.json` or
 `data/research/research-register.json` was touched. The CDP harnesses (`screenshots/tmp/cdp-m51.mjs`,
-`cdp-m51-mobile.mjs`, `cdp-repo*.mjs`) are verification scripts, not shipped code.
+`cdp-m51-mobile.mjs`, `cdp-m52.mjs`, `cdp-repo*.mjs`) are verification scripts, not shipped code.
 
 ## Blockers
 
@@ -323,16 +380,18 @@ memory docs). One **untracked** file remains: `.github/workflows/collect-sources
   through the GitHub web UI, or log in with a classic PAT carrying `workflow`), then
   `git add .github/workflows/collect-sources.yml && git commit -m "Milestone 5.1: daily collection workflow" && git push origin main`.
   Until then the daily schedule does not exist and the run log only grows from a local `npm run collect`.
-- Known permanent source failures for M5.2 (not blockers): Search Engine Land 403, the SparkToro leak article 404 and
-  the Bing Webmaster blog RSS 404 — these get recorded as manual-entry sources rather than retried blindly.
+- Known permanent source failures (not blockers): Search Engine Land 403 (both leak reports), the Google Patents
+  site-search endpoint (robots `Disallow: /*`), the arXiv API (blocked), the Google Patents Public Data set
+  (registered, not configured) and the SparkToro leak article 404 (manual entry). The Bing Webmaster blog feed that
+  was 404 before M5.2 now collects 10 records.
 
 ## Next Immediate Action
 
 Land the workflow file (owner auth step above), dispatch `Collect research sources` (`dry_run` first, then live) and
-verify the bot commit, the Pages rebuild and the live `runId`. In parallel the next build work is **Milestone 5.2**:
-register the additional working sources (Search Engine Journal feed, Ahrefs, Moz, the remaining successful probes, DOJ
-exhibits), add Google-patent citation / similar-document discovery with assignee filtering, and record the 403/404
-sources as manual entry. Milestone 2 (evidence adjudication) stays paused.
+verify the bot commit, the Pages rebuild and the live `runId`. Two owner items remain from M5.2: the `workflow` scope
+above, and submitting the SparkToro leak record through the Research Inbox (its article is 404, so the source stays
+manual). The next build work is **Milestone 5.3** as set out in `docs/NEXT_STEPS.md`. Milestone 2 (evidence
+adjudication) stays paused.
 
 ## Last Updated
 

@@ -80,6 +80,8 @@ const KIND_LIMITS = {
     'An exhibit is a party submission listed by the Department of Justice. Its presence in the index says nothing about whether the court accepted its contents, and the exhibit itself is not read.',
   paper:
     "A paper reports its authors' method and result on their data. It is not a description of any production search or answer system.",
+  'industry-post':
+    "An industry publication reports what it, or its sources, observed or were told. It is commentary and second-hand reporting, not a primary source for how a search system works, and the article itself has to be read before any claim in it is trusted.",
   task: 'A research task records what is not yet known. It carries no evidential weight on its own.',
 };
 
@@ -509,6 +511,72 @@ async function googleSearchBlogFeed(source) {
   };
 }
 
+// Industry publications and vendor blogs (M5.2): each publication's own feed is read as RSS
+// (item elements, including RSS 1.0 / RDF feeds that use plain link and dc:date fields) and
+// every item is stored as a pointer to read: the publisher's headline, its own summary, the
+// author and the date. A source may set `idPrefix` so ids stay unique across publishers.
+async function industryFeed(source) {
+  const gate = await guardedGet(source.url);
+  if (gate.blocked) return blockedResult(source.url, gate.rule);
+  if (!gate.res.ok) return { errors: [`${httpProblem(gate.res)} fetching the publication feed`] };
+
+  const xml = gate.res.text;
+  const channelTitle = feedChannelTitle(xml);
+  const prefix = collapse(source.idPrefix) && slugify(source.idPrefix, 24) === collapse(source.idPrefix)
+    ? source.idPrefix
+    : 'ind';
+  const taken = new Set();
+
+  const records = xmlBlocks(xml, 'item')
+    .map((block) => {
+      const title = collapse(stripHtml(fieldToHtml(xmlText(block, 'title'))));
+      const link = feedLink(block);
+      if (!title || !/^https:\/\//i.test(link)) return null;
+      const body = xmlText(block, 'description') || xmlText(block, 'content:encoded');
+      const summary = truncate(stripHtml(fieldToHtml(body)), 600);
+      const publishedRaw = collapse(xmlText(block, 'pubDate')) || collapse(xmlText(block, 'dc:date'));
+      const author = collapse(
+        stripHtml(fieldToHtml(xmlText(block, 'dc:creator') || xmlText(block, 'author')))
+      );
+      const categories = xmlBlocks(block, 'category')
+        .map((category) => collapse(stripHtml(fieldToHtml(category))))
+        .filter(Boolean);
+      let path = link;
+      try {
+        path = new URL(link).pathname;
+      } catch {
+        /* keep the printed link */
+      }
+      return makeRecord({
+        id: uniqueId(`${prefix}-${(slugify(path, 56) || slugify(title, 56))}`, taken),
+        repository: source.repository,
+        kind: source.recordKind || 'industry-post',
+        sourceId: source.id,
+        title: truncate(title, 240),
+        summary:
+          summary ||
+          `${source.publisher || 'The publisher'} published this item and its feed carries no summary, so the article itself is the only text to read.`,
+        url: link,
+        publishedAt: isoDay(publishedRaw),
+        details: {
+          publisher: source.publisher || null,
+          feedTitle: channelTitle || null,
+          author: author || null,
+          categories: [...new Set(categories)].slice(0, 4),
+          publishedRaw: publishedRaw || null,
+        },
+      });
+    })
+    .filter(Boolean);
+
+  return {
+    ok: records.length > 0,
+    records,
+    robotsPolicy: 'allowed',
+    errors: records.length ? [] : ['the publication feed parsed but contained no items'],
+  };
+}
+
 function metaContents(html, scheme) {
   const out = [];
   const re = /<meta\b[^>]*>/gi;
@@ -574,13 +642,37 @@ function parsePatentPage(html, publicationNumber, url, source) {
   });
 }
 
+// The "Cited By" table on a patent document page lists every document that cites it, with
+// the publication number, the date and the assignee as published. This is the only discovery
+// route used: the site's own search endpoint is disallowed by robots.txt.
+function patentForwardReferences(html) {
+  const rows = [];
+  const re = /<tr\b[^>]*itemprop="forwardReferences"[^>]*>([\s\S]*?)<\/tr>/gi;
+  let match;
+  while ((match = re.exec(html))) {
+    const row = match[1];
+    const publicationNumber = collapse(/itemprop="publicationNumber"[^>]*>([^<]*)</i.exec(row)?.[1] || '');
+    if (!publicationNumber) continue;
+    rows.push({
+      publicationNumber,
+      assignee: collapse(decodeEntities(/itemprop="assigneeOriginal"[^>]*>([^<]*)</i.exec(row)?.[1] || '')),
+    });
+  }
+  return rows;
+}
+
 // Google Patents: the watch list is read one document page at a time, never through the
 // site's disallowed search endpoint. Document pages are fetched with a polite delay.
+//
+// Discovery (M5.2): when the source declares a `discovery` block, the forward-reference rows
+// that name the configured assignee are read as new watch entries, bounded by `maxWatch`, so
+// the watch list grows from a citation trail inside a robots-permitted page.
 async function patentDocuments(source) {
   const watch = Array.isArray(source.watch) ? source.watch : [];
   const pattern = source.documentUrlPattern || 'https://patents.google.com/patent/{publicationNumber}/en';
   const records = [];
   const errors = [];
+  const pages = [];
 
   for (const publicationNumber of watch) {
     const url = pattern.replace('{publicationNumber}', encodeURIComponent(publicationNumber));
@@ -590,10 +682,66 @@ async function patentDocuments(source) {
       errors.push(`${httpProblem(gate.res)} for ${publicationNumber}`);
     } else {
       const record = parsePatentPage(gate.res.text, publicationNumber, url, source);
-      if (record) records.push(record);
-      else errors.push(`the document page for ${publicationNumber} did not carry a DC.title`);
+      if (record) {
+        records.push(record);
+        pages.push({ publicationNumber, html: gate.res.text });
+      } else errors.push(`the document page for ${publicationNumber} did not carry a DC.title`);
     }
     await sleep(POLITE_DELAY_MS);
+  }
+
+  const discovery =
+    source.discovery && typeof source.discovery === 'object' && source.discovery.relation === 'forwardReferences'
+      ? source.discovery
+      : null;
+  if (discovery) {
+    const filter = collapse(discovery.assigneeFilter).toLowerCase();
+    const maxWatch = Number(discovery.maxWatch) > 0 ? Number(discovery.maxWatch) : watch.length;
+    const known = new Set(watch);
+    const candidates = [];
+    for (const page of pages) {
+      for (const row of patentForwardReferences(page.html)) {
+        if (filter && !row.assignee.toLowerCase().includes(filter)) continue;
+        if (known.has(row.publicationNumber)) continue;
+        known.add(row.publicationNumber);
+        candidates.push({ ...row, citedBy: page.publicationNumber });
+      }
+    }
+
+    const added = [];
+    for (const candidate of candidates) {
+      if (watch.length >= maxWatch) break;
+      const url = pattern.replace('{publicationNumber}', encodeURIComponent(candidate.publicationNumber));
+      const gate = await guardedGet(url);
+      if (gate.blocked) {
+        errors.push(`robots.txt disallowed the discovered document ${candidate.publicationNumber}; it was not added to the watch list`);
+        continue;
+      }
+      if (!gate.res.ok) {
+        errors.push(`${httpProblem(gate.res)} for discovered patent ${candidate.publicationNumber}`);
+        await sleep(POLITE_DELAY_MS);
+        continue;
+      }
+      const record = parsePatentPage(gate.res.text, candidate.publicationNumber, url, source);
+      if (!record) {
+        errors.push(`the page for discovered patent ${candidate.publicationNumber} did not carry a DC.title`);
+        await sleep(POLITE_DELAY_MS);
+        continue;
+      }
+      // Provenance of the discovery: which watched document cites it and which assignee the
+      // row printed. The watch entry keeps its publication number only, so the same id is
+      // produced whether a number was watched by hand or discovered here.
+      record.details.discoveredFrom = {
+        publicationNumber: candidate.citedBy,
+        relation: 'forwardReferences',
+        citedByAssignee: candidate.assignee || null,
+      };
+      records.push(record);
+      watch.push(candidate.publicationNumber);
+      added.push(candidate.publicationNumber);
+      await sleep(POLITE_DELAY_MS);
+    }
+    if (added.length) source.watch = watch;
   }
 
   return {
@@ -870,6 +1018,7 @@ const PARSERS = {
   googleStatusIncidents,
   googleDocsUpdatesRss,
   googleSearchBlogFeed,
+  industryFeed,
   patentDocuments,
   dojCaseDocuments,
   dojTrialExhibits,

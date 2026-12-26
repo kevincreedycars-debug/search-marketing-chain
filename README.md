@@ -35,12 +35,13 @@ questions, recommendations, related nodes and (for optimisation actions) the eng
 | Google Documentation | Google Search Central documentation and blog changes from Google's own feeds. |
 | Algorithm Leaks | Published reporting on leaked internal search documentation, with its provenance. |
 | Google Patents | Watched Google patent documents on search ranking and retrieval. |
-| Google Court Cases | DOJ antitrust filings, opinions and the 2020 trial exhibit index. |
+| Google Court Cases | DOJ antitrust filings, opinions, the 2020 trial exhibit index and the remedies exhibits. |
+| Industry News | Search industry and vendor publications collected from each publisher's own RSS feed. |
 | Research Papers | Scholarly works on retrieval, ranking and generative search (OpenAlex). |
 | Research Tasks | Owner-authored open research questions and next checks. |
 | Research Ingested | Browser records marked ingested, plus the committed repository research register. |
 
-The seven repository destinations show collected records **read-only** together with the measured health of the
+The eight repository destinations show collected records **read-only** together with the measured health of the
 sources that feed them; no record changes a node's claim or status.
 
 ## Run locally
@@ -104,18 +105,27 @@ docs/, .clinerules/, AGENTS.md  project memory and development harness
 
 - `data/research/sources.json` declares every repository and source: publisher, collection method and frequency,
   robots policy, access, connection status, last check dates, discovered counts, limitations and recorded errors.
-- `connectionStatus` (`connected` / `blocked` / `manual` / `not-configured`) is written by
-  `node scripts/collect-sources.mjs` from a real fetch attempt — a listed URL is never assumed to work.
+- `connectionStatus` (`connected` / `blocked` / `manual` / `not-configured` / `error` / `disconnected`) is written by
+  `node scripts/collect-sources.mjs` from a real fetch attempt — a listed URL is never assumed to work, and a source
+  that stops answering says so instead of disappearing.
 - Each repository's records live in `data/research/<repository-id>.json`; they are pointers to primary sources
   (`url`, `publishedAt`, `provenance`) with `reviewStatus: "unreviewed"` and empty `nodeIds` until adjudication.
 - The dashboard renders them read-only: kind filters, search, 60 records per page and the source cards. Nothing there
   edits research data, and `npm run validate` checks the registry, the records and their counts.
+- `industry-news` holds publisher RSS items from seven feeds as `industry-post` records (headline, summary, author,
+  categories, date — never the article text); each source's `idPrefix` keeps the ids of different feeds apart.
+- Patent discovery follows the "Cited By" rows printed on the watched Google Patents pages, keeps the rows naming the
+  configured assignee, and grows the watch list up to `discovery.maxWatch`. A discovered record carries
+  `details.discoveredFrom`, shown as a "Cited by …" chip. One watch list is watched per run: newly found numbers are
+  followed from the next run on.
 
 ## Automated collection (Milestone 5)
 
 - `.github/workflows/collect-sources.yml` runs the collector daily at 05:17 UTC and on demand (`workflow_dispatch`
   inputs: `only`, `force`, `dry_run`). It validates the data, collects, validates again, commits and pushes to `main`,
   then asks GitHub Pages to rebuild and polls the live `collection-status.json` until the new `runId` is served.
+  **The workflow file is not on GitHub yet** — the pushing token lacks the `workflow` scope — so until it is added the
+  run log grows only from local `npm run collect` runs.
 - Each run is logged in `data/research/collection-status.json` (newest first, capped at 30): trigger, timings,
   sources attempted/connected/failed, robots check-only count, records added or revised per repository and the
   failure messages. Each source also carries `lastRunOutcome`, `lastRunRecords` and `consecutiveFailures` in

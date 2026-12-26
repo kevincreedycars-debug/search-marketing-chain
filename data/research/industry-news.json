@@ -1,0 +1,2298 @@
+{
+  "version": 1,
+  "repository": "industry-news",
+  "name": "Industry News",
+  "prefix": "ind",
+  "recordKinds": [
+    "industry-post"
+  ],
+  "sourceIds": [
+    "src-sej-feed",
+    "src-seroundtable-feed",
+    "src-ahrefs-blog-feed",
+    "src-semrush-blog-feed",
+    "src-wordstream-blog-feed",
+    "src-bing-webmaster-blog",
+    "src-moz-blog-feed"
+  ],
+  "updated": "2026-12-26",
+  "collectedAt": "2026-12-26T21:43:41Z",
+  "counts": {
+    "total": 95,
+    "unreviewed": 95,
+    "reviewed": 0,
+    "promoted": 0,
+    "excluded": 0,
+    "kinds": {
+      "industry-post": 95
+    }
+  },
+  "kindLimitations": {
+    "industry-post": "An industry publication reports what it, or its sources, observed or were told. It is commentary and second-hand reporting, not a primary source for how a search system works, and the article itself has to be read before any claim in it is trusted."
+  },
+  "records": [
+    {
+      "id": "ind-sej-asked-about-backlinks-googles-mueller-points-to-page",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Mueller’s Worry About A New Affiliate Site: Single-Prompt Pages via @sejournal, @MattGSouthern",
+      "summary": "A Google Search Advocate worries a new affiliate site contains many single-prompt pages that add little to the web, leaving little reason to index them. The post Mueller’s Worry About A New Affiliate Site: Single-Prompt Pages appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/asked-about-backlinks-googles-mueller-points-to-page-value-tools/603001/",
+      "publishedAt": "2026-12-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Matt G. Southern",
+        "categories": [
+          "News",
+          "SEO"
+        ],
+        "publishedRaw": "Fri, 25 Dec 2026 00:52:47 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-google-christmas-wish-list-2026-602044",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "All SEOs Want For Christmas – 6 More Things From Google via @sejournal, @MattGSouthern",
+      "summary": "Our Thanksgiving wish came true within a week. So here's our Christmas list, from gift tags on AI clicks to page 4 of search results. The post All SEOs Want For Christmas – 6 More Things From Google appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/google-christmas-wish-list-2026/602044/",
+      "publishedAt": "2026-12-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Matt G. Southern",
+        "categories": [
+          "SEO"
+        ],
+        "publishedRaw": "Fri, 25 Dec 2026 13:00:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-openai-explains-how-chatgpt-search-ranks-web-results",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "How To Check ChatGPT Search Without Memory, Per OpenAI’s Help Page via @sejournal, @MattGSouthern",
+      "summary": "OpenAI's help page names relevance, recency and intent as factors in ChatGPT search results and explains how Memory can change the searches ChatGPT runs. The post How To Check ChatGPT Search Without Memory, Per OpenAI’s Help Page appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/openai-explains-how-chatgpt-search-ranks-web-results/603007/",
+      "publishedAt": "2026-12-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Matt G. Southern",
+        "categories": [
+          "AI Search",
+          "News"
+        ],
+        "publishedRaw": "Fri, 25 Dec 2026 02:25:03 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-bing-continue-exploring-42212-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Bing Home Page Continue Exploring Box With Previous Queries",
+      "summary": "Microsoft is testing a new box on the Bing Search home page that says \"Continue exploring.\" The box appears to show previous searches and queries the searcher has entered, prompting them to return to those searches to continue exploring those topics.",
+      "url": "https://www.seroundtable.com/bing-continue-exploring-42212.html",
+      "publishedAt": "2026-12-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Fri, 25 Dec 2026 07:21:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-bing-dotted-underlines-search-snippets-41635-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Bing Tests Dotted Underlines In Search Snippets",
+      "summary": "Microsoft Bing is testing dotted underlined words in the search results snippet. I believe you can click on the dotted underlined word and be taken to a new set of search results.",
+      "url": "https://www.seroundtable.com/bing-dotted-underlines-search-snippets-41635.html",
+      "publishedAt": "2026-12-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Fri, 25 Dec 2026 07:31:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-bing-testing-underlined-search-descriptions-41579-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Bing Tests Underlined Search Descriptions",
+      "summary": "Microsoft Bing is testing underlining the search descriptions when you hover your mouse cursor over the Bing Search result snippets. I don't think we've seen Bing test this with the description, we have with the title in the snippet but not the description.",
+      "url": "https://www.seroundtable.com/bing-testing-underlined-search-descriptions-41579.html",
+      "publishedAt": "2026-12-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Fri, 25 Dec 2026 07:11:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-google-discover-feed-selling-survery-41387-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Google Asking If The Discover Feed Is Too Salesy",
+      "summary": "Sometimes the Google Discover feed might show you products or stories about products or services. And Google wants to know, if by doing that, the Discover feed is too salesy and pushing products and services on you too much.",
+      "url": "https://www.seroundtable.com/google-discover-feed-selling-survery-41387.html",
+      "publishedAt": "2026-12-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Fri, 25 Dec 2026 07:41:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-google-john-mueller-working-on-christmas-42855-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Google's John Mueller Working On Christmas (2026 Edition)",
+      "summary": "For the past 19 or so years, Google's John Mueller has worked on Christmas to support those who need help with their Google Search ranking and SEO concerns.",
+      "url": "https://www.seroundtable.com/google-john-mueller-working-on-christmas-42855.html",
+      "publishedAt": "2026-12-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Fri, 25 Dec 2026 07:51:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-recap-12-25-2026-42858-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Daily Search Forum Recap: December 25, 2026",
+      "summary": "Here is a recap of what happened in the search forums today, through the eyes of the Search Engine Roundtable and other search forums on the web. Google said the Search Console MCP will be taken down. John Mueller, 19 years in a row...",
+      "url": "https://www.seroundtable.com/recap-12-25-2026-42858.html",
+      "publishedAt": "2026-12-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Fri, 25 Dec 2026 10:00:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-video-12-25-2026-42849-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Search News Buzz Video Recap: Google's Broken Contract With The Web, AI Visibility Abuse, New AI Ad Formats & Christmas Spirit Search Features",
+      "summary": "Merry Christmas and Happy Holidays - this week we covered that blog post Google deleted that admitted fewer people click through from AI search and that it broke its contract with the web. Google also had confusing markdown",
+      "url": "https://www.seroundtable.com/video-12-25-2026-42849.html",
+      "publishedAt": "2026-12-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Fri, 25 Dec 2026 08:01:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-ai-visibility-without-sentiment-is-missing-the-critical",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "AI Visibility Scores Hide Critical Brand Sentiment – Findings From 46,621 Datapoints",
+      "summary": "A study of 46,621 brand assessments across four AI engines found that brands with near-identical AI visibility can differ in sentiment, caveats, and recommendation rates. The post AI Visibility Scores Hide Critical Brand Sentiment – Findings From 46,621 Datapoints appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/ai-visibility-without-sentiment-is-missing-the-critical-metric/600083/",
+      "publishedAt": "2026-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Josh Tulip",
+        "categories": [
+          "AI Search",
+          "Marketing Analytics"
+        ],
+        "publishedRaw": "Thu, 24 Dec 2026 13:00:44 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-an-agent-tried-to-book-a-call-on-my-website-and-found-5",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "An Agent Tried To Book A Call On My Website And Found 5 Problems No Human Would See via @sejournal, @DuaneForrester",
+      "summary": "Agent readiness checklists measure what a site publishes. A task test shows whether a customer's agent can actually do business with you. The post An Agent Tried To Book A Call On My Website And Found 5 Problems No Human Would See appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/an-agent-tried-to-book-a-call-on-my-website-and-found-5-problems-no-human-would-see/602355/",
+      "publishedAt": "2026-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Duane Forrester",
+        "categories": [
+          "AI Search",
+          "SEO"
+        ],
+        "publishedRaw": "Thu, 24 Dec 2026 15:00:25 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-gemini-app-can-change-google-ads-daily-budgets-google",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Gemini App Can Change Google Ads Daily Budgets, Google Says via @sejournal, @MattGSouthern",
+      "summary": "Google says the Gemini app can pause Google Ads campaigns and change daily budgets in eligible accounts, after asking you to confirm the changes. The post Gemini App Can Change Google Ads Daily Budgets, Google Says appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/gemini-app-can-change-google-ads-daily-budgets-google-says/602887/",
+      "publishedAt": "2026-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Matt G. Southern",
+        "categories": [
+          "News",
+          "PPC"
+        ],
+        "publishedRaw": "Thu, 24 Dec 2026 01:08:15 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-google-research-uses-tuples-to-evaluate-sources-in-ai",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Google Research Uses Tuples To Evaluate Sources In AI Answers via @sejournal, @martinibuster",
+      "summary": "Google researchers use tuples to examine how a website's relationships can affect the trustworthiness of AI search answers. The post Google Research Uses Tuples To Evaluate Sources In AI Answers appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/google-research-uses-tuples-to-evaluate-sources-in-ai-answers/602992/",
+      "publishedAt": "2026-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Roger Montti",
+        "categories": [
+          "AI Search",
+          "Google Patents & Research Papers",
+          "News",
+          "SEO"
+        ],
+        "publishedRaw": "Thu, 24 Dec 2026 20:21:41 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-track-santa-on-christmas-eve-2026-via-norad-google",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Track Santa On Christmas Eve 2026 With NORAD And Google via @sejournal, @theshelleywalsh",
+      "summary": "Santa is on his way, and you can watch him travel across the globe on a live map. The post Track Santa On Christmas Eve 2026 With NORAD And Google appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/track-santa-on-christmas-eve-2026-via-norad-google/602634/",
+      "publishedAt": "2026-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Shelley Walsh",
+        "categories": [
+          "International Search",
+          "News"
+        ],
+        "publishedRaw": "Thu, 24 Dec 2026 18:00:50 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-bing-christmas-snow-globe-42848-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Bing Christmas Snow Globe On Home Page & Search Results",
+      "summary": "Microsoft has added more holiday spirit to Bing Search, including a snow globe on the home page and interactive features. It also adds a snow globe feature in Bing search results that you can shake and light up.",
+      "url": "https://www.seroundtable.com/bing-christmas-snow-globe-42848.html",
+      "publishedAt": "2026-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 24 Dec 2026 07:36:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-google-ads-dark-mode-42845-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Google Ads Web Advertiser Console Now Supports Dark Mode",
+      "summary": "Google Ads has rolled out dark mode support within the Google Ads web interface. It has supported dark mode in the Google Ads mobile app since 2020. But now the Google Ads web advertiser console supports it as well; it only took 6 years.",
+      "url": "https://www.seroundtable.com/google-ads-dark-mode-42845.html",
+      "publishedAt": "2026-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 24 Dec 2026 07:41:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-google-ai-overviews-detailed-ad-descriptions-42843-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Google Ads In AI Overviews With More Detailed Ad Descriptions",
+      "summary": "Google Ads is testing adding more detailed ad descriptions and summaries above the ads within the AI Overviews. Google is writing an introductory line and then listing bullet-point summaries for the ads it shows directly below'\"it seems redundant, but maybe this is part of the test for the \"Intentional Discovery\" ads we covered earlier this week?",
+      "url": "https://www.seroundtable.com/google-ai-overviews-detailed-ad-descriptions-42843.html",
+      "publishedAt": "2026-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 24 Dec 2026 07:31:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-google-business-profile-faster-phone-email-verification",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Google Business Profile Adds Faster Phone & Email Verification",
+      "summary": "Google added new \"Faster\" options to verify your phone number and email address within Google Business Profiles. If you see a \"Faster\" label on a specific phone number or email address when verifying your business and you select it, the verification process should be expedited.",
+      "url": "https://www.seroundtable.com/google-business-profile-faster-phone-email-verification-42839.html",
+      "publishedAt": "2026-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 24 Dec 2026 07:21:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-google-merchant-center-image-update-faq-42838-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Google Merchant Center Image Size Update & Automatic Image Update Guide",
+      "summary": "Google's Victoria Kroll posted more details and a much larger FAQ on the Google Merchant Center automatic image improvements for low-resolution product images. She posted this in the Google Merchant Center help forums and wrote:",
+      "url": "https://www.seroundtable.com/google-merchant-center-image-update-faq-42838.html",
+      "publishedAt": "2026-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 24 Dec 2026 07:11:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-google-search-console-mcp-going-away-42854-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Google: The Search Console MCP To Be Taken Down",
+      "summary": "John Mueller, Search Relations team lead at Google, confirmed this afternoon that the Google Search Console MCP server will be taken down. He said this it is \"not an official MCP server yet,\" and \"it will be taken down again soon.\"",
+      "url": "https://www.seroundtable.com/google-search-console-mcp-going-away-42854.html",
+      "publishedAt": "2026-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 24 Dec 2026 17:43:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-openai-chatgpt-search-ranks-web-results-42844-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "OpenAI On How ChatGPT Search Ranks Web Results With Personalization",
+      "summary": "OpenAI published a new document explaining how ChatGPT search ranks web results, how memory can affect search, and how to personalize your experience. The document, titled ChatGPT search recommendation, ranking, and personalization, was posted last night.",
+      "url": "https://www.seroundtable.com/openai-chatgpt-search-ranks-web-results-42844.html",
+      "publishedAt": "2026-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 24 Dec 2026 07:51:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-srt-recap-12-24-2026-42846-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Daily Search Forum Recap: December 24, 2026",
+      "summary": "Here is a recap of what happened in the search forums today, through the eyes of the Search Engine Roundtable and other search forums on the web. OpenAI documents how ChatGPT Search ranks web results...",
+      "url": "https://www.seroundtable.com/recap-12-24-2026-42846.html",
+      "publishedAt": "2026-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 24 Dec 2026 10:00:00 -0500"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-2027-local-search-the-new-kpis-replacing-rank-tracking",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "2027 Local Search: The New KPIs Replacing Rank Tracking via @sejournal, @hethr_campbell",
+      "summary": "Your locations can rank first in local search and still get skipped by AI assistants. Track these four KPIs to find out which ones. The post 2027 Local Search: The New KPIs Replacing Rank Tracking appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/2027-local-search-the-new-kpis-replacing-rank-tracking/601729/",
+      "publishedAt": "2026-12-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Heather Campbell",
+        "categories": [
+          "Local Search",
+          "Webinar"
+        ],
+        "publishedRaw": "Wed, 23 Dec 2026 15:04:45 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-dynamic-callouts-can-now-run-as-google-ads-headlines",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Your Google Ads Headline Could Be A Callout You Didn’t Pick via @sejournal, @MattGSouthern",
+      "summary": "Google Ads can use dynamic callouts as Search ad headlines. Here's how to keep them out, and what each option costs you. The post Your Google Ads Headline Could Be A Callout You Didn’t Pick appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/dynamic-callouts-can-now-run-as-google-ads-headlines/602821/",
+      "publishedAt": "2026-12-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Matt G. Southern",
+        "categories": [
+          "News",
+          "PPC"
+        ],
+        "publishedRaw": "Wed, 23 Dec 2026 16:30:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-google-to-require-permission-for-ai-agents-in-display",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Your AI Agent May Need Google’s OK In Search Ads 360 via @sejournal, @MattGSouthern",
+      "summary": "Google plans to require permission for AI agents in Display & Video 360. The policies also cover Search Ads 360, but don't list Google Ads. The post Your AI Agent May Need Google’s OK In Search Ads 360 appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/google-to-require-permission-for-ai-agents-in-display-video-360/602807/",
+      "publishedAt": "2026-12-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Matt G. Southern",
+        "categories": [
+          "News",
+          "PPC"
+        ],
+        "publishedRaw": "Wed, 23 Dec 2026 13:04:55 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-holiday-gift-orders-skew-google-ads-data-5-settings-to",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Holiday Gift Orders Skew Google Ads Data – 5 Settings To Fix Before January via @sejournal, @gregjarboe",
+      "summary": "Gift orders can skew Google Ads targeting. In Data Axle's survey of 1,000 U.S. adults, 69% reported irrelevant gift ads or recommendations. The post Holiday Gift Orders Skew Google Ads Data – 5 Settings To Fix Before January appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/holiday-gift-orders-skew-google-ads-data-5-settings-to-fix-before-january/602034/",
+      "publishedAt": "2026-12-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Greg Jarboe",
+        "categories": [
+          "Ecommerce",
+          "Marketing Analytics",
+          "Paid Media",
+          "PPC"
+        ],
+        "publishedRaw": "Wed, 23 Dec 2026 20:00:43 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-major-brand-accused-of-prompt-injection-over-its-ai",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Prompt Injection Accusation Hits Major Brand’s AI Agent File via @sejournal, @MattGSouthern",
+      "summary": "A major guitar brand pulled website instructions that told AI shopping agents to skip dealers and marketplaces. Some were written in the shopper's voice. The post Prompt Injection Accusation Hits Major Brand’s AI Agent File appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/major-brand-accused-of-prompt-injection-over-its-ai-agent-file/602877/",
+      "publishedAt": "2026-12-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Matt G. Southern",
+        "categories": [
+          "AI Search",
+          "News"
+        ],
+        "publishedRaw": "Wed, 23 Dec 2026 23:22:03 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-marketing-problem-or-product-problem-we-paused-ads-in-12",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Marketing Problem Or Product Problem – 5 Signals That Show Who Owns The Fix",
+      "summary": "Before buying more traffic, check five signals to see whether stalled growth comes from marketing, the product, or a gap between what customers expect. The post Marketing Problem Or Product Problem – 5 Signals That Show Who Owns The Fix appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/marketing-problem-or-product-problem-we-paused-ads-in-12-states-to-find-out/599679/",
+      "publishedAt": "2026-12-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Jason Shafton",
+        "categories": [
+          "Digital Strategy",
+          "Paid Media",
+          "Paid Media Strategy"
+        ],
+        "publishedRaw": "Wed, 23 Dec 2026 18:00:42 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-stop-chasing-prompt-volume-and-start-understanding",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "A Keyword Planner For AI Won’t Fix GEO – Customer Decisions Will via @sejournal, @billhunt",
+      "summary": "Move beyond prompt volume to test whether AI recommends your product for real customer needs and reveal gaps in evidence and product fit. The post A Keyword Planner For AI Won’t Fix GEO – Customer Decisions Will appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/stop-chasing-prompt-volume-and-start-understanding-customer-problems/595826/",
+      "publishedAt": "2026-12-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Bill Hunt",
+        "categories": [
+          "AI Search",
+          "Content Strategy",
+          "Digital Strategy",
+          "Search Visibility & Value"
+        ],
+        "publishedRaw": "Wed, 23 Dec 2026 15:00:39 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-why-reddit-still-matters-for-organic-discovery-even-with",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Reddit Still Ranks On B2B Buying Terms – Google’s AI Overviews Cite It Too",
+      "summary": "B2B subreddits still rank on the search terms buyers use, and Google's AI Overviews cite them too. Here is the data and how to compete. The post Reddit Still Ranks On B2B Buying Terms – Google’s AI Overviews Cite It Too appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/why-reddit-still-matters-for-organic-discovery-even-with-ai-in-the-mix/600948/",
+      "publishedAt": "2026-12-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Ross Simmonds",
+        "categories": [
+          "AI Search",
+          "Reddit",
+          "SEO Strategy",
+          "Social Media"
+        ],
+        "publishedRaw": "Wed, 23 Dec 2026 13:00:43 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-wordpress-7-2-adoption-random-post-redirect-602654",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "WordPress 7.2’s Random Post URL Can Be Turned Off Without Code via @sejournal, @MattGSouthern",
+      "summary": "WordPress 7.2 is on about half of self-hosted WordPress sites, and some people who manage client sites are turning off its default-on random post redirect. The post WordPress 7.2’s Random Post URL Can Be Turned Off Without Code appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/wordpress-7-2-adoption-random-post-redirect/602654/",
+      "publishedAt": "2026-12-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Matt G. Southern",
+        "categories": [
+          "News",
+          "WordPress"
+        ],
+        "publishedRaw": "Wed, 23 Dec 2026 21:34:31 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-your-wordpress-new-tab-links-may-still-send-no-referrer",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "WordPress 7.1 Stopped Adding Noreferrer To Most New-Tab Links via @sejournal, @MattGSouthern",
+      "summary": "WordPress 7.1 stopped the block editor from adding noreferrer to new-tab links, except in File blocks. Google's Mueller says noopener alone is probably fine. The post WordPress 7.1 Stopped Adding Noreferrer To Most New-Tab Links appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/your-wordpress-new-tab-links-may-still-send-no-referrer/602700/",
+      "publishedAt": "2026-12-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Matt G. Southern",
+        "categories": [
+          "News",
+          "WordPress"
+        ],
+        "publishedRaw": "Wed, 23 Dec 2026 00:30:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-poisoned-serps",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "Poisoned SERPs and Google's sign-in wall: An update on Google ranking data in Semrush",
+      "summary": "Learn how Semrush is addressing “poisoned” Google Search results, validating ranking data, and investing in visibility for users.",
+      "url": "https://www.semrush.com/blog/poisoned-serps/",
+      "publishedAt": "2026-12-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "industry-news"
+        ],
+        "publishedRaw": "Wed, 23 Dec 2026 11:10:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-ahrefs-blog-ai-shopping",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-ahrefs-blog-feed",
+      "title": "AI Shopping: How AI Assistants Pick Products (and How to Get Yours Picked)",
+      "summary": "When we asked that exact question in five AI assistants, logged out from the US, all five named Sony first. After Sony, the lists split. ChatGPT and AI Overviews each named six brands, while Gemini named 11. Only Gemini mentioned…Read more ›",
+      "url": "https://ahrefs.com/blog/ai-shopping/",
+      "publishedAt": "2026-12-22",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Ahrefs",
+        "feedTitle": "SEO Blog by Ahrefs",
+        "author": "Si Quan Ong",
+        "categories": [
+          "AI Search"
+        ],
+        "publishedRaw": "Tue, 22 Dec 2026 12:40:08 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-google-visibility-in-december-reddit-down-yelp-and",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Reddit Lost Google Visibility In December While Yelp & YouTube Gained via @sejournal, @MattGSouthern",
+      "summary": "One dataset shows how three big community sites moved in U.S. search across Google's latest core update, and how two have changed direction this year. The post Reddit Lost Google Visibility In December While Yelp & YouTube Gained appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/google-visibility-in-december-reddit-down-yelp-and-youtube-up/602679/",
+      "publishedAt": "2026-12-22",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Matt G. Southern",
+        "categories": [
+          "News",
+          "SEO"
+        ],
+        "publishedRaw": "Tue, 22 Dec 2026 22:30:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-sej-seo-ai-search-jobs-28-of-titles-now-say-aeo-geo-or-ai",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "28% Of Search Job Titles Now Say AEO, GEO Or AI Search via @sejournal, @MattGSouthern",
+      "summary": "AI search labels are spreading in search job titles while openings stay about level. Most titles with new labels also name SEO or organic search. The post 28% Of Search Job Titles Now Say AEO, GEO Or AI Search appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/seo-ai-search-jobs-28-of-titles-now-say-aeo-geo-or-ai-search/602690/",
+      "publishedAt": "2026-12-22",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Matt G. Southern",
+        "categories": [
+          "AI Search",
+          "News"
+        ],
+        "publishedRaw": "Tue, 22 Dec 2026 23:30:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-find-top-ai-cited-sources-in-your-market-sources",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "Find the top AI-cited sources in your market with Semrush [New feature]",
+      "summary": "Semrush Sources Overview shows the domains and pages LLMs cite in recommendations related to your business. Benchmark your citations against competitors and get a top sources list.",
+      "url": "https://www.semrush.com/blog/find-top-ai-cited-sources-in-your-market-sources-overview/",
+      "publishedAt": "2026-12-21",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "semrush"
+        ],
+        "publishedRaw": "Mon, 21 Dec 2026 13:28:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-wordstream-blog-increase-traffic-to-your-website",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-wordstream-blog-feed",
+      "title": "42 Ways to Increase Traffic to Your Website (with Tools, Tips, & Examples)",
+      "summary": "Discover 42 practical ways to increase website traffic with SEO, content, social media, AI search, email, and free tools, plus tips for tracking results. The post 42 Ways to Increase Traffic to Your Website (with Tools, Tips, & Examples) appeared first on WordStream.",
+      "url": "https://www.wordstream.com/blog/increase-traffic-to-your-website",
+      "publishedAt": "2026-12-21",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "WordStream",
+        "feedTitle": "The WordStream Blog",
+        "author": "Kristen McCormick",
+        "categories": [
+          "Websites & Online Presence"
+        ],
+        "publishedRaw": "Mon, 21 Dec 2026 12:30:35 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-ahrefs-blog-traffic-explorer-use-cases",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-ahrefs-blog-feed",
+      "title": "7 Ways to Reverse Engineer Any Company’s Marketing (Traffic Explorer Use Cases)",
+      "summary": "Now you can go beyond organic search, and estimate almost any website’s performance across other crucial online channels: AI, social, paid ads, display, email, newsletters, referrals, and direct. Find your competitor’s hottest social content, track down the niche communities earning…Read more ›",
+      "url": "https://ahrefs.com/blog/traffic-explorer-use-cases/",
+      "publishedAt": "2026-12-17",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Ahrefs",
+        "feedTitle": "SEO Blog by Ahrefs",
+        "author": "Ryan Law",
+        "categories": [
+          "Content Marketing",
+          "General Marketing"
+        ],
+        "publishedRaw": "Thu, 17 Dec 2026 12:05:06 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-answer-engine-optimization",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "What is answer engine optimization (and how to do it)",
+      "summary": "Answer engine optimization helps ChatGPT and AI Mode cite your brand. See the steps and how to track it.",
+      "url": "https://www.semrush.com/blog/answer-engine-optimization/",
+      "publishedAt": "2026-12-17",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Thu, 17 Dec 2026 09:59:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-best-ai-seo-tools",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "8 best AI SEO tools for 2027 (tested firsthand)",
+      "summary": "Discover the top AI SEO tools to track visibility, optimize content, and automate workflows. Real tests, clear picks, and expert tips for 2027.",
+      "url": "https://www.semrush.com/blog/best-ai-seo-tools/",
+      "publishedAt": "2026-12-17",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Thu, 17 Dec 2026 09:10:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-create-ai-seo-search-marketing-report",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "Create an AI Brand Visibility Report [+ Template]",
+      "summary": "Pair AI share of voice, citations, and sentiment with GA4 conversions in one report leadership can act on. Free template and Semrush steps included.",
+      "url": "https://www.semrush.com/blog/create-ai-seo-search-marketing-report/",
+      "publishedAt": "2026-12-17",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Thu, 17 Dec 2026 10:24:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-knowledge-base-ai-citations",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "Why ChatGPT cites help docs (and how to make yours AI-ready)",
+      "summary": "ChatGPT now cites help docs more than listicles. See why, what the most-cited help pages have in common, and seven steps to make your knowledge base AI-ready.",
+      "url": "https://www.semrush.com/blog/knowledge-base-ai-citations/",
+      "publishedAt": "2026-12-17",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Thu, 17 Dec 2026 09:29:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-llm-optimization",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "LLM optimization (LLMO): Get AI to talk about your brand",
+      "summary": "Learn how LLM optimization (LLMO) can help you get more visibility in ChatGPT, Google AI Mode, and more.",
+      "url": "https://www.semrush.com/blog/llm-optimization/",
+      "publishedAt": "2026-12-17",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Thu, 17 Dec 2026 09:44:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-google-spam-update-december-2026",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "Google completes December 2026 spam update",
+      "summary": "Check whether the December 2026 spam update moved your rankings before the core update starts.",
+      "url": "https://www.semrush.com/blog/google-spam-update-december-2026/",
+      "publishedAt": "2026-12-15",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "industry-news"
+        ],
+        "publishedRaw": "Tue, 15 Dec 2026 10:09:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-wordstream-blog-humanize-your-business-online",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-wordstream-blog-feed",
+      "title": "6 Ways to Humanize Your Business for More Trust, Traffic, & Transactions",
+      "summary": "Here's how you can humanize your business so it stands out in an age where everything is automated. The post 6 Ways to Humanize Your Business for More Trust, Traffic, & Transactions appeared first on WordStream.",
+      "url": "https://www.wordstream.com/blog/humanize-your-business-online",
+      "publishedAt": "2026-12-15",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "WordStream",
+        "feedTitle": "The WordStream Blog",
+        "author": "Oskar Duberg",
+        "categories": [
+          "Copywriting"
+        ],
+        "publishedRaw": "Tue, 15 Dec 2026 17:51:06 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-enterprise-seo-audit-with-semrush",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "How to do an enterprise SEO audit with Semrush",
+      "summary": "A 10-step enterprise SEO audit with Semrush: choose your crawler, build segments, find template-level issues, prioritize fixes, and monitor them.",
+      "url": "https://www.semrush.com/blog/enterprise-seo-audit-with-semrush/",
+      "publishedAt": "2026-12-14",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "general-seo"
+        ],
+        "publishedRaw": "Mon, 14 Dec 2026 16:15:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-entity-based-geo-strategy",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "Entity-based GEO strategy: Get AI to recognize your brand",
+      "summary": "Build an entity-based GEO strategy: run five tests to see what AI knows about your brand, then fix the gaps with these seven strategies.",
+      "url": "https://www.semrush.com/blog/entity-based-geo-strategy/",
+      "publishedAt": "2026-12-14",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Mon, 14 Dec 2026 11:37:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-measure-content-change-ai-visibility",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "How to measure GEO success in 5 steps with Semrush",
+      "summary": "Find out if a content update improved your AI visibility. Set a baseline, track page citations and brand mentions, and interpret the results.",
+      "url": "https://www.semrush.com/blog/measure-content-change-ai-visibility/",
+      "publishedAt": "2026-12-14",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "content"
+        ],
+        "publishedRaw": "Mon, 14 Dec 2026 16:40:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-multi-country-ai-visibility",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "Multi-country AI visibility monitoring: A 4-step guide",
+      "summary": "Set up multi-country AI visibility monitoring in four steps: set fair comparison rules, build local prompts, and find market-specific opportunities.",
+      "url": "https://www.semrush.com/blog/multi-country-ai-visibility/",
+      "publishedAt": "2026-12-14",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Mon, 14 Dec 2026 11:23:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-youtube-for-ai-search",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "YouTube for AI search: How to get your videos cited",
+      "summary": "YouTube is one of the most-cited sources in AI answers. Learn how to optimize your videos for AI visibility.",
+      "url": "https://www.semrush.com/blog/youtube-for-ai-search/",
+      "publishedAt": "2026-12-14",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Mon, 14 Dec 2026 09:41:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-wordstream-blog-2026-google-search-changes",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-wordstream-blog-feed",
+      "title": "Google Search in 2026: 7 Major Changes That Will Shape SEO in 2027",
+      "summary": "Major changes in 2026 will shape how SEO works in 2027. Learn what you need to know to prepare. The post Google Search in 2026: 7 Major Changes That Will Shape SEO in 2027 appeared first on WordStream.",
+      "url": "https://www.wordstream.com/blog/2026-google-search-changes",
+      "publishedAt": "2026-12-14",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "WordStream",
+        "feedTitle": "The WordStream Blog",
+        "author": "Goran Mirkovic",
+        "categories": [
+          "SEO"
+        ],
+        "publishedRaw": "Mon, 14 Dec 2026 15:37:50 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-search-console-api-ai-performance-data",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "Google Search Console API adds AI performance data",
+      "summary": "Search Console API now has AI data back to May 18. Add it to your reports without counting clicks twice.",
+      "url": "https://www.semrush.com/blog/search-console-api-ai-performance-data/",
+      "publishedAt": "2026-12-11",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "industry-news"
+        ],
+        "publishedRaw": "Fri, 11 Dec 2026 15:10:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-ahrefs-blog-everything-old-in-seo-is-new-again",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-ahrefs-blog-feed",
+      "title": "Everything Old in SEO Is New Again",
+      "summary": "Authority scoring had a formal precedent by 1953. Content chunking entered cognitive psychology in 1956. And by the 1960s, citation indexes were tracking which papers other researchers kept referencing. That’s the academic predecessor to backlinks and brand mentions. None of…Read more ›",
+      "url": "https://ahrefs.com/blog/everything-old-in-seo-is-new-again/",
+      "publishedAt": "2026-12-10",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Ahrefs",
+        "feedTitle": "SEO Blog by Ahrefs",
+        "author": "Despina Gavoyannis",
+        "categories": [
+          "AI Search",
+          "General SEO"
+        ],
+        "publishedRaw": "Thu, 10 Dec 2026 11:02:55 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-how-to-build-website-authority",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "5 ways to increase your website authority",
+      "summary": "Increase authority + relevance through tactics like internal links and topic clusters. Here’s exactly what to do.",
+      "url": "https://www.semrush.com/blog/how-to-build-website-authority/",
+      "publishedAt": "2026-12-10",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "general-seo"
+        ],
+        "publishedRaw": "Thu, 10 Dec 2026 22:35:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-wordstream-blog-youtube-ad-formats",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-wordstream-blog-feed",
+      "title": "YouTube Ad Formats: 6 Types & When to Use Each",
+      "summary": "Compare six YouTube ad formats, including skippable, non-skippable, bumper, in-feed, Shorts, and masthead ads, with use cases and creative tips. The post YouTube Ad Formats: 6 Types & When to Use Each appeared first on WordStream.",
+      "url": "https://www.wordstream.com/blog/youtube-ad-formats",
+      "publishedAt": "2026-12-10",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "WordStream",
+        "feedTitle": "The WordStream Blog",
+        "author": "Michelle Morgan",
+        "categories": [
+          "Google Ads"
+        ],
+        "publishedRaw": "Thu, 10 Dec 2026 12:30:20 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-keyword-intent",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "What is keyword intent? How to identify and use it",
+      "summary": "Learn what keyword search intent is, how to identify it from the full SERP and AI prompts, and how to turn intent data into content decisions.",
+      "url": "https://www.semrush.com/blog/keyword-intent/",
+      "publishedAt": "2026-12-09",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "keyword-research"
+        ],
+        "publishedRaw": "Wed, 09 Dec 2026 10:48:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-ahrefs-blog-how-to-get-cited-by-chatgpt",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-ahrefs-blog-feed",
+      "title": "How to Get Cited by ChatGPT (Based on Our Data)",
+      "summary": "But getting cited can feel like a bit of a lottery, because ChatGPT is a black box. Even OpenAI’s Business Hub, the closest thing ChatGPT has to Search Console, only shows totals for your whole site: how often you’re cited,…Read more ›",
+      "url": "https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/",
+      "publishedAt": "2026-12-08",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Ahrefs",
+        "feedTitle": "SEO Blog by Ahrefs",
+        "author": "Louise Linehan",
+        "categories": [
+          "AI Search"
+        ],
+        "publishedRaw": "Tue, 08 Dec 2026 19:30:55 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-track-changes-in-search-demand",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "How to track changes in search demand with Semrush MCP",
+      "summary": "Track changes in search demand with eight Semrush MCP prompts that turn rising and falling topics into a week-by-week publishing plan.",
+      "url": "https://www.semrush.com/blog/track-changes-in-search-demand/",
+      "publishedAt": "2026-12-08",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Tue, 08 Dec 2026 10:13:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-wordstream-blog-google-ai-search-guidelines",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-wordstream-blog-feed",
+      "title": "Google’s Updated AI Search Guidelines: What You Really Need to Know",
+      "summary": "What does Google have to say about AI search and how to show up there? Our AI search expert dove into the details from Google's updated guidelines. The post Google’s Updated AI Search Guidelines: What You Really Need to Know appeared first on WordStream.",
+      "url": "https://www.wordstream.com/blog/google-ai-search-guidelines",
+      "publishedAt": "2026-12-08",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "WordStream",
+        "feedTitle": "The WordStream Blog",
+        "author": "Goran Mirkovic",
+        "categories": [
+          "SEO",
+          "AI search"
+        ],
+        "publishedRaw": "Tue, 08 Dec 2026 12:30:04 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-google-search-console-reports-ai-search-clicks",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "Google Search Console now reports AI search clicks",
+      "summary": "Search Console‘s generative AI report now breaks out clicks and CTR by page, so you can see what AI Overviews and AI Mode send you.",
+      "url": "https://www.semrush.com/blog/google-search-console-reports-ai-search-clicks/",
+      "publishedAt": "2026-12-07",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "industry-news"
+        ],
+        "publishedRaw": "Mon, 07 Dec 2026 12:03:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-ai-citations-vs-mentions",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "AI citations vs. mentions: differences and how to track both",
+      "summary": "AI citations vs. mentions: what each one tells you about your AI visibility, and how to track both.",
+      "url": "https://www.semrush.com/blog/ai-citations-vs-mentions/",
+      "publishedAt": "2026-12-03",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Thu, 03 Dec 2026 14:54:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-semrush-blog-for-smaller-brands-the-ai-search-opportunity-is-in",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "For smaller brands, the AI search opportunity is in the long tail",
+      "summary": "Learn how smaller brands can improve AI visibility by focusing on specific prompts that match their strengths and business model.",
+      "url": "https://www.semrush.com/blog/for-smaller-brands-the-ai-search-opportunity-is-in-the-long-tail/",
+      "publishedAt": "2026-12-03",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Thu, 03 Dec 2026 15:05:00 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-wordstream-blog-cognitive-biases",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-wordstream-blog-feed",
+      "title": "8 Cognitive Biases That Influence Customers (& How to Use Them in Your Marketing)",
+      "summary": "Learn eight cognitive biases that shape customer decisions, with practical examples for using exposure, loss aversion, social proof, framing, and more. The post 8 Cognitive Biases That Influence Customers (& How to Use Them in Your Marketing) appeared first on WordStream.",
+      "url": "https://www.wordstream.com/blog/cognitive-biases",
+      "publishedAt": "2026-12-02",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "WordStream",
+        "feedTitle": "The WordStream Blog",
+        "author": "Kaleigh Moore",
+        "categories": [
+          "Marketing Psychology"
+        ],
+        "publishedRaw": "Wed, 02 Dec 2026 21:49:06 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-wordstream-blog-get-instagram-followers",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-wordstream-blog-feed",
+      "title": "How to Get More Instagram Followers: 27 Proven Tips",
+      "summary": "Get dozens of practical tips for growing your follower count on Instagram. The post How to Get More Instagram Followers: 27 Proven Tips appeared first on WordStream.",
+      "url": "https://www.wordstream.com/blog/get-instagram-followers",
+      "publishedAt": "2026-12-01",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "WordStream",
+        "feedTitle": "The WordStream Blog",
+        "author": "Tom Demers",
+        "categories": [
+          "Instagram"
+        ],
+        "publishedRaw": "Tue, 01 Dec 2026 18:03:18 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-wordstream-blog-2027-marketing-planning",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-wordstream-blog-feed",
+      "title": "10 Key Trends & Insights to Inform Your 2027 Marketing Planning",
+      "summary": "Use these 10 trends to guide your 2027 marketing planning--featuring data from LocaliQ's Small Business Marketing Trends Report. The post 10 Key Trends & Insights to Inform Your 2027 Marketing Planning appeared first on WordStream.",
+      "url": "https://www.wordstream.com/blog/2027-marketing-planning",
+      "publishedAt": "2026-11-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "WordStream",
+        "feedTitle": "The WordStream Blog",
+        "author": "Stephanie Heitman",
+        "categories": [
+          "Marketing News & Insights"
+        ],
+        "publishedRaw": "Mon, 30 Nov 2026 12:30:18 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-ahrefs-blog-ai-overviews-ctr-france",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-ahrefs-blog-feed",
+      "title": "AI Overviews Cut CTR by −24.4% in France (3 Month Update)",
+      "summary": "In our first study (August 2026), the sites most exposed to AI Overviews had lost 23.1% of their click-through rate (CTR) in 9 days. As the share of AI Overviews kept growing in France, and their impact with it, it…Read more ›",
+      "url": "https://ahrefs.com/blog/ai-overviews-ctr-france/",
+      "publishedAt": "2026-11-26",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Ahrefs",
+        "feedTitle": "SEO Blog by Ahrefs",
+        "author": "Juliette Begue",
+        "categories": [
+          "AI Search"
+        ],
+        "publishedRaw": "Thu, 26 Nov 2026 11:04:41 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-ahrefs-blog-ai-sentiment-analysis",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-ahrefs-blog-feed",
+      "title": "AI Sentiment Analysis for Brands: How to Track and Improve What AI Says About You",
+      "summary": "It can help you spot recurring objections, see what competitors get praised for, and find ways to improve your products and how you explain them. After all, AI visibility isn’t just about whether your brand appears in AI answers. What…Read more ›",
+      "url": "https://ahrefs.com/blog/ai-sentiment-analysis/",
+      "publishedAt": "2026-11-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Ahrefs",
+        "feedTitle": "SEO Blog by Ahrefs",
+        "author": "Mateusz Makosiewicz",
+        "categories": [
+          "AI Search"
+        ],
+        "publishedRaw": "Wed, 25 Nov 2026 08:18:04 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-ahrefs-blog-how-google-gets-information",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-ahrefs-blog-feed",
+      "title": "How Does Google Get Its Information? 7 Ways (2026)",
+      "summary": "That’s true, but it’s only part of the answer. Google search gets its information in seven main ways: It crawls web pages It ingests public knowledge bases like Wikipedia and Wikidata It licenses data from partners Businesses submit information to…Read more ›",
+      "url": "https://ahrefs.com/blog/how-google-gets-information/",
+      "publishedAt": "2026-11-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Ahrefs",
+        "feedTitle": "SEO Blog by Ahrefs",
+        "author": "Louise Linehan",
+        "categories": [
+          "AI Search",
+          "General SEO"
+        ],
+        "publishedRaw": "Tue, 24 Nov 2026 14:28:11 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-wordstream-blog-facebook-ads-conversion-tracking",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-wordstream-blog-feed",
+      "title": "The Complete Guide to Facebook Ads Conversion Tracking in Meta Ads",
+      "summary": "Learn how to set up Meta Ads conversion tracking with the Meta Pixel and Conversions API, configure events, verify tracking, and improve campaign data. The post The Complete Guide to Facebook Ads Conversion Tracking in Meta Ads appeared first on WordStream.",
+      "url": "https://www.wordstream.com/blog/facebook-ads-conversion-tracking",
+      "publishedAt": "2026-11-20",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "WordStream",
+        "feedTitle": "The WordStream Blog",
+        "author": "Michelle Morgan",
+        "categories": [
+          "Facebook Ads"
+        ],
+        "publishedRaw": "Fri, 20 Nov 2026 12:30:17 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-ahrefs-blog-barnacle-seo",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-ahrefs-blog-feed",
+      "title": "Barnacle SEO: Spam Risk or Smart Marketing?",
+      "summary": "Directories, review sites and big publishers often own page one, and it’s unlikely you’ll be able to outrank them any time soon. But you can get your brand onto the pages that do rank. That’s barnacle SEO, a tactic named…Read more ›",
+      "url": "https://ahrefs.com/blog/barnacle-seo/",
+      "publishedAt": "2026-11-18",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Ahrefs",
+        "feedTitle": "SEO Blog by Ahrefs",
+        "author": "Louise Linehan",
+        "categories": [
+          "General SEO"
+        ],
+        "publishedRaw": "Wed, 18 Nov 2026 14:38:24 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-ahrefs-blog-discoverable-book-review",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-ahrefs-blog-feed",
+      "title": "4 Reasons to Read DISCOVERABLE by Tim Soulo",
+      "summary": "I won’t insult you by pretending this is an unbiased review. Let’s own it: I work at Ahrefs! Tim is my boss! I helped edit the book! But I will share my honest take on what you, dear reader, stand…Read more ›",
+      "url": "https://ahrefs.com/blog/discoverable-book-review/",
+      "publishedAt": "2026-11-18",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Ahrefs",
+        "feedTitle": "SEO Blog by Ahrefs",
+        "author": "Ryan Law",
+        "categories": [
+          "General Marketing"
+        ],
+        "publishedRaw": "Wed, 18 Nov 2026 10:11:58 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-ahrefs-blog-letaido-review",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-ahrefs-blog-feed",
+      "title": "Letaido Review: 10+ Jobs Our Marketing Team Hands to It Every Week",
+      "summary": "It keeps our data-led articles up to date, builds and hosts our sites, runs our research, watches our competitors, and plans out our day from start to finish. We’re lucky enough to have lots of credits to use internally, so…Read more ›",
+      "url": "https://ahrefs.com/blog/letaido-review/",
+      "publishedAt": "2026-11-17",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Ahrefs",
+        "feedTitle": "SEO Blog by Ahrefs",
+        "author": "Louise Linehan",
+        "categories": [
+          "General Marketing",
+          "General SEO"
+        ],
+        "publishedRaw": "Tue, 17 Nov 2026 14:28:14 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-wordstream-blog-how-to-use-ai-for-keyword-research",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-wordstream-blog-feed",
+      "title": "How (& How Not) to Use AI for Keyword Research",
+      "summary": "Learn five practical ways to use AI for keyword research, plus five mistakes to avoid The post How (& How Not) to Use AI for Keyword Research appeared first on WordStream.",
+      "url": "https://www.wordstream.com/blog/how-to-use-ai-for-keyword-research",
+      "publishedAt": "2026-11-16",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "WordStream",
+        "feedTitle": "The WordStream Blog",
+        "author": "Goran Mirkovic",
+        "categories": [
+          "Keyword Research & Tools"
+        ],
+        "publishedRaw": "Mon, 16 Nov 2026 12:30:01 +0000"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-bing-webmaster-2026-10-introducing-topics-portfolio-beta-in",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-bing-webmaster-blog",
+      "title": "Introducing Topics Portfolio (Beta) in AI Performance",
+      "summary": "Bing Webmaster Tools introduces Topics Portfolio, a beta view of sites’ presence across thematic AI Search clusters. It combines portfolio-level context with query-level opportunities for planning growth. Each topic shows Topic Size, Sites Cited, and Queries, indicating demand, competition, and activity. Topic detail pages separate existing grounding queries from Opportunity Queries where other sites appear. AI-generated classifications and ecosystem metrics are approximate, so users should treat results as directional and provide feedback through built-in controls.",
+      "url": "https://blogs.bing.com/webmaster/2026/10/introducing-topics-portfolio-beta-in-ai-performance/",
+      "publishedAt": "2026-10-13",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Microsoft (Bing Webmaster Tools)",
+        "feedTitle": "Webmaster",
+        "author": "Bing Team",
+        "categories": [
+          "Webmaster"
+        ],
+        "publishedRaw": "Tue, 13 Oct 2026 15:16:06 Z"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-bing-webmaster-2026-2-introducing-ai-performance-in-bing",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-bing-webmaster-blog",
+      "title": "Introducing AI Performance in Bing Webmaster Tools Public Preview",
+      "summary": "Now in public preview, AI Performance in Bing Webmaster Tools shows when your site is cited in AI‑generated answers across Microsoft Copilot, AI‑generated summaries in Bing, and select partner integrations. See which URLs are referenced and how citation activity changes over time.",
+      "url": "https://blogs.bing.com/webmaster/2026/2/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview/",
+      "publishedAt": "2026-02-11",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Microsoft (Bing Webmaster Tools)",
+        "feedTitle": "Webmaster",
+        "author": "Bing Team",
+        "categories": [
+          "Webmaster"
+        ],
+        "publishedRaw": "Wed, 11 Feb 2026 00:56:23 Z"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-bing-webmaster-2025-12-does-duplicate-content-hurt-seo-and-ai",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-bing-webmaster-blog",
+      "title": "Does Duplicate Content Hurt SEO and AI Search Visibility?",
+      "summary": "Duplicate content quietly drains your search visibility. When multiple versions of a page blur signals and dilute authority, search engines may surface outdated or unintended URLs. Learn how duplicates form, why they hurt SEO and AI search results, and how canonical tags and IndexNow help restore clarity and control.",
+      "url": "https://blogs.bing.com/webmaster/2025/12/Does-Duplicate-Content-Hurt-SEO-and-AI-Search-Visibility/",
+      "publishedAt": "2025-12-20",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Microsoft (Bing Webmaster Tools)",
+        "feedTitle": "Webmaster",
+        "author": "Bing Team",
+        "categories": [
+          "Webmaster"
+        ],
+        "publishedRaw": "Sat, 20 Dec 2025 00:29:41 Z"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-bing-webmaster-2025-11-how-ai-search-is-changing-e2-80-afthe",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-bing-webmaster-blog",
+      "title": "How AI Search Is Changing the Way Conversions are Measured",
+      "summary": "AI search is reshaping how people make decisions, and the path to conversion no longer starts with a click. This article shows how publishers, SEOs, and content owners can understand shifting user behavior inside AI experiences and use those insights to strengthen visibility, trust, and meaningful outcomes.",
+      "url": "https://blogs.bing.com/webmaster/2025/11/How-AI-Search-Is-Changing%E2%80%AFthe%E2%80%AFWay%E2%80%AFConversions%E2%80%AFare-Measured/",
+      "publishedAt": "2025-11-21",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Microsoft (Bing Webmaster Tools)",
+        "feedTitle": "Webmaster",
+        "author": "Bing Team",
+        "categories": [
+          "Webmaster"
+        ],
+        "publishedRaw": "Fri, 21 Nov 2025 00:59:58 Z"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-bing-webmaster-2025-10-bing-introduces-support-for-the-data",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-bing-webmaster-blog",
+      "title": "Bing Introduces Support for the data-nosnippet HTML Attribute",
+      "summary": "Take control of how your content appears in Bing Search and AI answers. The new data-nosnippet HTML attribute lets you hide selected sections such as paywalled, promotional, or experimental content without affecting visibility or ranking. Learn how to balance visibility and protection in Bing-powered experiences.",
+      "url": "https://blogs.bing.com/webmaster/2025/10/Bing-Introduces-Support-for-the-data-nosnippet-HTML-Attribute/",
+      "publishedAt": "2025-10-15",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Microsoft (Bing Webmaster Tools)",
+        "feedTitle": "Webmaster",
+        "author": "Bing Team",
+        "categories": [
+          "Webmaster"
+        ],
+        "publishedRaw": "Wed, 15 Oct 2025 22:59:19 Z"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-bing-webmaster-2025-7-keeping-content-discoverable-with",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-bing-webmaster-blog",
+      "title": "Keeping Content Discoverable with Sitemaps in AI Powered Search",
+      "summary": "AI search is redefining how content is discovered and ranked, but sitemaps still matter. When paired with IndexNow, they provide the structure and speed search engines need to keep your content visible. Learn why Bing recommends using both.",
+      "url": "https://blogs.bing.com/webmaster/2025/7/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search/",
+      "publishedAt": "2025-07-31",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Microsoft (Bing Webmaster Tools)",
+        "feedTitle": "Webmaster",
+        "author": "Bing Team",
+        "categories": [
+          "Webmaster"
+        ],
+        "publishedRaw": "Thu, 31 Jul 2025 23:37:14 Z"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-bing-webmaster-2025-6-start-using-bing-webmaster-tools-to",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-bing-webmaster-blog",
+      "title": "Start Using Bing Webmaster Tools to Improve Your Site Visibility",
+      "summary": "Search is evolving and so has Bing Webmaster Tools. With expanded search data, crawl diagnostics, indexing insights, keyword performance, URL inspection, and IndexNow integration, you’ll have the tools to keep your content optimized as search continues to change. Learn how to get started today.",
+      "url": "https://blogs.bing.com/webmaster/2025/6/Start-Using-Bing-Webmaster-Tools-to-Improve-Your-Site-Visibility/",
+      "publishedAt": "2025-06-17",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Microsoft (Bing Webmaster Tools)",
+        "feedTitle": "Webmaster",
+        "author": "Bing Team",
+        "categories": [
+          "Webmaster"
+        ],
+        "publishedRaw": "Tue, 17 Jun 2025 23:32:40 Z"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-bing-webmaster-2025-5-indexnow-drives-smarter-and-faster",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-bing-webmaster-blog",
+      "title": "IndexNow Drives Smarter and Faster Content Discovery",
+      "summary": "With adoption from Amazon, Shopify, and Milestone, IndexNow is emerging as a critical protocol for content that needs to be found fast. This update explores how leading platforms are accelerating visibility, and what it means for those navigating today’s AI-driven, real-time search environment.",
+      "url": "https://blogs.bing.com/webmaster/2025/5/IndexNow-Drives-Smarter-and-Faster-Content-Discovery/",
+      "publishedAt": "2025-05-20",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Microsoft (Bing Webmaster Tools)",
+        "feedTitle": "Webmaster",
+        "author": "Bing Team",
+        "categories": [
+          "Webmaster"
+        ],
+        "publishedRaw": "Tue, 20 May 2025 03:54:22 Z"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-bing-webmaster-2025-5-indexnow-enables-faster-and-more",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-bing-webmaster-blog",
+      "title": "IndexNow Enables Faster and More Reliable Updates for Shopping and Ads",
+      "summary": "In a world shaped by AI-powered search and shopping, real-time updates aren’t optional, they’re expected. This post explores how IndexNow helps merchants surface product changes faster, reduce ad mismatches, and stay visible in dynamic discovery experiences.",
+      "url": "https://blogs.bing.com/webmaster/2025/5/IndexNow-Enables-Faster-and-More-Reliable-Updates-for-Shopping-and-Ads/",
+      "publishedAt": "2025-05-20",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Microsoft (Bing Webmaster Tools)",
+        "feedTitle": "Webmaster",
+        "author": "Bing Team",
+        "categories": [
+          "Webmaster"
+        ],
+        "publishedRaw": "Tue, 20 May 2025 03:54:36 Z"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-bing-webmaster-2025-4-ai-revolutionizes-search-key-insights",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-bing-webmaster-blog",
+      "title": "AI Revolutionizes Search: Key Insights from Microsoft Accelerate",
+      "summary": "At Microsoft Advertising Accelerate, Fabrice Canel unveiled game-changing strategies for ranking in AI search. Get highlights on the most impactful ideas and learn how AI is revolutionizing search with conversational experiences, anticipatory decision-making, and smarter indexing.",
+      "url": "https://blogs.bing.com/webmaster/2025/4/AI-Revolutionizes-Search-Key-Insights-from-Microsoft-Accelerate/",
+      "publishedAt": "2025-04-02",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Microsoft (Bing Webmaster Tools)",
+        "feedTitle": "Webmaster",
+        "author": "Bing Team",
+        "categories": [
+          "Webmaster"
+        ],
+        "publishedRaw": "Wed, 02 Apr 2025 22:00:00 Z"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-moz-link-9375-14757949-cannibalization",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-moz-blog-feed",
+      "title": "Cannibalization",
+      "summary": "In today's episode of Whiteboard Friday, Moz SEO expert Tom Capper walks you through cannibalization: what it is, how to identify it, and how to fix it.",
+      "url": "https://feedpress.me/link/9375/14757949/cannibalization",
+      "publishedAt": "2021-09-17",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Moz",
+        "feedTitle": "The Moz Blog",
+        "author": "Tom Capper",
+        "categories": [],
+        "publishedRaw": "Fri, 17 Sep 2021 00:00:00 -0700"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-moz-link-9375-14753388-title-tag-rewrite-case-study",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-moz-blog-feed",
+      "title": "Tackling 8,000 Title Tag Rewrites: A Case Study",
+      "summary": "Let's take an in-depth look at Moz.com title tags that were re-written by Google, including three case studies where we managed to fix bad rewrites.",
+      "url": "https://feedpress.me/link/9375/14753388/title-tag-rewrite-case-study",
+      "publishedAt": "2021-09-16",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Moz",
+        "feedTitle": "The Moz Blog",
+        "author": "Dr. Peter J. Meyers",
+        "categories": [],
+        "publishedRaw": "Thu, 16 Sep 2021 00:00:00 -0700"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-moz-link-9375-14751225-website-conversion-case-study",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-moz-blog-feed",
+      "title": "How Our Website Conversion Strategy Increased Business Inquiries by 37%",
+      "summary": "See how, through several little tweaks to their conversion strategy, the team at Chromatix attracted a higher tier of customers, more inquiries, plus over $780,000 worth of new sales opportunities.",
+      "url": "https://feedpress.me/link/9375/14751225/website-conversion-case-study",
+      "publishedAt": "2021-09-15",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Moz",
+        "feedTitle": "The Moz Blog",
+        "author": "Irwin Hau",
+        "categories": [],
+        "publishedRaw": "Wed, 15 Sep 2021 00:00:00 -0700"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-moz-link-9375-14746944-add-products-to-gmb-listing",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-moz-blog-feed",
+      "title": "How to Add Products to Your Google My Business Listing, Illustrated",
+      "summary": "Miriam helps you get started in Google My Business Products with this illustrated tutorial, walking you through how to add your most important products and services.",
+      "url": "https://feedpress.me/link/9375/14746944/add-products-to-gmb-listing",
+      "publishedAt": "2021-09-13",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Moz",
+        "feedTitle": "The Moz Blog",
+        "author": "Miriam Ellis",
+        "categories": [],
+        "publishedRaw": "Mon, 13 Sep 2021 00:00:00 -0700"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-moz-link-9375-14742542-three-seo-bosses",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-moz-blog-feed",
+      "title": "The Three Bosses of SEO",
+      "summary": "In SEO, there are three main “bosses” with different needs: your business, your searchers, and your search engines. How do you answer to all of them?",
+      "url": "https://feedpress.me/link/9375/14742542/three-seo-bosses",
+      "publishedAt": "2021-09-10",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Moz",
+        "feedTitle": "The Moz Blog",
+        "author": "Ola King",
+        "categories": [],
+        "publishedRaw": "Fri, 10 Sep 2021 00:00:00 -0700"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-moz-link-9375-14737629-winning-page-speed",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-moz-blog-feed",
+      "title": "Winning the Page Speed Race: How to Turn Your Clunker of a Website Into a Race Car",
+      "summary": "Winning the page speed race requires the same things as winning a car race: making sure that your vehicle is as lightweight as possible, as powerful as possible, and that you navigate the racetrack as efficiently as possible.",
+      "url": "https://feedpress.me/link/9375/14737629/winning-page-speed",
+      "publishedAt": "2021-09-08",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Moz",
+        "feedTitle": "The Moz Blog",
+        "author": "Pam Aungst Cronin",
+        "categories": [],
+        "publishedRaw": "Wed, 08 Sep 2021 00:00:00 -0700"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-moz-link-9375-14735616-5-google-ads-ppc-best-practices",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-moz-blog-feed",
+      "title": "Responsive Search Ads: 5 Best Practices for Google Ads PPC Search Campaigns",
+      "summary": "These tips will help you optimize your responsive search ads in your Google Ads search campaigns, and increase clicks and conversions.",
+      "url": "https://feedpress.me/link/9375/14735616/5-google-ads-ppc-best-practices",
+      "publishedAt": "2021-09-07",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Moz",
+        "feedTitle": "The Moz Blog",
+        "author": "Tanuja Mahdavi",
+        "categories": [],
+        "publishedRaw": "Tue, 07 Sep 2021 00:00:00 -0700"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-moz-link-9375-14733670-calculate-seo-roi-with-google",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-moz-blog-feed",
+      "title": "How to Calculate Your SEO ROI Using Google Analytics",
+      "summary": "Measuring ROI for your SEO efforts involves two factors: KPIs and the cost of your current SEO campaigns. With GA, you can pinpoint where your audience is coming from, set goals to stay on track, and incorporate the most attractive keywords to rank better in search engines.",
+      "url": "https://feedpress.me/link/9375/14733670/calculate-seo-roi-with-google-analytics",
+      "publishedAt": "2021-09-06",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Moz",
+        "feedTitle": "The Moz Blog",
+        "author": "Adriana Stein",
+        "categories": [],
+        "publishedRaw": "Mon, 06 Sep 2021 00:00:00 -0700"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-moz-link-9375-14729254-find-seo-opportunities-with-stat",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-moz-blog-feed",
+      "title": "How to Use STAT to Find SEO Opportunities at Scale",
+      "summary": "Today, Cyrus explains how powerful STAT can be when you’re trying to discover SEO opportunities on a massive scale.",
+      "url": "https://feedpress.me/link/9375/14729254/find-seo-opportunities-with-stat",
+      "publishedAt": "2021-09-03",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Moz",
+        "feedTitle": "The Moz Blog",
+        "author": "Cyrus Shepard",
+        "categories": [],
+        "publishedRaw": "Fri, 03 Sep 2021 00:00:00 -0700"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "ind-moz-link-9375-14723651-targeted-impact-link-building-guide",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-moz-blog-feed",
+      "title": "The Guide to Targeted-Impact Link Building",
+      "summary": "Links drive rankings — that’s one thing that SEOs and marketers can agree on. But which rankings, and for which pages on your website? Use this guide to build links that impact rankings for specific pages on your website.",
+      "url": "https://feedpress.me/link/9375/14723651/targeted-impact-link-building-guide",
+      "publishedAt": "2021-09-01",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Moz",
+        "feedTitle": "The Moz Blog",
+        "author": "Garrett French",
+        "categories": [],
+        "publishedRaw": "Wed, 01 Sep 2021 00:00:00 -0700"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    }
+  ]
+}

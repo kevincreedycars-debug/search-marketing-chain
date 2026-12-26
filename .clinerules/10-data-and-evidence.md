@@ -36,10 +36,11 @@ Chain prefixes: `gseo`, `bseo`, `gaeo`, `caeo` (ChatGPT AEO), `claeo` (Claude AE
   limitations, notes).
 - Collected records: `data/research/<repository-id>.json` — `counts`, `kindLimitations`, `sourceIds`, `updated`,
   `collectedAt`, `records[]`. Record IDs use the repository `recordPrefix` (`alu`, `gdoc`, `gleak`, `gpat`, `gcourt`,
-  `rpap`, `task`) and are permanent. `industry-research` is browser-local (`dest: research-industry`, owner
+  `ind`, `rpap`, `task`) and are permanent. `industry-research` is browser-local (`dest: research-industry`, owner
   submissions through the Research Inbox), so it has no `recordsFile` and no `recordPrefix`.
 - `connectionStatus` is measured by `scripts/collect-sources.mjs` from a real fetch (`connected`, `blocked`,
-  `manual`, `not-configured`). Never mark a source connected because its URL is listed.
+  `manual`, `not-configured`, `error`, `disconnected`). Never mark a source connected because its URL is listed;
+  `error` / `disconnected` need `consecutiveFailures >= 1` and the reason in `errors`.
 - Records are **read-only pointers**. Presenting a record must not change a node `status`, add an evidence record or
   touch `research-register.json`. `reviewStatus` stays `unreviewed` and `nodeIds` stays empty until adjudication.
 - Destinations, counters and lists are derived from the registry at render time; never hardcode a repository name,
@@ -61,6 +62,23 @@ Chain prefixes: `gseo`, `bseo`, `gaeo`, `caeo` (ChatGPT AEO), `claeo` (Claude AE
   `research-register.json` or overwrite a record's `reviewStatus`, `nodeIds` or `firstSeen`.
 - Presentation reads the run log optionally (`data.js` → `state.collectionStatus`). Never hardcode a run id, run
   count, timestamp or per-source outcome in a view.
+
+## Source expansion: industry news and patent discovery (M5.2)
+
+- `industry-news` (`dest: research-news`, `recordPrefix: ind`, kind `industry-post`,
+  `data/research/industry-news.json`) holds publisher RSS items from one feed per source. A feed source carries its own
+  `idPrefix` (`ind-sej`, `ind-srt`, `ind-ahrefs`, `ind-semrush`, `ind-wordstream`, `ind-bing`, `ind-moz`) so ids from
+  different feeds cannot collide. A record is the publisher's own headline, summary, author, categories and date — never
+  the article text, and the publisher's own footer or a redirect URL is stored as printed and noted in `limitations`.
+  `industry-post` is commentary: it can never confirm a node.
+- Patent discovery lives in the `src-google-patents-document-pages` source: `watch[]` (publication numbers read one
+  document page at a time) plus `discovery: { relation: "forwardReferences", assigneeFilter: "Google", maxWatch }`. The
+  collector may only grow the watch list from the "Cited By" rows printed on those pages, only for rows whose printed
+  assignee matches the filter, and only up to `maxWatch`; one generation per run. A discovered record keeps
+  `details.discoveredFrom` (`publicationNumber`, `relation`, `citedByAssignee`) and never loses it.
+- Discovery is still a pointer, not a finding: a patent is not proof of deployment and never changes a node `status`.
+- `totals.sources` is the registry size at the newest run, so it may be smaller than the registry after a new source is
+  registered (validator warning, `docs/DECISIONS.md` D-014); it is an error only when larger.
 
 ## Compatibility
 

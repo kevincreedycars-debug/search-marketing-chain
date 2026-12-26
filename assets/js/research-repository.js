@@ -18,6 +18,7 @@ const DETAIL_CHIPS = {
   paper: ['venue', 'authors', 'type'],
   incident: ['affectedProducts', 'beganAt'],
   'leak-report': ['publisher'],
+  'industry-post': ['author', 'categories'],
   task: ['state']
 };
 
@@ -27,6 +28,10 @@ const DETAIL_SUFFIX = { claimsCount: ' claims' };
 const SOURCE_STATUS = {
   connected: { label: 'Connected', badge: 'badge-confirmed' },
   blocked: { label: 'Blocked', badge: 'badge-suspected' },
+  // A source that was once reachable and now fails keeps its last outcome on the row: the
+  // label says disconnected or error, never connected, so the status stays measured (M5.2).
+  disconnected: { label: 'Disconnected', badge: 'badge-suspected' },
+  error: { label: 'Error', badge: 'badge-suspected' },
   manual: { label: 'Manual entry', badge: 'badge-evidence' },
   'not-configured': { label: 'Not configured', badge: 'badge-evidence' }
 };
@@ -102,6 +107,10 @@ function chipValue(value, suffix) {
 function detailChips(record) {
   const details = record.details || {};
   const chips = [];
+  // A patent the collector discovered is shown with the citation that found it (M5.2), so a
+  // reader can see how it entered the watch list rather than taking the record on trust.
+  const cited = details.discoveredFrom && details.discoveredFrom.publicationNumber;
+  if (cited) chips.push('Cited by ' + cited);
   (DETAIL_CHIPS[record.kind] || []).forEach((key) => {
     const value = details[key];
     if (value === null || value === undefined || value === '') return;

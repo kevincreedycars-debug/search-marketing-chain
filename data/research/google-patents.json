@@ -12,15 +12,15 @@
     "src-google-patents-public-data"
   ],
   "updated": "2026-12-26",
-  "collectedAt": "2026-12-26T16:22:09Z",
+  "collectedAt": "2026-12-26T21:44:55Z",
   "counts": {
-    "total": 9,
-    "unreviewed": 9,
+    "total": 45,
+    "unreviewed": 45,
     "reviewed": 0,
     "promoted": 0,
     "excluded": 0,
     "kinds": {
-      "patent": 9
+      "patent": 45
     }
   },
   "kindLimitations": {
@@ -53,6 +53,125 @@
         "claimsCount": 20,
         "firstClaim": "1. A method performed by a computing system, the method comprising: receiving, by a computing system comprising one or more processors, data specifying a search query and a geographic location of a mobile device from which the search query was received; determining, by the computing system, based on selection data for the search query, whether a local intent measure for the search query meets a threshold value indicating an implicit specification of locality; receiving, by the computing system, data specifying a set of documents determined to be relevant to the search query, wherein the set of documents comprises a first local document and a second document, wherein the first local document…",
         "office": "US"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us11816114b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Modifying search result ranking based on implicit user feedback",
+      "summary": "The present disclosure includes systems and techniques relating to ranking search results of a search query. In general, the subject matter described in this specification can be embodied in a computer-implemented method that includes determining a measure of relevance for a document result within a context of a search query for which the document result is returned, the determining being based on a first number in relation to a second number, the first number corresponding to longer views of the document result, and the second number corresponding to at least shorter views of the document result; and outputting the measure of relevance to a ranking engine for ranking of search results, inc…",
+      "url": "https://patents.google.com/patent/US11816114B1/en",
+      "publishedAt": "2023-11-14",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US11816114B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Simon Tong",
+          "Noam M. Shazeer",
+          "Michelangelo Diligenti"
+        ],
+        "priorityDate": "2006-11-02",
+        "filingDate": "2021-11-23",
+        "publicationDate": "2023-11-14",
+        "claimsCount": 21,
+        "firstClaim": "1. A system comprising: one or more computers and one or more storage devices on which are stored instructions that are operable, when executed by the one or more computers, to cause the one or more computers to perform operations comprising: determining a first number representing a count of longer views of a document following selections of search results, where the search results reference the document in response to submissions of a search query to a search engine, wherein the submissions of the search query comprise submissions by speech input into client devices, and wherein longer views of a document comprise audio presentations, on client devices, longer than a first threshold lengt…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Llc"
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us11775535b2",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Presenting search result information",
+      "summary": "A method of presenting computer-generated search result information can include receiving a search request from a client computer; identifying a plurality of search results responsive to the search request; ranking the plurality of search results using content in one or more web notebooks; and providing the ranked plurality of search results for presentation in the client computer. Using the content can include determining whether at least one of a title, a heading, clipped content, metadata or a user-annotation in at least one web notebook relates to the search request and, if so, increasing a ranking of at least one search result referenced by the at least one web notebook.",
+      "url": "https://patents.google.com/patent/US11775535B2/en",
+      "publishedAt": "2023-10-03",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US11775535B2",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Michael Frumkin",
+          "Benedict A. Gomes",
+          "Christopher Rohrs",
+          "Shashi Seth",
+          "Avni Stocky",
+          "Bay-Wei Chang",
+          "Xiangtian Dai",
+          "Kushal Dave",
+          "Paul Fontes"
+        ],
+        "priorityDate": "2006-05-10",
+        "filingDate": "2019-12-11",
+        "publicationDate": "2023-10-03",
+        "claimsCount": 14,
+        "firstClaim": "1. A method implemented by one or more processors, the method comprising: identifying an entry, created based on user interface input provided by a given user via a given client device, wherein the entry is directed to a given web document, includes metadata about the given user, and includes user-supplied free-form text that is based on the user interface input, wherein the given web document is authored by an authoring user that is distinct from the given user, and wherein the given web document does not include one or more particular terms of the user-supplied free-form text; receiving, from an additional client device of an additional user that is in addition to the given user, a search…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US9852191B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Llc"
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us11188544b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Modifying search result ranking based on implicit user feedback",
+      "summary": "The present disclosure includes systems and techniques relating to ranking search results of a search query. In general, the subject matter described in this specification can be embodied in a computer-implemented method that includes determining a measure of relevance for a document result within a context of a search query for which the document result is returned, the determining being based on a first number in relation to a second number, the first number corresponding to longer views of the document result, and the second number corresponding to at least shorter views of the document result; and outputting the measure of relevance to a ranking engine for ranking of search results, inc…",
+      "url": "https://patents.google.com/patent/US11188544B1/en",
+      "publishedAt": "2021-11-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US11188544B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Simon Tong",
+          "Noam M. Shazeer",
+          "Michelangelo Diligenti"
+        ],
+        "priorityDate": "2006-11-02",
+        "filingDate": "2019-03-11",
+        "publicationDate": "2021-11-30",
+        "claimsCount": 18,
+        "firstClaim": "1. A system comprising: a client device comprising (i) one or more computers embedded in the client device, and (ii) memory; wherein the client device comprises: a speech input device for receiving speech input from a user using the client device; an audio output device for providing auditory output from the client device; result selection logs stored on memory of the client device; and a tracking component that is operable to store in the result selection logs information about search result selections made by users of the client device and selection data that comprises, for each user selection made by any user of the client device and not by other users of a search engine on a search resu…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Llc"
+        }
       },
       "firstSeen": "2026-12-26",
       "lastSeen": "2026-12-26"
@@ -119,6 +238,44 @@
         "claimsCount": 20,
         "firstClaim": "1. A method performed by data processing apparatus, the method comprising: receiving queries, each query received from a corresponding user device; for each query received: receiving data indicating resources identified by a search operation as being responsive to the query and ranked according to a first order, each resource having corresponding search score by which the resources are ranked in responsiveness to the query relative to the other resources identified by a search operation as being responsive to the query; selecting a proper subset of the resources, the proper subset of resources including at least two or more resources; for each resource in the proper subset, determining a co…",
         "office": "US"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us10229166b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Modifying search result ranking based on implicit user feedback",
+      "summary": "The present disclosure includes systems and techniques relating to ranking search results of a search query. In general, the subject matter described in this specification can be embodied in a computer-implemented method that includes determining a measure of relevance for a document result within a context of a search query for which the document result is returned, the determining being based on a first number in relation to a second number, the first number corresponding to longer views of the document result, and the second number corresponding to at least shorter views of the document result; and outputting the measure of relevance to a ranking engine for ranking of search results, inc…",
+      "url": "https://patents.google.com/patent/US10229166B1/en",
+      "publishedAt": "2019-03-12",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US10229166B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Simon Tong",
+          "Noam M. Shazeer",
+          "Michelangelo Diligenti"
+        ],
+        "priorityDate": "2006-11-02",
+        "filingDate": "2017-10-25",
+        "publicationDate": "2019-03-12",
+        "claimsCount": 19,
+        "firstClaim": "1. A system comprising: one or more computers and one or more storage devices on which are stored instructions that are operable, when executed by the one or more computers, to cause the one or more computers to perform operations comprising: maintaining, in a result selection log, data regarding users' interactions with search results from an Internet search engine for multiple users, each log entry in the result selection log for an actual interaction being specific to one interaction and including data identifying a respective user, a query submitted by the user, one or more search results presented by the search engine in response to the query, a document selected by the user from among…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Llc"
+        }
       },
       "firstSeen": "2026-12-26",
       "lastSeen": "2026-12-26"
@@ -195,6 +352,924 @@
       "lastSeen": "2026-12-26"
     },
     {
+      "id": "gpat-us9811566b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Modifying search result ranking based on implicit user feedback",
+      "summary": "The present disclosure includes systems and techniques relating to ranking search results of a search query. In general, the subject matter described in this specification can be embodied in a computer-implemented method that includes determining a measure of relevance for a document result within a context of a search query for which the document result is returned, the determining being based on a first number in relation to a second number, the first number corresponding to longer views of the document result, and the second number corresponding to at least shorter views of the document result; and outputting the measure of relevance to a ranking engine for ranking of search results, inc…",
+      "url": "https://patents.google.com/patent/US9811566B1/en",
+      "publishedAt": "2017-11-07",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9811566B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Simon Tong",
+          "Noam M. Shazeer",
+          "Michelangelo Diligenti"
+        ],
+        "priorityDate": "2006-11-02",
+        "filingDate": "2016-01-11",
+        "publicationDate": "2017-11-07",
+        "claimsCount": 20,
+        "firstClaim": "1. A system comprising: a client system implemented on one or more computers for use by a plurality of users; wherein the client system comprises: result selection logs stored on memory devices of the client system; and a tracking component that is operable to store in the result selection logs information about search result selections made by users of the client system; wherein the client system is programmed with instructions that are operable, when executed on the client system, to cause the client system to perform operations to: submit a search query to a search engine that receives search queries from the client system and from other sources of queries; receive search results respons…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us9697259b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Refining search results",
+      "summary": "A computer-implemented method for processing query information includes receiving data representative of a search query from a user search session. The method also includes identifying a plurality of search results based upon the search query. Each search result is associated with a plurality of user characteristics and data that represents requestor behavior relative to previously submitted queries associated with the respective search result. The method also includes ordering the plurality of user characteristics based upon the data that represents requestor behavior relative to previously submitted queries and the respective search result. The method also includes adjusting the ordered p…",
+      "url": "https://patents.google.com/patent/US9697259B1/en",
+      "publishedAt": "2017-07-04",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9697259B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Oleksandr Grushetskyy",
+          "Andrei Lopatenko"
+        ],
+        "priorityDate": "2009-08-31",
+        "filingDate": "2013-07-29",
+        "publicationDate": "2017-07-04",
+        "claimsCount": 22,
+        "firstClaim": "1. A computer-implemented method for processing query information, comprising: receiving data representative of a search query from a user located at a geographic location; determining whether multiple countries have a characteristic in common with the geographic location where the user is located; selecting, as a proper subset of the multiple countries, a plurality of countries that are each determined to have the characteristic in common with the geographic location where the user is located; identifying a plurality of search results responsive to the search query, wherein each search result refers to a respective particular document; accessing, for each particular search result of a plur…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us9623119b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Accentuating search results",
+      "summary": "Methods, systems, and apparatus, including computer programs encoded on a computer storage medium, for improving search results. In one aspect, a method includes receiving documents responsive to a query, each document having an associated score indicative of the document's relevance to the query. The method includes determining, for a plurality of the associated scores, a distribution of the scores along a dimension that measures trustworthiness of the scores. The method also includes reducing each of one or more of the plurality of associated scores by an amount determined based on the score's respective trustworthiness and properties of the distribution, and ranking the documents to acco…",
+      "url": "https://patents.google.com/patent/US9623119B1/en",
+      "publishedAt": "2017-04-18",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9623119B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Leonard Wei"
+        ],
+        "priorityDate": "2010-06-29",
+        "filingDate": "2010-06-29",
+        "publicationDate": "2017-04-18",
+        "claimsCount": 32,
+        "firstClaim": "1. A computer-implemented method, comprising: receiving documents responsive to a query, each document having a respective associated score indicative of the document's relevance to the query, wherein: each respective associated score is based on a respective value for each of a plurality of different score factors; each score factor for a given associated score corresponds to a different criterion than each other score factor for the given associated score; and each score factor has a respective trustworthiness score that indicates a respective reliability of values determined based on the score factor; determining, based on the trustworthiness scores for the score factors of a plurality o…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us9436742b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Ranking search result documents based on user attributes",
+      "summary": "Methods and apparatus for ranking search result documents for a query of a user based on one or more attributes of the user that are associated with one or more of the search result documents. User attributes of the user's user profile may be matched to user attributes of a search result document and the search result document ranked based at least in part on bias measures associated with the matched user attributes. Some implementations are directed to determining, for each of a plurality of documents, multiple user attributes and associated bias measures to associate with the document. A user attribute and associated bias measure for the document may be determined based on indicated inter…",
+      "url": "https://patents.google.com/patent/US9436742B1/en",
+      "publishedAt": "2016-09-06",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9436742B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Moustafa Hammad",
+          "Dandapani Sivakumar",
+          "Pranav Kumar Tiwari",
+          "Sumit Kumar Sanghai",
+          "Shachi Dave",
+          "Selvam Mahalingam",
+          "Deepak Raghuwanshi"
+        ],
+        "priorityDate": "2014-03-14",
+        "filingDate": "2014-03-14",
+        "publicationDate": "2016-09-06",
+        "claimsCount": 19,
+        "firstClaim": "1. A computer-implemented method, comprising: identifying search result documents for a query submitted by a user; identifying one or more user attributes associated with the user; identifying, for a given document of the search result documents, a set of one or more of the user attributes that are each associated with the given document; identifying, for each of the user attributes of the set, a bias measure for the given document, wherein the bias measure for a user attribute of the set is based on a quantity of indicated interactions with the given document by a set of users associated with the user attribute compared to a second quantity of indicated interactions with the given document…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8510294B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us9418104b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Refining search results",
+      "summary": "A computer-implemented method for processing query information includes receiving data representative of a search query from a user search session. The method also includes identifying a plurality of search results based upon the search query. Each search result is associated with a plurality of user characteristics and data that represents requestor behavior relative to previously submitted queries associated with the respective search result. The method also includes ordering the plurality of user characteristics based upon the data that represents requestor behavior relative to previously submitted queries and the respective search result. The method also includes adjusting the ordered p…",
+      "url": "https://patents.google.com/patent/US9418104B1/en",
+      "publishedAt": "2016-08-16",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9418104B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Oleksandr Grushetskyy",
+          "Andrei Lopatenko"
+        ],
+        "priorityDate": "2009-08-31",
+        "filingDate": "2012-09-14",
+        "publicationDate": "2016-08-16",
+        "claimsCount": 24,
+        "firstClaim": "1. A computer-implemented method comprising: obtaining a plurality of search results responsive to a search query submitted by a user, wherein each search result refers to a respective document that is associated with a respective plurality of click measures, each click measure relating to a different country and representing, at least, a measure of behavior of users associated with the respective country in regards to the document when the document was referred to in a search result previously provided in response to the search query, wherein a plurality of the users are located in one or more countries that are different than the country of the user; determining that a language of a parti…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us9390143b2",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Recent interest based relevance scoring",
+      "summary": "A computer-implemented method for processing query information includes receiving prior queries followed by a current query, the prior and current queries being received within an activity period an originating with a search requester. The method also includes receiving a plurality of search results based on the current query. Each search result identifying a search result document, each respective search result document being associated with a query specific score indicating a relevance of the document to the current query. The method also includes determining a first category based, at least in part, on the prior queries. The method also includes identifying a plurality of prior activity…",
+      "url": "https://patents.google.com/patent/US9390143B2/en",
+      "publishedAt": "2016-07-12",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9390143B2",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Philip A. McDonnell",
+          "Glen M. Jeh",
+          "Taher H. Haveliwala",
+          "Yair Kurzion"
+        ],
+        "priorityDate": "2009-10-02",
+        "filingDate": "2015-01-22",
+        "publicationDate": "2016-07-12",
+        "claimsCount": 15,
+        "firstClaim": "1. A method performed by a data processing apparatus, the method comprising: identifying, for a user that submitted a query, a short-term category of interest; identifying, based on the query, a search result that has an associated category selection value and a general selection value, wherein: the category selection value is based on a count of selections of the search result as a portion of combined selection counts for search results responsive to the query for one or more users classified as having the short-term category of interest; and the general selection value is based on a count of selections of the search result as a portion of combined selection counts for search results respo…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us9361318b2",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Adjacent search results exploration",
+      "summary": "The specification relates to the creation of an image space by receiving an initial image query. A plurality of search queries related to the initial search query are determined. Image results for the initial search query and the plurality of related search queries are obtained. A panel of images representing a number of images from the initial search query and panels of images representing a number of images from the plurality of related search queries are generated. These panels are used to provide an image space. The image space can be centered on the panel representing the resultant images related to the initial search query and can be surrounded by panels representing the resultant ima…",
+      "url": "https://patents.google.com/patent/US9361318B2/en",
+      "publishedAt": "2016-06-07",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9361318B2",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "David Kogan"
+        ],
+        "priorityDate": "2013-01-02",
+        "filingDate": "2015-03-27",
+        "publicationDate": "2016-06-07",
+        "claimsCount": 20,
+        "firstClaim": "The invention claimed is: 1. A method comprising: receiving an initial search query; determining a plurality of first search queries related to the initial search query; obtaining image results associated with the initial search query, and obtaining respective image results associated with each first search query related to the initial search query; generating, from respective obtained image results, a panel of images comprising images associated with the initial search query, and panels of images each comprising images associated with a respective first search query related to the initial search query; providing an image space for presentation of one or more of the panels of images; receiv…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us9235627b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Modifying search result ranking based on implicit user feedback",
+      "summary": "The present disclosure includes systems and techniques relating to ranking search results of a search query. In general, the subject matter described in this specification can be embodied in a computer-implemented method that includes determining a measure of relevance for a document result within a context of a search query for which the document result is returned, the determining being based on a first number in relation to a second number, the first number corresponding to longer views of the document result, and the second number corresponding to at least shorter views of the document result; and outputting the measure of relevance to a ranking engine for ranking of search results, inc…",
+      "url": "https://patents.google.com/patent/US9235627B1/en",
+      "publishedAt": "2016-01-12",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9235627B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Simon Tong",
+          "Noam M. Shazeer",
+          "Michelangelo Diligenti"
+        ],
+        "priorityDate": "2006-11-02",
+        "filingDate": "2013-12-30",
+        "publicationDate": "2016-01-12",
+        "claimsCount": 20,
+        "firstClaim": "1. A computer-implemented method comprising: determining a first number representing a count of longer views of a document following selections of search results, where the search results reference the document in response to submissions of a search query to a search engine; determining a second number representing a count of shorter views of the document following the selections of the search results, where the search results reference the document in response to submissions of the search query; determining a measure of relevance for the document with respect to the search query based on a ratio between the first number and the second number; and outputting the measure of relevance to a ra…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us9195717b2",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Image result provisioning based on document classification",
+      "summary": "A system is configured to receive a search query; obtain search results, based on the search query, that identify documents relevant to the search query; identify image attributes associated with one or more of the documents; obtain classification metrics that include information for determining a measure of image intent associated with the one or more of the documents; determine the measure of image intent, associated with the one or more of the documents, based on the image attributes and the classification metrics; determine whether the measure of image intent satisfies a threshold; generate a search results document that selectively includes the image results or the search results based…",
+      "url": "https://patents.google.com/patent/US9195717B2/en",
+      "publishedAt": "2015-11-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9195717B2",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "David Ross Hertzman MILLER",
+          "Tova Wiener NADLER"
+        ],
+        "priorityDate": "2012-06-26",
+        "filingDate": "2013-03-13",
+        "publicationDate": "2015-11-24",
+        "claimsCount": 20,
+        "firstClaim": "1. A method, comprising: receiving, by at least one of one or more server devices and from a client, a search query; obtaining, by at least one of the one or more server devices, search results based on the search query, the search results identifying documents relevant to the search query; identifying, by at least one of the one or more server devices, image attributes associated with one or more of the documents, the image attributes identifying information, within the one or more of the documents, associated with images; obtaining, by at least one of the one or more server devices, classification metrics that include information for determining a measure of image intent associated with t…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8868548B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us9183499b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Evaluating quality based on neighbor features",
+      "summary": "Methods, systems, and apparatus for computing quality scores based on neighbor features. In one aspect, a method includes obtaining a quality model that was trained using a set of training entities; identifying a set of candidate entities that are different from each of the training entities; for each candidate entity: obtaining a first quality score for the candidate entity; obtaining one or more neighbor features for neighbor entities of the candidate entity, where each neighbor entity of the candidate entity is linked to the candidate entity; obtaining one or more entity specific feature values for the candidate entity, where each entity specific feature value is determined independent o…",
+      "url": "https://patents.google.com/patent/US9183499B1/en",
+      "publishedAt": "2015-11-10",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9183499B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Igor Krivokon",
+          "Vladimir Ofitserov",
+          "Oleg Kislyuk"
+        ],
+        "priorityDate": "2013-04-19",
+        "filingDate": "2013-04-19",
+        "publicationDate": "2015-11-10",
+        "claimsCount": 20,
+        "firstClaim": "1. A computer-implemented method, comprising: obtaining a first quality model that was trained using a first set of training entities; identifying a set of candidate entities, where each candidate entity is different from each of the training entities; for each candidate entity in the set of candidate entities: obtaining a first quality score for the candidate entity; obtaining one or more neighbor features for neighbor entities of the candidate entity, where each neighbor entity of the candidate entity is an entity that is linked to the candidate entity; obtaining one or more entity specific feature values for the candidate entity, where each entity specific feature value is determined ind…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us9152678b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Time based ranking",
+      "summary": "Apparatus, systems and methods for content ranking are disclosed. Historical click-through rates of first and second content items for a query are determined from an analysis of click logs and query logs. Temporal changes in the historical click-through rate of the first and second content items are identified. The rankings of the first and second content items are adjusted based on the temporal change.",
+      "url": "https://patents.google.com/patent/US9152678B1/en",
+      "publishedAt": "2015-10-06",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9152678B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Philip A. McDonnell"
+        ],
+        "priorityDate": "2007-10-11",
+        "filingDate": "2014-12-08",
+        "publicationDate": "2015-10-06",
+        "claimsCount": 30,
+        "firstClaim": "1. A method comprising: determining historical click-through rates over a plurality of time periods for a first search result responsive to a query and for a second search result responsive to the query wherein the first and second search results refer to different respective web pages; calculating click-fractions for one or more of the plurality of time periods based on the determined historical click-through rates of the first and second search results; determining that a particular click-fraction of the calculated click-fractions in a first time period of the plurality of time periods exceeds a minimum change threshold; receiving the query from a user during a second time period that chr…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us9092510b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Modifying search result ranking based on a temporal element of user feedback",
+      "summary": "In general, the subject matter described in this specification can be embodied in a method that includes: obtaining user feedback associated with quality of an electronic document; adjusting a measure of relevance for the electronic document based on a temporal element of the user feedback; and outputting the measure of relevance to a ranking engine for ranking of search results, including the electronic document, for a search for which the electronic document is returned. Obtaining the user feedback can include receiving user selections of documents presented by a document search service, the method can include evaluating the user selections in accordance with an implicit user feedback mod…",
+      "url": "https://patents.google.com/patent/US9092510B1/en",
+      "publishedAt": "2015-07-28",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9092510B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Robert J. Stets, Jr.",
+          "Mark Andrew Paskin"
+        ],
+        "priorityDate": "2007-04-30",
+        "filingDate": "2007-04-30",
+        "publicationDate": "2015-07-28",
+        "claimsCount": 15,
+        "firstClaim": "1. A computer-implemented method comprising: obtaining user feedback associated with quality of a document including receiving user selections of the document and a plurality of other documents presented by a document search service; adjusting a measure of relevance for the document, including: determining a first click trend for the document, the first click trend comprising a plurality of first date intervals and, for each of the first date intervals, a respective volume of user selections of the document in search results provided by the document search service within the date interval; determining a second click trend for the other documents, the second click trend comprising a pluralit…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us20150161129a1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Image result provisioning based on document classification",
+      "summary": "A system is configured to receive a search query; obtain search results, based on the search query, that identify documents relevant to the search query; identify image attributes associated with one or more of the documents; obtain classification metrics that include information for determining a measure of image intent associated with the one or more of the documents; determine the measure of image intent, associated with the one or more of the documents, based on the image attributes and the classification metrics; determine whether the measure of image intent satisfies a threshold; generate a search results document that selectively includes the image results or the search results based…",
+      "url": "https://patents.google.com/patent/US20150161129A1/en",
+      "publishedAt": "2015-06-11",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US20150161129A1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "David Ross Hertzman MILLER",
+          "Tova Wiener NADLER"
+        ],
+        "priorityDate": "2012-06-26",
+        "filingDate": "2013-03-13",
+        "publicationDate": "2015-06-11",
+        "claimsCount": 20,
+        "firstClaim": "1. A method, comprising: receiving, by at least one of one or more server devices and from a client, a search query; obtaining, by at least one of the one or more server devices, search results based on the search query, the search results identifying documents relevant to the search query; identifying, by at least one of the one or more server devices, image attributes associated with one or more of the documents, the image attributes identifying information, within the one or more of the documents, associated with images; obtaining, by at least one of the one or more server devices, classification metrics that include information for determining a measure of image intent associated with t…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8868548B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us9009146b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Ranking search results based on similar queries",
+      "summary": "In general, in one aspect, embodiments of the invention feature a computer-implemented method for providing input to a document ranking process for ranking a plurality of documents, the document ranking process taking as input a quality of result statistic for an individual document in the plurality of documents, the plurality of documents having been identified in response to a query, the quality of results statistic being for the query and the individual document. The method for providing input can include, for a first document identified as a search result of a user-submitted query, scoring one or more other queries based upon a similarity to the user-submitted query, each of the one or…",
+      "url": "https://patents.google.com/patent/US9009146B1/en",
+      "publishedAt": "2015-04-14",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9009146B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Andrei Lopatenko",
+          "Hyung-Jin Kim",
+          "Sandor Dornbush",
+          "Leonard Wei",
+          "Timothy P. Kilbourn",
+          "Mikhail Lopyrev"
+        ],
+        "priorityDate": "2009-04-08",
+        "filingDate": "2012-05-21",
+        "publicationDate": "2015-04-14",
+        "claimsCount": 20,
+        "firstClaim": "1. A computer-implemented method comprising: for a document identified as a search result of a user-submitted query, scoring one or more other queries based upon a similarity to the user-submitted query, each of the one or more other queries being different from the user-submitted query, where scoring the one or more other queries comprises: receiving optional terms, regular terms, and stopword terms of the user-submitted query; receiving an optional-term weight, a regular-term weight; and a stopword-term weight; receiving terms of the one or more other queries; determining for each of the other queries whether the other query includes an exact match for each required term in the user-submi…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8996516b2",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Adjacent search results exploration",
+      "summary": "The specification relates to the creation of an image space by receiving an initial image query. A plurality of search queries related to the initial search query are determined. Image results for the initial search query and the plurality of related search queries are obtained. A panel of images representing a number of images from the initial search query and panels of images representing a number of images from the plurality of related search queries are generated. These panels are used to provide an image space. The image space can be centered on the panel representing the resultant images related to the initial search query and can be surrounded by panels representing the resultant ima…",
+      "url": "https://patents.google.com/patent/US8996516B2/en",
+      "publishedAt": "2015-03-31",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8996516B2",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "David Kogan"
+        ],
+        "priorityDate": "2013-01-02",
+        "filingDate": "2013-01-02",
+        "publicationDate": "2015-03-31",
+        "claimsCount": 23,
+        "firstClaim": "The invention claimed is: 1. A method comprising: receiving an initial search query; determining a plurality of first search queries related to the initial search query; obtaining image results associated with the initial search query, and obtaining respective image results associated with each first search query related to the initial search query; generating, from respective obtained image results, a panel of images comprising images associated with the initial search query, and panels of images each comprising images associated with a respective first search query related to the initial search query; providing an image space for presentation, the image space being centered on the panel c…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8977612b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Generating a related set of documents for an initial set of documents",
+      "summary": "Methods, systems, and apparatus, including computer programs encoded on computer storage media, for identifying one or more second documents related to one or more first documents. Strength of relationship scores between candidate documents in a group of candidate documents and each first document are determined by aggregating user selection data for users, the user selection data indicating, for each user, whether the user viewed the candidate document during a window of time after the first document is presented to the user on a search results web page in response to a query. An aggregate strength of relationship score is calculated for each candidate document from the strength of relatio…",
+      "url": "https://patents.google.com/patent/US8977612B1/en",
+      "publishedAt": "2015-03-10",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8977612B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Simon Tong",
+          "Benjamin N. Lee",
+          "Eric E. Altendorf"
+        ],
+        "priorityDate": "2009-07-20",
+        "filingDate": "2012-09-14",
+        "publicationDate": "2015-03-10",
+        "claimsCount": 36,
+        "firstClaim": "1. A computer-implemented method for identifying one or more second documents related to one or more documents of a set of first documents, the method comprising: for each candidate document in a plurality of candidate documents and each of the first documents, aggregating user selection data for multiple users, the first documents and the candidate documents being in a corpus of web documents, the user selection data indicating, for each of the multiple users, an amount of time the user viewed the candidate document during a window of time after the first document was presented to the user on a search results web page in response to a query; determining a respective strength of relationshi…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8972391b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Recent interest based relevance scoring",
+      "summary": "A computer-implemented method for processing query information includes receiving prior queries followed by a current query, the prior and current queries being received within an activity period an originating with a search requester. The method also includes receiving a plurality of search results based on the current query. Each search result identifying a search result document, each respective search result document being associated with a query specific score indicating a relevance of the document to the current query. The method also includes determining a first category based, at least in part, on the prior queries. The method also includes identifying a plurality of prior activity…",
+      "url": "https://patents.google.com/patent/US8972391B1/en",
+      "publishedAt": "2015-03-03",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8972391B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Philip McDonnell",
+          "Glen M. Jeh",
+          "Taher H. Haveliwala",
+          "Yair Kurzion"
+        ],
+        "priorityDate": "2009-10-02",
+        "filingDate": "2009-10-02",
+        "publicationDate": "2015-03-03",
+        "claimsCount": 27,
+        "firstClaim": "1. A non-transitory computer readable storage medium having a computer program stored thereon, the program comprising instructions that, when executed by data processing apparatus, cause the data processing apparatus to perform operations comprising: analyzing a recent search activity period of a user to determine a short-term category of interest of the user, wherein the analyzing comprises comparing queries submitted by the user during the recent search activity period with categories of selected search results that were selected by the user during the recent search activity period; obtaining a plurality of search results responsive to a query, each of the plurality of search results havi…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8972394b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Generating a related set of documents for an initial set of documents",
+      "summary": "Methods, systems, and apparatus, including computer programs encoded on computer storage media, for identifying one or more second documents related to one or more first documents. Strength of relationship scores between candidate documents in a group of candidate documents and each first document are determined by aggregating user selection data for users, the user selection data indicating, for each user, whether the user viewed the candidate document during a window of time after the first document is presented to the user on a search results web page in response to a query. An aggregate strength of relationship score is calculated for each candidate document from the strength of relatio…",
+      "url": "https://patents.google.com/patent/US8972394B1/en",
+      "publishedAt": "2015-03-03",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8972394B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Simon Tong",
+          "Benjamin N. Lee",
+          "Eric E. Altendorf"
+        ],
+        "priorityDate": "2009-07-20",
+        "filingDate": "2013-05-20",
+        "publicationDate": "2015-03-03",
+        "claimsCount": 29,
+        "firstClaim": "1. A computer-implemented method for identifying one or more second documents related to one or more documents of a set of first documents, the method comprising: aggregating user selection data for multiple users, the first documents and a group of candidate documents being in a corpus of web documents, the user selection data indicating, for each of the multiple users, whether the user viewed one of the candidate documents during a window of time after a search result corresponding to one of the first documents was presented to the user on a search results web page in response to a query; determining, using the aggregated user selection data, a respective strength of relationship score be…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8959093b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Ranking search results based on anchors",
+      "summary": "In general, one aspect described can be embodied in a method for providing input to a document ranking process for ranking a plurality of documents, the document ranking process taking as input a quality of result statistic for a query and an individual document. The method can include, for a first document identified as a search result of a query, receiving information regarding an anchor contained within the first document, where the anchor provides a link to a second document; deriving a quality of result statistic for the second document from at least a portion of first data associated with the first document and the query, the first data being indicative of user behavior relative to th…",
+      "url": "https://patents.google.com/patent/US8959093B1/en",
+      "publishedAt": "2015-02-17",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8959093B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Ajay P. Nerurkar"
+        ],
+        "priorityDate": "2010-03-15",
+        "filingDate": "2010-03-15",
+        "publicationDate": "2015-02-17",
+        "claimsCount": 20,
+        "firstClaim": "1. A computer-implemented method comprising: obtaining, at a computer system, a plurality of search results in response to a query, the plurality of search results including a first reference to a first document and a second reference to a second document; determining that the first document referenced in the plurality of search results includes a link to the second document referenced in the plurality of search results; in response to determining that the first document referenced in the plurality of search results includes a link to the second document referenced in the plurality of search results, computing a quality of result statistic for the second document based on: a first measure o…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8938463b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Modifying search result ranking based on implicit user feedback and a model of presentation bias",
+      "summary": "The present disclosure includes systems and techniques relating to ranking search results of a search query. In general, the subject matter described in this specification can be embodied in a computer-implemented method that includes: receiving multiple features, including a first feature indicative of presentation bias that affects document result selection for search results presented in a user interface of a document search service; obtaining, based on the multiple features, information regarding document result selections for searches performed using the document search service; generating a prior model using the information, the prior model representing a background probability of doc…",
+      "url": "https://patents.google.com/patent/US8938463B1/en",
+      "publishedAt": "2015-01-20",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8938463B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Adrian D. Corduneanu"
+        ],
+        "priorityDate": "2007-03-12",
+        "filingDate": "2007-03-12",
+        "publicationDate": "2015-01-20",
+        "claimsCount": 27,
+        "firstClaim": "1. A computer-implemented method comprising: obtaining information regarding selections of search results provided in response to a plurality of search queries, the obtained information for one or more of the selected search results comprising one or more presentation bias features of a presentation of the search result and one or more relevancy features of the search result, wherein at least one of the presentation bias features is a rank of the search result in the search results; training a model using the obtained information, wherein the model is trained to predict a click through rate based on input comprising the one or more presentation bias features and the one or more relevancy fe…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8924379b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Temporal-based score adjustments",
+      "summary": "Methods, systems, and apparatus, including computer programs encoded on computer storage media, for determining temporal based score adjustments are provided. One method includes receiving a query and obtaining a score for responsive documents. The method further includes adjusting the scores for the documents according to an age classification for one or more related queries for the documents. Another method includes storing popularity data for queries over time; identifying a query and associated extended queries from the popularity data, and storing time trend data associating the query and one or more periods of time with a respective extended query. Another method includes storing popu…",
+      "url": "https://patents.google.com/patent/US8924379B1/en",
+      "publishedAt": "2014-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8924379B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Andrei Lopatenko"
+        ],
+        "priorityDate": "2010-03-05",
+        "filingDate": "2010-03-05",
+        "publicationDate": "2014-12-30",
+        "claimsCount": 9,
+        "firstClaim": "1. A computer-implemented method, comprising: identifying a plurality of documents responsive to a first query, and obtaining a respective score for each document of the plurality of documents, wherein each document is associated with a plurality of previously received related queries for which the document was responsive as a search result, and wherein the related queries match the first query; for each document: determining a respective age classification of each of the related queries associated with the document as new or old depending on whether one or more terms of the respective related query are temporal terms that provide a temporal meaning for the query; and adjusting the score fo…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8909655b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Time based ranking",
+      "summary": "Apparatus, systems and methods for content ranking are disclosed. Historical click-through rates of first and second content items for a query are determined from an analysis of click logs and query logs. Temporal changes in the historical click-through rate of the first and second content items are identified. The rankings of the first and second content items are adjusted based on the temporal change.",
+      "url": "https://patents.google.com/patent/US8909655B1/en",
+      "publishedAt": "2014-12-09",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8909655B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Philip McDonnell"
+        ],
+        "priorityDate": "2007-10-11",
+        "filingDate": "2007-10-11",
+        "publicationDate": "2014-12-09",
+        "claimsCount": 30,
+        "firstClaim": "1. A method implemented by at least one data processing apparatus, the method comprising: determining historical click-through rates over a plurality of time periods for a first search result responsive to a query and for a second search result responsive to the query wherein the first and second search results refer to different respective web pages; calculating click-fractions for one or more of the plurality of time periods based on the determined historical click-through rates of the first and second search results; determining that a particular click-fraction of the calculated click-fractions in a first time period of the plurality of time periods exceeds a minimum change threshold; ob…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8898152b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Sharing search engine relevance data",
+      "summary": "In general, the subject matter described in this specification can be embodied in methods, systems, and program products for providing a query to a search engine for searching a corpus of documents. A plurality of result documents are received from the search engine, each result document associated with a ranking. For a first document in the plurality, the following is performed. First, a second document in a second corpus is identified as containing content that identifies the same physical object as the first document. The second document was included in a plurality of result documents responsive to a second query of the second corpus, similar to the first query. Second, a new ranking is…",
+      "url": "https://patents.google.com/patent/US8898152B1/en",
+      "publishedAt": "2014-11-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8898152B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Eugene Ie",
+          "Xuefu Wang",
+          "Daniel J. Clancy"
+        ],
+        "priorityDate": "2008-12-10",
+        "filingDate": "2012-09-14",
+        "publicationDate": "2014-11-25",
+        "claimsCount": 19,
+        "firstClaim": "1. A computer-implemented method, comprising: identifying, by a computing system, a particular search result that was determined, along with a plurality of first search results, to be responsive to a first query, wherein the particular search result corresponds to a particular result document and each first search result of the first search results corresponds to a respective first result document, wherein the particular result document is a particular web page and the particular search result is configured to provide navigation to the particular web page upon user selection of the particular search result from among a presentation of multiple search results; identifying, by the computing s…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8898153b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Modifying scoring data based on historical changes",
+      "summary": "Methods, systems, and apparatus, including computer programs encoded on computer storage media, for modifying historical data. One method includes calculating time trend statistics for a document and a query during different time periods. The method further includes modifying a quality of result statistic for the document as a search result for the query by a factor based on the one or more time trend statistics. The method further includes providing the modified quality of result statistic as an input to a document ranking process. Another method includes calculating a difference score for statistics for a group of documents and a query for a first time period and a second time period. The…",
+      "url": "https://patents.google.com/patent/US8898153B1/en",
+      "publishedAt": "2014-11-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8898153B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Andrei Lopatenko"
+        ],
+        "priorityDate": "2009-11-20",
+        "filingDate": "2012-09-14",
+        "publicationDate": "2014-11-25",
+        "claimsCount": 24,
+        "firstClaim": "1. A computer-implemented method comprising: calculating a plurality of quality of result statistics for a first document as a search result for a first query, each of the quality of result statistics corresponding to a different respective time period; calculating a plurality of time trend statistics, the time trend statistics estimating changes in the quality of result statistics over time, wherein each of the time trend statistics comprises a quality of result difference between a respective first quality of result statistic and a respective second quality of result statistic of the quality of result statistics; generating a first modified quality of result statistic by modifying a first…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8874555b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Modifying scoring data based on historical changes",
+      "summary": "Methods, systems, and apparatus, including computer programs encoded on computer storage media, for modifying historical data. One method includes calculating time trend statistics for a document and a query during different time periods. The method further includes modifying a quality of result statistic for the document as a search result for the query by a factor based on the one or more time trend statistics. The method further includes providing the modified quality of result statistic as an input to a document ranking process. Another method includes calculating a difference score for statistics for a group of documents and a query for a first time period and a second time period. The…",
+      "url": "https://patents.google.com/patent/US8874555B1/en",
+      "publishedAt": "2014-10-28",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8874555B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Andrei Lopatenko"
+        ],
+        "priorityDate": "2009-11-20",
+        "filingDate": "2009-11-20",
+        "publicationDate": "2014-10-28",
+        "claimsCount": 51,
+        "firstClaim": "1. A computer-implemented method comprising: calculating one or more time trend statistics for a plurality of quality of result statistics for a first document as a search result for a first query, each of the quality of result statistics corresponding to a different time period, the one or more time trend statistics estimating changes in the quality of result statistics over time, wherein each of the one or more time trend statistics comprises a quality of result difference between a first quality of result statistic for the first document as a search result for the first query during a first time period and a second quality of result statistic for the first document as a search result for…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
       "id": "gpat-us8868548b2",
       "repository": "google-patents",
       "kind": "patent",
@@ -220,6 +1295,191 @@
         "claimsCount": 21,
         "firstClaim": "1. A computer-implemented method, comprising: identifying a query submission in a session, the query including one or more query terms, and obtaining a plurality of search results responsive to the query, each search result identifying a respective document that is associated with a respective score indicating a relevance of the document to the query; associating a plurality of intents with the session based on the one or more query terms including an intent refining query term, wherein the intent refining query term was previously submitted with a plurality of different queries a quantity of times that exceeds a threshold; identifying one or more of the respective documents, wherein each o…",
         "office": "US"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8832083b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Combining user feedback",
+      "summary": "Obtaining search results responsive to a query, each search result identifying a respective resource and each resource having a respective rank determined by a primary ranking algorithm. The method includes obtaining primary user feedback data and secondary user feedback data for the resource. The primary and secondary user feedback data representing previous user interactions with the resource when the resource was presented as a search result responsive to the query. The method also includes applying a weight to the secondary user feedback data, the weight being at least partially based on a threshold quantity of the primary user feedback data. The method also includes aggregating the pri…",
+      "url": "https://patents.google.com/patent/US8832083B1/en",
+      "publishedAt": "2014-09-09",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8832083B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Zhihui Chen",
+          "Hyung-Jin Kim",
+          "Henele I. Adams",
+          "Nitin Khandelwal",
+          "Varun Kacholia",
+          "David P. Stoutamire"
+        ],
+        "priorityDate": "2010-07-23",
+        "filingDate": "2010-07-23",
+        "publicationDate": "2014-09-09",
+        "claimsCount": 27,
+        "firstClaim": "1. A computer-implemented method comprising: obtaining search results responsive to a query, each search result identifying a respective resource and each resource having a respective rank determined by a primary ranking algorithm; for one or more of the respective resources: obtaining primary user feedback data for the resource, the primary user feedback data representing a plurality of previous user interactions with the resource when the resource was presented as a search result responsive to the query and wherein the search result had a rank determined by the primary ranking algorithm; obtaining secondary user feedback data for the resource, the secondary user feedback data representing…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8738596b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Refining search results",
+      "summary": "A computer-implemented method for processing query information includes receiving data representative of a search query from a user search session. The method also includes identifying a plurality of search results based upon the search query. Each search result is associated with a plurality of user characteristics and data that represents requestor behavior relative to previously submitted queries associated with the respective search result. The method also includes ordering the plurality of user characteristics based upon the data that represents requestor behavior relative to previously submitted queries and the respective search result. The method also includes adjusting the ordered p…",
+      "url": "https://patents.google.com/patent/US8738596B1/en",
+      "publishedAt": "2014-05-27",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8738596B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Oleksandr Grushetskyy",
+          "Andrei Lopatenko"
+        ],
+        "priorityDate": "2009-08-31",
+        "filingDate": "2011-12-05",
+        "publicationDate": "2014-05-27",
+        "claimsCount": 15,
+        "firstClaim": "1. A computer-implemented method for processing query information, comprising: receiving data representative of a search query from a user located at a geographic location; determining a plurality of languages used at the geographic location; identifying a plurality of search results responsive to the search query, wherein each search result refers to a respective document; obtaining, for each particular search result of the plurality of search results, a group of multiple click measures that are associated with the document referred to by the particular search result, wherein: each of the multiple click measures in the group corresponds to a different language from the plurality of languag…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8694374b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Detecting click spam",
+      "summary": "A computer-implemented method for processing network activities is described. The method includes identifying a model that specifies attributes for network objects, identifying a network object having one or more attributes that deviate from the model, and providing as an input to a ranking algorithm a value associated with the deviance of the one or more attributes of the identified network object.",
+      "url": "https://patents.google.com/patent/US8694374B1/en",
+      "publishedAt": "2014-04-08",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8694374B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Michelangelo Diligenti",
+          "Diego Federici"
+        ],
+        "priorityDate": "2007-03-14",
+        "filingDate": "2007-03-14",
+        "publicationDate": "2014-04-08",
+        "claimsCount": 24,
+        "firstClaim": "1. A computer-implemented method, the method comprising: obtaining a model of typical behavior for each of a plurality of different statistics derived from selection data associated with each of a plurality of user identifiers, the selection data representing prior selections of search results by users associated with respective user identifiers, wherein the search results are responsive to respective search queries; determining a distribution of counts of deviations to counts of the user identifiers having those deviations, wherein a particular deviation is a calculated statistic for a user identifier that deviates from typical behavior for the statistic according to the model; determining…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8615514b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Evaluating website properties by partitioning user feedback",
+      "summary": "Methods, systems, and apparatus, including computer programs encoded on a computer storage medium, for evaluating website properties by partitioning user feedback data are disclosed. In one aspect, a method includes receiving a plurality of document query pairs (D-Qs) associated with a website, partitioning the plurality of D-Qs into one or more groups according to values for a partition parameter associated with the plurality of D-Qs, evaluating a property parameter of the website based on aggregated user feedback data of the D-Qs included within at least one of the one or more groups, and providing the evaluated property parameter as an input for ranking documents from the website as resu…",
+      "url": "https://patents.google.com/patent/US8615514B1/en",
+      "publishedAt": "2013-12-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8615514B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Neil C. Fernandes",
+          "Michael Flaster",
+          "April R. Lehman"
+        ],
+        "priorityDate": "2010-02-03",
+        "filingDate": "2010-02-03",
+        "publicationDate": "2013-12-24",
+        "claimsCount": 33,
+        "firstClaim": "1. A computer-implemented method, comprising: obtaining a plurality of document-query pairs associated with a website, each of the document-query pairs being associated with a respective query, a respective document from the website, and respective user feedback data for the respective document as a search result for the respective query; assigning each of the plurality of document-query pairs to one of a plurality of partitions according to an information retrieval score of a document for the respective query of the pair, each partition being defined by a distinct respective information retrieval score range; aggregating the respective user feedback data associated with the document-query…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8548995b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Ranking of documents based on analysis of related documents",
+      "summary": "A ranking component refines an initial document ranking in which the initial ranking is based on a scoring criterion. The ranking component generates or receive a set of documents that are related to a document. The set of documents may be related in a number of ways, such as similarity in authorship or publisher. The ranking component then applies the scoring criterion to the set of related documents to generate a related set score. The related set score is used to refine the initial rankings.",
+      "url": "https://patents.google.com/patent/US8548995B1/en",
+      "publishedAt": "2013-10-01",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8548995B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Michael Curtiss"
+        ],
+        "priorityDate": "2003-09-10",
+        "filingDate": "2003-09-10",
+        "publicationDate": "2013-10-01",
+        "claimsCount": 26,
+        "firstClaim": "1. A computer-implemented method performed by one or more server devices, the method comprising: identifying, using one or more processors associated with the one or more server devices, a first document; determining, using one or more processors associated with the one or more server devices, a first relevance score for the first document, determining the first relevance score including: comparing a scoring criterion to the first document to determine the first relevance score; identifying, using one or more processors associated with the one or more server devices, a set of documents that is related to the first document, one or more documents, in the set of documents, and the first docum…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
       },
       "firstSeen": "2026-12-26",
       "lastSeen": "2026-12-26"
@@ -251,6 +1511,79 @@
         "claimsCount": 20,
         "firstClaim": "1. A method for determining a search ranking score, comprising: (a) receiving a search query; (b) determining a first population associated with the search query based on at least one sender of the search query; (c) determining a first article associated with the search query; and (d) determining a first ranking score for the first article based at least in part on data associated with the first population. 2. The method of claim 1, wherein determining the first population associated with the search query comprises determining a demographic data associated with the sender of the search query. 3. The method of claim 2, wherein determining the demographic data associated with the sender compr…",
         "office": "US"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8498974b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Refining search results",
+      "summary": "A computer-implemented method for processing query information includes receiving data representative of a search query from a user search session. The method also includes identifying a plurality of search results based upon the search query. Each search result is associated with a plurality of user characteristics and data that represents requestor behavior relative to previously submitted queries associated with the respective search result. The method also includes ordering the plurality of user characteristics based upon the data that represents requestor behavior relative to previously submitted queries and the respective search result. The method also includes adjusting the ordered p…",
+      "url": "https://patents.google.com/patent/US8498974B1/en",
+      "publishedAt": "2013-07-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8498974B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Hyung-Jin Kim",
+          "Oleksandr Grushetskyy",
+          "Andrei Lopatenko"
+        ],
+        "priorityDate": "2009-08-31",
+        "filingDate": "2009-08-31",
+        "publicationDate": "2013-07-30",
+        "claimsCount": 30,
+        "firstClaim": "1. A computer-implemented method comprising: obtaining a plurality of search results responsive to a search query submitted by a user, wherein each search result refers to a respective document that is associated with a respective plurality of click measures, each click measure relating to a different respective natural language and representing, at least, a measure of behavior of users associated with the respective language in regards to the document when the document was referred to in a search result previously provided in response to the search query; for each of a first plurality of the search results, reducing the click measure associated with the document referred to by the search r…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8024326B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gpat-us8463772b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Varied-importance proximity values",
+      "summary": "Methods, systems, and apparatus, including computer programs encoded on one or more computer storage devices, for determining a distance importance factor for a search query, region or both. In one aspect, a method includes receiving a query from a client computing device and obtaining search results responsive to the query. A distance importance factor for the query is obtained that indicates the importance of proximity of a search result location to a query location. The search result location is a geographic location associated with a search result and the query location is a geographic location associated with the query. For each search result, based on the distance importance factor an…",
+      "url": "https://patents.google.com/patent/US8463772B1/en",
+      "publishedAt": "2013-06-11",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US8463772B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Daniel M. Aminzade",
+          "Robert S. Renaud"
+        ],
+        "priorityDate": "2010-05-13",
+        "filingDate": "2010-05-13",
+        "publicationDate": "2013-06-11",
+        "claimsCount": 24,
+        "firstClaim": "1. A computer-implemented system comprising: one or more computers; one or more data storage devices coupled to the one or more computers and storing instructions that, when executed by the one or more computers, cause the one or more computers to perform operations comprising: receiving query log data that includes a plurality of queries, and for each query one or more search results that were selected by users from a set of search results that were presented in response to the query; generating, based on the received query log data, a collection of queries and a result distance for each query in the collection of queries, where for a particular query the result distance is representative…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8171048B2",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
       },
       "firstSeen": "2026-12-26",
       "lastSeen": "2026-12-26"

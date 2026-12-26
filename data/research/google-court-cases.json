@@ -9,19 +9,21 @@
   ],
   "sourceIds": [
     "src-doj-google-case-2020",
-    "src-doj-google-trial-exhibits-2020"
+    "src-doj-google-trial-exhibits-2020",
+    "src-doj-google-case-2023",
+    "src-doj-google-remedies-exhibits-2020"
   ],
   "updated": "2026-12-26",
-  "collectedAt": "2026-12-26T16:25:37Z",
+  "collectedAt": "2026-12-26T21:43:41Z",
   "counts": {
-    "total": 321,
-    "unreviewed": 321,
+    "total": 407,
+    "unreviewed": 407,
     "reviewed": 0,
     "promoted": 0,
     "excluded": 0,
     "kinds": {
-      "court-filing": 97,
-      "trial-exhibit": 224
+      "court-filing": 113,
+      "trial-exhibit": 294
     }
   },
   "kindLimitations": {
@@ -1240,6 +1242,182 @@
       "lastSeen": "2026-12-26"
     },
     {
+      "id": "gcourt-doc-1419281",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Plaintiffs’ Rebuttal Closing",
+      "summary": "Listed under \"Remedies\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1419281/dl?inline",
+      "publishedAt": "2025-11-21",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Remedies",
+        "mediaId": "1419281",
+        "fileName": null,
+        "dateText": "November 21, 2025",
+        "linkText": "Plaintiffs’ Rebuttal Closing"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-doc-1419286",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Plaintiffs’ Closing Statement",
+      "summary": "Listed under \"Remedies\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1419286/dl?inline",
+      "publishedAt": "2025-11-21",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Remedies",
+        "mediaId": "1419286",
+        "fileName": null,
+        "dateText": "November 21, 2025",
+        "linkText": "Plaintiffs’ Closing Statement"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-doc-1420136",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Plaintiffs' Revised Proposed Final Judgment",
+      "summary": "Listed under \"Remedies\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1420136/dl",
+      "publishedAt": "2025-11-03",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Remedies",
+        "mediaId": "1420136",
+        "fileName": null,
+        "dateText": "November 3, 2025",
+        "linkText": "Plaintiffs' Revised Proposed Final Judgment"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-doc-1414676",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Plaintiffs' Opening Statement",
+      "summary": "Listed under \"Remedies\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1414676/dl?inline",
+      "publishedAt": "2025-09-22",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Remedies",
+        "mediaId": "1414676",
+        "fileName": null,
+        "dateText": "September 22, 2025",
+        "linkText": "Plaintiffs' Opening Statement"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-doc-1420131",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Plaintiffs' Response to Google's Final Remedy Proposal",
+      "summary": "Listed under \"Remedies\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1420131/dl",
+      "publishedAt": "2025-09-19",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Remedies",
+        "mediaId": "1420131",
+        "fileName": null,
+        "dateText": "September 19, 2025",
+        "linkText": "Plaintiffs' Response to Google's Final Remedy Proposal"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-doc-1414776",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Defendant Google LLC's Proposed Order",
+      "summary": "Listed under \"Remedies\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1414776/dl?inline",
+      "publishedAt": "2025-09-05",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Remedies",
+        "mediaId": "1414776",
+        "fileName": null,
+        "dateText": "September 5, 2025",
+        "linkText": "Defendant Google LLC's Proposed Order"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-doc-1414781",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Plaintiffs’ Proposed Final Judgment",
+      "summary": "Listed under \"Remedies\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1414781/dl?inline",
+      "publishedAt": "2025-09-05",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Remedies",
+        "mediaId": "1414781",
+        "fileName": null,
+        "dateText": "September 5, 2025",
+        "linkText": "Plaintiffs’ Proposed Final Judgment"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-doc-1412586",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Plaintiff's Revised Notice of Proposed Remedies",
+      "summary": "Listed under \"Trial Materials\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1412586/dl?inline",
+      "publishedAt": "2025-06-13",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Trial Materials",
+        "mediaId": "1412586",
+        "fileName": null,
+        "dateText": "June 13, 2025",
+        "linkText": "Plaintiff's Revised Notice of Proposed Remedies"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
       "id": "gcourt-doc-1402251",
       "repository": "google-court-cases",
       "kind": "court-filing",
@@ -1416,6 +1594,762 @@
       "lastSeen": "2026-12-26"
     },
     {
+      "id": "gcourt-pxr0234",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0234 — Email from Omkar Muralidharan (Google) to Michael Levinson (Google), Re: [Daily Insider] The future of ads at Google Marketing Live (May 23, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Email from Omkar Muralidharan (Google) to Michael Levinson (Google), Re: [Daily Insider] The future of ads at Google Marketing Live (May 23, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399701/dl",
+      "publishedAt": "2025-05-09",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0234",
+        "description": "Email from Omkar Muralidharan (Google) to Michael Levinson (Google), Re: [Daily Insider] The future of ads at Google Marketing Live (May 23, 2024)",
+        "listedDate": "May 9, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0246",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0246 — Google presentation: Search Ads/AI (Sept. 5, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Search Ads/AI (Sept. 5, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399691/dl",
+      "publishedAt": "2025-05-09",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0246",
+        "description": "Google presentation: Search Ads/AI (Sept. 5, 2024)",
+        "listedDate": "May 9, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd026",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD026 — Demonstrative Exhibit: Prof. Lorin Hitt (May 8, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Prof. Lorin Hitt (May 8, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399696/dl",
+      "publishedAt": "2025-05-09",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD026",
+        "description": "Demonstrative Exhibit: Prof. Lorin Hitt (May 8, 2025)",
+        "listedDate": "May 9, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd029",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD029 — Demonstrative Exhibit: Rebuttal Testimony of Prof. Kinshuk Jerath, Ph.D. (May 9, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Rebuttal Testimony of Prof. Kinshuk Jerath, Ph.D. (May 9, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399841/dl",
+      "publishedAt": "2025-05-09",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD029",
+        "description": "Demonstrative Exhibit: Rebuttal Testimony of Prof. Kinshuk Jerath, Ph.D. (May 9, 2025)",
+        "listedDate": "May 9, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd030",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD030 — Demonstrative Exhibit: Rebuttal Testimony of Dr. Tasneem Chipty (May 9, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Rebuttal Testimony of Dr. Tasneem Chipty (May 9, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399836/dl",
+      "publishedAt": "2025-05-09",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD030",
+        "description": "Demonstrative Exhibit: Rebuttal Testimony of Dr. Tasneem Chipty (May 9, 2025)",
+        "listedDate": "May 9, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0042",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0042 — Google presentation: September gLeads Meeting Platform and Devices Update (Sept. 11, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: September gLeads Meeting Platform and Devices Update (Sept. 11, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399591/dl",
+      "publishedAt": "2025-05-08",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0042",
+        "description": "Google presentation: September gLeads Meeting Platform and Devices Update (Sept. 11, 2024)",
+        "listedDate": "May 8, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0088",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0088 — Email from Eddy Cue (Apple) to Pam Johnson (Apple), Fwd: Apple Google AI Terms (Mar. 20, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Email from Eddy Cue (Apple) to Pam Johnson (Apple), Fwd: Apple Google AI Terms (Mar. 20, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399586/dl",
+      "publishedAt": "2025-05-08",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0088",
+        "description": "Email from Eddy Cue (Apple) to Pam Johnson (Apple), Fwd: Apple Google AI Terms (Mar. 20, 2024)",
+        "listedDate": "May 8, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0162",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0162 — Google presentation: P&D CFO Briefing Overview Deck (Aug. 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: P&D CFO Briefing Overview Deck (Aug. 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399581/dl",
+      "publishedAt": "2025-05-08",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0162",
+        "description": "Google presentation: P&D CFO Briefing Overview Deck (Aug. 2024)",
+        "listedDate": "May 8, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0257",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0257 — Email from Adrian Perica (Apple) to Eddy Cue (Apple), et al., Fwd: discussion Materials for 4-30 (Apr. 30, 2024) Google document: Apple-Gemini term sheet discussion (Apr. 30, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Email from Adrian Perica (Apple) to Eddy Cue (Apple), et al., Fwd: discussion Materials for 4-30 (Apr. 30, 2024) Google document: Apple-Gemini term sheet discussion (Apr. 30, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399576/dl",
+      "publishedAt": "2025-05-08",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0257",
+        "description": "Email from Adrian Perica (Apple) to Eddy Cue (Apple), et al., Fwd: discussion Materials for 4-30 (Apr. 30, 2024) Google document: Apple-Gemini term sheet discussion (Apr. 30, 2024)",
+        "listedDate": "May 8, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd023",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD023 — Demonstrative Exhibit: Dr. Chris Culnane (May 7, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Dr. Chris Culnane (May 7, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399571/dl",
+      "publishedAt": "2025-05-08",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD023",
+        "description": "Demonstrative Exhibit: Dr. Chris Culnane (May 7, 2025)",
+        "listedDate": "May 8, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0026",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0026 — Google presentation: Search (incl SGE) Publisher Controls (Apr. 12, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Search (incl SGE) Publisher Controls (Apr. 12, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1399381/dl?inline",
+      "publishedAt": "2025-05-07",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0026",
+        "description": "Google presentation: Search (incl SGE) Publisher Controls (Apr. 12, 2024)",
+        "listedDate": "May 7, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0034",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0034 — Google presentation: Evolution of Search and Assistant Experiences (Sept. 2023)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Evolution of Search and Assistant Experiences (Sept. 2023)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1399386/dl?inline",
+      "publishedAt": "2025-05-07",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0034",
+        "description": "Google presentation: Evolution of Search and Assistant Experiences (Sept. 2023)",
+        "listedDate": "May 7, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0037",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0037 — Google presentation: Search Board of Directors Update (July 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Search Board of Directors Update (July 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1399391/dl?inline",
+      "publishedAt": "2025-05-07",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0037",
+        "description": "Google presentation: Search Board of Directors Update (July 2024)",
+        "listedDate": "May 7, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0038",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0038 — Google document: AI Overviews Explainer (Nov. 5, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google document: AI Overviews Explainer (Nov. 5, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1399396/dl?inline",
+      "publishedAt": "2025-05-07",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0038",
+        "description": "Google document: AI Overviews Explainer (Nov. 5, 2024)",
+        "listedDate": "May 7, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0105",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0105 — Email from Elizabeth Reid (Google) to Ori Amiga (Google), Re: ? ? Search grounding for Vertex AI (May 18, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Email from Elizabeth Reid (Google) to Ori Amiga (Google), Re: ? ? Search grounding for Vertex AI (May 18, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1399401/dl?inline",
+      "publishedAt": "2025-05-07",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0105",
+        "description": "Email from Elizabeth Reid (Google) to Ori Amiga (Google), Re: ? ? Search grounding for Vertex AI (May 18, 2024)",
+        "listedDate": "May 7, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0109",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0109 — Google presentation: Exploring Gemini in Search (July 16, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Exploring Gemini in Search (July 16, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1399406/dl?inline",
+      "publishedAt": "2025-05-07",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0109",
+        "description": "Google presentation: Exploring Gemini in Search (July 16, 2024)",
+        "listedDate": "May 7, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0113",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0113 — Google presentation: Search entry points (May 2023)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Search entry points (May 2023)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1399411/dl?inline",
+      "publishedAt": "2025-05-07",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0113",
+        "description": "Google presentation: Search entry points (May 2023)",
+        "listedDate": "May 7, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0153",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0153 — Google presentation: Anthropic grounding proposal (Oct. 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Anthropic grounding proposal (Oct. 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1399416/dl?inline",
+      "publishedAt": "2025-05-07",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0153",
+        "description": "Google presentation: Anthropic grounding proposal (Oct. 2024)",
+        "listedDate": "May 7, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0095",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0095 — Google document: Search GenAI <> Gemini v3 (Aug. 26, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google document: Search GenAI <> Gemini v3 (Aug. 26, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399041/dl",
+      "publishedAt": "2025-05-05",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0095",
+        "description": "Google document: Search GenAI <> Gemini v3 (Aug. 26, 2024)",
+        "listedDate": "May 5, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0254",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0254 — Email from Laura Chambers (Mozilla) to Steering Committe (Mozilla), Fwd: Pre-reads for Berlin (June 1, 2024) Mozilla presentation: MoFo Board of Directors Meeting MoCo Update (June 5, 2024) Mozilla presentatio…",
+      "summary": "Listed in the Department of Justice exhibit index as \"Email from Laura Chambers (Mozilla) to Steering Committe (Mozilla), Fwd: Pre-reads for Berlin (June 1, 2024) Mozilla presentation: MoFo Board of Directors Meeting MoCo Update (June 5, 2024) Mozilla presentation: MoCo Corporate Strategy (May 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399046/dl",
+      "publishedAt": "2025-05-05",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0254",
+        "description": "Email from Laura Chambers (Mozilla) to Steering Committe (Mozilla), Fwd: Pre-reads for Berlin (June 1, 2024) Mozilla presentation: MoFo Board of Directors Meeting MoCo Update (June 5, 2024) Mozilla presentation: MoCo Corporate Strategy (May 2024)",
+        "listedDate": "May 5, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0366",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0366 — Google document: DH Daily Briefing (Sept. 19, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google document: DH Daily Briefing (Sept. 19, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399066/dl",
+      "publishedAt": "2025-05-05",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0366",
+        "description": "Google document: DH Daily Briefing (Sept. 19, 2024)",
+        "listedDate": "May 5, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0598",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0598 — Google-Yahoo Japan Google Services Agreement (July 27, 2010)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google-Yahoo Japan Google Services Agreement (July 27, 2010)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399061/dl",
+      "publishedAt": "2025-05-05",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0598",
+        "description": "Google-Yahoo Japan Google Services Agreement (July 27, 2010)",
+        "listedDate": "May 5, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0716",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0716 — Mozilla Document: Can browser choice screens be effective? Experimental analysis of the impact of their design, content and placement (Feb. 16, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Mozilla Document: Can browser choice screens be effective? Experimental analysis of the impact of their design, content and placement (Feb. 16, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399051/dl",
+      "publishedAt": "2025-05-05",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0716",
+        "description": "Mozilla Document: Can browser choice screens be effective? Experimental analysis of the impact of their design, content and placement (Feb. 16, 2024)",
+        "listedDate": "May 5, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd021",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD021 — Demonstrative Exhibit: Mark Israel (May 2, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Mark Israel (May 2, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1399056/dl",
+      "publishedAt": "2025-05-05",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD021",
+        "description": "Demonstrative Exhibit: Mark Israel (May 2, 2025)",
+        "listedDate": "May 5, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-dx0208",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "DX0208 — Google document: \"Geo UGC Overview\" (July 9, 2020)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google document: \"Geo UGC Overview\" (July 9, 2020)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1398881/dl",
+      "publishedAt": "2025-05-02",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "DX0208",
+        "description": "Google document: \"Geo UGC Overview\" (July 9, 2020)",
+        "listedDate": "May 2, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0189",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0189 — Google document: Exploration of search engine developers using syndicated search (Feb. 10, 2022)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google document: Exploration of search engine developers using syndicated search (Feb. 10, 2022)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1398876/dl",
+      "publishedAt": "2025-05-02",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0189",
+        "description": "Google document: Exploration of search engine developers using syndicated search (Feb. 10, 2022)",
+        "listedDate": "May 2, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0356",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0356 — Interview with H.J. Kim Notes (Feb. 18, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Interview with H.J. Kim Notes (Feb. 18, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1398871/dl",
+      "publishedAt": "2025-05-02",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0356",
+        "description": "Interview with H.J. Kim Notes (Feb. 18, 2025)",
+        "listedDate": "May 2, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0357",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0357 — Interview with Pandu Nayak Notes (Jan. 31, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Interview with Pandu Nayak Notes (Jan. 31, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1398866/dl",
+      "publishedAt": "2025-05-02",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0357",
+        "description": "Interview with Pandu Nayak Notes (Jan. 31, 2025)",
+        "listedDate": "May 2, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd016",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD016 — Demonstrative Exhibit: Professor James Allan, Ph.D. (May 1, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Professor James Allan, Ph.D. (May 1, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1398886/dl",
+      "publishedAt": "2025-05-02",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD016",
+        "description": "Demonstrative Exhibit: Professor James Allan, Ph.D. (May 1, 2025)",
+        "listedDate": "May 2, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-upx0191",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "UPX0191 — Google presentation: Lessons from the Deep (Oct. 16, 2017)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Lessons from the Deep (Oct. 16, 2017)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1398861/dl",
+      "publishedAt": "2025-05-02",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "UPX0191",
+        "description": "Google presentation: Lessons from the Deep (Oct. 16, 2017)",
+        "listedDate": "May 2, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0334",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0334 — Alphabet 2024 10-K (Feb. 4, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Alphabet 2024 10-K (Feb. 4, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1398706/dl",
+      "publishedAt": "2025-05-01",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0334",
+        "description": "Alphabet 2024 10-K (Feb. 4, 2025)",
+        "listedDate": "May 1, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0348",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0348 — 2011 Google Buzz Order",
+      "summary": "Listed in the Department of Justice exhibit index as \"2011 Google Buzz Order\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1398696/dl",
+      "publishedAt": "2025-05-01",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0348",
+        "description": "2011 Google Buzz Order",
+        "listedDate": "May 1, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0349",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0349 — 2011 Google Buzz Order and Decision",
+      "summary": "Listed in the Department of Justice exhibit index as \"2011 Google Buzz Order and Decision\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1398701/dl",
+      "publishedAt": "2025-05-01",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0349",
+        "description": "2011 Google Buzz Order and Decision",
+        "listedDate": "May 1, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0302",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0302 — Google presentation: Core Rigor Review Q1 2025 (Jan. 27, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Core Rigor Review Q1 2025 (Jan. 27, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1398411/dl?inline",
+      "publishedAt": "2025-04-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0302",
+        "description": "Google presentation: Core Rigor Review Q1 2025 (Jan. 27, 2025)",
+        "listedDate": "April 30, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0306",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0306 — Google presentation: Cybersecurity Risks July 17, 2024 (July 17, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Cybersecurity Risks July 17, 2024 (July 17, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1398416/dl?inline",
+      "publishedAt": "2025-04-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0306",
+        "description": "Google presentation: Cybersecurity Risks July 17, 2024 (July 17, 2024)",
+        "listedDate": "April 30, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd012",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD012 — Demonstrative Exhibit: Direct Testimony of Dr. Tasneem Chipty (Apr. 29, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Direct Testimony of Dr. Tasneem Chipty (Apr. 29, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1398406/dl?inline",
+      "publishedAt": "2025-04-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD012",
+        "description": "Demonstrative Exhibit: Direct Testimony of Dr. Tasneem Chipty (Apr. 29, 2025)",
+        "listedDate": "April 30, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
       "id": "gcourt-doc-1398406",
       "repository": "google-court-cases",
       "kind": "court-filing",
@@ -1433,6 +2367,153 @@
         "fileName": null,
         "dateText": "April 29, 2025",
         "linkText": "Demonstrative Exhibit: Direct Testimony of Dr. Tasneem Chipty"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd015",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD015 — Demonstrative Exhibit: Adam Epstein (Apr. 28, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Adam Epstein (Apr. 28, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1398251/dl",
+      "publishedAt": "2025-04-29",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD015",
+        "description": "Demonstrative Exhibit: Adam Epstein (Apr. 28, 2025)",
+        "listedDate": "April 29, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0203",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0203 — Email from Parisa Tabriz (Google) to Demis Hassabis (Google), et al., Quick perspective on Chrome+Agents (June 27, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Email from Parisa Tabriz (Google) to Demis Hassabis (Google), et al., Quick perspective on Chrome+Agents (June 27, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1398051/dl?inline",
+      "publishedAt": "2025-04-26",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0203",
+        "description": "Email from Parisa Tabriz (Google) to Demis Hassabis (Google), et al., Quick perspective on Chrome+Agents (June 27, 2024)",
+        "listedDate": "April 26, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0206",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0206 — Google presentation: Chrome Review (May 2, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Chrome Review (May 2, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1398076/dl?inline",
+      "publishedAt": "2025-04-26",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0206",
+        "description": "Google presentation: Chrome Review (May 2, 2024)",
+        "listedDate": "April 26, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0215",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0215 — Google presentation: Chrome Inputs on General Slides (July 11, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Chrome Inputs on General Slides (July 11, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1398056/dl?inline",
+      "publishedAt": "2025-04-26",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0215",
+        "description": "Google presentation: Chrome Inputs on General Slides (July 11, 2024)",
+        "listedDate": "April 26, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0220",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0220 — Google presentation: Chrome + Gemini Live (Sept. 19, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Chrome + Gemini Live (Sept. 19, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1398061/dl?inline",
+      "publishedAt": "2025-04-26",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0220",
+        "description": "Google presentation: Chrome + Gemini Live (Sept. 19, 2024)",
+        "listedDate": "April 26, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd010",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD010 — Demonstrative Exhibit: Prof. James Mickens (Apr. 25, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Prof. James Mickens (Apr. 25, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1398066/dl?inline",
+      "publishedAt": "2025-04-26",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD010",
+        "description": "Demonstrative Exhibit: Prof. James Mickens (Apr. 25, 2025)",
+        "listedDate": "April 26, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd014",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD014 — Demonstrative Exhibit: Parisa Tabriz (Apr. 25, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Parisa Tabriz (Apr. 25, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1398071/dl?inline",
+      "publishedAt": "2025-04-26",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD014",
+        "description": "Demonstrative Exhibit: Parisa Tabriz (Apr. 25, 2025)",
+        "listedDate": "April 26, 2025",
+        "linkKind": "media-download"
       },
       "firstSeen": "2026-12-26",
       "lastSeen": "2026-12-26"
@@ -1482,6 +2563,552 @@
       "lastSeen": "2026-12-26"
     },
     {
+      "id": "gcourt-pxr0112",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0112 — Google document: Notes_follow-ups on 25-Oct Ads Stats (Oct. 25, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google document: Notes_follow-ups on 25-Oct Ads Stats (Oct. 25, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397781/dl",
+      "publishedAt": "2025-04-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0112",
+        "description": "Google document: Notes_follow-ups on 25-Oct Ads Stats (Oct. 25, 2024)",
+        "listedDate": "April 24, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0116",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0116 — Google presentation: Are LLMs impacting Search usage? (May 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Are LLMs impacting Search usage? (May 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397786/dl",
+      "publishedAt": "2025-04-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0116",
+        "description": "Google presentation: Are LLMs impacting Search usage? (May 2024)",
+        "listedDate": "April 24, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0226",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0226 — Google presentation: Gemini App Alphabet Board Update (Oct. 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google presentation: Gemini App Alphabet Board Update (Oct. 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397776/dl",
+      "publishedAt": "2025-04-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0226",
+        "description": "Google presentation: Gemini App Alphabet Board Update (Oct. 2024)",
+        "listedDate": "April 24, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0314",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0314 — Dmitry Shevelenko LinkedIn Post (Apr. 22, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Dmitry Shevelenko LinkedIn Post (Apr. 22, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397771/dl",
+      "publishedAt": "2025-04-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0314",
+        "description": "Dmitry Shevelenko LinkedIn Post (Apr. 22, 2025)",
+        "listedDate": "April 24, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0323",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0323 — Excerpt of RDX0363",
+      "summary": "Listed in the Department of Justice exhibit index as \"Excerpt of RDX0363\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397766/dl",
+      "publishedAt": "2025-04-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0323",
+        "description": "Excerpt of RDX0363",
+        "listedDate": "April 24, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0608",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0608 — Google-Samsung Google Mobile Revenue Share Agreement (Apr. 17, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google-Samsung Google Mobile Revenue Share Agreement (Apr. 17, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397761/dl",
+      "publishedAt": "2025-04-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0608",
+        "description": "Google-Samsung Google Mobile Revenue Share Agreement (Apr. 17, 2025)",
+        "listedDate": "April 24, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd005",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD005 — Demonstrative Exhibit: Sissie Hsiao (Apr. 23, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Sissie Hsiao (Apr. 23, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397756/dl",
+      "publishedAt": "2025-04-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD005",
+        "description": "Demonstrative Exhibit: Sissie Hsiao (Apr. 23, 2025)",
+        "listedDate": "April 24, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd006",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD006 — Demonstrative Exhibit: Dmitry Shevelenko (Apr. 23, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Dmitry Shevelenko (Apr. 23, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397751/dl",
+      "publishedAt": "2025-04-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD006",
+        "description": "Demonstrative Exhibit: Dmitry Shevelenko (Apr. 23, 2025)",
+        "listedDate": "April 24, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd007",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD007 — Demonstrative Exhibit: Prof. David Evans, Data Privacy Expert (Apr. 24, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Prof. David Evans, Data Privacy Expert (Apr. 24, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1397911/dl?inline",
+      "publishedAt": "2025-04-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD007",
+        "description": "Demonstrative Exhibit: Prof. David Evans, Data Privacy Expert (Apr. 24, 2025)",
+        "listedDate": "April 24, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd008",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD008 — Demonstrative Exhibit: Brian Provost (Apr. 24, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Brian Provost (Apr. 24, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1397916/dl?inline",
+      "publishedAt": "2025-04-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD008",
+        "description": "Demonstrative Exhibit: Brian Provost (Apr. 24, 2025)",
+        "listedDate": "April 24, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd009",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD009 — Demonstrative Exhibit: Michael Schechter (Apr. 24, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Michael Schechter (Apr. 24, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1397921/dl?inline",
+      "publishedAt": "2025-04-24",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD009",
+        "description": "Demonstrative Exhibit: Michael Schechter (Apr. 24, 2025)",
+        "listedDate": "April 24, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0125",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0125 — Email from Jackson Castleberry (Google) to Peter Fitzgerald (Google), Re: Samsung / Gemini (Mar. 25, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Email from Jackson Castleberry (Google) to Peter Fitzgerald (Google), Re: Samsung / Gemini (Mar. 25, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397551/dl",
+      "publishedAt": "2025-04-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0125",
+        "description": "Email from Jackson Castleberry (Google) to Peter Fitzgerald (Google), Re: Samsung / Gemini (Mar. 25, 2024)",
+        "listedDate": "April 23, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0165",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0165 — Google document: [NTK] BC Talk Track __ Q&A -- Non-US Carrier Android RSA Extensions 202 (Sept. 29, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google document: [NTK] BC Talk Track __ Q&A -- Non-US Carrier Android RSA Extensions 202 (Sept. 29, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397556/dl",
+      "publishedAt": "2025-04-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0165",
+        "description": "Google document: [NTK] BC Talk Track __ Q&A -- Non-US Carrier Android RSA Extensions 202 (Sept. 29, 2024)",
+        "listedDate": "April 23, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0176",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0176 — OpenAI presentation: Why are we solving 'Search'? (June 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"OpenAI presentation: Why are we solving 'Search'? (June 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397561/dl",
+      "publishedAt": "2025-04-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0176",
+        "description": "OpenAI presentation: Why are we solving 'Search'? (June 2024)",
+        "listedDate": "April 23, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0181",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0181 — Email from Michelle Fradin (OpenAI) to Philipp Schindler (Google), OpenAI and Google Search API (Aug. 15, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Email from Michelle Fradin (OpenAI) to Philipp Schindler (Google), OpenAI and Google Search API (Aug. 15, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397566/dl",
+      "publishedAt": "2025-04-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0181",
+        "description": "Email from Michelle Fradin (OpenAI) to Philipp Schindler (Google), OpenAI and Google Search API (Aug. 15, 2024)",
+        "listedDate": "April 23, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0182",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0182 — OpenAI presentation: Search 2025 - Product Vision + Strategy (Jan. 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"OpenAI presentation: Search 2025 - Product Vision + Strategy (Jan. 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397576/dl",
+      "publishedAt": "2025-04-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0182",
+        "description": "OpenAI presentation: Search 2025 - Product Vision + Strategy (Jan. 2025)",
+        "listedDate": "April 23, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0278",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0278 — Email from Michael Murphy (Google), Re: BC Deal Review: Agenda for Friday, Sept 13th at 11 AM PST Google presentation: Samsung Agreements (Sept. 13, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Email from Michael Murphy (Google), Re: BC Deal Review: Agenda for Friday, Sept 13th at 11 AM PST Google presentation: Samsung Agreements (Sept. 13, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397581/dl",
+      "publishedAt": "2025-04-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0278",
+        "description": "Email from Michael Murphy (Google), Re: BC Deal Review: Agenda for Friday, Sept 13th at 11 AM PST Google presentation: Samsung Agreements (Sept. 13, 2024)",
+        "listedDate": "April 23, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0280",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0280 — Email from Donald Harrison (Google) to Jonathan Wong (Google), Re: Rick Commercial Agreements Review Part II (June 17, 2024) Google presentation: Android and the Partner Ecosystem - Introduction to the Android…",
+      "summary": "Listed in the Department of Justice exhibit index as \"Email from Donald Harrison (Google) to Jonathan Wong (Google), Re: Rick Commercial Agreements Review Part II (June 17, 2024) Google presentation: Android and the Partner Ecosystem - Introduction to the Android Commercial Incentive Agreement (June 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397586/dl",
+      "publishedAt": "2025-04-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0280",
+        "description": "Email from Donald Harrison (Google) to Jonathan Wong (Google), Re: Rick Commercial Agreements Review Part II (June 17, 2024) Google presentation: Android and the Partner Ecosystem - Introduction to the Android Commercial Incentive Agreement (June 2024)",
+        "listedDate": "April 23, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd004",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD004 — Demonstrative Exhibit: Prof. Antonio Rangel, Behavioral Economics Expert (April 22, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Prof. Antonio Rangel, Behavioral Economics Expert (April 22, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397591/dl",
+      "publishedAt": "2025-04-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD004",
+        "description": "Demonstrative Exhibit: Prof. Antonio Rangel, Behavioral Economics Expert (April 22, 2025)",
+        "listedDate": "April 23, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-rdx0355",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "RDX0355 — Document titled \"ChatGPT: H1 2025 Strategy\" (Dec. 2, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Document titled \"ChatGPT: H1 2025 Strategy\" (Dec. 2, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397596/dl",
+      "publishedAt": "2025-04-23",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "RDX0355",
+        "description": "Document titled \"ChatGPT: H1 2025 Strategy\" (Dec. 2, 2024)",
+        "listedDate": "April 23, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0269",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0269 — Email from Jackson Castleberry (Google) to Peter Fitzgerald (Google), Re: Samsung / Gemini Google document: Google Term Sheet As between Samsung and Google (Mar. 3, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Email from Jackson Castleberry (Google) to Peter Fitzgerald (Google), Re: Samsung / Gemini Google document: Google Term Sheet As between Samsung and Google (Mar. 3, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397371/dl",
+      "publishedAt": "2025-04-22",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0269",
+        "description": "Email from Jackson Castleberry (Google) to Peter Fitzgerald (Google), Re: Samsung / Gemini Google document: Google Term Sheet As between Samsung and Google (Mar. 3, 2024)",
+        "listedDate": "April 22, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0515",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0515 — Google-AT&T Amendment to the Google Mobile Revenue Share Agreement (Dec. 13, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google-AT&T Amendment to the Google Mobile Revenue Share Agreement (Dec. 13, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397366/dl",
+      "publishedAt": "2025-04-22",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0515",
+        "description": "Google-AT&T Amendment to the Google Mobile Revenue Share Agreement (Dec. 13, 2024)",
+        "listedDate": "April 22, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0535",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0535 — Google-Lenovo Google One AI Premium OEM Promotion Agreement (June 25, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google-Lenovo Google One AI Premium OEM Promotion Agreement (June 25, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397386/dl",
+      "publishedAt": "2025-04-22",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0535",
+        "description": "Google-Lenovo Google One AI Premium OEM Promotion Agreement (June 25, 2024)",
+        "listedDate": "April 22, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0567",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0567 — Google-Samsung Amendment to the Google Mobile Revenue Share Agreement (June 26, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google-Samsung Amendment to the Google Mobile Revenue Share Agreement (June 26, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397391/dl",
+      "publishedAt": "2025-04-22",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0567",
+        "description": "Google-Samsung Amendment to the Google Mobile Revenue Share Agreement (June 26, 2024)",
+        "listedDate": "April 22, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxr0571",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXR0571 — Google-Samsung Gemini Commercial Agreement (Nov. 16, 2024)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Google-Samsung Gemini Commercial Agreement (Nov. 16, 2024)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397381/dl",
+      "publishedAt": "2025-04-22",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXR0571",
+        "description": "Google-Samsung Gemini Commercial Agreement (Nov. 16, 2024)",
+        "listedDate": "April 22, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd003",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD003 — Demonstrative Exhibit: Testimony of Prof. Gregory Durrett U.S. et al. v. Google LLC, No. 1:20-cv-03010-APM United States District Court for the District of Columbia (April 21, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: Testimony of Prof. Gregory Durrett U.S. et al. v. Google LLC, No. 1:20-cv-03010-APM United States District Court for the District of Columbia (April 21, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/media/1397376/dl",
+      "publishedAt": "2025-04-22",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD003",
+        "description": "Demonstrative Exhibit: Testimony of Prof. Gregory Durrett U.S. et al. v. Google LLC, No. 1:20-cv-03010-APM United States District Court for the District of Columbia (April 21, 2025)",
+        "listedDate": "April 22, 2025",
+        "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
       "id": "gcourt-doc-1397241",
       "repository": "google-court-cases",
       "kind": "court-filing",
@@ -1499,6 +3126,49 @@
         "fileName": null,
         "dateText": "April 21, 2025",
         "linkText": "Plaintiffs' Remedies Opening Statement [Redacted]"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-pxrd001",
+      "repository": "google-court-cases",
+      "kind": "trial-exhibit",
+      "sourceId": "src-doj-google-remedies-exhibits-2020",
+      "title": "PXRD001 — Demonstrative Exhibit: United States & Co-Plaintiff States v. Google LLC Plaintiffs' Remedies Opening Statement (April 21, 2025)",
+      "summary": "Listed in the Department of Justice exhibit index as \"Demonstrative Exhibit: United States & Co-Plaintiff States v. Google LLC Plaintiffs' Remedies Opening Statement (April 21, 2025)\". The index gives the exhibit number, that description and a link to the document; it does not summarise what the document says.",
+      "url": "https://www.justice.gov/atr/media/1397241/dl?inline",
+      "publishedAt": "2025-04-21",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "exhibitId": "PXRD001",
+        "description": "Demonstrative Exhibit: United States & Co-Plaintiff States v. Google LLC Plaintiffs' Remedies Opening Statement (April 21, 2025)",
+        "listedDate": "April 21, 2025",
+        "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-doc-1412561",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Memorandum Opinion",
+      "summary": "Listed under \"Trial Materials\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1412561/dl?inline",
+      "publishedAt": "2025-04-17",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Trial Materials",
+        "mediaId": "1412561",
+        "fileName": null,
+        "dateText": "April 17, 2025",
+        "linkText": "Memorandum Opinion"
       },
       "firstSeen": "2026-12-26",
       "lastSeen": "2026-12-26"
@@ -1570,6 +3240,28 @@
       "lastSeen": "2026-12-26"
     },
     {
+      "id": "gcourt-doc-1378386",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Plaintiff's Closing Argument",
+      "summary": "Listed under \"Trial Materials\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1378386/dl?inline",
+      "publishedAt": "2024-11-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Trial Materials",
+        "mediaId": "1378386",
+        "fileName": null,
+        "dateText": "November 25, 2024",
+        "linkText": "Plaintiff's Closing Argument"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
       "id": "gcourt-doc-1378036",
       "repository": "google-court-cases",
       "kind": "court-filing",
@@ -1631,6 +3323,28 @@
         "fileName": null,
         "dateText": "October 08, 2024",
         "linkText": "Plaintiffs’ Proposed Remedy Framework"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-doc-1366806",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Plaintiffs' Opening Statement",
+      "summary": "Listed under \"Trial Materials\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1366806/dl",
+      "publishedAt": "2024-09-09",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Trial Materials",
+        "mediaId": "1366806",
+        "fileName": null,
+        "dateText": "September 9, 2024",
+        "linkText": "Plaintiffs' Opening Statement"
       },
       "firstSeen": "2026-12-26",
       "lastSeen": "2026-12-26"
@@ -2964,6 +4678,28 @@
         "description": "Google presentation: Amazon competitor deep dive (Apr. 2017)",
         "listedDate": "November 10, 2023",
         "linkKind": "pdf"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-doc-1367066",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Designated Deposition Testimony of Eisar Lipkovitz",
+      "summary": "Listed under \"Trial Materials\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1367066/dl",
+      "publishedAt": "2023-11-09",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Trial Materials",
+        "mediaId": "1367066",
+        "fileName": null,
+        "dateText": "November 9, 2023",
+        "linkText": "Designated Deposition Testimony of Eisar Lipkovitz"
       },
       "firstSeen": "2026-12-26",
       "lastSeen": "2026-12-26"
@@ -6519,6 +8255,28 @@
       "lastSeen": "2026-12-26"
     },
     {
+      "id": "gcourt-doc-1368926",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Designated Deposition Testimony of Brian O'Kelley",
+      "summary": "Listed under \"Trial Materials\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1368926/dl",
+      "publishedAt": "2023-09-09",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Trial Materials",
+        "mediaId": "1368926",
+        "fileName": null,
+        "dateText": "September 9, 2023",
+        "linkText": "Designated Deposition Testimony of Brian O'Kelley"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
       "id": "gcourt-doc-416366-pdf",
       "repository": "google-court-cases",
       "kind": "court-filing",
@@ -6643,6 +8401,72 @@
         "description": null,
         "listedDate": "June 2, 2022",
         "linkKind": "media-download"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-doc-1372421",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Designated Deposition Testimony of Bryan Rowley",
+      "summary": "Listed under \"Trial Materials\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1372421/dl?inline",
+      "publishedAt": "2021-07-22",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Trial Materials",
+        "mediaId": "1372421",
+        "fileName": null,
+        "dateText": "July 22, 2021",
+        "linkText": "Designated Deposition Testimony of Bryan Rowley"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-doc-1367071",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Designated Deposition Testimony of Eisar Lipkovitz",
+      "summary": "Listed under \"Trial Materials\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1367071/dl",
+      "publishedAt": "2021-03-31",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Trial Materials",
+        "mediaId": "1367071",
+        "fileName": null,
+        "dateText": "March 31, 2021",
+        "linkText": "Designated Deposition Testimony of Eisar Lipkovitz"
+      },
+      "firstSeen": "2026-12-26",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "gcourt-doc-1371101",
+      "repository": "google-court-cases",
+      "kind": "court-filing",
+      "sourceId": "src-doj-google-case-2023",
+      "title": "Defendant's Motion to Dismiss, In re Google Digital Advertising Antitrust Litigation, No. 5:20-CV-3556 (N.D. Cal.)",
+      "summary": "Listed under \"Trial Materials\" on the Antitrust Division case page.",
+      "url": "https://www.justice.gov/atr/media/1371101/dl?inline",
+      "publishedAt": "2021-01-15",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "section": "Trial Materials",
+        "mediaId": "1371101",
+        "fileName": null,
+        "dateText": "January 15, 2021",
+        "linkText": "Defendant's Motion to Dismiss, In re Google Digital Advertising Antitrust Litigation, No. 5:20-CV-3556 (N.D. Cal.)"
       },
       "firstSeen": "2026-12-26",
       "lastSeen": "2026-12-26"

@@ -120,10 +120,17 @@ scripts/collect-sources.mjs source collector: fetches, writes records files, con
       "parser": "…",
       "robotsPolicy": "…",
       "access": "…",
-      "connectionStatus": "connected",   // connected | blocked | not-configured | manual — measured, never assumed
+      "connectionStatus": "connected",   // connected | blocked | not-configured | manual | error | disconnected
+                                        // — measured by a real fetch, never assumed
       "lastAttemptedCheck": "2026-12-26",
       "lastSuccessfulCheck": "2026-12-26",
-      "discoveredRecords": 9,
+      "discoveredRecords": 45,
+      "watch": ["us8024326b2", "…"],     // document pages read one at a time (never the disallowed search endpoint)
+      "discovery": {                     // optional: grow the watch list from the cited-by rows (M5.2)
+        "relation": "forwardReferences",
+        "assigneeFilter": "Google",      // only rows whose printed assignee matches
+        "maxWatch": 45                   // hard ceiling; the validator refuses a cap below the watch length
+      },
       "errors": [],
       "limitations": ["…"],
       "notes": "…"
@@ -142,8 +149,8 @@ scripts/collect-sources.mjs source collector: fetches, writes records files, con
   "recordKinds": ["patent"],
   "sourceIds": ["src-google-patents-document-pages"],
   "updated": "2026-12-26",
-  "collectedAt": "2026-12-26T16:22:09Z",
-  "counts": { "total": 9, "unreviewed": 9, "reviewed": 0, "promoted": 0, "excluded": 0, "kinds": { "patent": 9 } },
+  "collectedAt": "2026-12-26T21:44:55Z",
+  "counts": { "total": 45, "unreviewed": 45, "reviewed": 0, "promoted": 0, "excluded": 0, "kinds": { "patent": 45 } },
   "kindLimitations": { "patent": "A patent describes a mechanism its applicant chose to claim. …" },
   "records": [
     {
@@ -167,6 +174,34 @@ scripts/collect-sources.mjs source collector: fetches, writes records files, con
 Records are **read-only pointers**. Presenting a record never changes a chain node's `status` or adds an evidence
 record; `nodeIds` stays empty until an adjudication pass (Milestone 2) links it.
 
+Two further registry shapes came with M5.2:
+
+```jsonc
+// a publisher feed in data/research/sources.json — one source per feed, one shared `industryFeed` parser
+{
+  "id": "src-sej-feed", "repository": "industry-news",
+  "url": "https://www.searchenginejournal.com/feed/",
+  "collectionMethod": "http-rss", "collectionFrequency": "daily",
+  "parser": "industryFeed", "idPrefix": "ind-sej"   // ids look like ind-sej-<slug>, so two feeds cannot collide
+}
+```
+
+```jsonc
+// a discovered patent record in data/research/google-patents.json
+"details": {
+  "publicationNumber": "US11816114B1", "assignees": ["Google LLC"], "claimsCount": 20,
+  "discoveredFrom": { "publicationNumber": "US8024326B2", "relation": "forwardReferences", "citedByAssignee": "Google" }
+}
+```
+
+A record discovered through a citation shows `discoveredFrom` as a "Cited by …" chip in the repository view. The
+collector follows one generation per run: only the citation rows of the documents watched at the start of the run are
+read, and the discovered numbers are watched from the next run on.
+
+`connectionStatus` is written only by the collector from a real fetch. `error` (a source that used to answer stopped
+answering) and `disconnected` (a source that never produced records) both require `consecutiveFailures >= 1` and a
+recorded reason in `errors`; the validator enforces that and the views show them as labelled badges.
+
 ### Collection run log (`data/research/collection-status.json`)
 
 ```jsonc
@@ -174,25 +209,26 @@ record; `nodeIds` stays empty until an adjudication pass (Milestone 2) links it.
   "version": 1,
   "schema": "smc.collection-status.v1",
   "updated": "2026-12-26",                     // date of the newest run
-  "collectedAt": "2026-12-26T19:07:50Z",       // newest run start
-  "runId": "run-20261226T190750Z",             // newest run (run-YYYYMMDDTHHMMSSZ, unique, permanent)
+  "collectedAt": "2026-12-26T21:44:55Z",       // newest run start
+  "runId": "run-20261226T214455Z",             // newest run (run-YYYYMMDDTHHMMSSZ, unique, permanent)
   "trigger": "local",                          // schedule | workflow_dispatch | local | push
   "workflowRunUrl": null,                      // GitHub Actions run URL when a workflow triggered it
   "startedAt": "…", "finishedAt": "…",
-  "lastSuccessAt": "2026-12-26T19:08:06Z",     // newest full run with at least one connected source
+  "lastSuccessAt": "2026-12-26T21:45:44Z",     // newest full run with at least one connected source
   "totals": {
-    "sources": 14, "automated": 7, "attempted": 8, "checkOnly": 1, "skippedNotDue": 0,
-    "uncollectable": 6, "succeeded": 7, "failed": 0, "added": 0, "revised": 0, "records": 446
+    "sources": 24, "automated": 16, "attempted": 1, "checkOnly": 0, "skippedNotDue": 0,
+    "uncollectable": 0, "succeeded": 1, "failed": 0, "added": 36, "revised": 0, "records": 663
   },
   "runs": [                                    // newest first, capped at 30
     {
-      "runId": "run-20261226T190750Z",
+      "runId": "run-20261226T214341Z",
       "trigger": "local", "partial": false, "only": null,   // partial = a --only= single-source refresh
       "startedAt": "…", "finishedAt": "…", "workflowRunUrl": null,
-      "attempted": 8, "checkOnly": 1, "skippedNotDue": 0, "succeeded": 7, "failed": 0,
-      "added": 0, "revised": 0,
+      "attempted": 9, "checkOnly": 0, "skippedNotDue": 8, "succeeded": 9, "failed": 0,
+      "added": 181, "revised": 0,
       "repositories": [
-        { "repository": "google-documentation", "total": 74, "added": 0, "revised": 0, "written": false }
+        { "repository": "google-court-cases", "total": 407, "added": 86, "revised": 0, "written": true },
+        { "repository": "industry-news", "total": 95, "added": 95, "revised": 0, "written": true }
       ],
       "failures": [{ "sourceId": "src-…", "outcome": "blocked", "message": "…" }]
     }
@@ -206,16 +242,19 @@ the rules (due-gating, per-source health fields, the Pages rebuild the workflow 
 
 Counting vocabulary, kept identical in the collector, the validator and the views:
 
-- `totals.sources` — every source in the registry (14).
-- `totals.automated` — sources flagged `automated: true` (7): the ones the collector is expected to fetch records from.
-- `attempted` — every source the run actually called this time (8): the automated ones plus a check-only robots
-  verification such as the Google Patents site search (`src-google-patents-query`), which never yields records.
-- `checkOnly` — attempted sources that only verified access (1); `succeeded` — attempted sources that returned records;
+- `totals.sources` — every source in the registry at the time of the newest run (24). Because that is a snapshot,
+  registering a source makes it smaller than the registry until the next collect: the validator warns on that drift and
+  only errors when the total is *larger* than the registry (M5.2, `docs/DECISIONS.md` D-014).
+- `totals.automated` — sources flagged `automated: true` (16): the ones the collector is expected to fetch records from.
+- `attempted` — every source the run actually called this time: the automated ones that were due plus a check-only
+  robots verification such as the Google Patents site search (`src-google-patents-query`), which never yields records.
+  The `--only=` run of 2026-12-26 shows the minimum (1, the newest run in the file).
+- `checkOnly` — attempted sources that only verified access; `succeeded` — attempted sources that returned records;
   `failed` — attempted sources that did not (outcome blocked / error / disconnected); `skippedNotDue` — automated
   sources whose `collectionFrequency` had not elapsed; `uncollectable` — registry sources with no parser (manual,
   not-configured and browser-local ones).
 - `added` / `revised` — new records and existing records whose reported details changed; `totals.records` — the record
-  count across the repository files after the run.
+  count across the repository files after the run (663).
 
 ## Rendering approach
 

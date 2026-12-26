@@ -174,3 +174,39 @@ Milestone 5.1 makes the collector run on a schedule (`.github/workflows/collect-
   enforces the status schema, run-id uniqueness and ordering, count consistency and that `totals.sources` matches the
   registry; the dashboard loads the file optionally, so a missing status file cannot break a repository view.
 
+## D-014 — Industry news is a read-only feed repository; patent discovery follows cited-by rows (2026-12-26)
+
+Milestone 5.2 widens what the collector reads without widening what it may claim.
+
+- **`industry-news` is a repository like any other.** `repository.id: "industry-news"`, `dest: "research-news"`,
+  `recordPrefix: "ind"`, `kinds: ["industry-post"]`, `recordsFile: "data/research/industry-news.json"`,
+  `submission: "collector"`. Seven publisher RSS feeds are registered against it (Search Engine Journal, Search Engine
+  Roundtable, Ahrefs, Semrush, WordStream, Moz, Bing Webmaster blog); each source carries its own `idPrefix`
+  (`ind-sej`, `ind-srt`, …) so two feeds can never mint the same record id. The collector parses RSS 2.0 and RSS
+  1.0/RDF with one `industryFeed` parser and one `industry-post` entry in `KIND_LIMITS`.
+- **A feed record is the publisher's own metadata.** Headline, summary, author, categories and date, plus the URL the
+  feed printed. Nothing is rewritten: the publisher's "… appeared first on …" footer stays in the summary, and a
+  redirect URL (Moz serves its `<link>` values through `feedpress.me`) is stored as printed and said so in that
+  source's `limitations`. A stale feed is registered with its staleness recorded rather than dropped.
+- **Forward-citation discovery is bounded and attributed.** `src-google-patents-document-pages` carries
+  `watch: ["…"]`, `discovery: { relation: "forwardReferences", assigneeFilter: "Google", maxWatch: 45 }`. The collector
+  reads the "Cited By" rows printed on the watched document pages (`patentForwardReferences`), keeps only rows whose
+  printed assignee matches `assigneeFilter`, fetches each number once and appends it to the watch list
+  (`patentDocuments`), up to `maxWatch`. A discovered record keeps `details.discoveredFrom` (the citing publication
+  number, `relation`, the assignee the row printed) and the repository view shows it as a "Cited by …" chip, so
+  provenance is visible and not implied.
+  **One generation per run:** only the citation rows of the documents watched at the start of the run are followed.
+  **The cap is real:** with `maxWatch: 45` reached, discovery adds nothing until the cap is raised or the list is
+  edited; the validator refuses a `maxWatch` below the current watch length.
+- **Measured failure is now written back.** `connectionStatus` gains `error` (a source that used to answer stopped
+  answering) and `disconnected` (a source that never produced records), both with `consecutiveFailures >= 1`, a
+  recorded reason in `errors` and no claim of a current successful check. The repository view renders both as labelled
+  badges; nothing turns a failure into a silent omission.
+- **`totals.sources` drift is a warning, not an error.** `totals.sources` is the registry size *at the newest run*, so
+  registering a source legitimately makes it smaller than the registry until the next collect. A total **larger** than
+  the registry stays an error (the log would describe sources that no longer exist).
+- **Why:** the owner asked for broader source coverage — industry reporting, the remaining DOJ pages and patent
+  discovery — while keeping connection status measured and records read-only. **Consequence:** the records files grew
+  from 446 to 663 records across 9 repositories, `industry-post` is a commentary kind that can never confirm a node,
+  and no node `status`, evidence record or `research-register.json` entry changed.
+

@@ -18,12 +18,21 @@ Last updated: 2026-12-26
   - 6 chains, 80 categories, 158 nodes — 35 confirmed, 123 suspected.
   - 25 evidence records, 19 primary-checked.
   - Repository register: header only, `records: []` by design.
-  - Research repositories (v0.5): `data/research/sources.json` registers 8 repositories and 14 sources — 7 connected,
-    4 blocked, 1 not-configured, 2 manual — and seven records files hold 446 collected records
-    (`algorithm-updates` 13, `google-documentation` 74, `algorithm-leaks` 0, `google-patents` 9,
-    `google-court-cases` 321, `research-papers` 24, `research-tasks` 5), all `reviewStatus: "unreviewed"` with
-    `nodeIds: []`. `industry-research` is browser-local (Research Inbox) and has no records file. Connection status is
-    measured by `scripts/collect-sources.mjs`, never assumed.
+  - Research repositories (v0.5 + M5.2): `data/research/sources.json` registers **9 repositories and 24 sources** —
+    16 connected, 4 blocked, 1 not-configured, 3 manual — and **eight records files hold 663 collected records**
+    (`algorithm-updates` 13, `google-documentation` 74, `algorithm-leaks` 0, `google-patents` 45,
+    `google-court-cases` 407 — court-filing 113 / trial-exhibit 294, `industry-news` 95, `research-papers` 24,
+    `research-tasks` 5), all `reviewStatus: "unreviewed"` with `nodeIds: []`. `industry-research` is browser-local
+    (Research Inbox) and has no records file. Connection status is measured by `scripts/collect-sources.mjs`, never
+    assumed; it may be `error` or `disconnected` when a real fetch says so.
+  - Industry News and patent discovery (Milestone 5.2, 2026-12-26): `industry-news` (`dest: research-news`,
+    `recordPrefix: ind`, kind `industry-post`) collects seven publisher RSS feeds — Search Engine Journal 20, Search
+    Engine Roundtable 15, Semrush 20, Ahrefs 10, WordStream 10, Bing Webmaster blog 10, Moz 10 — each source with its own
+    `idPrefix`; a record is the publisher's headline, summary, author, categories and printed URL, never the article
+    text. `src-google-patents-document-pages` grew from 9 to 45 patents by following the "Cited By" rows printed on the
+    watched pages (assignee-filtered, `discovery.maxWatch: 45`, one generation per run); the 36 discovered records carry
+    `details.discoveredFrom`. Two more DOJ sources were added (`src-doj-google-case-2023` 16,
+    `src-doj-google-remedies-exhibits-2020` 70).
   - Collection automation (Milestone 5.1): `.github/workflows/collect-sources.yml` (written, **not yet on GitHub** —
     the `gh` token lacks the `workflow` scope, see Verification) collects daily at 05:17 UTC and on
     `workflow_dispatch` (`only`, `force`, `dry_run`), commits the changed research files and requests a Pages rebuild.
@@ -59,13 +68,17 @@ Last updated: 2026-12-26
     below the scrim, `has-selection` leaking into the next chain, reduced-motion transition delay
     (`docs/DECISIONS.md` D-011).
   - v0.5 research repositories (2026-12-26): the seven commit-backed repositories are first-class destinations under
-    Research (sidebar now 15 destinations). `assets/js/research-repository.js` renders a repository header (records,
+    Research (8 such destinations and 16 sidebar destinations since M5.2, which added Industry News).
+    `assets/js/research-repository.js` renders a repository header (records,
     unreviewed, connected sources, kinds), a collected-records panel (description, kind limitations, kind filters,
     search over id/title/summary/URL, newest first, 60 per page with "Show more"; the kind filter bar only appears
     when a repository has more than one kind) and a registered-sources panel (status badge plus publisher, method,
     frequency, robots, found-count and last-check chips, note, limitations, recorded errors). Destinations and nav
     counters come from the registry via `repositoryForDest()`; records are read-only pointers (`docs/DECISIONS.md`
     D-012).
+  - M5.2 front-end (2026-12-26): the `industry-post` kind label, `disconnected` / `error` source badges and a
+    "Cited by &lt;publication number&gt;" chip for a discovered patent; `index.html` gained the `#/research-news` nav
+    link and the version chip now reads "Milestone 5 · Research automation".
 - Research Inbox and Research Ingested backed by `localStorage` with JSON export/import.
 - v0.5.1 collection automation (2026-12-26): `scripts/collect-sources.mjs` gained due-gating and per-source health,
   run aggregation, a `GITHUB_STEP_SUMMARY` table and the run log; `.github/workflows/collect-sources.yml` runs it on a
@@ -270,6 +283,22 @@ Last updated: 2026-12-26
   workflow` and approve the **Authorize github** button (or paste the file through the GitHub web UI, or use a classic
   PAT with `workflow` scope), then `git add .github/workflows/collect-sources.yml && git commit && git push origin main`.
   Until then the daily schedule does not exist on GitHub.
+- Milestone 5.2 source expansion validation (2026-12-26): `npm run validate` PASS — 158 nodes across 6 chains,
+  24 registered sources (16 connected, 4 blocked, 1 not-configured, 3 manual), 663 collector records across 8 records
+  files, 3 collection runs logged, 0 errors, 1 pre-existing warning (empty repository register). Two local collections:
+  `run-20261226T214341Z` — 9 attempted, 9 connected, 0 failed, +181 records (court +86 → 407, Industry News +95);
+  `run-20261226T214455Z` (`--only=src-google-patents-document-pages`) — patents 9 → 45 (+36, all carrying
+  `details.discoveredFrom`). Industry News ids 95/95 unique; published range 2021-09-01 → 2026-12-25; 10 Moz `feedpress`
+  URLs and 30 "… appeared first on …" footers stored as printed. Browser harness `screenshots/tmp/cdp-m52.mjs` →
+  ALL CHECKS PASSED: Industry News renders 60 cards per page with header "7 of 7 registered sources connected", every
+  record `industry-post`, no kind-filter buttons (single-kind repository), 16 nav links, nav counts 95 / 407 / 45, all
+  four DOJ sources listed with `Connected` badges, 36 "Cited by" chips on Google Patents, zero overflow, no console
+  errors; captures `screenshots/tmp/m52-{news,court,patents}.png`.
+- **Not verified for M5.2:** nothing live — M5.2 was verified against the local preview only; the live site was not
+  re-checked and the workflow still cannot be pushed, so the run log still holds local runs only.
+- Milestone 5.2 decision: `discovery.maxWatch` stays at **45**. The watch list is saturated (45/45), so patent
+  discovery adds nothing further until the cap is raised deliberately; the saturation is recorded in that source's
+  `limitations` (6 entries) rather than hidden.
 
 
 ## Known state of the research content

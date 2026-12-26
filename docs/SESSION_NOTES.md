@@ -3,6 +3,83 @@
 Temporary handoff memory — the newest session entry comes first and earlier entries are kept below it as history.
 Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-26 — Milestone 5.2: Industry News feeds, DOJ pages, patent citation discovery
+
+### Done
+
+- **New repository `industry-news`.** `dest: research-news`, nav label "Industry News", `recordPrefix: ind`, kind
+  `industry-post`, `data/research/industry-news.json`, `submission: collector`. Seven publisher feeds, one registry
+  source each: `src-sej-feed` (20), `src-seroundtable-feed` (15), `src-ahrefs-blog-feed` (10), `src-semrush-blog-feed`
+  (20), `src-wordstream-blog-feed` (10), `src-bing-webmaster-blog` (10), `src-moz-blog-feed` (10) — 95 records. Each
+  source carries its own `idPrefix` (`ind-sej`, `ind-srt`, `ind-ahrefs`, `ind-semrush`, `ind-wordstream`, `ind-bing`,
+  `ind-moz`), so two feeds cannot mint the same id. 95/95 ids unique; published range 2021-09-01 → 2026-12-25.
+- **Collector (`scripts/collect-sources.mjs`).** New `industryFeed` parser (RSS and Atom, `idPrefix`, digest entries
+  skipped, headline/summary/author/categories/date/printed URL only — never the article body) and
+  `KIND_LIMITS.industry-post` (commentary and second-hand reporting: it can never confirm a node). Patent
+  forward-citation discovery via `patentForwardReferences` / `patentDocuments`: `src-google-patents-document-pages` now
+  has `watch[]` and `discovery: { relation: "forwardReferences", assigneeFilter: "Google", maxWatch: 45 }`; only the
+  "Cited By" rows printed on the watched document pages are read, only rows whose printed assignee matches are kept, the
+  watch list grows up to `maxWatch`, one generation per run, and a discovered record keeps
+  `details.discoveredFrom { publicationNumber, relation, citedByAssignee }`. Measured failure is written back:
+  `connectionStatus` may be `error` (used to answer, now does not) or `disconnected` (never produced records), both with
+  `consecutiveFailures >= 1` and the reason in `errors`.
+- **Registry.** 13 new sources (7 feeds, `src-doj-google-case-2023`, `src-doj-google-remedies-exhibits-2020`, plus the
+  new health fields) → **24 sources across 9 repositories** (16 connected, 4 blocked, 1 not-configured, 3 manual).
+- **Validator (`scripts/validate-data.mjs`).** Accepts `error` / `disconnected` only with `consecutiveFailures >= 1` and
+  a recorded reason; validates `watch[]`, `discovery` (`relation`, `assigneeFilter`, `maxWatch` ≥ watch length) and
+  `idPrefix`; `totals.sources` drift is now a **warning** (error only when larger than the registry) — registering a
+  source must not fail validation before the next collect.
+- **Collections (local).** `run-20261226T214341Z` — 9 attempted, 9 connected, 0 failed, +181 records (court +86 → 407,
+  news +95); `run-20261226T214455Z` (`--only=src-google-patents-document-pages`) — patents 9 → 45 (+36, all carrying
+  `details.discoveredFrom`). Totals now 663 records across 8 files: `algorithm-updates` 13, `google-documentation` 74,
+  `algorithm-leaks` 0, `google-patents` 45, `google-court-cases` 407 (court-filing 113 / trial-exhibit 294),
+  `industry-news` 95, `research-papers` 24, `research-tasks` 5.
+- **Dashboard.** `index.html` gained the `#/research-news` nav link (16 destinations) and the version chip now reads
+  "Milestone 5 · Research automation"; `assets/js/research-repository.js` gained the `industry-post` kind label,
+  `disconnected` / `error` status badges and a "Cited by &lt;publication number&gt;" chip on a discovered patent.
+- **Decision (D-014).** `maxWatch` stays at **45** — no raise. The saturation is documented in that source's
+  `limitations` (now 6 entries) so the ceiling is visible instead of silent.
+- **Docs.** `docs/DECISIONS.md` D-014, `README.md`, `docs/ARCHITECTURE.md` (feed source shape, `discoveredFrom`,
+  watch/discovery schema, refreshed run-log example and counting vocabulary), `AGENTS.md` (M5.2 mandate),
+  `.clinerules/10-data-and-evidence.md` (`ind` prefix, M5.2 section), `docs/ACTIVE_MILESTONE.md`,
+  `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`, `docs/NEXT_STEPS.md`, `docs/CHANGELOG.md`.
+
+### Verification
+
+- `npm run validate` PASS — 158 nodes across 6 chains, 24 sources (16 connected, 4 blocked, 1 not-configured, 3 manual),
+  663 records, 3 runs, 0 errors, 1 pre-existing warning (empty repository register).
+- Browser harness `screenshots/tmp/cdp-m52.mjs` (Edge, local preview, `Page.captureScreenshot`) → **ALL CHECKS PASSED**:
+  Industry News renders 60 cards per page with header "7 of 7 registered sources connected", every record `industry-post`,
+  **no kind-filter buttons** (single-kind repository), 16 nav links, nav counts 95 / 407 / 45, all four DOJ sources
+  listed with `Connected` badges, 36 "Cited by" chips on Google Patents, zero overflow, no console errors. Captures:
+  `screenshots/tmp/m52-news.png`, `m52-court.png`, `m52-patents.png`.
+- Not verified: nothing live. The live Pages site was **not** re-checked for M5.2, and the workflow still cannot be
+  pushed (same blocker as M5.1, below).
+
+### Notes / gotchas (for the next session)
+
+- **`cdp-m52.mjs` needed three fixes to run at all.** `writeFileSync` must be imported from `node:fs`, not
+  `fs/promises`; `Page.captureScreenshot` must be sent over a **page-level** WebSocket (the browser-level endpoint
+  returned `-32601` on this Edge build); and assertions must match what the DOM actually prints — nav counters are bare
+  numbers (`95`, not "95 collected records") and `kindLabel()` title-cases to "Industry post".
+- **A single-kind repository deliberately renders no kind filters.** `filterBarMarkup` returns `''` when
+  `counts.size < 2`; the harness asserts the filter bar is absent rather than one button wide.
+- **Feed metadata kept as printed.** 10 Moz records carry `feedpress` redirect URLs and 30 records carry the publisher's
+  own "The post … appeared first on …" footer in the summary; both are stored as delivered and explained in the source's
+  `limitations` rather than rewritten.
+- **Discovery reads only what is printed on a permitted page.** The Google Patents site search stays disallowed
+  (`Disallow: /*`) and unused; discovery reads the "Cited By" rows of the document pages already being fetched, and a
+  discovered number is only fetched from the **next** run on, so growth is bounded to one generation per run.
+- **Watch list saturated at 45/45.** Raising `discovery.maxWatch` is a deliberate data edit (and must keep the
+  validator's `maxWatch >= watch.length` rule satisfied); until then a patents run adds no new records.
+
+### Next
+
+- Owner items: the `workflow` scope for `.github/workflows/collect-sources.yml` (see the M5.1 entry below) and the
+  SparkToro leak record submission through the Research Inbox (`src-sparktoro-document-leak` is 404, 0 records).
+- Milestone 5.3 candidate per `docs/NEXT_STEPS.md`; Milestone 2 (evidence adjudication) stays paused — no chain file,
+  `data/evidence.json` or `data/research/research-register.json` was touched.
+
 ## 2026-12-26 — Milestone 5.1: scheduled collection and the run log
 
 ### Done

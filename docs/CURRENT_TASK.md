@@ -2,41 +2,46 @@
 
 ## Task
 
-Milestone 5.1 — Research Intelligence Automation: scheduled collection and the run log.
+Milestone 5.2 — Research Intelligence Automation: source expansion (Industry News feeds, two more DOJ case pages,
+patent forward-citation discovery).
 
-- **Scheduled collector:** `.github/workflows/collect-sources.yml` runs `npm run validate` → `npm run collect` →
-  `npm run validate` daily at 05:17 UTC and on `workflow_dispatch` (`only`, `force`, `dry_run`), commits the changed
-  research files to `main`, then requests a Pages build and polls the live `collection-status.json` until the new
-  `runId` is served.
-- **Due-gating and per-source health:** `scripts/collect-sources.mjs` fetches a source only when its registered
-  `collectionFrequency` has elapsed (`--force` / `--only=` bypass), writes `lastRunOutcome`, `lastRunRecords` and
-  `consecutiveFailures` to the registry, and appends each run to `data/research/collection-status.json`
-  (`smc.collection-status.v1`, newest first, 30-run cap).
-- **Visible in the dashboard:** the repository view shows a "Collection runs" panel for the runs that concerned that
-  repository, a "Last collected" header chip and each source's last outcome and record count.
+- **Industry News repository:** `industry-news` (`dest: research-news`, nav label "Industry News", `recordPrefix: ind`,
+  kind `industry-post`, `data/research/industry-news.json`) collects seven publisher RSS feeds — Search Engine Journal,
+  Search Engine Roundtable, Semrush, Ahrefs, WordStream, the Bing Webmaster blog and Moz — one registry source each with
+  its own `idPrefix`. Records are the publisher's own headline, summary, author, categories and printed URL.
+- **DOJ coverage:** `src-doj-google-case-2023` (16 records) and `src-doj-google-remedies-exhibits-2020` (70 records)
+  bring Google Court Cases to 407 records across four DOJ sources.
+- **Patent discovery:** `src-google-patents-document-pages` follows the "Cited By" rows printed on its watched document
+  pages, keeps only rows naming the configured assignee, grows `watch[]` up to `discovery.maxWatch` (45, one generation
+  per run), and stores `details.discoveredFrom` on each discovered record — 36 discovered, patents 9 → 45.
+- **Measured failure written back:** `connectionStatus` may be `error` or `disconnected`, never inferred; the validator
+  requires `consecutiveFailures >= 1` and a reason, and the view shows a labelled badge.
+- **Visible in the dashboard:** the new `#/research-news` destination, the `industry-post` kind label, the
+  `disconnected`/`error` badges and a "Cited by …" chip on discovered patents.
 
-A collector run is a **log, not adjudication**: no run changes a node `status`, adds an evidence record or edits a
-record's `reviewStatus`, `nodeIds` or `firstSeen`. Evidence adjudication (Milestone 2) is still **paused**.
+Expansion is **coverage, not adjudication**: no repository work changes a node `status`, adds an evidence record or
+edits a record's `reviewStatus`, `nodeIds` or `firstSeen`. Evidence adjudication (Milestone 2) is still **paused**.
 
 ## Definition of done
 
-- `.github/workflows/collect-sources.yml` committed and dispatched at least once (dry run and live) with the bot
-  commit, the Pages rebuild and the live `runId` verified.
-- `data/research/collection-status.json` validated by `npm run validate` (schema, run ids, ordering, counts, totals)
-  with no errors.
-- Desktop (1366×900) and mobile (390×844) CDP harnesses pass for all seven repository destinations and `#/google-seo`
-  still renders 37 nodes.
-- Project memory, mandate rules, decision record and changelog updated; committed, pushed, live-verified.
+- Registry holds 24 sources across 9 repositories with measured connection status; eight records files hold 663
+  records, every one `reviewStatus: "unreviewed"` with `nodeIds: []`.
+- Two collection runs logged (`run-20261226T214341Z`, `run-20261226T214455Z`) with 0 failures among attempted sources.
+- `npm run validate` PASS (validator accepts `error`/`disconnected`, `watch`, `discovery`, `idPrefix`; `totals.sources`
+  drift is a warning).
+- Browser harness `screenshots/tmp/cdp-m52.mjs` passes for the three affected repositories and `#/google-seo` is
+  unaffected.
+- Project memory, mandate rules, decision record (`D-014`) and changelog updated; committed.
 
 ## Status
 
-Nearly complete on 2026-12-26. Code, data, docs, local harnesses and the **live** harness against the Pages URL all
-pass (`TOTAL FAILURES: 0`, commit `18f7153`). One item cannot be completed from this machine: the workflow file
-`.github/workflows/collect-sources.yml` exists locally but GitHub refuses the push — the `gh` token has no `workflow`
-scope and the device-code refresh was never confirmed. The file is left untracked in the working tree; the commit was
-unwound so later documentation pushes still work. See `docs/SESSION_NOTES.md` → "Blocked: the workflow file is not on
-GitHub yet" for the three ways to land it.
+Complete on 2026-12-26: code, registry, records, docs and the browser harness all pass, `npm run validate` is clean
+(0 errors, 1 pre-existing warning) and the milestone is committed (not pushed live — the live site was not re-checked).
 
-Next: land the workflow file (owner action: `gh auth refresh -h github.com -s workflow`, then
-`git add .github/workflows/collect-sources.yml && git commit && git push`), dispatch it and confirm the bot commit,
-the Pages rebuild and the live `runId`; then Milestone 5.2 (source expansion and Google-patent discovery).
+Two owner items remain open and are **not** part of this milestone's code: the `workflow` scope needed to push
+`.github/workflows/collect-sources.yml` (see `docs/SESSION_NOTES.md` → "Blocked: the workflow file is not on GitHub
+yet"), and submitting the SparkToro leak record through the Research Inbox (its article is 404, so
+`src-sparktoro-document-leak` stays a manual-entry source with 0 records).
+
+Next: Milestone 5.3 as set out in `docs/NEXT_STEPS.md`; the workflow file stays the first thing to land once the owner
+provisions the scope.

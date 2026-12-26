@@ -368,7 +368,7 @@ for (const id of evidence.keys()) {
 
 // --------------------------------------------------------- source registry
 
-const SOURCE_STATUS = ['connected', 'blocked', 'not-configured', 'manual'];
+const SOURCE_STATUS = ['connected', 'blocked', 'not-configured', 'manual', 'disconnected', 'error'];
 const ROBOTS_POLICY = ['allowed', 'disallowed', 'unknown', 'not-applicable'];
 const COLLECTION_METHOD = ['http-json', 'http-rss', 'http-html', 'http-xml', 'document-page', 'owner-submitted', 'none'];
 const COLLECTION_FREQUENCY = ['continuous', 'daily', 'weekly', 'manual', 'none'];
@@ -482,8 +482,33 @@ if (registryDoc) {
     if ((source.connectionStatus === 'blocked' || source.connectionStatus === 'not-configured') && reasons.length === 0) {
       err(at + ': "' + source.connectionStatus + '" must record the reason in "errors"');
     }
+    // A failed run (M5.2): the collector writes "error" when a source that used to answer
+    // stops answering and "disconnected" when it never has. Both are measured failures, so
+    // they need their recorded reason just as a blocked source does, and neither may claim a
+    // currently successful check.
+    if ((source.connectionStatus === 'error' || source.connectionStatus === 'disconnected') && reasons.length === 0) {
+      err(at + ': "' + source.connectionStatus + '" must record the failure in "errors"');
+    }
+    if (source.connectionStatus === 'error' || source.connectionStatus === 'disconnected') {
+      if (source.lastSuccessfulCheck && !isMoment(source.lastSuccessfulCheck)) {
+        err(at + ': lastSuccessfulCheck must be the last successful check before the failure');
+      }
+      if (Number(source.consecutiveFailures) === 0) {
+        err(at + ': "' + source.connectionStatus + '" requires consecutiveFailures of at least 1');
+      }
+      if (source.lastRunOutcome !== undefined && source.lastRunOutcome === 'connected') {
+        err(at + ': lastRunOutcome "connected" contradicts connectionStatus "' + source.connectionStatus + '"');
+      }
+    }
+    // "error" (a source that worked before) needs a past successful check to point back to.
+    if (source.connectionStatus === 'error' && !isMoment(source.lastSuccessfulCheck)) {
+      err(at + ': "error" requires the lastSuccessfulCheck it failed after');
+    }
     if (source.connectionStatus !== 'connected' && source.lastSuccessfulCheck) {
-      err(at + ': lastSuccessfulCheck is set but connectionStatus is "' + source.connectionStatus + '"');
+      const failedAfterSuccess = source.connectionStatus === 'error' || source.connectionStatus === 'disconnected';
+      if (!failedAfterSuccess) {
+        err(at + ': lastSuccessfulCheck is set but connectionStatus is "' + source.connectionStatus + '"');
+      }
     }
 
     // Collector health (M5.1): what the last attempted run did, written by
@@ -508,6 +533,42 @@ if (registryDoc) {
     }
     if (source.lastRunOutcome === 'connected' && source.connectionStatus !== 'connected') {
       err(at + ': lastRunOutcome "connected" contradicts connectionStatus "' + source.connectionStatus + '"');
+    }
+
+    // Watch list and discovery (M5.2): a document-page source lists the publication numbers it
+    // watches and may declare an assignee-filtered discovery rule over the forward references
+    // printed on those pages. The collector grows the watch list, up to maxWatch, from those rows.
+    if (source.watch !== undefined) {
+      if (
+        !Array.isArray(source.watch) ||
+        source.watch.some((number) => !text(number) || !/^[A-Z]{2}[A-Z0-9]+$/.test(number))
+      ) {
+        err(at + ': "watch" must be an array of publication numbers such as US8024326B2');
+      } else if (new Set(source.watch).size !== source.watch.length) {
+        err(at + ': "watch" contains a duplicate publication number');
+      }
+    }
+    if (source.discovery !== undefined) {
+      const discovery = source.discovery;
+      if (!discovery || typeof discovery !== 'object' || Array.isArray(discovery)) {
+        err(at + ': "discovery" must be an object');
+      } else {
+        if (discovery.relation !== 'forwardReferences') {
+          err(at + ': discovery.relation must be "forwardReferences", the only relation the collector reads');
+        }
+        if (!text(discovery.assigneeFilter)) err(at + ': discovery.assigneeFilter must be a non-empty string');
+        if (source.parser !== 'patentDocuments') {
+          err(at + ': discovery is only read by the patentDocuments parser');
+        }
+        if (!Number.isInteger(discovery.maxWatch) || discovery.maxWatch < 1) {
+          err(at + ': discovery.maxWatch must be a positive integer');
+        } else if (Array.isArray(source.watch) && discovery.maxWatch < source.watch.length) {
+          err(at + ': discovery.maxWatch is below the watch list (' + source.watch.length + ' numbers)');
+        }
+      }
+    }
+    if (source.idPrefix !== undefined && (!text(source.idPrefix) || !SLUG.test(source.idPrefix))) {
+      err(at + ': idPrefix must be a lowercase slug');
     }
 
     registryStats.sources += 1;
@@ -766,8 +827,16 @@ if (statusDoc) {
       ['attempted', 'checkOnly', 'skippedNotDue', 'succeeded', 'failed', 'added', 'revised'].forEach((key) => {
         if (totals[key] !== newest[key]) err(at + ': totals.' + key + ' does not match the newest run');
       });
-      if (totals.sources !== sourceIndex.size) {
+      // totals.sources is the registry size at the time of the newest run, so registering a new source
+      // makes it smaller than the registry until the next collect (drift, warned). A total larger than the
+      // registry would mean sources were removed after the run, which the log can no longer describe.
+      if (totals.sources > sourceIndex.size) {
         err(at + ': totals.sources is ' + totals.sources + ', the registry has ' + sourceIndex.size + ' sources');
+      } else if (totals.sources !== sourceIndex.size) {
+        warn(
+          at + ': totals.sources is ' + totals.sources + ', the registry has ' + sourceIndex.size +
+            ' sources (it is the count at the newest run; run the collector to refresh it)'
+        );
       }
       if (totals.records !== registryStats.records) {
         warn(

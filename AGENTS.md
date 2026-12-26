@@ -95,6 +95,8 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
   records and count consistency. The seven `index.html` nav links are the only presentation coupling.
 - Evidence adjudication (Milestone 2) is still **paused**. Do not re-adjudicate claims, change node status or add
   evidence records as a side effect of repository work.
+- *(v0.5 counts above are historical: the M5.2 mandate below brings it to eight commit-backed repositories, eight
+  `index.html` nav links and 16 sidebar destinations.)*
 
 ## Current research automation mandate (M5.1, 2026-12-26)
 
@@ -115,6 +117,32 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
   D-013 records the schema and the reasoning.
 - The dashboard loads the run log optionally (`data.js`): the repository views show the runs that concerned their own
   sources plus each source's last outcome, and render without the log if it is missing.
+
+## Current source expansion mandate (M5.2, 2026-12-26)
+
+- **`industry-news` is the eighth commit-backed repository** (`dest: research-news`, nav label "Industry News",
+  `recordPrefix: ind`, kind `industry-post`, `data/research/industry-news.json`), fed by seven publisher RSS feeds
+  registered one per source. The sidebar now lists **16 destinations** and the registry holds 24 sources across
+  9 repositories. Each feed source carries its own `idPrefix` (`ind-sej`, `ind-srt`, …): ids from two feeds can never
+  collide, and a record is the publisher's own headline, summary, author, categories, date and printed URL — never the
+  article text. Publisher footers ("… appeared first on …") and redirect links are stored as printed and explained in
+  that source's `limitations`; a stale feed is registered with its staleness recorded, not quietly dropped.
+- **`industry-post` is commentary.** It reports what a publisher or its sources observed; it can never confirm a node,
+  and no repository work may change a node `status`, an evidence record or `research-register.json`.
+- **Patent discovery follows forward citations inside the permitted page.** `src-google-patents-document-pages` carries
+  `watch[]` and `discovery: { relation: "forwardReferences", assigneeFilter: "Google", maxWatch }`. The collector may
+  only grow the watch list from the "Cited By" rows printed on watched document pages, only for rows whose printed
+  assignee matches the filter, only up to `maxWatch`, and only one generation per run (numbers found in a run are
+  followed from the next run on). A discovered record keeps `details.discoveredFrom` and the repository view shows it
+  as a "Cited by …" chip. The site-search endpoint stays disallowed and unused.
+- **Measured failure is written back.** `connectionStatus` may also be `error` (a previously working source stopped
+  answering) or `disconnected` (a source that never produced records); both need `consecutiveFailures >= 1` and the
+  reason in `errors`, and both render as labelled badges. Never infer a status from a listed URL.
+- **`totals.sources` drift is a warning.** It is the registry size at the newest run, so registering a source makes it
+  smaller than the registry until the next collect; the validator only errors when it is larger
+  (`docs/DECISIONS.md` D-014).
+- **The workflow file is still not on GitHub** (owner action: `gh auth refresh -h github.com -s workflow`). Until it
+  lands, collection is run locally with `npm run collect`, and the run log grows only from those local runs.
 
 ## Core architecture rules
 

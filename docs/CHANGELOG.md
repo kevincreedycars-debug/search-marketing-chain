@@ -1,5 +1,54 @@
 # CHANGELOG
 
+## 2026-12-26 — Milestone 5.2: Industry News feeds, DOJ pages, patent citation discovery
+
+### Added
+
+- `data/research/industry-news.json` — the eighth commit-backed repository (`dest: research-news`, `recordPrefix: ind`,
+  kind `industry-post`): 95 records from seven publisher RSS feeds (Search Engine Journal 20, Search Engine Roundtable 15,
+  Semrush 20, Ahrefs 10, WordStream 10, Bing Webmaster blog 10, Moz 10), each record the publisher's own headline,
+  summary, author, categories, printed URL and date. 95/95 ids unique; published range 2021-09-01 → 2026-12-25.
+- Seven feed sources in `data/research/sources.json` (`src-sej-feed`, `src-seroundtable-feed`, `src-ahrefs-blog-feed`,
+  `src-semrush-blog-feed`, `src-wordstream-blog-feed`, `src-bing-webmaster-blog`, `src-moz-blog-feed`), each with its own
+  `idPrefix` (`ind-sej`, `ind-srt`, `ind-ahrefs`, `ind-semrush`, `ind-wordstream`, `ind-bing`, `ind-moz`), plus two more
+  DOJ sources (`src-doj-google-case-2023`, `src-doj-google-remedies-exhibits-2020`). Registry: 24 sources across
+  9 repositories (16 connected, 4 blocked, 1 not-configured, 3 manual).
+- `industryFeed` parser in `scripts/collect-sources.mjs` (RSS/Atom, `idPrefix`, digest entries skipped) and
+  `KIND_LIMITS.industry-post` — commentary, cannot confirm a node.
+- Patent forward-citation discovery: `patentForwardReferences` / `patentDocuments` read only the "Cited By" rows printed
+  on the watched Google Patents document pages, keep rows whose printed assignee matches `discovery.assigneeFilter`,
+  grow `watch[]` up to `discovery.maxWatch` (45) one generation per run, and write
+  `details.discoveredFrom { publicationNumber, relation, citedByAssignee }`. Google Patents 9 → 45 records (36 discovered).
+- `#/research-news` nav link in `index.html` (16 sidebar destinations) and, in `assets/js/research-repository.js`, the
+  `industry-post` kind label, `disconnected` / `error` source badges and a "Cited by &lt;publication number&gt;" chip on a
+  discovered patent.
+- `docs/DECISIONS.md` **D-014** — the Industry News repository, the feed-metadata policy, bounded and attributed patent
+  discovery, measured-failure write-back and the `totals.sources` warning.
+
+### Changed
+
+- `scripts/collect-sources.mjs` — `connectionStatus` may now be `error` (a source that used to answer stopped) or
+  `disconnected` (never produced records), written only from a real fetch.
+- `scripts/validate-data.mjs` — accepts `error` / `disconnected` (only with `consecutiveFailures >= 1` and a reason in
+  `errors`), validates `watch[]`, `discovery` and `idPrefix`, and downgrades `totals.sources` drift to a warning (an
+  error only when the total is larger than the registry).
+- `data/research/google-court-cases.json` 321 → 407 records (court-filing 113 / trial-exhibit 294) across four DOJ
+  sources; `data/research/google-patents.json` 9 → 45; `data/research/collection-status.json` gained two runs
+  (`run-20261226T214341Z` — 9 attempted, 9 connected, +181; `run-20261226T214455Z` — `--only` patents, +36).
+  Total collector records 446 → 663.
+- `index.html` version chip now reads "Milestone 5 · Research automation" (was "Milestone 4 · Research engine").
+- `README.md` — the repository table lists Industry News, records and feeds, patent discovery and the measured-failure
+  statuses.
+
+### Notes
+
+- `discovery.maxWatch` stays at 45: the watch list is saturated (45/45), so discovery adds nothing further until the cap
+  is raised deliberately. The saturation is recorded in that source's `limitations` (6 entries).
+- No chain file, `data/master-optimisation.json`, `data/evidence.json` or `data/research/research-register.json` was
+  touched: every record is still `reviewStatus: "unreviewed"` with `nodeIds: []`. Evidence adjudication stays paused.
+- Verified locally only: `npm run validate` PASS (0 errors, 1 pre-existing warning) and `screenshots/tmp/cdp-m52.mjs`
+  → ALL CHECKS PASSED. The live site was not re-checked and the workflow file remains untracked (no `workflow` scope).
+
 ## 2026-12-26 — Milestone 5.1: scheduled collection and the run log
 
 ### Added
