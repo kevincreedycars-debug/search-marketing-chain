@@ -62,6 +62,18 @@ Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.
   intake starts empty; re-validated at 62 with 0 submissions).
 - New helpers kept for later sessions: `screenshots/tmp/serve-static.mjs` (dependency-free static server),
   `make-intake-fixtures.mjs`.
+- **Live verification** (`screenshots/tmp/live-m6.mjs`, run after `904fd71` was pushed) → **ALL CHECKS PASSED (21
+  checks)** against `https://kevincreedycars-debug.github.io/search-marketing-chain/`: the live `index.html` and all
+  nine M6 files byte-identical to the commit, 21 nav destinations, the chip "Milestone 6 · Research intake",
+  "+ Add Research" in the top bar, the dialog opens with its five tabs and reports the bridge as not running (a
+  loopback request from an https page is blocked — correct on Pages), a note submitted live is stored in that
+  browser only (toast says so, `intake/incoming` stayed empty), the live queue shows its card with the `Submitted`
+  badge and the nav counter reads 1, the live register renders empty with the never-writes rule, `#/google-seo` is
+  still 37 nodes / 16 categories, 0px overflow at 390px, the dialog docks to the bottom on a phone, no console
+  errors. Captures `live-m6-{intake,experiments,intake-mobile}.png`, report `live-m6-run.txt`.
+- Commits: `b3a46af` (milestone) and `904fd71` (bridge calls bounded by a race — the live run showed a blocked
+  loopback request never settling, which left the dialog on "Checking…"; `/ping`, `/intake` and `/status` now time
+  out at five seconds whatever the browser does).
 
 ### Findings worth keeping
 

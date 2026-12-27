@@ -87,6 +87,12 @@ register entry changed.
 - Decisions: `docs/DECISIONS.md` D-023 (the loopback bridge, the submission rules, the Google Drive investigation)
   and D-024 (the register is owner-committed; nothing is launched). Mandates: `AGENTS.md` (M6), `.clinerules/10`,
   `.clinerules/20`, KB `README.md` and `docs/KB-ARCHITECTURE.md` §12.
+- Commits: **`b3a46af`** (the milestone) and **`904fd71`** (every bridge call bounded by a race, so a blocked
+  loopback request can never leave the dialog on "Checking…"). Live verification (2026-12-27,
+  `screenshots/tmp/live-m6.mjs`): **21 checks, ALL CHECKS PASSED** against the Pages URL — the nine M6 files match
+  the commit byte for byte, "+ Add Research" opens the dialog, the bridge reads as not running on Pages, a note
+  submitted live stays in that browser and nothing reached the Knowledge Base, both new views render, `#/google-seo`
+  is unchanged at 37 nodes, 0px overflow at 390px, no console errors.
 
 ### Milestone 5 — Research Intelligence Automation
 

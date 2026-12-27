@@ -49,6 +49,19 @@ Last updated: 2026-12-27
   alternative), screenshots are not OCR'd, and no Google Drive inbox exists yet (D-023 records the investigation:
   an OAuth client secret cannot live on a public static site and the other routes need a token server). No
   frontier-model analysis was run; Milestone 2 stays paused.
+- **Live-verified (2026-12-27, commits `b3a46af` and `904fd71`)**: `screenshots/tmp/live-m6.mjs` drove the deployed
+  Pages URL over the Chrome DevTools Protocol — **21 checks, ALL CHECKS PASSED**. The live `index.html` and all nine
+  M6 files are byte-identical to the commit; the sidebar lists 21 destinations and the chip reads "Milestone 6 ·
+  Research intake"; "+ Add Research" is in the live top bar; the dialog opens with its five tabs and reports the
+  local bridge as **not running** (correct on Pages — a loopback request from an https page is blocked); a note
+  submitted on the live site is stored in that browser only, the toast says so, and nothing reached the Knowledge
+  Base (`intake/incoming` stayed empty); the live queue renders the card with its type, date and `Submitted` badge,
+  the nav counter reads 1, and the classification and node reference fields are present; the live register renders
+  with no committed experiment and states the never-writes rule; `#/google-seo` still renders 37 nodes in 16
+  categories; 0px horizontal overflow at 390px on the queue and the dialog docks to the bottom on a phone; no
+  console errors. Captures `screenshots/tmp/live-m6-{intake,experiments,intake-mobile}.png`, report
+  `live-m6-run.txt`. The commit `904fd71` bounded every bridge call with a race after the live run showed a loopback
+  request that never settles leaving the dialog on "Checking the local intake bridge…".
 
 ## Local Knowledge Base (KB1, 2026-12-27)
 

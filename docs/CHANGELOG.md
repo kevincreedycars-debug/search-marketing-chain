@@ -51,6 +51,14 @@
   `screenshots/tmp/test-intake-rules.mjs` 46 checks; `screenshots/tmp/cdp-m6.mjs` → **ALL CHECKS PASSED (56
   checks)** over the real journey (URL, X post, Substack article, pasted text, note, PDF, DOCX, screenshot,
   experiment proposal → bridge → ingest → status round trip); KB `validate-kb.mjs` → 62 checks.
+- Live verification (`screenshots/tmp/live-m6.mjs`, commit `904fd71`) → **ALL CHECKS PASSED (21 checks)** against
+  the GitHub Pages URL: the nine M6 files match the commit byte for byte, "+ Add Research" opens the dialog, the
+  bridge reads as not running on Pages, a note submitted live stays in that browser and nothing reached the
+  Knowledge Base, both new views render (queue with its card, register empty), `#/google-seo` unchanged at 37
+  nodes, 0px overflow at 390px, no console errors.
+- `assets/js/intake-store.js` (commit `904fd71`) bounds every bridge call with an AbortController **and** a race:
+  the live run showed a loopback request from an https page that never settles, which had left the dialog reading
+  "Checking the local intake bridge…" indefinitely.
 
 
 ## 2026-12-27 — Research programme R1: packets regenerated on the PDF-aware index, provenance validated, Content Quality handoff
