@@ -1,5 +1,38 @@
 # CHANGELOG
 
+## 2026-12-27 — Local Knowledge Base over the read-only vault (KB1)
+
+### Added (outside this repository — `D:\SMC Knowledge Base`, no remote, derived material gitignored)
+
+- Local SQLite index (`smc.local-kb.schema.v1`, Node's built-in `node:sqlite` + FTS5) over six archived hexdoc
+  versions (8,317 modules / 44,009 attributes), category counts, version diffs, tarballs, wiki pages, raw
+  captures, authority tags, wikilinks, field citations, and the SMC chains, evidence, repositories and tasks.
+- `kb/manifest.json` hashing all 11,039 vault files, so drift in the vault is detectable without writing to it.
+- Command-line search: exact field names, descriptions, modules, categories, versions, page text with line
+  ranges, tags, field citations, SMC records and node links.
+- Google SEO coverage matrix: 16 categories / 37 nodes linked to leaked identifiers, vault pages, raw captures,
+  patents, court records, contradictions, SMC evidence and gaps — persisted in `node_links` and exported.
+- 16 research packets (`smc.evidence-packet.v1`), one per category, each with objective, claims, extracts with
+  provenance, exact queries, contradictions, gaps and three self-contained prompts (analysis, critical review,
+  adjudication). First packet: Content Quality.
+- Evidence-gap plan: 64 prioritised retrieval targets from the patent and court repositories, with existing
+  related records and the patent cooldown recorded; no network request made.
+- Task automation: candidate tasks from the gaps, copyable Astra prompts, packet links, and a validated import
+  into `data/research/research-tasks.json` (own task rules + `validate-data.mjs`, rollback on failure). Apply was
+  proven and reverted; nothing was committed by the tool.
+- Knowledge Base validator: 40 checks covering the database, FTS coverage, manifest, matrix, gaps, packets, task
+  candidates, the privacy boundary and vault drift.
+
+### Changed (this repository)
+
+- `docs/AUDIT-GOOGLE-ALGO-WIKI.md` — the one verbatim leaked field description is now a paraphrase (privacy
+  review), and the raw-capture counts are corrected to the measured 9 PDF / 2 TXT / 6 MD.
+- `docs/DECISIONS.md` D-018, `docs/ACTIVE_MILESTONE.md`, `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`,
+  `docs/NEXT_STEPS.md`, `docs/SESSION_NOTES.md`, `AGENTS.md`, `.clinerules/10-data-and-evidence.md`.
+
+Nothing in `data/` changed: no node status, evidence record, registry entry or task record moved. Evidence
+adjudication (Milestone 2) remains paused.
+
 ## 2026-12-27 — Research task engine (M5.4) and the local Google leaks vault audit
 
 ### Added

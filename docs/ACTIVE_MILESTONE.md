@@ -17,13 +17,52 @@ coverage: Industry News feeds, two more DOJ case pages, patent forward-citation 
 validated and browser-verified, committed and pushed as `83c6940`, and live-verified against the Pages URL (see Blockers
 for the untracked workflow file). **M5.3 (the SMC Research Papers workbench, triage and the tenth repository)** is
 code-complete, validated, browser-verified, committed and pushed as `e43f502`, and live-verified against the Pages URL
-(see Blockers for the untracked workflow file).
-M5.4–M5.5 are not started. Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, node status,
-evidence record or register entry changed.
+(see Blockers for the untracked workflow file). **M5.4 (the research task engine)** is code-complete, validated,
+committed and pushed as `10766d6`, and live-verified (recorded in `1271ca5`).
+**KB1 (the local Knowledge Base over `D:\google-algo-wiki`, Astra-approved 2026-12-27)** is built and validated as a
+separate local workspace at `D:\SMC Knowledge Base` — outside this repository, no remote, derived material
+gitignored, vault untouched. M5.5 (evidence integration and monitoring in the dashboard) is **not started**.
+Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, node status, evidence record or
+register entry changed.
 
 ## Completed Work
 
 ### Milestone 5 — Research Intelligence Automation
+
+#### KB1 — Local Knowledge Base over the read-only vault (complete, 2026-12-27)
+
+- Trigger: Astra approved the architecture proposed in `docs/AUDIT-GOOGLE-ALGO-WIKI.md` and assigned the build.
+- **Workspace:** `D:\SMC Knowledge Base` — a separate local repository with **no remote**; `kb/`, `out/` and
+  `packets/` are gitignored, so no database, matrix, packet or extract is committed anywhere. The vault
+  (`D:\google-algo-wiki`) stays read-only and nothing from it is copied into this public repository.
+- **Index (`kb/smc-kb.sqlite`, 61 MB, `smc.local-kb.schema.v1`):** built by `scripts/build-index.mjs` in ~30 s from
+  Node's built-in `node:sqlite` with FTS5. Six archived hexdoc versions (8,317 module rows / 44,009 attribute rows),
+  category counts, five version diffs, six tarballs with SHA-256, 18 wiki pages + 1 reference + 2 analysis, 6 root
+  documents, 17 raw captures (9 PDF inventoried but not text-extracted: subset-embedded fonts carry glyph ids),
+  966 page chunks, authority tags parsed from `SCHEMA.md`, 3,241 wikilink references (162 resolved), 247 field
+  citations, and the SMC side (6 chains / 158 nodes, 25 evidence records, 713 repository records, 26 sources,
+  5 tasks). `kb/manifest.json` hashes all **11,039 vault files** (69.5 MB) so drift is detectable without a write.
+- **Search CLI (`scripts/search.mjs`):** `field`, `desc`, `module`, `category`, `page`, `tags`, `cite`, `record`,
+  `node`, `versions`, `diffs`, `sql` — exact identifiers, descriptions, categories, versions, pages, records.
+- **Connection to the Google SEO chain (`scripts/coverage-matrix.mjs`):** all **16 categories / 37 nodes** mapped
+  to `node_links`: 173 exact leak-attribute links, 246 module links, 44 vault pages, 27 raw captures, 17 patent and
+  14 court links, 21 contradictions, 51 evidence links, 96 gaps. `exact` = leaked identifier, `semantic` =
+  description/prose match only — neither is evidence, and no node status changed.
+- **Research packets (`scripts/make-packet.mjs`):** one `smc.evidence-packet.v1` packet per category (16), 21–45 KB
+  JSON and 2.2–3.2k words Markdown each, containing the objective, the SMC claims and evidence, the extracts with
+  provenance, the exact queries, the contradictions, the gaps, and three self-contained prompts (analysis,
+  critical review, adjudication). The first packet is **Content Quality** (`packets/google-seo/gseo-quality.packet.*`).
+- **Evidence gaps (`scripts/evidence-gaps.mjs`):** 64 prioritised retrieval targets (30 patent searches, 32 DOJ
+  court targets, 2 local-vault vocabularies) with existing related records listed so nothing is collected twice;
+  no network code, and the patent source's cooldown is written into the output.
+- **Task automation (`scripts/tasks.mjs`):** candidate tasks from the gaps with `nextTaskId` from this
+  repository's own `assets/js/task-rules.js`, copyable Astra prompts, packet links in `details.nextStep`, and a
+  validated import (`validateTaskRecord` + `validate-data.mjs`, rollback on failure). The round trip was proven
+  against the real task file (11 tasks, validator PASS) and then reverted, so the committed queue is unchanged.
+- **Privacy:** the audit's one verbatim leaked field description was paraphrased and its PDF count corrected
+  (9 PDF, 2 TXT, 6 MD); `validate-kb.mjs` fails if the phrasing returns or if any KB output appears in this repo.
+- **Validation:** `npm run validate -- --drift` in the KB — **40 checks passed**.
+
 
 #### Milestone 5.3 — SMC Research Papers workbench, triage and the tenth repository (complete, 2026-12-27)
 

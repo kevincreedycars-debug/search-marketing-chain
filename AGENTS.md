@@ -187,15 +187,26 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
   `primaryChecked`. Nothing on the task view changes a node `status`, adds an evidence record or edits
   `research-register.json`. `docs/DECISIONS.md` D-017.
 
-## Local source vaults (2026-12-27)
+## Local Knowledge Base (KB1, 2026-12-27; Astra-approved)
 
 - The owner's `D:\google-algo-wiki` vault (leaked Google Content Warehouse schema, court-case notes and practitioner
   analysis) is an **external, read-only source root**. It must never be vendored into this public repository, and
   nothing is uploaded from it.
-- A local index or an evidence packet built from a vault is a **lead document**: a name match against the leaked
-  package proves a name existed in 2024, not a weighting, a threshold or a current mechanism. Such a packet never
-  changes a node `status` and never becomes an `evidence.json` record. `docs/AUDIT-GOOGLE-ALGO-WIKI.md` records the
-  audit and the proposed architecture; no integration code exists and none may be written without Astra's decision.
+- The Knowledge Base built on it is a **separate local workspace**, `D:\SMC Knowledge Base`, with **no git remote**:
+  its SQLite index (`kb/`), coverage matrices and task bundles (`out/`) and research packets (`packets/`) are
+  gitignored and machine-local. `docs/DECISIONS.md` D-018 is the decision; `docs/AUDIT-GOOGLE-ALGO-WIKI.md` is the
+  audit that preceded it.
+- **This repository is read-only to the Knowledge Base**, with one guarded exception: `tasks.mjs import --apply`
+  writes `data/research/research-tasks.json`, validates with `assets/js/task-rules.js` and `scripts/validate-data.mjs`
+  and rolls back on failure. No KB script may write anywhere else here, and no KB output (database, packet, matrix)
+  may be committed here.
+- A leaked identifier is a **lead**, not evidence: `exact` means a leaked attribute or module name, `semantic` means
+  a description or prose match only. Neither proves weighting, deployment or current behaviour, and `[HEXDOC]` is the
+  vault's own name-match claim — never an SMC `primaryChecked` evidence record.
+- A packet carries `status: "lead-document"`, its exact queries and the standing prohibitions. It never changes a
+  node `status`, adds an evidence record, edits `research-register.json` or promotes anything.
+- M5.5 (source-health digest and re-review scheduling in the dashboard) is still **not started**; do not describe the
+  KB as M5.5.
 
 ## Core architecture rules
 

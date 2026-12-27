@@ -2,6 +2,54 @@
 
 ## Task
 
+KB1 — the local SMC Knowledge Base built over the read-only vault `D:\google-algo-wiki` (delivered 2026-12-27,
+Astra-approved). The workspace is **`D:\SMC Knowledge Base`**: a separate local repository with **no remote**,
+built from `docs/AUDIT-GOOGLE-ALGO-WIKI.md` §8 and kept outside this public repository. Nothing from the vault is
+copied here.
+
+### What was built
+
+- **Index** — `kb/smc-kb.sqlite` (`smc.local-kb.schema.v1`, 61 MB, Node's built-in `node:sqlite` + FTS5) over the
+  six archived hexdoc versions (8,317 module rows / 44,009 attribute rows), category counts, five version diffs,
+  six tarballs with SHA-256, the wiki pages and raw captures (17, of which 9 PDF are inventoried but not
+  text-extracted), authority tags parsed from the vault's own `SCHEMA.md`, 3,241 wikilink references, 247 field
+  citations, and the SMC side (6 chains / 158 nodes, 25 evidence records, 713 records, 26 sources, 5 tasks).
+  `kb/manifest.json` hashes all 11,039 vault files; `--drift` re-checks them.
+- **Search** — `scripts/search.mjs`: exact field names, descriptions, modules, categories, versions, page text
+  with line ranges, tags, field citations, SMC records and node links.
+- **Coverage matrix** — 16 categories / 37 Google SEO nodes × (leaked identifiers, vault pages, raw captures,
+  patents, court records, contradictions, SMC evidence, gaps), persisted in `node_links` and exported to
+  `out/google-seo-coverage-matrix.{json,md}`. `exact` and `semantic` matches are labelled, never conflated with
+  evidence.
+- **Packets** — one `smc.evidence-packet.v1` packet per category (16), each with the objective, the claims and
+  evidence, the extracts with provenance, the exact queries, contradictions, gaps and three self-contained
+  prompts. First packet: Content Quality.
+- **Evidence gaps** — 64 prioritised retrieval targets from the patent and court repositories, with existing
+  related records named and the patent source's cooldown recorded; no request was made.
+- **Task automation** — candidate tasks from the gaps (priority ordered), copyable Astra prompts, packet links in
+  `details.nextStep`, and `tasks.mjs import` validated by this repository's own `task-rules.js` plus
+  `scripts/validate-data.mjs` with rollback. The apply round trip was proven and then reverted: the committed
+  queue is still 5 tasks.
+
+### Definition of done (KB1)
+
+- `npm run validate -- --drift` in `D:\SMC Knowledge Base`: **40 checks passed** (database, version counts, FTS
+  coverage, manifest, matrix, gaps, 16 packets, task candidates, privacy boundary, vault drift).
+- `npm run validate` here: PASS, 0 errors, 1 known warning; 158 nodes, 25 evidence records, 26 sources / 10
+  repositories, 713 records, 5 tasks, 6 runs.
+- Privacy review of `docs/AUDIT-GOOGLE-ALGO-WIKI.md`: the one verbatim leaked field description is now a
+  paraphrase, the PDF/raw-capture counts are corrected to the measured 9 PDF / 2 TXT / 6 MD, and the knowledge
+  base validator fails if the phrasing returns or any KB output appears in this repository.
+
+### Not changed
+
+No node status, evidence record, registry entry or task record moved. Evidence adjudication (Milestone 2) is still
+paused.
+
+---
+
+## Previous task — Milestone 5.4
+
 Milestone 5.4 — the research task engine (done 2026-12-27), plus the read-only audit of the owner's local Google
 algorithm leak vault `D:\google-algo-wiki` (findings and recommended architecture in `docs/AUDIT-GOOGLE-ALGO-WIKI.md`,
 awaiting Astra's decision; nothing was copied out of the vault).
@@ -57,7 +105,7 @@ committed tasks with their labels and trails; nothing in the milestone writes a 
 
 ---
 
-## Previous task
+## Earlier task — Milestone 5.3
 
 Milestone 5.3 — the SMC Research Papers workbench: templates, a research packet, validated record import and the tenth
 repository (done 2026-12-27).

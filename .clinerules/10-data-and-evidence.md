@@ -119,9 +119,17 @@ and a note in `docs/DECISIONS.md`. Run `npm run validate` after any data edit.
   repository id. The task → paper → claim → evidence trail is derived at render time and is a reading aid, not a link
   record: it never writes `nodeIds` or `reviewStatus`.
 
-## Local source vaults
+## Local Knowledge Base (KB1)
 
 - An external local vault (for example `D:\google-algo-wiki`) is read-only. Nothing from it is committed, uploaded or
-  copied into `data/`; any derived index or packet belongs in a gitignored local directory.
-- A packet built from a vault is a lead document. A field name existing in a leaked package does not confirm a claim,
-  a weighting or a mechanism, and no packet may change a node `status` or add an evidence record.
+  copied into `data/`; the Knowledge Base lives in a separate local workspace (`D:\SMC Knowledge Base`) with no git
+  remote, and its index, matrices and packets are gitignored there (`docs/DECISIONS.md` D-018).
+- A packet built from a vault is a lead document (`status: "lead-document"`). A field name existing in a leaked
+  package does not confirm a claim, a weighting or a mechanism, and no packet may change a node `status` or add an
+  evidence record. `exact` (leaked identifier) and `semantic` (description or prose) matches are labelled and never
+  conflated.
+- The only KB write into this repository is `data/research/research-tasks.json` via the KB's validated
+  `tasks.mjs import --apply` (own task rules + `scripts/validate-data.mjs`, rollback on failure); task candidates
+  are `owner-authored`, `unreviewed`, `details.state: "open"` and never `promoted`.
+- The public audit document `docs/AUDIT-GOOGLE-ALGO-WIKI.md` carries no verbatim leaked extract; the KB validator
+  fails if the paraphrased phrasing returns or any KB output appears in this repository.

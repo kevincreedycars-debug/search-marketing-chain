@@ -3,6 +3,62 @@
 Temporary handoff memory — the newest session entry comes first and earlier entries are kept below it as history.
 Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-27 — KB1: the local Knowledge Base over the read-only vault
+
+### Done
+
+- **Workspace `D:\SMC Knowledge Base`** — its own git repository, **no remote**; `kb/`, `out/`, `packets/` gitignored
+  (`.gitignore`), so the SQLite index, matrices, packets and vault extracts stay on this machine. Tracked files are
+  only `package.json`, `config/`, `scripts/`, `README.md`, `docs/KB-ARCHITECTURE.md`.
+- **`scripts/build-index.mjs`** → `kb/smc-kb.sqlite` (61 MB, ~30 s) + `kb/manifest.json` + `kb/build-report.json`.
+  Tables: `documents`, `module_versions`, `attribute_versions`, `categories`, `version_stats`, `version_diffs`,
+  `chunks`, `page_tags`, `wikilinks`, `field_citations`, `authority_tags`, `smc_nodes`, `smc_evidence`,
+  `smc_records`, `smc_sources`, `smc_tasks`, `node_links`; FTS5 tables `field_fts`, `module_fts`, `chunk_fts`,
+  `smc_record_fts`. Measured: 8,317 module rows / 44,009 attribute rows (six versions), 966 chunks, 12 authority
+  tags, 3,241 wikilink references, 247 field citations, 158 SMC nodes, 713 records, 11,039 vault files hashed.
+- **`scripts/search.mjs`** — `status`, `versions`, `diffs`, `category`, `module`, `field` (`--exact`), `desc`,
+  `page` (`--kind`), `tags`, `cite`, `record` (`--repo`, `--kind`), `node`, `sql`; all accept `--json`.
+- **`scripts/coverage-matrix.mjs`** — 16 categories / 37 nodes → 689 `node_links`
+  (`leak-attribute` 173, `leak-module` 246, `wiki-page` 44, `raw-source` 27, `patent` 17, `court` 14,
+  `contradiction` 21, `smc-evidence` 51, `gap` 96); 35/37 nodes have an exact leak identifier match, 1 has none.
+- **`scripts/make-packet.mjs`** — 16 packets `smc.evidence-packet.v1` (21–45 KB JSON / 2.2–3.2k words MD);
+  `scripts/lib/prompts.mjs` holds the three self-contained prompts.
+- **`scripts/evidence-gaps.mjs`** — 64 prioritised retrieval targets; no network code; cooldown recorded from
+  `smc_sources`.
+- **`scripts/tasks.mjs`** — `list`, `candidates` (6, priority ordered, packet-linked), `prompts`, `prompt --task`,
+  `export`, `import [--apply]` (imports `assets/js/task-rules.js` from this repository via a file URL, then runs
+  `scripts/validate-data.mjs`, restores a backup on failure, writes a backup into `out/backups/`).
+- **`scripts/validate-kb.mjs`** — 40 checks, `PASS — 40 checks passed` (with `--drift`).
+
+### Findings worth keeping
+
+- The vault has **9 PDFs, 2 TXT and 6 MD** in `raw/sources` (17 total), not "11 PDF, 4 MD" as the earlier audit said;
+  the audit document was corrected in this commit.
+- Vault PDFs are **not text-extractable** without font-CMap work: a naive zlib + `Tj`/`TJ` parser recovers glyph ids
+  (`AssistantApiAudioInput`-style noise), so PDFs are inventoried with SHA-256 only and the vault's wiki page per PDF
+  is indexed instead. That limitation is written into every packet.
+- The vault's Google-SEO vocabulary coverage is genuinely thin: only 46 wiki-page links and 27 raw-capture links
+  across 37 nodes, and 1 node (`gseo-freshness-deserves`) has no leak match at all.
+- Generic identifier tokens (`title`, `locale`, `author`, `query`, `quality`) flood exact matches; they are now
+  flagged `generic` (token matches > 5 distinct attributes / > 20 modules) and packets prefer distinctive ones.
+- Patent/court matching must be **one term at a time with AND**; an OR over "content quality" returned unrelated
+  patents (anchor re-ranking, substitution rules) and a Mozilla browser-choice exhibit.
+- `tasks.mjs import --apply` adds task records into `research-tasks.json`, which makes the existing
+  `collection-status.json totals.records` warning fire (713 vs 719) until the collector refreshes totals. The apply
+  was therefore proven and **reverted**; the committed queue is unchanged at 5 tasks.
+- Node 22's `node:sqlite` and FTS5 are available on this machine (SQLite 3.50.4); the KB scripts pass
+  `--disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON` so output stays clean.
+
+### Next
+
+1. Astra reads `D:\SMC Knowledge Base\packets\google-seo\gseo-quality.packet.md` and runs Prompt 1 → 2 → 3.
+2. On direction: `npm run packets -- --category=<id>` for the other categories; refresh `config\seo-terms.json`
+   where the matrix shows `no-leak-match` / `only-generic-leak-match`.
+3. On direction: `npm run tasks -- candidates --limit=6` then `npm run tasks -- import --apply` to grow the queue.
+4. Owner items still open: `workflow` scope for `.github/workflows/collect-sources.yml`, the SparkToro leak record,
+   the first SMC paper, and the patent cooldown.
+
+
 ## 2026-12-27 — Milestone 5.3: SMC Research Papers workbench, triage, tenth repository
 
 ### Done

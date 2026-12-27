@@ -10,6 +10,34 @@ Last updated: 2026-12-27
   build `built`, HTTP 200 on 2026-12-21.
 - Stack: static HTML + CSS + native ES modules, no build step, no runtime dependencies.
 
+## Local Knowledge Base (KB1, 2026-12-27)
+
+- Location: **`D:\SMC Knowledge Base`** — a separate local workspace with its own git repository and **no remote**;
+  `kb/`, `out/` and `packets/` are gitignored, so no index, matrix, packet or vault extract is committed anywhere.
+  This repository is its only guarded write target (`data/research/research-tasks.json`, on an explicit
+  `tasks.mjs import --apply` with validation and rollback). Decision: `docs/DECISIONS.md` D-018.
+- Source root: `D:\google-algo-wiki`, read-only. `kb/manifest.json` hashes all 11,039 vault files (69.5 MB) and
+  `npm run validate -- --drift` re-checks them; the vault was unchanged at delivery.
+- Index: `kb/smc-kb.sqlite` (61 MB, `smc.local-kb.schema.v1`, Node 22 `node:sqlite` + FTS5) — six archived hexdoc
+  versions (8,317 module rows / 44,009 attribute rows), category counts, five version diffs, six tarballs with
+  SHA-256, 21 wiki pages, 6 root documents, 17 raw captures (9 PDF inventoried without text extraction), 966
+  chunks, 12 authority tags parsed from the vault's `SCHEMA.md`, 3,241 wikilink references, 247 field citations,
+  plus the SMC side (6 chains / 158 nodes, 25 evidence records, 713 records, 26 sources, 5 tasks).
+- Commands: `npm run index` (~30 s rebuild), `matrix`, `gaps`, `packets -- --all`,
+  `packets -- --category=gseo-quality`, `tasks -- candidates|prompt|import`, `search -- <field|desc|page|record|node|…>`,
+  `validate -- --drift`.
+- Coverage matrix: 16 categories / 37 Google SEO nodes → 689 `node_links` (173 exact leak-attribute, 246 module,
+  44 vault pages, 27 raw captures, 17 patent, 14 court, 21 contradiction, 51 evidence, 96 gap).
+- Packets: 16 (`smc.evidence-packet.v1`), 21–45 KB JSON / 2.2–3.2k words Markdown each; first packet Content
+  Quality (`packets/google-seo/gseo-quality.packet.{json,md}`).
+- Evidence gaps: 64 prioritised retrieval targets (30 patent searches, 32 DOJ court targets, 2 local-vault
+  vocabularies); the patent source's cooldown (`src-google-patents-document-pages`, `error`) is recorded and no
+  request was made.
+- Task automation: 6 candidate tasks generated (priority ordered, packet-linked, copyable Astra prompts in
+  `out/google-seo-astra-prompts.md`); `tasks.mjs import --apply` was proven end to end (11 tasks, validator PASS,
+  then reverted) so the committed queue is still 5 tasks.
+- Validation: `npm run validate -- --drift` inside the KB — **40 checks passed**.
+
 ## What exists
 
 - Development harness: `AGENTS.md`, `.clinerules/`, `docs/*`, `.vscode/settings.json` (emerald frame).

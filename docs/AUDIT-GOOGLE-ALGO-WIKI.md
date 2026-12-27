@@ -29,7 +29,7 @@ D:\google-algo-wiki\            11,039 files, 71.7 MB, NOT a git repository
 ├── algo_penalty_reference.html   stray 5 KB page, not ingested, not logged
 ├── raw\
 │   ├── reference\     the hexdoc: 6 versions of the leaked Elixir package + 3 derived JSON indexes
-│   ├── sources\       17 raw captures (11 PDF, 2 TXT, 4 MD)
+│   ├── sources\       17 raw captures (9 PDF, 2 TXT, 6 MD)
 │   ├── testimonies\   EMPTY
 │   └── assets\        EMPTY
 └── wiki\
@@ -55,7 +55,7 @@ conventions live in `SCHEMA.md` and the standing instructions in `PROJECT.md`.
 | Per-version index | `raw/reference/versions/<v>/factors-index.json` | 6 files, same schema |
 | Primary artefact | `raw/reference/versions/<v>/_outer/contents.tar.gz` + `metadata.config`/`CHECKSUM`/`VERSION`, plus `extracted/` Elixir source tree | 7 × ~1.2 MB tarballs; 2,587–2,593 `.ex` model files per version; 10,931 `.ex` files in total |
 | Written knowledge | Markdown, Obsidian wikilinks, no front matter | 39 `.md` files (21 in `wiki/`), 79,075 words |
-| Secondary captures | 11 PDF articles, 2 TXT, 4 MD (Google Search Central captures) | 4.8 MB |
+| Secondary captures | 9 PDF articles, 2 TXT, 6 MD (four of them Google Search Central captures) | 4.8 MB |
 
 No SQLite, no CSV, no Parquet, no YAML/TOML, no scripts of any kind (0 `.py` / `.js` / `.ps1`).
 
@@ -121,8 +121,10 @@ Both, and clearly separated — this is the vault's strongest feature.
   is Google's internal proto commentary. Measured signals that the text is internal rather than public API
   documentation: **789** modules/attributes reference internal `go/…` short links, **476** carry internal
   markers ("deprecated", "do not use", "internal"), 6 mention `Qstar`, 30 mention `NSR`. Example:
-  `CompressedQualitySignals.siteAuthority` — *"site_authority: converted from quality_nsr.SiteAuthority,
-  applied in Qstar."*
+  `CompressedQualitySignals.siteAuthority` — the field carries a stored description that names a
+  quality-NSR site-authority conversion and a Qstar application. The wording is paraphrased here on
+  purpose: the stored description is read locally from the vault and is not reproduced in this
+  public repository.
 - Four 2026-08-23 captures of Google Search Central pages: the Search Quality Rater Guidelines (a structured
   text extraction, **not** a byte-for-byte copy — the binary download was blocked and the canonical URL is
   recorded in the file), the spam policies, the people-first content guidance and the public
@@ -130,7 +132,7 @@ Both, and clearly separated — this is the vault's strongest feature.
 
 **Secondary (third-party interpretation, tiered critically)**
 
-- 11 saved practitioner articles (King, Ansley, Goodwin, Lancheres, Anderson and others), one summary page
+- 9 saved practitioner articles (King, Ansley, Goodwin, Lancheres, Anderson and others), one summary page
   each. They are opinion pieces and are treated as such: per-claim `[HEXDOC]` verification, `[SPECULATIVE]`
   grading of prescriptions, and an explicit `[NOT FOUND]` tier for fabricated field names
   (`authorReputationScore`, `siteNavBrandQualityScore`, `trustedAnchors`, `FreshnessTwiddler` as a field,
@@ -288,6 +290,25 @@ all of it can be built outside the vault and outside the public repository.
    `google-court-cases` repository, which already has sources and a record schema for them.
 4. Only then consider whether a public `gleak-` record set should be written from the packets; that is
    Milestone 2 work, not this integration.
+
+---
+
+## Postscript (2026-12-27) — Astra approved; the Knowledge Base is built
+
+The architecture above was approved and built as a separate local workspace, **`D:\SMC Knowledge Base`** (own git
+repository, no remote; index, matrices and packets gitignored). Decisions and rules: `docs/DECISIONS.md` D-018. The
+database is `kb/smc-kb.sqlite` (`smc.local-kb.schema.v1`, Node's built-in `node:sqlite` + FTS5); the Google SEO
+coverage matrix, the per-category packets and the evidence-gap plan are written to `out/` and `packets/` there.
+
+Two corrections to this document from measuring the vault again while indexing it:
+
+- `raw/sources` holds **9 PDF, 2 TXT and 6 MD** (17 captures), not 11 PDF / 4 MD; §1, §2 table and §4 are corrected
+  above.
+- the one stored field description quoted in §4 is now a paraphrase: a public repository should not reproduce
+  internal documentation verbatim, and the wording is read locally from the vault instead.
+
+Still read-only, still unpromoted: the vault was unchanged after indexing (the Knowledge Base manifest re-hashes all
+11,039 files and reports drift), no node status moved, no evidence record was added, and Milestone 2 remains paused.
 
 
 

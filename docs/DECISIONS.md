@@ -303,3 +303,34 @@ review date, the claim nodes it concerns and the sources that block it, drafted 
   plain records list; its five owner-authored tasks stay as they were, all `open`, and any new task arrives as a
   record the owner commits. Evidence adjudication (Milestone 2) is untouched and still paused.
 
+## D-018 — The local Knowledge Base lives outside this repository and never writes to the vault (2026-12-27)
+
+**Decision:** the Knowledge Base over `D:\google-algo-wiki` is a separate local workspace
+(`D:\SMC Knowledge Base`) with **no git remote**, its own scripts, and its derived material — SQLite index
+(`kb/`), coverage matrix, evidence gaps, task candidates and research packets (`out/`, `packets/`) — gitignored.
+The vault is opened read-only; nothing from it is copied into this repository or uploaded anywhere. This
+repository is read-only to the Knowledge Base except for one guarded path: `data/research/research-tasks.json`,
+written only by `tasks.mjs import --apply`, always validated by `assets/js/task-rules.js` and
+`scripts/validate-data.mjs`, and rolled back if validation fails.
+
+**Why:** the vault holds leaked internal documentation and third-party articles, and this repository is
+world-readable; a public packet would publish them. Keeping the index and packets local means the expensive work
+(index over six versions, 37-node coverage matrix, per-category packets) can happen at full fidelity without any
+publication risk, and the existing SMC gates stay the only route from a lead to a claim.
+
+**Rules that follow:**
+
+- A leaked identifier is a **lead**, not evidence. `exact` means the token is a leaked attribute or module name;
+  `semantic` means it matched only a description, summary or prose passage. Neither proves weighting, deployment
+  or current behaviour, and neither promotes a node.
+- `[HEXDOC]` is the vault's own name-match claim, never an SMC `primaryChecked` evidence record.
+- A packet carries `status: "lead-document"`, its exact queries and the standing prohibitions, and never changes a
+  node status, adds an evidence record or edits `data/research/research-register.json`.
+- Evidence gaps name retrieval targets and respect the patent collection cooldown; the gap tool has no network
+  code at all.
+- `docs/AUDIT-GOOGLE-ALGO-WIKI.md` carries no verbatim leaked extract; the Knowledge Base validator fails if the
+  paraphrased phrasing returns or if any KB output appears in this repository.
+- **Consequence:** the KB is machine-local. A fresh clone of this repository has the public chain and the gates
+  but not the index or the packets; rebuilding them needs the owner's vault at `D:\google-algo-wiki` and
+  `npm run rebuild` inside `D:\SMC Knowledge Base`. Evidence adjudication (Milestone 2) is still paused.
+

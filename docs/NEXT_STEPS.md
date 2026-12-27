@@ -49,13 +49,18 @@ D-013 / D-014 / D-015 / D-016 / D-017.
 **Next: M5.5 — evidence integration and monitoring**, as described above. Scheduled re-review from `lastReviewed`
 stays blocked until Milestone 2 is unpaused.
 
-**Proposed, awaiting Astra's decision — local Knowledge Base from `D:\google-algo-wiki`.** The owner's local Google
-leaks vault was audited read-only (`docs/AUDIT-GOOGLE-ALGO-WIKI.md`): it can be the foundation of a local SMC Knowledge
-Base without being rebuilt, consumed in place as an external read-only source root, with a gitignored local index
-(`scripts/local-kb-index.mjs`) and per-chain-category evidence packets (`scripts/local-kb-packets.mjs`,
-`smc.evidence-packet.v1`) for frontier-model analysis. It must never be vendored into this public repository, and a
-packet is a lead document — never evidence, never a promotion. No code written yet; the audit's recommendations 1–4 in
-§9 are the proposed sequence.
+**Delivered — local Knowledge Base from `D:\google-algo-wiki` (KB1, 2026-12-27; Astra-approved).** The workspace is
+`D:\SMC Knowledge Base` (no remote; `kb/`, `out/`, `packets/` gitignored): SQLite + FTS5 index over the six archived
+hexdoc versions and the vault's written pages, a search CLI, the Google SEO coverage matrix (16 categories / 37
+nodes), one `smc.evidence-packet.v1` packet per category, an evidence-gap retrieval plan and task automation with a
+validated import. Nothing is vendored into this repository and a packet is a lead document — never evidence, never a
+promotion (`docs/DECISIONS.md` D-018). Next inside the KB, on direction: work the Content Quality packet with Astra,
+then the other fifteen; refresh the vocabulary in `config\seo-terms.json` where the matrix shows
+`no-leak-match`; refresh the gaps after the patent cooldown clears.
+
+Still proposed, not started — **M5.5 in the dashboard**: source-health digest from the run log (consecutive
+failures, `lastSuccessfulCheck` age, due-gating backlog) and re-review scheduling from `lastReviewed` (blocked on
+Milestone 2 being unpaused).
 
 Not yet landed: `.github/workflows/collect-sources.yml` (owner action: `gh auth refresh -h github.com -s workflow`, then
 commit and push the untracked file) — until then the daily schedule does not exist and the run log only grows from local
