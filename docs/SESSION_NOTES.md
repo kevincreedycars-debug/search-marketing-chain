@@ -66,7 +66,15 @@ Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.
   arXiv cards with no workbench, the Google SEO chain unchanged (`37 Nodes | 30 Confirmed | 7 Suspected`), and a
   390px phone: 0px overflow, Menu reachable, sheet closed, drawer opens and closes on navigation, no console errors.
   Captures `screenshots/tmp/m53-papers-{workbench,import,mobile,mobile-drawer}.png`.
-- Live verification: recorded in `docs/CURRENT_STATE.md` after the push.
+- Commit **`e43f502`** (27 files, +4474/−266) pushed to `main`; then live-checked with
+  `node screenshots/tmp/live-m53.mjs` against https://kevincreedycars-debug.github.io/search-marketing-chain/ —
+  `index.html` 200 with the `#/research-smc-papers` link (9 repository nav links, 17 in total),
+  `assets/js/research-papers.js` / `paper-templates.js` / `research-triage.js` 200,
+  `data/research/smc-research-papers.json` 200 with 0 records and `templatesFile` set, `smc-paper-templates.json` 200
+  (4 principles; templates 7 / 6 / 6 sections), `google-patents.json` 94 records, `collection-status.json` 5 runs
+  (newest `run-20261227T120038Z`, totals 26 sources / 713 records), `sources.json` 10 repositories / 26 sources. The
+  first live check 60 s after the push still served the M5.2 build (new assets 404), so the Pages rebuild takes about
+  a minute and a half to a couple of minutes.
 
 ### Notes / gotchas (for the next session)
 

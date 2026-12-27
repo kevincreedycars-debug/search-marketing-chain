@@ -55,6 +55,14 @@
 - `docs/DECISIONS.md` **D-015** — the tenth repository, the template and revision schema, the repository-scoped
   discriminator, the workbench's never-writes-the-repository rule and triage-as-a-lead.
 
+### Verified
+
+- Commit `e43f502` (27 files) on `main`, live-checked on the GitHub Pages URL: `#/research-smc-papers` present,
+  `assets/js/research-papers.js` / `paper-templates.js` / `research-triage.js` 200,
+  `smc-research-papers.json` 0 records with `templatesFile` set, `smc-paper-templates.json` 4 principles and templates of
+  7 / 6 / 6 sections, `google-patents.json` 94 records, `collection-status.json` 5 runs (newest
+  `run-20261227T120038Z`), `sources.json` 10 repositories / 26 sources.
+
 ## 2026-12-26 — Milestone 5.2: Industry News feeds, DOJ pages, patent citation discovery
 
 ### Added

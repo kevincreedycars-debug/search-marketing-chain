@@ -36,13 +36,16 @@ A paper reports recorded evidence: it never adds an evidence record, never chang
   duplicate, v2 continuation, reload persistence, `#/research-papers` and `#/chain/google-seo` unchanged, 390px clean,
   no console errors).
 - Decision `D-015`, mandates (`AGENTS.md`, `.clinerules/10-data-and-evidence.md`), project memory and `CHANGELOG.md`
-  updated; committed.
+  updated; committed and pushed (`e43f502`), then live-verified on the Pages URL.
 
 ## Status
 
 Complete on 2026-12-27: code, registry, templates, docs and the browser harness all pass, `npm run validate` is clean
-(0 errors, 1 pre-existing warning), and the milestone is committed. Live verification against the Pages URL is recorded
-in `docs/CURRENT_STATE.md`.
+(0 errors, 1 pre-existing warning), and the milestone is committed and pushed as **`e43f502`**. Live verification
+against the Pages URL (`screenshots/tmp/live-m53.mjs`, run 2026-12-27) passed and is recorded in
+`docs/CURRENT_STATE.md`: `#/research-smc-papers` present, the three new modules 200, `smc-research-papers.json` 0
+records with `templatesFile` set, `smc-paper-templates.json` 4 principles / templates 7-6-6, `google-patents.json` 94,
+`collection-status.json` 5 runs (newest `run-20261227T120038Z`), `sources.json` 10 repositories / 26 sources.
 
 Carried in the same commit: `data/research/algorithm-leaks.json` gained the owner-authored
 `gleak-ipullrank-content-warehouse-docs` record with `src-ipullrank-algo-leak` (manual), and patent discovery continued

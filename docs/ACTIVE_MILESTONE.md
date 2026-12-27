@@ -16,7 +16,8 @@ which GitHub refuses to accept because the `gh` token has no `workflow` scope (s
 coverage: Industry News feeds, two more DOJ case pages, patent forward-citation discovery)** is code-complete,
 validated and browser-verified, committed and pushed as `83c6940`, and live-verified against the Pages URL (see Blockers
 for the untracked workflow file). **M5.3 (the SMC Research Papers workbench, triage and the tenth repository)** is
-code-complete, validated, browser-verified and committed (live verification recorded in `docs/CURRENT_STATE.md`).
+code-complete, validated, browser-verified, committed and pushed as `e43f502`, and live-verified against the Pages URL
+(see Blockers for the untracked workflow file).
 M5.4–M5.5 are not started. Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, node status,
 evidence record or register entry changed.
 
@@ -24,7 +25,7 @@ evidence record or register entry changed.
 
 ### Milestone 5 — Research Intelligence Automation
 
-#### Milestone 5.3 — SMC Research Papers workbench, triage and the tenth repository (code complete, 2026-12-27)
+#### Milestone 5.3 — SMC Research Papers workbench, triage and the tenth repository (complete, 2026-12-27)
 
 - Trigger: the owner asked for Search Marketing Chain's own research papers to be drafted against a fixed question
   set, versioned as they are revised, and kept in the repository — as the owner's own work, committed by hand, with no
@@ -63,6 +64,15 @@ evidence record or register entry changed.
   (workbench, packet, record JSON, import/refusal/v2 continuation, reload persistence, `#/research-papers` and
   `#/chain/google-seo` unchanged, 390px phone clean, no console errors). Details in `docs/SESSION_NOTES.md`.
 - Decision: `docs/DECISIONS.md` D-015. Mandates: `AGENTS.md` (M5.3), `.clinerules/10-data-and-evidence.md`.
+- Commit: **`e43f502`** (27 files, +4474/−266), pushed to `main`.
+- **Live verification (commit `e43f502`, 2026-12-27, harness `screenshots/tmp/live-m53.mjs`):** the live Pages site
+  serves `index.html` with the `#/research-smc-papers` nav link (9 repository links, 17 in total),
+  `assets/js/research-papers.js` / `paper-templates.js` / `research-triage.js`, and
+  `data/research/smc-research-papers.json` (0 records, `templatesFile` set). `smc-paper-templates.json` serves 4
+  principles and the templates 7 / 6 / 6 sections; `google-patents.json` 94 records; `collection-status.json` 5 runs,
+  newest `run-20261227T120038Z`, totals 26 sources / 713 records; `sources.json` 10 repositories / 26 sources.
+- Not verified: the workflow-driven run (file still untracked) and the browser harness against the live URL (it ran
+  locally); the first SMC paper is still to be written by the owner.
 
 #### Milestone 5.2 — Source expansion: Industry News, DOJ pages, patent citation discovery (code complete, 2026-12-26)
 
@@ -419,7 +429,7 @@ None committed-and-dirty. The M5.1 work is in `18f7153` (new `scripts/collect-so
 memory docs). The M5.2 work is in `83c6940`: `scripts/collect-sources.mjs`, `scripts/validate-data.mjs`,
 `assets/js/research-repository.js`, `index.html`, `data/research/sources.json`, the new `data/research/industry-news.json`,
 the regrown `google-court-cases.json` / `google-patents.json` / `collection-status.json`, and the project memory docs.
-The M5.3 work is the commit that carries the new `assets/js/research-papers.js`, `assets/js/paper-templates.js`,
+The M5.3 work is in `e43f502`: the new `assets/js/research-papers.js`, `assets/js/paper-templates.js`,
 `assets/js/research-triage.js`, `data/research/smc-paper-templates.json`, `data/research/smc-research-papers.json`, the
 `assets/js/app.js` / `data.js` / `app.css` / `index.html` / `scripts/validate-data.mjs` changes, the collector's patent
 and leak data updates, and the project memory docs.
@@ -447,13 +457,13 @@ scripts, not shipped code, and `screenshots/tmp/` is gitignored.
 
 ## Next Immediate Action
 
-Verify M5.3 on the live Pages URL (`#/research-smc-papers` present, `smc-research-papers.json` 0 records,
-`smc-paper-templates.json` 3 templates, `google-patents.json` 94, 5 runs logged) and record it in
-`docs/CURRENT_STATE.md`. Then resume patent discovery in paced batches from watch 94/150 and start **Milestone 5.4
-(research task engine)** as set out in `docs/NEXT_STEPS.md`; M5.5 (evidence integration) follows. Two owner items
-remain open: the `workflow` scope for `.github/workflows/collect-sources.yml`, and the SparkToro leak record (its
-article is 404, so the source stays manual; the iPullRank leak report is now recorded). Milestone 2 (evidence
-adjudication) stays paused.
+M5.3 is committed (`e43f502`), pushed and live-verified. Next: resume patent discovery in paced batches from watch
+94/150 (`node scripts/collect-sources.mjs --only=src-google-patents-document-pages`, one generation per run) — the last
+run answered 52 of 94 pages at the fixed 900 ms `POLITE_DELAY_MS` with four `HTTP 429` samples, so raise the delay
+first if the next batch also throttles — and then start **Milestone 5.4 (research task engine)** as set out in
+`docs/NEXT_STEPS.md`; M5.5 (evidence integration and monitoring) follows. Two owner items remain open: the `workflow`
+scope for `.github/workflows/collect-sources.yml`, and the SparkToro leak record (its article is 404, so the source
+stays manual; the iPullRank leak report is now recorded). Milestone 2 (evidence adjudication) stays paused.
 
 ## Last Updated
 

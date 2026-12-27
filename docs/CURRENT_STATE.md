@@ -348,8 +348,17 @@ Last updated: 2026-12-27
   +49 → patents 94; `run-20261227T120038Z` (`--only=…`) +0 with 52 of 94 watched pages answering and four `HTTP 429`
   samples in `errors`. `discovery.maxWatch` raised 45 → 150 in the same edit stream, so watch is 94/150 and discovery is
   paused by pacing rather than by the cap.
+- **Live verification for M5.3 (commit `e43f502`, 2026-12-27, harness `screenshots/tmp/live-m53.mjs`):** pushed to
+  `main` and checked on the live GitHub Pages URL — `index.html` HTTP 200 and carries the `#/research-smc-papers` nav
+  link (9 repository nav links, 17 in total); `assets/js/research-papers.js`, `paper-templates.js` and
+  `research-triage.js` HTTP 200; `data/research/smc-research-papers.json` HTTP 200, 0 records, `templatesFile`
+  `data/research/smc-paper-templates.json`; `smc-paper-templates.json` 200 with 4 principles and the templates
+  `tpl-evidence-review` (7 sections), `tpl-node-status-audit` (6) and `tpl-chain-brief` (6); `google-patents.json` 94
+  records; `collection-status.json` 5 runs, newest `run-20261227T120038Z`, totals 26 sources / 713 records;
+  `sources.json` 10 repositories / 26 sources.
 - **Not verified for M5.3:** the workflow-driven run (file still untracked, see above); the first SMC paper itself —
-  `data/research/smc-research-papers.json` holds 0 records until the owner commits one.
+  `data/research/smc-research-papers.json` holds 0 records until the owner commits one. The live check is an HTTP/JSON
+  read of the deployed assets (the browser harness ran locally, not against the live URL).
 
 
 ## Known state of the research content
