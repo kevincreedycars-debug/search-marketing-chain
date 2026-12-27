@@ -281,26 +281,37 @@ export function saveBridgeSettings(settings) {
   return next;
 }
 
+// Every bridge call is bounded twice: an AbortController plus a race, because a request from an
+// https page to a loopback address can sit waiting for a browser permission decision instead of
+// failing. The queue must never be left reading "Checking the local intake bridge…".
+const BRIDGE_TIMEOUT_MS = 5000;
+
 async function bridgeFetch(path, options) {
   const settings = bridgeSettings();
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 6000);
-  try {
-    const response = await window.fetch(settings.base + path, {
-      ...options,
-      signal: controller.signal,
-      headers: {
-        ...(options && options.headers ? options.headers : {}),
-        ...(settings.token ? { 'x-smc-intake-token': settings.token } : {})
-      }
-    });
-    const body = await response.json().catch(() => ({}));
-    return { ok: response.ok, status: response.status, body };
-  } catch (error) {
-    return { ok: false, status: 0, body: { error: 'The local intake bridge is not answering.' } };
-  } finally {
-    window.clearTimeout(timer);
-  }
+  const abortTimer = window.setTimeout(() => controller.abort(), BRIDGE_TIMEOUT_MS);
+  const expired = new Promise((resolve) => {
+    window.setTimeout(() => resolve({ ok: false, status: 0, body: { error: 'The local intake bridge did not answer within five seconds.' } }), BRIDGE_TIMEOUT_MS + 500);
+  });
+  const call = (async () => {
+    try {
+      const response = await window.fetch(settings.base + path, {
+        ...options,
+        signal: controller.signal,
+        headers: {
+          ...(options && options.headers ? options.headers : {}),
+          ...(settings.token ? { 'x-smc-intake-token': settings.token } : {})
+        }
+      });
+      const body = await response.json().catch(() => ({}));
+      return { ok: response.ok, status: response.status, body };
+    } catch (error) {
+      return { ok: false, status: 0, body: { error: 'The local intake bridge is not answering.' } };
+    } finally {
+      window.clearTimeout(abortTimer);
+    }
+  })();
+  return Promise.race([call, expired]);
 }
 
 export async function bridgePing() {
