@@ -403,6 +403,12 @@ Last updated: 2026-12-27
   a missing or unknown state, a `promoted` task, an `auto-collected` task, an unregistered `blockedBy` source, a
   malformed `dueReview` and an unknown node id all fail. Not verified: human visual review in a real browser (the
   task view has only been rendered headlessly) and the live Pages build of this commit.
+- **Live verification for M5.4 (commit `10766d6`, 2026-12-27, harness `screenshots/tmp/live-m54.mjs`):** after a
+  135 s Pages rebuild wait, the deployed `index.html` is HTTP 200 and carries the `#/research-tasks` nav link;
+  `assets/js/research-tasks.js` and `assets/js/task-rules.js` are both HTTP 200 and their served byte counts
+  (26,815 / 8,307) match the committed files after git's CRLF → LF normalisation; the served
+  `data/research/research-tasks.json` still holds the 5 committed records, all `details.state: "open"`, `updated`
+  2026-12-26. The task queue therefore deploys without touching the committed data.
 - **Local vault audit (2026-12-27, read-only):** `D:\google-algo-wiki` inspected without writing — 11,039 files /
   71.7 MB, not a git repository, 39 Markdown files (21 wiki pages, 79,075 words), hexdoc `factors-index.json`
   2,593 modules / 14,031 attributes / 129 categories with 2,033 module summaries and 9,520 attribute descriptions,
