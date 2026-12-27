@@ -829,7 +829,14 @@ for (const repo of repoIndex.values()) {
       const source = sourceIndex.get(record.sourceId);
       if (!declaredSources.includes(record.sourceId)) err(at + ': sourceId "' + record.sourceId + '" is not declared in sourceIds');
       if (!source) err(at + ': an auto-collected record needs a registered source');
-      else if (source.connectionStatus !== 'connected') {
+      // An "error" source is one that used to answer and stopped (M5.2), so the records it
+      // gathered while it answered stay its own and stay in the repository; only a source with
+      // no successful check behind it, or one that is blocked / manual / not configured, can
+      // never own an auto-collected record.
+      else if (
+        source.connectionStatus !== 'connected' &&
+        !(source.connectionStatus === 'error' && isMoment(source.lastSuccessfulCheck))
+      ) {
         err(at + ': auto-collected records cannot come from a "' + source.connectionStatus + '" source (' + source.id + ')');
       }
     } else if (record.sourceId !== undefined && !declaredSources.includes(record.sourceId)) {

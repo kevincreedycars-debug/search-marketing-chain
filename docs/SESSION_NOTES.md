@@ -76,6 +76,23 @@ Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.
   first live check 60 s after the push still served the M5.2 build (new assets 404), so the Pages rebuild takes about
   a minute and a half to a couple of minutes.
 
+### Follow-up (same day) — patent batch throttled, D-016
+
+- **Google Patents throttled the client, not the request rate.** `POLITE_DELAY_MS` was raised 900 → 2500 ms (now a
+  default with an `SMC_POLITE_DELAY_MS` override in `scripts/collect-sources.mjs`) and a `--only=` batch was run:
+  `run-20261227T123129Z` answered **0 of 94** watched pages (all `HTTP 429`), against 52 of 94 at 900 ms the run before.
+  The source is therefore `connectionStatus: "error"`, `consecutiveFailures: 1`,
+  `lastSuccessfulCheck: 2026-12-27T12:00:38Z`, `discoveredRecords: 52`, and its `limitations` now record the
+  measurement. The 94 patents, the watch list and `discovery.maxWatch` are unchanged; the run is logged (6 runs).
+- **Validator gap found and fixed.** `connectionStatus: "error"` plus the rule "auto-collected records may only come
+  from a `connected` source" made the whole `google-patents.json` fail validation (94 errors). `scripts/validate-data.mjs`
+  now accepts an auto-collected record from a `connected` source **or** from an `error` source that carries a
+  `lastSuccessfulCheck`; `disconnected` / `blocked` / `manual` / `not-configured` still cannot own one
+  (`docs/DECISIONS.md` D-016). `npm run validate` PASS — 26 sources (15 connected, 4 blocked, 1 error, 1 not-configured,
+  5 manual), 713 records, 6 runs, 0 errors, 1 pre-existing warning.
+- **Do not retry the patents source immediately.** Wait hours; if it still throttles, run that one batch with
+  `$env:SMC_POLITE_DELAY_MS = '5000'`.
+
 ### Notes / gotchas (for the next session)
 
 - **The discriminator for an SMC paper is `repo.templatesFile`, never `kind === 'paper'`.** arXiv records in

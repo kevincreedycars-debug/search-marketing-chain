@@ -297,8 +297,8 @@
       "parser": "patentDocuments",
       "robotsPolicy": "allowed",
       "access": "public",
-      "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-27T12:00:38Z",
+      "connectionStatus": "error",
+      "lastAttemptedCheck": "2026-12-27T12:31:29Z",
       "lastSuccessfulCheck": "2026-12-27T12:00:38Z",
       "discoveredRecords": 52,
       "errors": [
@@ -414,12 +414,13 @@
         "Discovery follows one generation per run: the 'Cited By' rows of the documents watched at the start of a run are read, a matching number is fetched once and appended to the watch list in that same run, and its own citation rows are only followed from the next run on.",
         "Growth stops at discovery.maxWatch entries. The cap was 45 on 2026-12-26 (nine seed numbers became 45 in one run) and was raised to 150 on 2026-12-27 so that further generations of Google-assignee forward references can be followed; when the list reaches 150 discovery adds nothing until the owner raises the cap or edits the list.",
         "Family data (family identifier, per-country status) is exposed only by the search endpoint that robots.txt disallows, so family information is not captured.",
+        "The document pages throttle: on 2026-12-27 a 94-page batch at a 900 ms delay answered 52 pages with four HTTP 429 samples recorded, and the next batch at 2500 ms between requests answered none of the 94 pages, so a longer gap did not help and the pages appear to need a pause of hours after a batch. Records already collected stay in the repository while the source reports 'error'.",
         "A patent is a mechanism an applicant chose to claim at a point in time. It does not show that the mechanism was deployed, that it still exists, or how much weight it would carry."
       ],
       "notes": "Watch numbers were chosen during the 2026-12-26 investigation and are re-verified here from the robots-permitted document pages: title, assignee, inventors, priority, filing and publication dates, abstract and the first claim. Since M5.2 the same pages also supply discovery: the forward-reference ('Cited By') rows that name Google are read as new watch numbers, each record keeping the citing document and the printed assignee in details.discoveredFrom. Every record is stored as suspected evidence about a described mechanism, never as proof of deployment.",
-      "lastRunOutcome": "connected",
-      "lastRunRecords": 52,
-      "consecutiveFailures": 0
+      "lastRunOutcome": "error",
+      "lastRunRecords": 0,
+      "consecutiveFailures": 1
     },
     {
       "id": "src-google-patents-query",

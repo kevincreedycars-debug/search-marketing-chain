@@ -52,7 +52,11 @@ const RUN_ID = 'run-' + ISO_NOW.replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
 const USER_AGENT =
   'SearchMarketingChainBot/1.0 (+https://github.com/kevincreedycars-debug/search-marketing-chain)';
 const FETCH_TIMEOUT_MS = 30000;
-const POLITE_DELAY_MS = 900;
+// The 94-page Google Patents batch on 2026-12-27 answered only 52 pages at 900 ms and kept four
+// HTTP 429 samples, so the wait between requests is longer by default and can be raised for a
+// single run with SMC_POLITE_DELAY_MS without editing the code.
+const POLITE_DELAY_OVERRIDE = Number(collapseEnv('SMC_POLITE_DELAY_MS'));
+const POLITE_DELAY_MS = POLITE_DELAY_OVERRIDE > 0 ? POLITE_DELAY_OVERRIDE : 2500;
 const MAX_ERRORS = 4;
 const MAX_RUNS = 30;
 const MAX_REVISIONS = 3;

@@ -40,8 +40,8 @@ measured `error` / `disconnected` write-back — and **M5.3, the SMC Research Pa
 repository `smc-research-papers` with its three templates, the template → research packet → committed record JSON flow,
 read-only evidence triage over the whole collection and the `spap-…` paper schema. Registry: 26 sources across 10
 repositories; 713 records across 9 records files (one of them, `smc-research-papers`, empty by design until the owner
-commits the first paper); 5 runs logged; patents at 94 of a 150 watch cap. See `docs/ACTIVE_MILESTONE.md` and
-`docs/DECISIONS.md` D-013 / D-014 / D-015.
+commits the first paper); 6 runs logged; patents at 94 of a 150 watch cap. See `docs/ACTIVE_MILESTONE.md` and
+`docs/DECISIONS.md` D-013 / D-014 / D-015 / D-016.
 
 Not yet landed: `.github/workflows/collect-sources.yml` (owner action: `gh auth refresh -h github.com -s workflow`, then
 commit and push the untracked file) — until then the daily schedule does not exist and the run log only grows from local
@@ -51,8 +51,11 @@ Open owner items carried from M5.3:
 
 - **The first paper.** `data/research/smc-research-papers.json` holds 0 records; the workbench drafts a paper and emits
   the record JSON, and the owner commits it (the view never writes the file).
-- **Patent pacing.** Watch is 94/150. The last run answered 52 of 94 pages at the fixed 900 ms `POLITE_DELAY_MS` and
-  recorded four `HTTP 429` samples; raise the delay before the next `--only=src-google-patents-document-pages` batch.
+- **Patent pacing.** Watch is 94/150 and the source is throttled: 900 ms answered 52 of 94 pages (four `HTTP 429`
+  samples), and the next batch at 2500 ms answered none of the 94, so `src-google-patents-document-pages` now reads
+  `connectionStatus: "error"` while its 94 records stay in the repository (`docs/DECISIONS.md` D-016). Wait hours, not
+  minutes, before the next `node scripts/collect-sources.mjs --only=src-google-patents-document-pages` attempt, and raise
+  `SMC_POLITE_DELAY_MS` for that run if it still throttles.
 - **The SparkToro leak record** stays owner-supplied (`src-sparktoro-document-leak` is `manual`, 0 records); never
   overwrite it — the committed leak record is iPullRank's.
 

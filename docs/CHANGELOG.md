@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## 2026-12-27 — Patent batch throttled: an `error` source keeps its records (D-016)
+
+### Changed
+
+- `scripts/collect-sources.mjs` — `POLITE_DELAY_MS` 900 → 2500 ms, now a default with an `SMC_POLITE_DELAY_MS`
+  override for a single run.
+- `scripts/validate-data.mjs` — an auto-collected record may come from a `connected` source **or** from an `error`
+  source that carries a `lastSuccessfulCheck`; `disconnected`, `blocked`, `manual` and `not-configured` sources still
+  cannot own one. Without this a measured failure invalidated the whole repository the source had already built.
+- `data/research/sources.json` — `src-google-patents-document-pages`: `connectionStatus: "error"`,
+  `consecutiveFailures: 1`, `lastRunOutcome: "error"`, `lastRunRecords: 0`, four `HTTP 429` samples in `errors`, a new
+  `limitations` entry recording the measured throttle. Watch list (94), `discovery.maxWatch` (150) and the 94 patent
+  records are unchanged.
+- `data/research/collection-status.json` — `run-20261227T123129Z` (`--only=src-google-patents-document-pages`), 0 of 94
+  pages answered, 0 records added; 6 runs logged. Registry: 26 sources (15 connected, 4 blocked, 1 error,
+  1 not-configured, 5 manual), 713 records.
+
+### Decisions
+
+- `docs/DECISIONS.md` **D-016** — a throttled source keeps the records it collected while it answered; politeness is a
+  knob (default 2500 ms) after measuring 900 ms → 52 of 94 pages and 2500 ms → 0 of 94.
+
 ## 2026-12-27 — Milestone 5.3: the SMC Research Papers workbench, triage and the tenth repository
 
 ### Added

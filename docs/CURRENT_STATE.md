@@ -19,7 +19,7 @@ Last updated: 2026-12-27
   - 25 evidence records, 19 primary-checked.
   - Repository register: header only, `records: []` by design.
   - Research repositories (v0.5 + M5.2 + M5.3): `data/research/sources.json` registers **10 repositories and 26
-    sources** — 16 connected, 4 blocked, 1 not-configured, 5 manual — and **nine records files hold 713 collected
+    sources** — 15 connected, 4 blocked, 1 error, 1 not-configured, 5 manual — and **nine records files hold 713 collected
     records** (`algorithm-updates` 13, `google-documentation` 74, `algorithm-leaks` 1, `google-patents` 94,
     `google-court-cases` 407 — court-filing 113 / trial-exhibit 294, `industry-news` 95, `research-papers` 24,
     `research-tasks` 5, `smc-research-papers` 0), all `reviewStatus: "unreviewed"` with `nodeIds: []`.
@@ -41,7 +41,9 @@ Last updated: 2026-12-27
     was raised 45 → 150 (94 watch entries used); every discovered record carries `details.discoveredFrom`. Two more DOJ
     sources were added (`src-doj-google-case-2023` 16, `src-doj-google-remedies-exhibits-2020` 70). The 2026-12-27 run
     that followed added 0: 52 of the 94 watched pages answered at the fixed 900 ms delay and `errors` keeps four
-    `HTTP 429` samples.
+    `HTTP 429` samples. A third batch at a 2500 ms delay (`run-20261227T123129Z`) answered none of the 94 pages, so
+    `src-google-patents-document-pages` now reports `connectionStatus: "error"` (its 94 records stay in the
+    repository) and needs a pause of hours before the next attempt (recorded in that source's `limitations`).
   - Leak records: `algorithm-leaks` holds one owner-authored record, `gleak-ipullrank-content-warehouse-docs` (the
     iPullRank report on the 2024 Content Warehouse leak), with the registry source `src-ipullrank-algo-leak`
     (`manual`). `src-sparktoro-document-leak` is untouched (article 404, manual, 0 records).
@@ -356,6 +358,16 @@ Last updated: 2026-12-27
   `tpl-evidence-review` (7 sections), `tpl-node-status-audit` (6) and `tpl-chain-brief` (6); `google-patents.json` 94
   records; `collection-status.json` 5 runs, newest `run-20261227T120038Z`, totals 26 sources / 713 records;
   `sources.json` 10 repositories / 26 sources.
+- **Post-verification patents batch (2026-12-27, local `--only=src-google-patents-document-pages`):**
+  `run-20261227T123129Z` — 0 of 94 pages answered, all four recorded samples `HTTP 429`, +0 records →
+  `src-google-patents-document-pages` is `connectionStatus: "error"`, `consecutiveFailures: 1`,
+  `lastSuccessfulCheck: 2026-12-27T12:00:38Z`, `discoveredRecords: 52`; the 94 patents are untouched and the run is
+  logged (6 runs total, newest `run-20261227T123129Z`). `POLITE_DELAY_MS` in `scripts/collect-sources.mjs` is now 2500
+  ms by default and overridable per run with `SMC_POLITE_DELAY_MS`. Because a throttled source must keep the records it
+  collected while it answered, `scripts/validate-data.mjs` now accepts auto-collected records from a `connected` source
+  or from an `error` source that has a `lastSuccessfulCheck` (`docs/DECISIONS.md` **D-016**); `npm run validate` PASS —
+  26 sources (15 connected, 4 blocked, 1 error, 1 not-configured, 5 manual), 713 records, 6 runs, 0 errors, 1 warning.
+  Next patents attempt only after a pause of hours.
 - **Not verified for M5.3:** the workflow-driven run (file still untracked, see above); the first SMC paper itself —
   `data/research/smc-research-papers.json` holds 0 records until the owner commits one. The live check is an HTTP/JSON
   read of the deployed assets (the browser harness ran locally, not against the live URL).

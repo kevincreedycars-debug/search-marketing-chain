@@ -254,3 +254,25 @@ Milestone 5.3 adds the first repository whose records this project writes itself
   (evidence adjudication) stays paused, because no part of this milestone changes a node `status`, adds an evidence
   record or touches `research-register.json`.
 
+## D-016 — A throttled source keeps the records it collected (2026-12-27)
+
+Google Patents answered 52 of 94 watched document pages on one run and then none at all, which exposed a gap between two
+rules already in place: `connectionStatus` may be `"error"` when a source that used to answer stops (M5.2), and an
+auto-collected record may only come from a `connected` source. Together they made every measured failure invalidate the
+whole repository the source had already built.
+
+- **The rule.** `scripts/validate-data.mjs` accepts an auto-collected record from a `connected` source **or** from an
+  `error` source that carries a `lastSuccessfulCheck` — the records were gathered while the source still answered.
+  `disconnected` (never produced a record), `blocked`, `manual` and `not-configured` still cannot own one, and an
+  `error` source without a past successful check is still refused.
+- **What is not relaxed.** `connectionStatus` itself, `consecutiveFailures >= 1`, the recorded reason in `errors` and
+  the "no current successful check" rule are unchanged, so a throttled source is still reported as failing; nothing is
+  deleted from `google-patents.json` to make the file pass.
+- **Politeness is a knob, not a code edit.** `POLITE_DELAY_MS` in `scripts/collect-sources.mjs` defaults to 2500 ms
+  (raised from 900 ms) and can be overridden for one run with `SMC_POLITE_DELAY_MS`. Measured on 2026-12-27: 900 ms
+  answered 52 of 94 pages, 2500 ms answered 0 of 94, so the pages throttle the client rather than the request rate and a
+  pause of hours is needed between batches. The source's `limitations` records that measurement.
+- **Why:** a measured failure must be written back without destroying the evidence the source already produced.
+  **Consequence:** `google-patents.json` keeps 94 records while its source reads `error`; the next patents batch waits
+  for the throttle to clear.
+

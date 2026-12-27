@@ -34,7 +34,8 @@ evidence record or register entry changed.
   `recordPrefix: spap`, kinds `["paper"]`, `recordsFile: data/research/smc-research-papers.json`,
   `templatesFile: data/research/smc-paper-templates.json`, `submission: owner`, source `src-owner-smc-papers`
   (`connectionStatus: "manual"`). The records file holds 0 records on purpose. Registry: **26 sources across 10
-  repositories** (16 connected, 4 blocked, 1 not-configured, 5 manual); sidebar **17 destinations**.
+  repositories** (16 connected, 4 blocked, 1 not-configured, 5 manual at the commit; 15 connected + 1 error after the
+  throttled patents batch, see the follow-up bullet below); sidebar **17 destinations**.
 - Templates (`smc.paper-templates.v1`): four principles and three templates — `tpl-evidence-review` (7 sections),
   `tpl-node-status-audit` (6), `tpl-chain-brief` (6) — with `snake_case` section ids, a label, a prompt and, for the
   required sections, a `minWords` count (8–40 words).
@@ -73,6 +74,11 @@ evidence record or register entry changed.
   newest `run-20261227T120038Z`, totals 26 sources / 713 records; `sources.json` 10 repositories / 26 sources.
 - Not verified: the workflow-driven run (file still untracked) and the browser harness against the live URL (it ran
   locally); the first SMC paper is still to be written by the owner.
+- Follow-up after the live check (2026-12-27): a third patents-only batch at a 2500 ms polite delay
+  (`run-20261227T123129Z`) collected 0 records — all 94 watched pages answered `HTTP 429` — so
+  `src-google-patents-document-pages` now reads `connectionStatus: "error"` with its 94 records kept, `POLITE_DELAY_MS`
+  defaults to 2500 ms (overridable with `SMC_POLITE_DELAY_MS`) and `scripts/validate-data.mjs` accepts auto-collected
+  records from an `error` source that has a `lastSuccessfulCheck` (`docs/DECISIONS.md` D-016).
 
 #### Milestone 5.2 — Source expansion: Industry News, DOJ pages, patent citation discovery (code complete, 2026-12-26)
 
@@ -457,13 +463,15 @@ scripts, not shipped code, and `screenshots/tmp/` is gitignored.
 
 ## Next Immediate Action
 
-M5.3 is committed (`e43f502`), pushed and live-verified. Next: resume patent discovery in paced batches from watch
-94/150 (`node scripts/collect-sources.mjs --only=src-google-patents-document-pages`, one generation per run) — the last
-run answered 52 of 94 pages at the fixed 900 ms `POLITE_DELAY_MS` with four `HTTP 429` samples, so raise the delay
-first if the next batch also throttles — and then start **Milestone 5.4 (research task engine)** as set out in
-`docs/NEXT_STEPS.md`; M5.5 (evidence integration and monitoring) follows. Two owner items remain open: the `workflow`
-scope for `.github/workflows/collect-sources.yml`, and the SparkToro leak record (its article is 404, so the source
-stays manual; the iPullRank leak report is now recorded). Milestone 2 (evidence adjudication) stays paused.
+M5.3 is committed (`e43f502`), pushed, live-verified and the follow-up documentation is in `5ef9e94`. Next: start
+**Milestone 5.4 (research task engine)** as set out in `docs/NEXT_STEPS.md`; M5.5 (evidence integration and monitoring)
+follows. Patent discovery stays paused on Google's throttle rather than on the cap: `run-20261227T123129Z` answered 0
+of 94 pages at 2500 ms (the previous run answered 52 at 900 ms), so `src-google-patents-document-pages` is
+`connectionStatus: "error"` with its 94 records kept (`docs/DECISIONS.md` D-016); wait hours before the next
+`node scripts/collect-sources.mjs --only=src-google-patents-document-pages` attempt and raise `SMC_POLITE_DELAY_MS` if it
+still throttles. Two owner items remain open: the `workflow` scope for `.github/workflows/collect-sources.yml`, and the
+SparkToro leak record (its article is 404, so the source stays manual; the iPullRank leak report is now recorded).
+Milestone 2 (evidence adjudication) stays paused.
 
 ## Last Updated
 
