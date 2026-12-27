@@ -367,7 +367,10 @@ Last updated: 2026-12-27
   collected while it answered, `scripts/validate-data.mjs` now accepts auto-collected records from a `connected` source
   or from an `error` source that has a `lastSuccessfulCheck` (`docs/DECISIONS.md` **D-016**); `npm run validate` PASS —
   26 sources (15 connected, 4 blocked, 1 error, 1 not-configured, 5 manual), 713 records, 6 runs, 0 errors, 1 warning.
-  Next patents attempt only after a pause of hours.
+  Next patents attempt only after a pause of hours. Live check of commit `e1baf34` (2026-12-27): the Pages site serves
+  `sources.json` with the patents source at `connectionStatus: "error"`, `consecutiveFailures: 1`,
+  `lastSuccessfulCheck: 2026-12-27T12:00:38Z`; `collection-status.json` 6 runs, newest `run-20261227T123129Z`;
+  `google-patents.json` still 94 records.
 - **Not verified for M5.3:** the workflow-driven run (file still untracked, see above); the first SMC paper itself —
   `data/research/smc-research-papers.json` holds 0 records until the owner commits one. The live check is an HTTP/JSON
   read of the deployed assets (the browser harness ran locally, not against the live URL).
