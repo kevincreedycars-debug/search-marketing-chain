@@ -47,6 +47,14 @@ The dashboard must read as search intelligence software, not a generic statistic
   and the task → paper → claim → evidence trail sits in a `.task-trail` disclosure with labelled `.task-hop` rows. The
   JSON output and import blocks reuse the `.paper-output` / `.paper-import-input` classes so the workbench language
   stays one language.
+- The monitoring views (M5.5) add no new palette: `#/research-health` renders its digest, backlog, run snapshot,
+  re-review schedule and dated-task panels as `.panel` sections of `.source-row` cards with `.chip` meta rows and
+  the shared source badges (Error / Connected / Blocked / Manual entry); `#/research-progress` renders each
+  category as a `.record.record-collected` card carrying a labelled stage badge and one `.progress-artefacts` line
+  per artefact whose state is spelled out (`done` / `open` in `.artefact-state.is-done` / `.is-open`), with the
+  stage filter as `aria-pressed` buttons. Counts in chips always carry their noun ("16 categories", "6 research
+  tasks") and a difference between the run snapshot and the current totals is explained in words, never left as two
+  numbers side by side.
 
 ## Accessibility and responsiveness
 

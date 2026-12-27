@@ -334,3 +334,115 @@ publication risk, and the existing SMC gates stay the only route from a lead to 
   but not the index or the packets; rebuilding them needs the owner's vault at `D:\google-algo-wiki` and
   `npm run rebuild` inside `D:\SMC Knowledge Base`. Evidence adjudication (Milestone 2) is still paused.
 
+
+## D-019 — The collection run log records a snapshot, not the current total (2026-12-27)
+
+**Context:** `data/research/collection-status.json` carried `totals.records`, the number of records the
+repositories held when the newest run finished. Every record committed by hand afterwards — an owner-authored
+paper, a task import — moved the repository total without touching the log, so the validator's
+`totals.records` check warned after every one of those commits ("totals.records is 713, the repository files
+hold 719 records"). The warning was noise: neither number was wrong, they answered different questions.
+
+**Decision:** the log states which question it answers.
+
+- `totals.scope` is `"newest-run"`, `totals.runId` names the run the counts describe, and `totals.note` says in
+  the file itself that the block is a historical snapshot. `totals.records` is renamed
+  `totals.recordsAtRun`.
+- The validator still reads the pre-D-019 `records` key and warns that it was renamed, so an older log
+  validates and is migrated rather than rejected.
+- A snapshot **below** the current total is normal and is not warned about; the run summary prints both numbers
+  side by side (`719 collector record(s) now … (713 at the newest collection run, run-…)`). A snapshot **above**
+  the current total is warned about, because that means records were removed after the run and the log can no
+  longer describe what went.
+- `totals.sources` keeps its meaning (the registry size at the newest run) with the warning reworded to name
+  both numbers.
+- The dashboard shows the two totals separately: the repository view's "Collection runs" chip reads "… records at
+  this run (snapshot, not the current total)", and the research health view prints "Records now N across M
+  records files" beside "At the newest run <runId>: K records (snapshot)" plus a sentence explaining a
+  difference.
+
+**Why:** the log is written only by the collector; a hand commit must not be able to make it look wrong, and a
+removal must not be able to hide inside normal drift.
+
+
+## D-020 — Research progress is derived from artefacts, never typed (2026-12-27)
+
+**Context:** the owner asked for a Google SEO research progress view showing each of the sixteen categories at
+one of five stages: packet ready, frontier analysis, critical review, adjudication, integrated. The artefacts
+that would justify a stage live in the private Knowledge Base (packets, Astra's answers, adjudication
+proposals), which must not be published.
+
+**Decision:** the public repository carries a derived **ledger**, `data/research/gseo-research-progress.json`
+(`smc.research-progress.v1`), and the dashboard renders it as `#/research-progress`.
+
+- The ledger holds, per Google SEO category: the stage, five artefact flags with dates (and counts), the live
+  node/confirmed counts, the committed task ids and the committed paper ids recorded against that category.
+- `scripts/progress.mjs` in `D:\SMC Knowledge Base` derives it from the artefacts on disk
+  (`packets/google-seo/<category>.packet.*`,
+  `research/google-seo/<category>/{analysis.md,review.md,adjudication.json,integrated.json}`) and from the public
+  repository's own chains, tasks and papers. `--apply` writes it with a backup and rolls back if
+  `scripts/validate-data.mjs` fails.
+- The stage is the **last stage whose artefact exists**, and only while the artefacts form a contiguous run from
+  the packet upwards. An artefact without the ones before it is a reported problem and the derivation refuses to
+  write; the validator refuses the same thing in the file.
+- `scripts/validate-data.mjs` enforces the ledger strictly: allow-listed keys at every level, bounded strings
+  (≤ 400 characters, no filesystem paths — so no vault path or packet text can ride along), stage == derived
+  stage, node counts equal to the chain, task ids committed, paper ids committed, `integrated` backed by a
+  committed paper or a recorded applied change.
+- The view cross-checks live chain counts and marks a card when the ledger is behind the chain. It never changes
+  a node status, adds an evidence record or edits `research-register.json`; a packet stays a lead document.
+- `scripts/validate-kb.mjs` re-derives the ledger and fails if the committed file differs, so a hand-edited stage
+  cannot pass.
+
+**Why:** progress that is typed by hand rots and lies. A ledger derived from artefacts, validated against the
+chain and re-derived by the private validator keeps the stage honest while publishing none of the material that
+justifies it.
+
+
+## D-021 — One import mechanism for papers, adjudication proposals and evidence proposals (2026-12-27)
+
+**Context:** Astra will return three kinds of artefact: completed SMC papers, adjudication proposals and
+evidence proposals. Each needs validation against the rules that already exist, and each has a different
+relationship with this repository.
+
+**Decision:** `scripts/imports.mjs` in `D:\SMC Knowledge Base` is the single import path, with three commands
+and three levels of authority.
+
+- **`paper`** — a paper record, or `{ paperId, answers }` for the next version of one. It is checked with this
+  repository's own rules (`assets/js/paper-templates.js`, `validatePaperRecord` plus the template minimums);
+  `--apply` merges it into `data/research/smc-research-papers.json` (new id appended, continuation appended as
+  `latest + 1` with earlier revisions untouched), runs `scripts/validate-data.mjs` and rolls back on failure.
+  This is a second guarded write path from the KB into this repository, under the same rules as D-018.
+- **`adjudication`** — a proposal (`smc.adjudication-proposal.v1`) stating, per node, the verdict, the wording
+  the evidence supports, the citations and the rationale. It is validated (node exists, verdict/status agree,
+  every citation is a recorded evidence record or a valid evidence proposal, a confirmation needs a
+  primary-checked record) and kept in the KB as `research/google-seo/<category>/adjudication.json`. It is
+  **never applied**: changing a node status or adding an evidence record is Milestone 2, which is paused, and
+  needs the owner's explicit instruction.
+- **`evidence`** — a proposed evidence record (`smc.evidence-proposal.v1`) carrying the primary-checked passage
+  it was checked against. It is validated (id, type, https URL, date, scope, a quote when `primaryChecked`) and
+  staged in `proposals/evidence/<id>.json` with the exact nine-field record JSON printed for the owner to
+  commit. `data/evidence.json` is never written by the tool.
+
+**Why:** the rules for a paper, an evidence record and a status change already exist in this repository; the
+import tool calls them instead of re-implementing them, and it stops short of anything the owner has paused.
+
+## D-022 — Vault PDFs are read with MuPDF, in place and unmodified (2026-12-27)
+
+**Context:** the audit (and every packet) recorded the nine vault PDFs as unreadable because "subset-embedded
+fonts carry glyph ids". That was wrong: the earlier probe used a naive zlib + `Tj` text scraper. MuPDF reads all
+nine text layers cleanly (letters/chars 0.76–0.83, 1.3k–13.8k words, 5–36 pages each). They are text-layer
+PDFs, not scans, so no OCR is involved.
+
+**Decision:** `scripts/extract-pdf-text.mjs` in `D:\SMC Knowledge Base` extracts the text with PyMuPDF (a Python
+interpreter kept inside the KB workspace at `tmp/pdftools`, gitignored; `SMC_PDF_PYTHON` overrides it) into
+`kb/pdf-text/*.txt` plus `kb/pdf-text/index.json`, which records each PDF's sha256, page/word counts and the
+tool version. `scripts/lib/vaultpages.mjs` indexes that text as `raw-source` chunks only when the recorded
+sha256 still matches the PDF in the vault; a changed PDF falls back to `metadata-only` with a note to re-run
+`npm run pdfs`. A PDF that yields no usable text layer is refused rather than indexed as noise, and the tool is
+the place to add OCR (tesseract) if such a file ever appears.
+
+**Why:** the originals stay untouched and verifiable, the "unreadable PDFs" limitation disappears from the
+index, and the nine PDFs become searchable (966 → 1,245 chunks). `scripts/validate-kb.mjs` checks that all nine
+are indexed with chunks and that the extraction hashes match the manifest.
+

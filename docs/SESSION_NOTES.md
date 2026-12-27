@@ -3,6 +3,85 @@
 Temporary handoff memory — the newest session entry comes first and earlier entries are kept below it as history.
 Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-27 — M5.5: research monitoring, derived progress, the queue activated, readable PDFs
+
+### Done (this repository)
+
+- **`assets/js/research-health.js`** — the monitoring rules once: `FREQUENCY_HOURS`, `isDue`, `sourceHealth`,
+  `healthDigest`, `runSnapshotTotals`, `currentTotals`, `reReviewSchedule`, `REVIEW_WINDOW_DAYS` 180,
+  `REVIEW_SOON_DAYS` 30. `scripts/collect-sources.mjs` now imports `FREQUENCY_HOURS` / `isDue` from it (the local
+  copy and `function isDue` were removed), so the collector and the dashboard share one due-gate.
+- **`assets/js/research-monitor.js`** → `#/research-health`: header chips (connected / automated / attention / due
+  now / newest run), "Sources that need attention", "Collection backlog" (due now, waiting, manual — collapsed
+  `<details class="task-trail">`), "Collection runs" (snapshot chips + the delta explained + five newest runs),
+  "Re-review schedule" (per chain + due nodes) and "Research tasks with a review date". Read-only.
+- **`assets/js/research-progress.js`** → `#/research-progress`: header with the five stage counters, "Research
+  stages" panel (the stage definitions), stage filter (`aria-pressed`), one `.record.record-collected` card per
+  category with a labelled stage badge, live node counts, task/paper refs and a five-line `.progress-artefacts`
+  checklist. `app.css` gained the `.progress-artefacts` block only (no new palette).
+- **`data/research/gseo-research-progress.json`** (`smc.research-progress.v1`) added; `data.js` loads it optionally
+  into `state.researchProgress`; `app.js` routes the two new destinations (`MONITOR_DESTS`); `index.html` gained
+  the two nav links (sidebar **19**) and the chip "Milestone 5.5 · Research monitoring".
+- **`scripts/validate-data.mjs`**: the progress ledger is validated strictly (fixed keys per object, strings capped
+  at 400 characters, no backslashes or drive paths, stage == derived stage, artefact order, node/confirmed equal to
+  the chain, committed task/paper ids, `integrated` needs a paper or an applied change); the summary prints
+  `research progress: 16 categories (16 packet-ready), 6 task link(s), 0 paper link(s)`.
+- **D-019 run-log totals**: `totals` now carries `scope: "newest-run"`, `runId`, `note`, and `recordsAtRun`
+  (renamed from `records`); `collect-sources.mjs` writes it, `validate-data.mjs` accepts the old key with a
+  migration warning, warns only when the snapshot is **above** the current total, and prints
+  `719 collector record(s) now … (713 at the newest collection run, run-20261227T123129Z)`. The committed log was
+  migrated by hand (no fetch was made).
+- **`data/research/research-tasks.json`**: the six KB candidate tasks were activated through
+  `tasks.mjs import --apply` (5 → 11 tasks, all `open`); `counts` updated; validator PASS.
+- `assets/js/research-repository.js` now exports `SOURCE_STATUS`, `sourceBadge`, `formatDate`, `formatMoment` and
+  uses `runSnapshotTotals` for its collection chip ("… records at this run (snapshot, not the current total)").
+
+### Done (Knowledge Base `D:\SMC Knowledge Base`)
+
+- `scripts/progress.mjs` — derives the public ledger from the packet files and
+  `research/google-seo/<slug>/{analysis.md,review.md,adjudication.json,integrated.json}`; the stage is the last
+  stage with an artefact **and** the artefacts must form a contiguous run from the packet (an out-of-order artefact
+  is reported and the derivation refuses to write); `derive --apply` writes with a backup and rolls back on
+  validator failure; `deriveProgress()` is exported and imported by `validate-kb.mjs`.
+- `scripts/imports.mjs` — `status`, `paper --file [--apply]` (SMC paper rules + merge + validator + rollback),
+  `adjudication --file [--apply]` (validated and kept in the KB, never applied), `evidence --file [--apply]`
+  (validated and staged in `proposals/evidence/`, nine-field record printed). Round trip proven on fixtures and
+  reverted.
+- `scripts/extract-pdf-text.mjs` + `scripts/lib/pdf_text.py` (`npm run pdfs`) — PyMuPDF in `tmp/pdftools`; nine
+  PDFs extracted (5–36 pages, 1.3k–13.8k words, letters/chars 0.76–0.83) into `kb/pdf-text/` with a sha256 index;
+  `scripts/lib/vaultpages.mjs` reads that text when the sha256 still matches; `npm run index` rebuilt (1,245
+  chunks, 62.5 MB) and `npm run matrix` repopulated 703 `node_links`.
+- `scripts/validate-kb.mjs` — now 45 checks: three PDF checks (9 extracted, 279 chunks, hashes match the manifest)
+  and three progress-ledger checks (present, equals a fresh derivation, no research content / no paths).
+- `config.mjs` allows `research/` and `proposals/` (both gitignored) as KB-writable; `.gitignore` updated;
+  `package.json` gained `progress`, `imports`, `pdfs`, and `rebuild` now starts with `pdfs`.
+
+### Findings worth keeping
+
+- The nine vault PDFs were **never unreadable**: the earlier probe used a naive zlib + `Tj` scraper. MuPDF reads
+  every one of them cleanly. The "PDF not text-extracted" limitation in the packets is now historical.
+- Staging an adjudication proposal for `gseo-quality` without an analysis and review artefact made the derivation
+  refuse (stage-order guard) — the guard works; work the packet prompts in order.
+- The dashboard's "due now" count follows the browser clock (3 at 15:35 UTC that day, 10 at 18:00 UTC), so the
+  harness asserts counts against the rendered chips and never pins a number.
+- `node --check` does not catch a missing `)` in an ES module here (it parsed the file as CommonJS first); the
+  module import or the browser caught it. Check edited modules with `node --input-type=module -e "import(...)"`
+  or the harness.
+
+### Verification
+
+- `npm run validate` PASS — 719 records now / 713 at the newest run, 11 tasks (11 open), 16 categories
+  (16 packet-ready), 6 task links, 0 errors, 1 known warning (empty repository register).
+- `screenshots/tmp/test-m55.mjs` — 36 checks pass; `screenshots/tmp/cdp-m55.mjs` — ALL CHECKS PASSED (40 checks;
+  desktop 1440×1000 + 390×844; `#/google-seo` 37/16, `#/research-tasks` 11 cards, `#/research-papers` 24 cards;
+  no console errors). Captures `m55-{health,progress,health-mobile,progress-mobile}.png`.
+- KB `npm run validate -- --drift` → **45 checks passed** (vault unchanged). `imports.mjs` round trip proven and
+  reverted; `tasks.mjs import --apply` merged the six candidates.
+- Not verified: human visual review of the two views in a real browser; the live Pages check is recorded in
+  `docs/CURRENT_STATE.md` after the push.
+- Scratch harnesses left in `screenshots/tmp/` (gitignored): `test-m55.mjs`, `cdp-m55.mjs`, `probe-m55.mjs`,
+  `balance.mjs`, `rm-check.mjs`, `bisect.mjs`, `m55-*.txt/png`, `cdp-profile-m55`.
+
 ## 2026-12-27 — KB1: the local Knowledge Base over the read-only vault
 
 ### Done

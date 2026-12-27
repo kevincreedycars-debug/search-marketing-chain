@@ -21,7 +21,10 @@ code-complete, validated, browser-verified, committed and pushed as `e43f502`, a
 committed and pushed as `10766d6`, and live-verified (recorded in `1271ca5`).
 **KB1 (the local Knowledge Base over `D:\google-algo-wiki`, Astra-approved 2026-12-27)** is built and validated as a
 separate local workspace at `D:\SMC Knowledge Base` — outside this repository, no remote, derived material
-gitignored, vault untouched. M5.5 (evidence integration and monitoring in the dashboard) is **not started**.
+gitignored, vault untouched. **M5.5 (evidence integration and source-health monitoring)** is code-complete,
+validated, browser-verified, committed and pushed — `#/research-health` and `#/research-progress`, the derived
+progress ledger, the run-log totals distinction (D-019), the six activated research tasks, the KB import path for
+papers / adjudication proposals / evidence proposals (D-021) and PDF text extraction (D-022).
 Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, node status, evidence record or
 register entry changed.
 
@@ -63,6 +66,44 @@ register entry changed.
   (9 PDF, 2 TXT, 6 MD); `validate-kb.mjs` fails if the phrasing returns or if any KB output appears in this repo.
 - **Validation:** `npm run validate -- --drift` in the KB — **40 checks passed**.
 
+
+#### Milestone 5.5 — Evidence integration and source-health monitoring (complete, 2026-12-27)
+
+- Trigger: the KB1 delivery was accepted and Astra began Content Quality research, so the owner asked for the
+  monitoring infrastructure around that work: source health, the run-log totals warning resolved properly, the
+  queued research tasks activated, the vault PDFs made readable, a validated import for Astra's artefacts, and a
+  Google SEO research progress view whose stages are derived from real artefacts.
+- **New destinations** (sidebar 19, version chip "Milestone 5.5 · Research monitoring"):
+  - `#/research-health` — `assets/js/research-monitor.js` over `assets/js/research-health.js`: source-health
+    digest (26 sources: 15 connected, 1 error, 4 blocked, 1 not-configured, 5 manual), "sources that need
+    attention" (the throttled Google Patents document source with its `HTTP 429` samples), the due-gate backlog
+    (due now / waiting / manual), the run log against the current totals (719 records now across 9 files vs 713
+    at `run-20261227T123129Z`, difference explained), the re-review schedule (158 dated nodes, 180-day window,
+    30-day notice, 0 past due) and the tasks carrying a review date.
+  - `#/research-progress` — `assets/js/research-progress.js` over `data/research/gseo-research-progress.json`:
+    16 Google SEO categories × 5 stages, stage filter, artefact checklist per category, task and paper links,
+    live node counts and a drift chip when the ledger is behind the chain. All 16 categories are at Packet ready.
+- **Derived ledger** `data/research/gseo-research-progress.json` (`smc.research-progress.v1`): written only by
+  `progress.mjs derive --apply` in the KB from the packets and `research/google-seo/<category>/` artefacts, with a
+  backup and rollback; validated strictly by `scripts/validate-data.mjs` (fixed keys, 400-character string cap, no
+  paths, stage == derived stage, node counts equal to the chain, committed task/paper ids, `integrated` backed by
+  a paper or an applied change) and re-derived by `validate-kb.mjs`.
+- **Run-log totals** (D-019): `totals.scope: "newest-run"`, `totals.runId`, `totals.note`, `totals.records` →
+  `totals.recordsAtRun`; the old key validates with a migration warning; only a snapshot above the current total
+  warns, so a hand-committed paper or task import no longer produces a warning. The validator summary prints
+  `719 collector record(s) now … (713 at the newest collection run, …)`.
+- **Six research tasks activated** (`tasks.mjs import --apply`): queue 5 → **11 tasks, all open**; 6 task links
+  appear on the progress ledger.
+- **KB import path** (`imports.mjs`, D-021): `paper --apply` merges a validated paper into
+  `smc-research-papers.json` (own paper rules + validator + rollback); `adjudication` validates and keeps a
+  proposal in the KB; `evidence` validates and stages a proposed record in `proposals/evidence/` with the
+  nine-field record printed. Adjudication and evidence are never applied while Milestone 2 is paused.
+- **PDF text** (D-022): the nine vault PDFs are text-layer files, not scans; MuPDF (PyMuPDF, local interpreter in
+  `tmp/pdftools`) extracts 5–36 pages / 1.3k–13.8k words each into gitignored `kb/pdf-text/`, keyed by each PDF's
+  sha256; `vaultpages.mjs` indexes that text only when the sha256 still matches; index 966 → 1,245 chunks.
+- Verification: `npm run validate` PASS (0 errors, 1 known warning); `screenshots/tmp/test-m55.mjs` 36 checks;
+  `screenshots/tmp/cdp-m55.mjs` → ALL CHECKS PASSED (40 checks, desktop + 390px); KB `validate-kb --drift` → 45
+  checks passed; `imports.mjs` round trip proven and reverted. Decisions D-019…D-022.
 
 #### Milestone 5.3 — SMC Research Papers workbench, triage and the tenth repository (complete, 2026-12-27)
 
@@ -434,8 +475,14 @@ register entry changed.
 
 ## Remaining Work
 
-- Milestone 4/5: none blocking. The sidebar version chip now reads "Milestone 5 · Research automation" (was
-  "Milestone 4 · Research engine", before that "Milestone 3 · Diagram v0.2").
+- Milestone 4/5: none blocking. The sidebar version chip now reads "Milestone 5.5 · Research monitoring" (was
+  "Milestone 5 · Research automation", before that "Milestone 4 · Research engine").
+- Milestone 5.5 (open, research): the sixteen packets are prepared and every category sits at **Packet ready** on
+  `#/research-progress`; work follows the packet prompts in order (Content Quality first). Each finished artefact is
+  imported with `imports.mjs` and the ledger re-derived, so the stage advances from the work, not from a typed
+  value. The patent source stays in `error` and is listed under "needs attention" until a paced retry answers.
+- Milestone 5.5 (optional, only on direction): the two monitoring views have been verified headlessly and at
+  390×844; a human pass in a real browser at desktop and phone widths is still worth doing.
 - Milestone 4 (optional, only on direction): a "Review" control on a collected record (which would open a research
   record in the Inbox) — deliberately not built, because records are read-only until adjudication exists.
 - Milestone 5.2 (optional, only on direction): re-run `npm run collect` (`node scripts/collect-sources.mjs`) to refresh
@@ -519,18 +566,16 @@ Astra's decision.
 
 ## Next Immediate Action
 
-M5.4 is complete (committed 2026-12-27). Next: **Milestone 5.5 (evidence integration and monitoring)** — the
-source-health digest from the run log (consecutive failures, `lastSuccessfulCheck` age, due-gating backlog) and the
-queue-by-state digest from the research tasks, per `docs/NEXT_STEPS.md`; re-review scheduling from `lastReviewed`
-stays blocked on Milestone 2 being unpaused. The local-vault integration proposed in
-`docs/AUDIT-GOOGLE-ALGO-WIKI.md` (gitignored local index + per-category evidence packets) waits on Astra's decision and
-is not started. Patent discovery stays paused on Google's throttle rather than on the cap: `run-20261227T123129Z`
-answered 0 of 94 pages at 2500 ms (the previous run answered 52 at 900 ms), so
-`src-google-patents-document-pages` is `connectionStatus: "error"` with its 94 records kept (`docs/DECISIONS.md`
-D-016); wait hours before the next `node scripts/collect-sources.mjs --only=src-google-patents-document-pages`
-attempt and raise `SMC_POLITE_DELAY_MS` if it still throttles. Two owner items remain open: the `workflow` scope for
-`.github/workflows/collect-sources.yml`, and the SparkToro leak record (its article is 404, so the source stays manual;
-the iPullRank leak report is now recorded). Milestone 2 (evidence adjudication) stays paused.
+M5.5 is complete (2026-12-27) and M5.1 → M5.5 are all delivered. **Astra works the Content Quality packet**
+(`D:\SMC Knowledge Base\packets\google-seo\gseo-quality.packet.md`, prompts 1 → 2 → 3). Each completed artefact is
+imported with `npm run imports -- <paper|adjudication|evidence> --file=<json> [--apply]` in the KB and the ledger
+refreshed with `npm run progress -- derive --apply`; the stage on `#/research-progress` then advances from the
+artefacts, never by hand. Owner items that stay independent and block nothing: the `workflow` scope for
+`.github/workflows/collect-sources.yml`; the patent throttle (wait hours before another
+`node scripts/collect-sources.mjs --only=src-google-patents-document-pages`, raise `SMC_POLITE_DELAY_MS` if it still
+throttles); the SparkToro leak record (article 404, source stays manual); the first SMC paper (the owner commits it
+or imports it with `imports.mjs paper --apply`). Milestone 2 (evidence adjudication) stays paused: an adjudication
+proposal is kept and shown, never applied.
 
 ## Last Updated
 

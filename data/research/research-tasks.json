@@ -9,15 +9,15 @@
   "sourceIds": [
     "src-owner-research-tasks"
   ],
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "counts": {
-    "total": 5,
-    "unreviewed": 5,
+    "total": 11,
+    "unreviewed": 11,
     "reviewed": 0,
     "promoted": 0,
     "excluded": 0,
     "kinds": {
-      "task": 5
+      "task": 11
     }
   },
   "kindLimitations": {
@@ -120,6 +120,138 @@
       },
       "firstSeen": "2026-12-26",
       "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "task-close-the-evidence-gap-on-internal-linking-and",
+      "repository": "research-tasks",
+      "kind": "task",
+      "title": "Close the evidence gap on internal linking and crawlable links",
+      "summary": "The coverage matrix records this gap for gseo-links-internal (Link Analysis): no-vault-coverage, no-patent-match, no-court-match. Priority 7 (priority category, no vault coverage, no patent record, no court record). Next retrieval: No patent record in the SMC repository matches this node vocabulary, and a Google patent describing the mechanism would strengthen (never confirm) the claim. A retrieved document is a lead: it becomes evidence only through an evidence record with primaryChecked and an Astra adjudication.",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+      "provenance": "owner-authored",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [
+        "gseo-links-internal"
+      ],
+      "details": {
+        "state": "open",
+        "nextStep": "Work the local packet google-seo/gseo-links/v1 and find and read the Google patent that describes it (site:patents.google.com \"internal linking\").",
+        "blockedBy": [
+          "src-google-patents-document-pages"
+        ]
+      },
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27"
+    },
+    {
+      "id": "task-close-the-evidence-gap-on-helpful-content-inside",
+      "repository": "research-tasks",
+      "kind": "task",
+      "title": "Close the evidence gap on helpful content inside core ranking",
+      "summary": "The coverage matrix records this gap for gseo-quality-helpful-core (Content Quality): no-patent-match, no-court-match. Priority 6 (priority category, no patent record, no court record). Next retrieval: No patent record in the SMC repository matches this node vocabulary, and a Google patent describing the mechanism would strengthen (never confirm) the claim. A retrieved document is a lead: it becomes evidence only through an evidence record with primaryChecked and an Astra adjudication.",
+      "url": "https://developers.google.com/search/docs/ranking/ranking-systems-guide",
+      "provenance": "owner-authored",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [
+        "gseo-quality-helpful-core"
+      ],
+      "details": {
+        "state": "open",
+        "nextStep": "Work the local packet google-seo/gseo-quality/v1 and find and read the Google patent that describes it (site:patents.google.com \"content quality\").",
+        "blockedBy": [
+          "src-google-patents-document-pages"
+        ]
+      },
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27"
+    },
+    {
+      "id": "task-close-the-evidence-gap-on-originality-and-information",
+      "repository": "research-tasks",
+      "kind": "task",
+      "title": "Close the evidence gap on originality and information gain",
+      "summary": "The coverage matrix records this gap for gseo-quality-originality (Content Quality): no-patent-match, no-court-match. Priority 6 (priority category, no patent record, no court record). Next retrieval: No patent record in the SMC repository matches this node vocabulary, and a Google patent describing the mechanism would strengthen (never confirm) the claim. A retrieved document is a lead: it becomes evidence only through an evidence record with primaryChecked and an Astra adjudication.",
+      "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "provenance": "owner-authored",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [
+        "gseo-quality-originality"
+      ],
+      "details": {
+        "state": "open",
+        "nextStep": "Work the local packet google-seo/gseo-quality/v1 and find and read the Google patent that describes it (site:patents.google.com \"original content\").",
+        "blockedBy": [
+          "src-google-patents-document-pages"
+        ]
+      },
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27"
+    },
+    {
+      "id": "task-close-the-evidence-gap-on-site-wide-signals",
+      "repository": "research-tasks",
+      "kind": "task",
+      "title": "Close the evidence gap on site-wide signals and classifiers",
+      "summary": "The coverage matrix records this gap for gseo-authority-site (Authority): no-patent-match, no-court-match. Priority 6 (priority category, no patent record, no court record). Next retrieval: No patent record in the SMC repository matches this node vocabulary, and a Google patent describing the mechanism would strengthen (never confirm) the claim. A retrieved document is a lead: it becomes evidence only through an evidence record with primaryChecked and an Astra adjudication.",
+      "url": "https://developers.google.com/search/docs/ranking/ranking-systems-guide",
+      "provenance": "owner-authored",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [
+        "gseo-authority-site"
+      ],
+      "details": {
+        "state": "open",
+        "nextStep": "Work the local packet google-seo/gseo-authority/v1 and find and read the Google patent that describes it (site:patents.google.com \"site authority\").",
+        "blockedBy": [
+          "src-google-patents-document-pages"
+        ]
+      },
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27"
+    },
+    {
+      "id": "task-close-the-evidence-gap-on-anchor-text-signals",
+      "repository": "research-tasks",
+      "kind": "task",
+      "title": "Close the evidence gap on anchor text signals",
+      "summary": "The coverage matrix records this gap for gseo-links-anchor-text (Link Analysis): no-patent-match, no-court-match. Priority 6 (priority category, no patent record, no court record). Next retrieval: No patent record in the SMC repository matches this node vocabulary, and a Google patent describing the mechanism would strengthen (never confirm) the claim. A retrieved document is a lead: it becomes evidence only through an evidence record with primaryChecked and an Astra adjudication.",
+      "url": "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
+      "provenance": "owner-authored",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [
+        "gseo-links-anchor-text"
+      ],
+      "details": {
+        "state": "open",
+        "nextStep": "Work the local packet google-seo/gseo-links/v1 and find and read the Google patent that describes it (site:patents.google.com \"anchor text\").",
+        "blockedBy": [
+          "src-google-patents-document-pages"
+        ]
+      },
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27"
+    },
+    {
+      "id": "task-close-the-evidence-gap-on-manual-actions-and",
+      "repository": "research-tasks",
+      "kind": "task",
+      "title": "Close the evidence gap on manual actions and site-level actions",
+      "summary": "The coverage matrix records this gap for gseo-spam-manual (Spam and Ranking Adjustments): no-patent-match, no-court-match. Priority 6 (priority category, no patent record, no court record). Next retrieval: No patent record in the SMC repository matches this node vocabulary, and a Google patent describing the mechanism would strengthen (never confirm) the claim. A retrieved document is a lead: it becomes evidence only through an evidence record with primaryChecked and an Astra adjudication.",
+      "url": "https://support.google.com/webmasters/answer/9044175",
+      "provenance": "owner-authored",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [
+        "gseo-spam-manual"
+      ],
+      "details": {
+        "state": "open",
+        "nextStep": "Work the local packet google-seo/gseo-spam/v1 and find and read the Google patent that describes it (site:patents.google.com \"manual action\").",
+        "blockedBy": [
+          "src-google-patents-document-pages"
+        ]
+      },
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27"
     }
   ]
 }

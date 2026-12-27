@@ -38,6 +38,41 @@ Last updated: 2026-12-27
   then reverted) so the committed queue is still 5 tasks.
 - Validation: `npm run validate -- --drift` inside the KB — **40 checks passed**.
 
+## Research monitoring (M5.5, 2026-12-27)
+
+- **Two new destinations**: `#/research-health` and `#/research-progress` — sidebar **19 destinations**, version
+  chip "Milestone 5.5 · Research monitoring".
+- `assets/js/research-health.js`: the monitoring rules once (`FREQUENCY_HOURS`, `isDue`, `sourceHealth`,
+  `healthDigest`, `runSnapshotTotals`, `currentTotals`, `reReviewSchedule`, 180-day review window, 30-day notice).
+  `scripts/collect-sources.mjs` imports `FREQUENCY_HOURS` / `isDue` from it — one due-gate for collector and
+  dashboard.
+- `assets/js/research-monitor.js` (`#/research-health`): source digest (26 sources: 15 connected, 1 error, 4
+  blocked, 1 not-configured, 5 manual), "sources that need attention" (the throttled Google Patents document
+  source, with its `HTTP 429` samples), the due-gate backlog (due now / waiting / manual), the run log against the
+  current totals (719 records now across 9 files vs 713 at `run-20261227T123129Z`, with the 6-record difference
+  explained), the re-review schedule (158 dated nodes across 6 chains, 0 past due, earliest due 2027-06-19) and the
+  tasks carrying a review date.
+- `assets/js/research-progress.js` (`#/research-progress`) renders `data/research/gseo-research-progress.json`
+  (`smc.research-progress.v1`): 16 categories × 5 stages, stage filter, per-category artefact checklist
+  (packet / analysis / review / adjudication / integrated), task and paper links, live node counts. All 16
+  categories are at **Packet ready** (16 packets prepared; 6 task links from the activated research queue).
+- The ledger is **derived**, never typed: `scripts/progress.mjs derive --apply` in `D:\SMC Knowledge Base` reads
+  the packets and `research/google-seo/<category>/` artefacts, writes with a backup, and rolls back if
+  `scripts/validate-data.mjs` fails. The validator allows only fixed keys, caps strings at 400 characters and
+  refuses filesystem paths; `validate-kb.mjs` re-derives the ledger and fails on a hand-edited stage.
+- `data/research/collection-status.json` now declares its scope (`totals.scope: "newest-run"`,
+  `totals.runId`, `totals.note`, `totals.records` → `totals.recordsAtRun`), and the validator warns only when a
+  snapshot is **above** the current total. The previous `totals.records` warning after every hand commit is gone
+  (`docs/DECISIONS.md` D-019).
+- **Research tasks activated**: the six candidate tasks from the KB were imported with `tasks.mjs import --apply`
+  — **11 tasks, all `open`** (719 records total, still 1 known warning: empty repository register).
+- **KB additions** (local workspace, no remote): `scripts/progress.mjs`, `scripts/imports.mjs` (paper →
+  validated merge into `smc-research-papers.json`; adjudication + evidence proposals validated and staged only),
+  `scripts/extract-pdf-text.mjs` + `scripts/lib/pdf_text.py` and `npm run pdfs`. The nine vault PDFs are text-layer
+  files after all: MuPDF (PyMuPDF) read all of them (1.3k–13.8k words each), the text lives in the gitignored
+  `kb/pdf-text/` keyed by each PDF's sha256, and the index grew 966 → 1,245 chunks. `npm run validate -- --drift`
+  inside the KB: **45 checks passed**.
+
 ## What exists
 
 - Development harness: `AGENTS.md`, `.clinerules/`, `docs/*`, `.vscode/settings.json` (emerald frame).
@@ -99,9 +134,10 @@ Last updated: 2026-12-27
     and each source in the registry carries `lastRunOutcome`, `lastRunRecords` and `consecutiveFailures`. The
     collector fetches a source only when its `collectionFrequency` is due (`--force` / `--only=` bypass) and never
     changes a node status, an evidence record or a record's `reviewStatus`.
-- Dashboard: `index.html`, `assets/css/app.css`, twelve ES modules in `assets/js/` (`app.js`, `chain-view.js`,
+- Dashboard: `index.html`, `assets/css/app.css`, fifteen ES modules in `assets/js/` (`app.js`, `chain-view.js`,
   `evidence-panel.js`, `research-store.js`, `research-view.js`, `research-repository.js`, `research-papers.js`,
-  `paper-templates.js`, `research-tasks.js`, `task-rules.js`, `research-triage.js`, `data.js`).
+  `paper-templates.js`, `research-tasks.js`, `task-rules.js`, `research-triage.js`, `research-health.js`,
+  `research-monitor.js`, `research-progress.js`, `data.js`).
   - v0.2 north-star redesign (2026-12-23): extruded graphite stage bars, branching module rows, stage bands drawn
     from the optional `stages` metadata in each chain file, flowing SVG connectors, emerald/amber status badges and a
     restyled contextual evidence panel. Re-clicking the selected node (or Escape) clears the selection and the panel.
@@ -443,6 +479,43 @@ Last updated: 2026-12-27
   six archived hex versions with computed diffs, 17 raw captures, empty `raw/testimonies/`, `raw/assets/`,
   `wiki/concepts/` and `wiki/entities/`, 3,048 of 3,200 wikilinks unresolved. Report and proposal:
   `docs/AUDIT-GOOGLE-ALGO-WIKI.md`.
+- **Milestone 5.5 validation (2026-12-27):** `npm run validate` PASS — 158 nodes, 25 evidence records, 26
+  sources across 10 repositories (15 connected, 4 blocked, 1 error, 1 not-configured, 5 manual), **719 records now
+  (713 at the newest collection run `run-20261227T123129Z`)**, **11 research tasks (11 open)**, **research
+  progress: 16 categories (16 packet-ready), 6 task links**, 6 runs, 0 errors, 1 known warning (empty repository
+  register). `screenshots/tmp/test-m55.mjs` — 36 checks pass: the due-gate (`daily` due/not due, `manual` never,
+  `--force`), `daysSince` / `addDays`, the digest (26 sources, 16 automated, 10 manual, the throttled patents source
+  flagged, a recovered source not flagged), the run snapshot vs current totals (both keys), the re-review schedule
+  (37 nodes dated, 0 past due, all 37 overdue 200 days on), and 15 validator cases — the committed ledger passes;
+  a stage ahead of its artefacts, an artefact without the ones before it, an unknown key (`vaultPath`), an
+  over-long note, a node count disagreeing with the chain, an uncommitted task link, `integrated` with no paper or
+  applied change, and a missing `categories` array all fail; a run snapshot below the current total passes with no
+  warning, one above it warns "records were removed", the pre-D-019 `records` key passes with a migration warning,
+  and a missing count, a `scope: "current"` block or a `runId` naming another run fail. Browser harness
+  `screenshots/tmp/cdp-m55.mjs` → **ALL CHECKS PASSED** (40 checks, output in `screenshots/tmp/m55-browser-out.txt`):
+  19 nav links; `#/research-health` header 15 of 26 connected · 16 automated · 1 need attention · 3 due now, the
+  attention panel showing only `src-google-patents-document-pages` (Error badge, 1 consecutive failed attempt,
+  three `HTTP 429` samples), backlog 3 due now / 13 waiting / 10 manual with the row count matching, run chips
+  "Records now 719 across 9 records files" and "At the newest run run-20261227T123129Z: 713 records (snapshot)"
+  with the 6-record difference explained, 5 run rows, schedule 0 past due / 158 scheduled / 158 dated across 6
+  chains, tasks 11 in the queue / 0 with a review date; `#/research-progress` header 16 categories · 37 nodes ·
+  30 confirmed · 16 at packet ready · 0 beyond, 16 cards all `packet-ready`, 5 stage rows, 6 filter buttons, 80
+  artefact rows with 16 done, the `gseo-quality` card naming its 2 research tasks, filtering to Adjudication
+  showing the empty state and back to All showing 16 again; regressions `#/google-seo` 37 nodes / 16 categories,
+  `#/research-tasks` 11 cards, `#/research-papers` 24 cards; at 390×844 both views 0px over, Menu 44px, filter
+  buttons 44px; no console errors. Captures `screenshots/tmp/m55-{health,progress,health-mobile,progress-mobile}.png`.
+- KB side, same session: `npm run pdfs` extracted all 9 vault PDFs (5–36 pages, 1.3k–13.8k words, letters/chars
+  0.76–0.83, PyMuPDF 2.3 / MuPDF 1.28.7); `npm run index` rebuilt the database (62.5 MB, 1,245 chunks,
+  158 nodes, 25 evidence, 719 records, 26 sources, 11 tasks) and `npm run matrix` repopulated 703 `node_links`;
+  `npm run validate -- --drift` inside the KB: **45 checks passed** (9 of 9 PDFs extracted, 279 PDF chunks,
+  extraction hashes matching the manifest, the public progress ledger re-derived and equal, no research content
+  in it). `imports.mjs` round trip proven on fixtures and reverted: a paper merged and validated then restored, an
+  adjudication proposal recorded (and the ledger refused to advance on it because the analysis and review
+  artefacts were missing — the stage-order guard), an evidence proposal staged with its nine-field record printed;
+  fixtures removed and the ledger re-derived to the true state. `tasks.mjs import --apply` merged the six candidate
+  tasks (5 → 11 tasks).
+- **Not verified for M5.5:** human visual review of the two new views in a real browser (headless Edge plus
+  screenshot review only); the live Pages build of this commit (verified after the push, see below).
 
 
 ## Known state of the research content

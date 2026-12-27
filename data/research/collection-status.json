@@ -1,7 +1,7 @@
 {
   "version": 1,
   "schema": "smc.collection-status.v1",
-  "description": "One entry per collection run written by scripts/collect-sources.mjs. It records what was attempted, what was added or revised and what failed. Counts describe collection, not evidence: a collected record is an unreviewed pointer and changes no node status.",
+  "description": "One entry per collection run written by scripts/collect-sources.mjs. It records what was attempted, what was added or revised and what failed. Counts describe collection, not evidence: a collected record is an unreviewed pointer and changes no node status. `totals` is a snapshot of the newest run only (scope: newest-run); the current repository totals are computed from the records files.",
   "updated": "2026-12-27",
   "collectedAt": "2026-12-27T12:31:29Z",
   "runId": "run-20261227T123129Z",
@@ -11,6 +11,9 @@
   "finishedAt": "2026-12-27T12:36:10Z",
   "lastSuccessAt": "2026-12-26T21:43:45Z",
   "totals": {
+    "scope": "newest-run",
+    "runId": "run-20261227T123129Z",
+    "note": "Counts describe the newest collection run only. They are a historical snapshot: a record committed by hand afterwards (an owner-authored paper, a task import) changes the repository totals without changing this log. Current repository totals are computed from the records files by scripts/validate-data.mjs and shown beside this log in the dashboard.",
     "sources": 26,
     "automated": 16,
     "attempted": 1,
@@ -21,7 +24,7 @@
     "failed": 1,
     "added": 0,
     "revised": 0,
-    "records": 713
+    "recordsAtRun": 713
   },
   "runs": [
     {

@@ -875,6 +875,20 @@ li { margin: 0 0 4px; }
 .task-claim { font-size: 12.5px; color: var(--text-2); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .task-evidence { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 
+/* ---------- Research monitoring (M5.5) ---------- */
+
+/* The artefact checklist on a research progress card: one line per stage artefact, with the state
+   spelled out ("done" / "open") so the reading never depends on colour alone. */
+.progress-artefacts { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.progress-artefacts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.progress-artefact-name {
+  font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted);
+  flex: 0 1 168px; min-width: 0; word-break: break-word;
+}
+.artefact-state { font-family: var(--mono); font-size: 10.5px; flex: 0 0 auto; }
+.artefact-state.is-done { color: #6EE7B7; }
+.artefact-state.is-open { color: var(--muted); }
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 1420px) {

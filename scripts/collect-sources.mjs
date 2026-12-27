@@ -24,7 +24,12 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+// The due-gate and the frequency table live in assets/js/research-health.js so the collector and
+// the dashboard cannot disagree about when a source is due (M5.5). One definition, imported here.
+const health = await import(pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'js', 'research-health.js')).href);
+const { FREQUENCY_HOURS, isDue } = health;
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -61,9 +66,9 @@ const MAX_ERRORS = 4;
 const MAX_RUNS = 30;
 const MAX_REVISIONS = 3;
 
-// How long a source waits between attempts, taken from its own collectionFrequency.
-// "continuous" is floored at six hours so a scheduled run cannot hammer a feed.
-const FREQUENCY_HOURS = { continuous: 6, daily: 20, weekly: 144, manual: Infinity, none: Infinity };
+// How long a source waits between attempts is declared once in assets/js/research-health.js
+// (FREQUENCY_HOURS, imported above): "continuous" is floored at six hours so a scheduled run
+// cannot hammer a feed.
 
 // Limitation stated once per record kind in the repository file, so a claim is never
 // stored without the sentence that says what it cannot prove.
@@ -223,16 +228,9 @@ function makeRecord(parts) {
 
 // ---------------------------------------------------------------- schedule
 
-// A source is due when its own collectionFrequency has elapsed since the last attempt.
-// Sources declared "manual" or "none" are never fetched on a schedule.
-function isDue(source, now, force) {
-  if (force) return true;
-  const hours = FREQUENCY_HOURS[source.collectionFrequency];
-  if (hours === undefined || !Number.isFinite(hours)) return false;
-  const last = Date.parse(source.lastAttemptedCheck || '');
-  if (!Number.isFinite(last)) return true;
-  return now.getTime() - last >= hours * 3600 * 1000;
-}
+// isDue() and FREQUENCY_HOURS come from assets/js/research-health.js (imported at the top), so
+// the collector and the dashboard apply the same due-gate. Sources declared "manual" or "none"
+// are never fetched on a schedule.
 
 // ---------------------------------------------------------------- http + robots
 
@@ -1383,7 +1381,8 @@ async function main() {
     description:
       'One entry per collection run written by scripts/collect-sources.mjs. It records what was attempted, ' +
       'what was added or revised and what failed. Counts describe collection, not evidence: a collected ' +
-      'record is an unreviewed pointer and changes no node status.',
+      'record is an unreviewed pointer and changes no node status. `totals` is a snapshot of the newest run ' +
+      'only (scope: newest-run); the current repository totals are computed from the records files.',
     updated: TODAY,
     collectedAt: ISO_NOW,
     runId: RUN_ID,
@@ -1392,7 +1391,17 @@ async function main() {
     startedAt: ISO_NOW,
     finishedAt,
     lastSuccessAt: !ONLY && succeeded > 0 ? finishedAt : (previousStatus && previousStatus.lastSuccessAt) || null,
+    // `totals` describes the newest run only. It is a historical snapshot (D-019): a record the
+    // owner commits by hand afterwards (a paper, a task import) changes the repository totals
+    // without changing this log, so the count is named `recordsAtRun` rather than `records`.
     totals: {
+      scope: 'newest-run',
+      runId: RUN_ID,
+      note:
+        'Counts describe the newest collection run only. They are a historical snapshot: a record committed by hand ' +
+        'afterwards (an owner-authored paper, a task import) changes the repository totals without changing this log. ' +
+        'Current repository totals are computed from the records files by scripts/validate-data.mjs and shown beside ' +
+        'this log in the dashboard.',
       sources: registry.sources.length,
       automated: registry.sources.filter((source) => source.automated === true).length,
       attempted,
@@ -1403,7 +1412,7 @@ async function main() {
       failed: attempted - succeeded - checkOnlyCount,
       added,
       revised,
-      records: storedRecords,
+      recordsAtRun: storedRecords,
     },
     runs: [runEntry, ...previousRuns].slice(0, MAX_RUNS),
   };
@@ -1452,7 +1461,7 @@ function writeStepSummary(statusDoc, run, log) {
     `- skipped (not due): ${run.skippedNotDue}`,
     `- new records: ${run.added}, revised records: ${run.revised}`,
     `- failed sources: ${run.failed}`,
-    `- committed records in all repositories: ${statusDoc.totals.records}`,
+    `- committed records in all repositories at this run: ${statusDoc.totals.recordsAtRun}`,
     '',
   ];
   if (run.failures.length) {

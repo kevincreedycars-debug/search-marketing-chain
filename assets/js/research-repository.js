@@ -5,6 +5,7 @@
 
 import { state } from './data.js';
 import { esc } from './chain-view.js';
+import { runSnapshotTotals } from './research-health.js';
 
 const PAGE_SIZE = 60;
 
@@ -35,6 +36,10 @@ const SOURCE_STATUS = {
   manual: { label: 'Manual entry', badge: 'badge-evidence' },
   'not-configured': { label: 'Not configured', badge: 'badge-evidence' }
 };
+
+// Shared with the research health view (M5.5): the registry badge vocabulary and the two date
+// formats live here once, so a source reads the same on every surface.
+export { SOURCE_STATUS };
 
 const REVIEW_BADGES = {
   unreviewed: { label: 'Unreviewed', badge: 'badge-evidence' },
@@ -84,6 +89,8 @@ function formatMoment(value) {
   return date.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
 }
 
+export { formatDate, formatMoment };
+
 // The runs that concerned this repository: either a run that wrote it, or a single-source
 // manual refresh of one of its sources.
 function runsForRepository(repo, sources) {
@@ -124,6 +131,8 @@ function sourceBadge(status) {
   const found = SOURCE_STATUS[status] || { label: String(status || 'Unknown'), badge: 'badge-evidence' };
   return '<span class="badge ' + found.badge + '">' + esc(found.label) + '</span>';
 }
+
+export { sourceBadge };
 
 function recordMarkup(record, sourceName) {
   const review = REVIEW_BADGES[record.reviewStatus] || REVIEW_BADGES.unreviewed;
@@ -306,7 +315,7 @@ function collectionMarkup(repo, sources) {
     );
   }
 
-  const totals = status.totals || {};
+  const totals = runSnapshotTotals(status);
   const rows = runs.slice(0, RUN_HISTORY_LIMIT).map((run) => collectionRowMarkup(run, repo, sources)).join('');
   const hidden = runs.length > RUN_HISTORY_LIMIT
     ? '<p class="panel-note">' + esc(String(runs.length - RUN_HISTORY_LIMIT)) + ' older run(s) are recorded in <code>data/research/collection-status.json</code>.</p>'
@@ -321,7 +330,9 @@ function collectionMarkup(repo, sources) {
       '<div class="source-meta">' +
         '<span class="chip">Newest run ' + esc(formatMoment(status.finishedAt || status.collectedAt)) + '</span>' +
         (status.lastSuccessAt ? '<span class="chip">Last successful run ' + esc(formatMoment(status.lastSuccessAt)) + '</span>' : '') +
-        (Number.isInteger(totals.records) ? '<span class="chip">' + esc(String(totals.records)) + ' records across all repositories</span>' : '') +
+        (totals.atRun === null
+          ? ''
+          : '<span class="chip">' + esc(String(totals.atRun)) + ' records at this run (snapshot, not the current total)</span>') +
       '</div>' +
       '<ul class="source-list">' + rows + '</ul>' +
       hidden +

@@ -1,5 +1,51 @@
 # CHANGELOG
 
+## 2026-12-27 — M5.5: research monitoring, derived progress, activated queue, readable PDFs
+
+### Added
+
+- `assets/js/research-health.js` — the monitoring rules in one place (`FREQUENCY_HOURS`, `isDue`, `sourceHealth`,
+  `healthDigest`, `runSnapshotTotals`, `currentTotals`, `reReviewSchedule`, 180-day review window, 30-day notice).
+- `assets/js/research-monitor.js` → `#/research-health`: source-health digest, sources that need attention, the
+  due-gate backlog, the run log against the current repository totals, the re-review schedule per chain and the
+  tasks carrying a review date.
+- `assets/js/research-progress.js` → `#/research-progress`: the sixteen Google SEO categories at the research stage
+  their artefacts support, with stage filter, artefact checklist, task/paper links and live node counts.
+- `data/research/gseo-research-progress.json` (`smc.research-progress.v1`) — the derived progress ledger, written
+  only by the KB's `progress.mjs derive --apply`, validated strictly by `scripts/validate-data.mjs`.
+- `index.html`: `#/research-progress` and `#/research-health` nav links (sidebar 19 destinations), version chip
+  "Milestone 5.5 · Research monitoring".
+- Knowledge Base (`D:\SMC Knowledge Base`, no remote, gitignored derived material): `scripts/progress.mjs`,
+  `scripts/imports.mjs` (papers merged with validation and rollback; adjudication and evidence proposals staged
+  only), `scripts/extract-pdf-text.mjs` + `scripts/lib/pdf_text.py` (`npm run pdfs`), `research/` and `proposals/`
+  writable and gitignored.
+
+### Changed
+
+- `scripts/collect-sources.mjs` imports `FREQUENCY_HOURS` / `isDue` from `assets/js/research-health.js` (one
+  due-gate) and writes `totals.scope`, `totals.runId`, `totals.note` and `totals.recordsAtRun`.
+- `data/research/collection-status.json`: the totals block declares its scope (`newest-run`) and the record count is
+  `recordsAtRun`; the old `records` key still validates with a migration warning (D-019). The validator warns only
+  when a snapshot is above the current total and prints current vs snapshot in its summary.
+- `scripts/validate-data.mjs`: strict progress-ledger validation plus the run-log totals rules; summary prints the
+  progress line, `N collector record(s) now … (K at the newest collection run, …)`.
+- `assets/js/research-repository.js`: exports its shared date/badge helpers and uses the run snapshot helper for
+  the collection-runs chip; `assets/js/data.js` loads the progress ledger optionally; `assets/js/app.js` routes the
+  two monitoring destinations; `assets/css/app.css` gains the `.progress-artefacts` block.
+- `data/research/research-tasks.json`: the six KB candidate tasks were imported (`tasks.mjs import --apply`) —
+  11 tasks, all open.
+- Knowledge Base: `scripts/lib/vaultpages.mjs` indexes PDF text when the recorded sha256 matches; the index grew
+  966 → 1,245 chunks and `npm run index` rebuilt 62.5 MB; `scripts/validate-kb.mjs` is now 45 checks.
+- Documentation: `docs/DECISIONS.md` D-019 (run-log snapshot), D-020 (derived progress ledger), D-021 (import
+  mechanism), D-022 (PDF text with MuPDF); `AGENTS.md` M5.5 mandate and KB boundary; `.clinerules/10` and `20`;
+  `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`, `docs/ACTIVE_MILESTONE.md`, `docs/SESSION_NOTES.md`,
+  `docs/NEXT_STEPS.md`.
+
+### Not changed
+
+No node status, evidence record, register entry or record `reviewStatus` moved. Evidence adjudication
+(Milestone 2) stays paused.
+
 ## 2026-12-27 — Local Knowledge Base over the read-only vault (KB1)
 
 ### Added (outside this repository — `D:\SMC Knowledge Base`, no remote, derived material gitignored)

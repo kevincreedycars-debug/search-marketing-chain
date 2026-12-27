@@ -46,21 +46,28 @@ them, `smc-research-papers`, empty by design until the owner commits the first p
 6 runs logged; patents at 94 of a 150 watch cap. See `docs/ACTIVE_MILESTONE.md` and `docs/DECISIONS.md`
 D-013 / D-014 / D-015 / D-016 / D-017.
 
-**Next: M5.5 — evidence integration and monitoring**, as described above. Scheduled re-review from `lastReviewed`
-stays blocked until Milestone 2 is unpaused.
+**Delivered — M5.5: evidence integration and source-health monitoring (2026-12-27).** `#/research-health` (source
+digest, due-gate backlog, run snapshot against the current totals, re-review schedule from `lastReviewed`, tasks
+with a review date) and `#/research-progress` (the 16 Google SEO categories at the stage their artefacts support),
+the derived ledger `data/research/gseo-research-progress.json` (D-020), the run-log totals distinction (D-019), the
+KB import path for papers / adjudication proposals / evidence proposals (D-021) and MuPDF text extraction for the
+nine vault PDFs (D-022). The six candidate research tasks were activated (queue 5 → 11, all open). The re-review
+schedule is a schedule only: re-adjudication stays with Milestone 2, which is paused.
 
 **Delivered — local Knowledge Base from `D:\google-algo-wiki` (KB1, 2026-12-27; Astra-approved).** The workspace is
-`D:\SMC Knowledge Base` (no remote; `kb/`, `out/`, `packets/` gitignored): SQLite + FTS5 index over the six archived
-hexdoc versions and the vault's written pages, a search CLI, the Google SEO coverage matrix (16 categories / 37
-nodes), one `smc.evidence-packet.v1` packet per category, an evidence-gap retrieval plan and task automation with a
-validated import. Nothing is vendored into this repository and a packet is a lead document — never evidence, never a
-promotion (`docs/DECISIONS.md` D-018). Next inside the KB, on direction: work the Content Quality packet with Astra,
-then the other fifteen; refresh the vocabulary in `config\seo-terms.json` where the matrix shows
-`no-leak-match`; refresh the gaps after the patent cooldown clears.
+`D:\SMC Knowledge Base` (no remote; `kb/`, `out/`, `packets/`, `research/`, `proposals/` gitignored): SQLite + FTS5
+index over the six archived hexdoc versions, the vault's written pages and the PDF text, a search CLI, the Google
+SEO coverage matrix (16 categories / 37 nodes), one `smc.evidence-packet.v1` packet per category, an evidence-gap
+retrieval plan, task automation with a validated import, a progress ledger and the import path for Astra's papers,
+adjudication proposals and evidence proposals. Nothing is vendored into this repository and a packet is a lead
+document — never evidence, never a promotion (`docs/DECISIONS.md` D-018). Next inside the KB, on direction: work the
+Content Quality packet with Astra, then the other fifteen; refresh the vocabulary in `config\seo-terms.json` where
+the matrix shows `no-leak-match`; refresh the gaps after the patent cooldown clears.
 
-Still proposed, not started — **M5.5 in the dashboard**: source-health digest from the run log (consecutive
-failures, `lastSuccessfulCheck` age, due-gating backlog) and re-review scheduling from `lastReviewed` (blocked on
-Milestone 2 being unpaused).
+Next, only on direction — **the research programme itself**: Astra works a packet's three prompts in order, the
+answers are imported (`imports.mjs`, then `progress -- derive --apply`) and the stage on `#/research-progress`
+advances from the artefacts. A human visual pass over the two monitoring views and the first SMC paper are the only
+M5.5 follow-ups; patent collection and the `workflow` scope stay independent.
 
 Not yet landed: `.github/workflows/collect-sources.yml` (owner action: `gh auth refresh -h github.com -s workflow`, then
 commit and push the untracked file) — until then the daily schedule does not exist and the run log only grows from local

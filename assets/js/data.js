@@ -49,6 +49,7 @@ export const state = {
   registerUpdated: null,
   registry: { updated: null, repositories: [], sources: [] },
   collectionStatus: null,
+  researchProgress: null,
   repositories: new Map(),
   templates: new Map()
 };
@@ -109,6 +110,15 @@ async function loadRepositories() {
   } catch (error) {
     state.collectionStatus = null;
     console.warn('Collection status unavailable:', error);
+  }
+
+  // The research progress ledger (M5.5) is optional too: it is derived by the local Knowledge
+  // Base from completed artefacts, and the dashboard renders without it.
+  try {
+    state.researchProgress = await fetchJson('data/research/gseo-research-progress.json');
+  } catch (error) {
+    state.researchProgress = null;
+    console.warn('Research progress ledger unavailable:', error);
   }
 }
 

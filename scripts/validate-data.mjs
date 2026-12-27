@@ -672,6 +672,7 @@ const recordIds = new Set();
 // read, so the order of the repositories in the registry cannot change the answer.
 const TASK_STATES = ['open', 'in-progress', 'answered', 'blocked'];
 const taskPaperLinks = [];
+const taskIds = new Set();
 const taskStats = { total: 0, open: 0, 'in-progress': 0, answered: 0, blocked: 0 };
 
 function countRecords(records) {
@@ -846,6 +847,7 @@ for (const repo of repoIndex.values()) {
         err(at + ': details.state must be one of ' + TASK_STATES.join(', '));
       }
       taskStats.total += 1;
+      if (text(record.id)) taskIds.add(record.id);
       if (TASK_STATES.includes(details.state)) taskStats[details.state] += 1;
       if (details.nextStep !== undefined && !text(details.nextStep)) {
         err(at + ': details.nextStep must be a non-empty string when present');
@@ -927,6 +929,191 @@ taskPaperLinks.forEach((link) => {
   }
 });
 
+// ------------------------------------------------- research progress ledger (M5.5)
+
+// data/research/gseo-research-progress.json records, per Google SEO category, which research
+// stage its completed artefacts support. It is a progress ledger, never evidence: it changes no
+// node status and adds no evidence record. It is written so narrowly — allow-listed keys at every
+// level, bounded strings and no filesystem paths — that research content cannot ride along from
+// the private workspace that derives it.
+const PROGRESS_STAGES = [
+  { id: 'packet-ready', artefact: 'packet' },
+  { id: 'frontier-analysis', artefact: 'analysis' },
+  { id: 'critical-review', artefact: 'review' },
+  { id: 'adjudication', artefact: 'adjudication' },
+  { id: 'integrated', artefact: 'integrated' }
+];
+const PROGRESS_TOP_KEYS = ['version', 'schema', 'description', 'chain', 'updated', 'derivedBy', 'note', 'stages', 'categories'];
+const PROGRESS_STAGE_KEYS = ['id', 'label', 'artefact', 'description'];
+const PROGRESS_CATEGORY_KEYS = ['categoryId', 'categoryName', 'stage', 'nodes', 'confirmed', 'artefacts', 'tasks', 'papers', 'updated'];
+const PROGRESS_ARTEFACT_KEYS = {
+  packet: ['ready', 'at', 'words'],
+  analysis: ['completed', 'at'],
+  review: ['completed', 'at'],
+  adjudication: ['completed', 'at', 'proposals'],
+  integrated: ['completed', 'at', 'applied']
+};
+const progressStats = { categories: 0, byStage: {}, tasks: 0, papers: 0 };
+
+function strictKeys(object, allowed, at) {
+  Object.keys(object || {}).forEach((key) => {
+    if (!allowed.includes(key)) err(at + ': key "' + key + '" is not allowed in the progress ledger');
+  });
+}
+
+function bounded(value, max, at, what) {
+  if (typeof value !== 'string' || !value.trim()) {
+    err(at + ': ' + what + ' must be a non-empty string');
+    return;
+  }
+  if (value.length > max) err(at + ': ' + what + ' is ' + value.length + ' characters, the ledger caps it at ' + max);
+  if (/[\\]|^[A-Za-z]:\//.test(value)) err(at + ': ' + what + ' must not carry a filesystem path');
+}
+
+function flattenCategoryNodes(category) {
+  const out = [];
+  const walk = (list) => (list || []).forEach((node) => { out.push(node); walk(node.children); });
+  walk(category.nodes);
+  return out;
+}
+
+const progressDoc = readJson('data/research/gseo-research-progress.json');
+if (!progressDoc) {
+  err('data/research/gseo-research-progress.json is required: the research progress view reads it');
+} else {
+  const at = 'data/research/gseo-research-progress.json';
+  strictKeys(progressDoc, PROGRESS_TOP_KEYS, at);
+  if (progressDoc.version !== 1) err(at + ': "version" must be 1');
+  if (progressDoc.schema !== 'smc.research-progress.v1') err(at + ': "schema" must be smc.research-progress.v1');
+  bounded(progressDoc.description, 400, at, 'description');
+  bounded(progressDoc.derivedBy, 120, at, 'derivedBy');
+  bounded(progressDoc.note, 400, at, 'note');
+  if (!isoDate(progressDoc.updated)) err(at + ': "updated" must be YYYY-MM-DD');
+  if (progressDoc.chain !== 'google-seo') err(at + ': "chain" must be google-seo');
+
+  const chainCtx = chains.get('google-seo');
+  if (!chainCtx) {
+    err(at + ': the google-seo chain must load before the progress ledger can be checked');
+  } else {
+    const stages = Array.isArray(progressDoc.stages) ? progressDoc.stages : null;
+    if (!stages) err(at + ': "stages" must be an array');
+    else {
+      if (stages.length !== PROGRESS_STAGES.length) {
+        err(at + ': "stages" must list the ' + PROGRESS_STAGES.length + ' research stages');
+      }
+      stages.forEach((stage, index) => {
+        const stageAt = at + ' stages[' + index + ']';
+        if (!stage || typeof stage !== 'object' || Array.isArray(stage)) { err(stageAt + ': a stage must be an object'); return; }
+        strictKeys(stage, PROGRESS_STAGE_KEYS, stageAt);
+        const expected = PROGRESS_STAGES[index];
+        if (expected && stage.id !== expected.id) err(stageAt + ': stage ' + index + ' must be "' + expected.id + '"');
+        if (expected && stage.artefact !== expected.artefact) err(stageAt + ': artefact must be "' + expected.artefact + '"');
+        bounded(stage.label, 60, stageAt, 'label');
+        bounded(stage.description, 200, stageAt, 'description');
+      });
+    }
+    validateProgressCategories(progressDoc, at, chainCtx);
+  }
+}
+
+function validateProgressCategories(progressDoc, at, chainCtx) {
+  const categories = Array.isArray(progressDoc.categories) ? progressDoc.categories : null;
+  const chainCategories = chainCtx.chain.categories || [];
+  if (!categories) {
+    err(at + ': "categories" must be an array');
+    return;
+  }
+  if (categories.length !== chainCategories.length) {
+    err(at + ': "categories" holds ' + categories.length + ' entries, the google-seo chain has ' + chainCategories.length);
+    return;
+  }
+  categories.forEach((entry, index) => validateProgressCategory(entry, index, at, chainCategories[index]));
+}
+
+function validateProgressCategory(entry, index, at, chainCategory) {
+  const catAt = at + ' categories[' + index + '] (' + ((entry && entry.categoryId) || 'no categoryId') + ')';
+  if (!entry || typeof entry !== 'object' || Array.isArray(entry)) { err(catAt + ': a category must be an object'); return; }
+  strictKeys(entry, PROGRESS_CATEGORY_KEYS, catAt);
+  if (entry.categoryId !== chainCategory.id) {
+    err(catAt + ': category ' + index + ' must be "' + chainCategory.id + '" (the ledger follows the chain order)');
+    return;
+  }
+  if (entry.categoryName !== chainCategory.name) err(catAt + ': categoryName must be "' + chainCategory.name + '"');
+  const flat = flattenCategoryNodes(chainCategory);
+  if (entry.nodes !== flat.length) err(catAt + ': nodes is ' + entry.nodes + ', the chain has ' + flat.length);
+  const confirmed = flat.filter((node) => node.status === 'confirmed').length;
+  if (entry.confirmed !== confirmed) err(catAt + ': confirmed is ' + entry.confirmed + ', the chain has ' + confirmed);
+  if (!isoDate(entry.updated)) err(catAt + ': "updated" must be YYYY-MM-DD');
+
+  const artefacts = entry.artefacts;
+  if (!artefacts || typeof artefacts !== 'object' || Array.isArray(artefacts)) {
+    err(catAt + ': "artefacts" must be an object');
+    return;
+  }
+  strictKeys(artefacts, PROGRESS_STAGES.map((stage) => stage.artefact), catAt + ' artefacts');
+
+  // The declared stage must be the stage the artefacts support — no more, no less. This is what
+  // makes the view derived: a stage cannot be claimed ahead of the artefact it names.
+  let derived = null;
+  let gap = null;
+  PROGRESS_STAGES.forEach((definition) => {
+    const artefact = artefacts[definition.artefact];
+    const artefactAt = catAt + ' artefacts.' + definition.artefact;
+    if (!artefact || typeof artefact !== 'object' || Array.isArray(artefact)) {
+      err(artefactAt + ': must be an object');
+      gap = gap || definition.artefact;
+      return;
+    }
+    strictKeys(artefact, PROGRESS_ARTEFACT_KEYS[definition.artefact], artefactAt);
+    const flagKey = definition.artefact === 'packet' ? 'ready' : 'completed';
+    if (typeof artefact[flagKey] !== 'boolean') err(artefactAt + ': "' + flagKey + '" must be true or false');
+    if (artefact.at !== null && !isoDate(artefact.at)) err(artefactAt + ': "at" must be YYYY-MM-DD or null');
+    if (artefact[flagKey] === true && !isoDate(artefact.at)) err(artefactAt + ': a completed artefact must carry its date in "at"');
+    if (artefact[flagKey] === true) {
+      if (gap) err(artefactAt + ': this artefact exists without "' + gap + '", so the stage order is broken');
+      derived = definition.id;
+    } else if (!gap) {
+      gap = definition.artefact;
+    }
+    if (definition.artefact === 'packet' && !Number.isInteger(artefact.words)) err(artefactAt + ': "words" must be an integer');
+    if (definition.artefact === 'adjudication') {
+      if (!Number.isInteger(artefact.proposals) || artefact.proposals < 0) err(artefactAt + ': "proposals" must be a non-negative integer');
+      if (artefact[flagKey] === true && !(artefact.proposals >= 1)) err(artefactAt + ': a completed adjudication must record at least one proposal');
+    }
+    if (definition.artefact === 'integrated' && (!Number.isInteger(artefact.applied) || artefact.applied < 0)) {
+      err(artefactAt + ': "applied" must be a non-negative integer');
+    }
+  });
+
+  if (entry.stage !== derived) {
+    err(catAt + ': stage is "' + entry.stage + '" but the artefacts support "' + (derived || 'nothing yet') + '"');
+  }
+  progressStats.categories += 1;
+  progressStats.byStage[derived || 'none'] = (progressStats.byStage[derived || 'none'] || 0) + 1;
+
+  const tasks = Array.isArray(entry.tasks) ? entry.tasks : null;
+  if (!tasks) err(catAt + ': "tasks" must be an array of committed task ids');
+  else tasks.forEach((id) => {
+    if (!taskIds.has(id)) err(catAt + ': task "' + id + '" is not a committed research task');
+    else progressStats.tasks += 1;
+  });
+
+  const papers = Array.isArray(entry.papers) ? entry.papers : null;
+  if (!papers) err(catAt + ': "papers" must be an array of committed record ids');
+  else papers.forEach((id) => {
+    if (!recordIds.has(id)) err(catAt + ': paper "' + id + '" is not a committed record');
+    else progressStats.papers += 1;
+  });
+
+  if (entry.stage === 'integrated') {
+    const backed = (papers && papers.length > 0) || Number(artefacts.integrated && artefacts.integrated.applied) > 0;
+    if (!backed) {
+      err(catAt + ': "integrated" needs a committed paper or a recorded applied change; the ledger is not a promise');
+    }
+  }
+}
+
+
 // ------------------------------------------------------ collection status (M5.1)
 
 // data/research/collection-status.json is the run log written by scripts/collect-sources.mjs:
@@ -935,7 +1122,7 @@ taskPaperLinks.forEach((link) => {
 const RUN_ID_PATTERN = /^run-\d{8}T\d{6}Z$/;
 const MAX_RUNS = 30;
 const statusDoc = readJson('data/research/collection-status.json');
-const statusStats = { runs: 0, lastRunId: 'none', lastFinishedAt: 'none' };
+const statusStats = { runs: 0, lastRunId: 'none', lastFinishedAt: 'none', recordsAtRun: null };
 
 if (statusDoc) {
   const label = 'data/research/collection-status.json';
@@ -1054,7 +1241,14 @@ if (statusDoc) {
     if (!totals || typeof totals !== 'object' || Array.isArray(totals)) {
       err(at + ': "totals" must be an object');
     } else {
-      ['sources', 'automated', 'attempted', 'checkOnly', 'skippedNotDue', 'uncollectable', 'succeeded', 'failed', 'added', 'revised', 'records'].forEach((key) => {
+      // `totals` is a snapshot of the newest run, never the current repository totals (D-019).
+      // `scope` and `runId` say so in the file itself, so a reader cannot mistake the two.
+      if (totals.scope !== 'newest-run') {
+        err(at + ': totals.scope must be "newest-run": the counts describe the newest run, not the current repositories');
+      }
+      if (totals.runId !== newest.runId) err(at + ': totals.runId must name the newest run (' + newest.runId + ')');
+      if (totals.note !== undefined && !text(totals.note)) err(at + ': totals.note must be a non-empty string when present');
+      ['sources', 'automated', 'attempted', 'checkOnly', 'skippedNotDue', 'uncollectable', 'succeeded', 'failed', 'added', 'revised'].forEach((key) => {
         if (!Number.isInteger(totals[key]) || totals[key] < 0) err(at + ': totals.' + key + ' must be a non-negative integer');
       });
       ['attempted', 'checkOnly', 'skippedNotDue', 'succeeded', 'failed', 'added', 'revised'].forEach((key) => {
@@ -1067,15 +1261,33 @@ if (statusDoc) {
         err(at + ': totals.sources is ' + totals.sources + ', the registry has ' + sourceIndex.size + ' sources');
       } else if (totals.sources !== sourceIndex.size) {
         warn(
-          at + ': totals.sources is ' + totals.sources + ', the registry has ' + sourceIndex.size +
-            ' sources (it is the count at the newest run; run the collector to refresh it)'
+          at + ': totals.sources is ' + totals.sources + ' (at the newest run) and the registry now holds ' +
+            sourceIndex.size + ' sources (run the collector to refresh it)'
         );
       }
-      if (totals.records !== registryStats.records) {
-        warn(
-          at + ': totals.records is ' + totals.records + ', the repository files hold ' + registryStats.records +
-            ' records (it is the count at the newest run; run the collector to refresh it)'
-        );
+      // The record count at the run is `recordsAtRun`. `records` is the pre-D-019 name: still read
+      // so an older log validates, warned so it is migrated.
+      let recordsAtRun = totals.recordsAtRun;
+      if (recordsAtRun === undefined && totals.records !== undefined) {
+        recordsAtRun = totals.records;
+        warn(at + ': totals.records was renamed to totals.recordsAtRun (D-019); the value is the total at the newest run');
+      }
+      if (recordsAtRun === undefined) {
+        err(at + ': totals.recordsAtRun is required (the record total at the newest run)');
+      } else if (!Number.isInteger(recordsAtRun) || recordsAtRun < 0) {
+        err(at + ': totals.recordsAtRun must be a non-negative integer');
+      } else {
+        statusStats.recordsAtRun = recordsAtRun;
+        // Historical against current: a record the owner commits by hand after the run (a paper, a
+        // task import) raises the repository total without touching this log, which is not an
+        // inconsistency. Only a repository that now holds FEWER records than the run recorded is
+        // warned about, because the log can no longer describe what was removed.
+        if (recordsAtRun > registryStats.records) {
+          warn(
+            at + ': totals.recordsAtRun is ' + recordsAtRun + ' but the repository files now hold ' +
+              registryStats.records + ' records (records were removed after the newest run)'
+          );
+        }
       }
     }
 
@@ -1111,7 +1323,10 @@ console.log(
   Object.keys(registryStats.byStatus).map((key) => registryStats.byStatus[key] + ' ' + key).join(', ') + ')'
 );
 console.log(
-  '  ' + registryStats.records + ' collector record(s), ' + registryStats.unreviewed + ' unreviewed'
+  '  ' + registryStats.records + ' collector record(s) now, ' + registryStats.unreviewed + ' unreviewed' +
+    (statusStats.recordsAtRun === null
+      ? ''
+      : ' (' + statusStats.recordsAtRun + ' at the newest collection run, ' + statusStats.lastRunId + ')')
 );
 console.log(
   '  ' + taskStats.total + ' research task(s): ' + taskStats.open + ' open, ' + taskStats['in-progress'] + ' in progress, ' +
@@ -1120,6 +1335,11 @@ console.log(
 console.log(
   '  collection status: ' + statusStats.runs + ' run(s) logged, newest ' + statusStats.lastRunId +
     ' finished ' + statusStats.lastFinishedAt
+);
+console.log(
+  '  research progress: ' + progressStats.categories + ' categor' + (progressStats.categories === 1 ? 'y' : 'ies') + ' (' +
+    Object.keys(progressStats.byStage).sort().map((key) => progressStats.byStage[key] + ' ' + key).join(', ') +
+    '), ' + progressStats.tasks + ' task link(s), ' + progressStats.papers + ' paper link(s)'
 );
 console.log('');
 

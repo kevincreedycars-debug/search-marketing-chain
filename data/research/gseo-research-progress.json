@@ -1,0 +1,613 @@
+{
+  "version": 1,
+  "schema": "smc.research-progress.v1",
+  "description": "One entry per category of the Google SEO chain recording which research stage its completed artefacts support. Derived from the local research workspace and the committed public artefacts; it carries no research content, only stage flags, counts and dates.",
+  "chain": "google-seo",
+  "updated": "2026-12-27",
+  "derivedBy": "local Knowledge Base (private workspace)",
+  "note": "A stage is derived from completed artefacts, never asserted. A packet is a lead document and never evidence: no stage here changes a node status, adds an evidence record or edits research-register.json.",
+  "stages": [
+    {
+      "id": "packet-ready",
+      "label": "Packet ready",
+      "artefact": "packet",
+      "description": "A research packet for the category has been prepared locally."
+    },
+    {
+      "id": "frontier-analysis",
+      "label": "Frontier analysis",
+      "artefact": "analysis",
+      "description": "The packet's analysis prompt has been answered and the answer kept."
+    },
+    {
+      "id": "critical-review",
+      "label": "Critical review",
+      "artefact": "review",
+      "description": "The analysis has been reviewed against the sources it cites."
+    },
+    {
+      "id": "adjudication",
+      "label": "Adjudication",
+      "artefact": "adjudication",
+      "description": "An adjudication proposal states what the evidence supports and whether a status change is warranted."
+    },
+    {
+      "id": "integrated",
+      "label": "Integrated",
+      "artefact": "integrated",
+      "description": "The adjudicated outcome has been applied in the public repository."
+    }
+  ],
+  "categories": [
+    {
+      "categoryId": "gseo-discovery",
+      "categoryName": "URL Discovery",
+      "stage": "packet-ready",
+      "nodes": 3,
+      "confirmed": 3,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2383
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-crawl",
+      "categoryName": "Crawl Accessibility",
+      "stage": "packet-ready",
+      "nodes": 3,
+      "confirmed": 3,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2323
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-render",
+      "categoryName": "Rendering",
+      "stage": "packet-ready",
+      "nodes": 3,
+      "confirmed": 3,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2451
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-index",
+      "categoryName": "Indexing",
+      "stage": "packet-ready",
+      "nodes": 2,
+      "confirmed": 2,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2158
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-canonical",
+      "categoryName": "Canonicalisation",
+      "stage": "packet-ready",
+      "nodes": 3,
+      "confirmed": 3,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2474
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-query",
+      "categoryName": "Query Interpretation",
+      "stage": "packet-ready",
+      "nodes": 2,
+      "confirmed": 0,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2301
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-retrieval",
+      "categoryName": "Candidate Retrieval",
+      "stage": "packet-ready",
+      "nodes": 3,
+      "confirmed": 2,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 3192
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-intent",
+      "categoryName": "Search Intent",
+      "stage": "packet-ready",
+      "nodes": 2,
+      "confirmed": 1,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2392
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-relevance",
+      "categoryName": "Content Relevance",
+      "stage": "packet-ready",
+      "nodes": 2,
+      "confirmed": 0,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2535
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-links",
+      "categoryName": "Link Analysis",
+      "stage": "packet-ready",
+      "nodes": 2,
+      "confirmed": 2,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2774
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [
+        "task-close-the-evidence-gap-on-anchor-text-signals",
+        "task-close-the-evidence-gap-on-internal-linking-and"
+      ],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-authority",
+      "categoryName": "Authority",
+      "stage": "packet-ready",
+      "nodes": 2,
+      "confirmed": 2,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2880
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [
+        "task-close-the-evidence-gap-on-site-wide-signals"
+      ],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-quality",
+      "categoryName": "Content Quality",
+      "stage": "packet-ready",
+      "nodes": 2,
+      "confirmed": 2,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2705
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [
+        "task-close-the-evidence-gap-on-helpful-content-inside",
+        "task-close-the-evidence-gap-on-originality-and-information"
+      ],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-freshness",
+      "categoryName": "Freshness",
+      "stage": "packet-ready",
+      "nodes": 2,
+      "confirmed": 1,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2421
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-experience",
+      "categoryName": "Page Experience",
+      "stage": "packet-ready",
+      "nodes": 2,
+      "confirmed": 2,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2384
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-spam",
+      "categoryName": "Spam and Ranking Adjustments",
+      "stage": "packet-ready",
+      "nodes": 2,
+      "confirmed": 2,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2680
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [
+        "task-close-the-evidence-gap-on-manual-actions-and"
+      ],
+      "papers": [],
+      "updated": "2026-12-27"
+    },
+    {
+      "categoryId": "gseo-presentation",
+      "categoryName": "Search Result Presentation",
+      "stage": "packet-ready",
+      "nodes": 2,
+      "confirmed": 2,
+      "artefacts": {
+        "packet": {
+          "ready": true,
+          "at": "2026-12-27",
+          "words": 2246
+        },
+        "analysis": {
+          "completed": false,
+          "at": null
+        },
+        "review": {
+          "completed": false,
+          "at": null
+        },
+        "adjudication": {
+          "completed": false,
+          "at": null,
+          "proposals": 0
+        },
+        "integrated": {
+          "completed": false,
+          "at": null,
+          "applied": 0
+        }
+      },
+      "tasks": [],
+      "papers": [],
+      "updated": "2026-12-27"
+    }
+  ]
+}

@@ -2,6 +2,53 @@
 
 ## Task
 
+Milestone 5.5 — evidence integration and source-health monitoring (complete 2026-12-27). Delivered in the same
+session as the final KB1 infrastructure work: the run-log totals distinction, the activation of the six research
+tasks, the validated import path for Astra's artefacts, PDF text extraction, and the Google SEO research progress
+view.
+
+### What was built
+
+- **`#/research-health`** (`assets/js/research-monitor.js` + `assets/js/research-health.js`): the source-health
+  digest, the due-gate backlog, the run log against the current repository totals, the re-review schedule derived
+  from `lastReviewed` (180-day window, 30-day notice) and the tasks carrying a review date. The monitoring rules
+  live once in `research-health.js` and `scripts/collect-sources.mjs` imports the same `FREQUENCY_HOURS` / `isDue`.
+- **`#/research-progress`** (`assets/js/research-progress.js`): the sixteen Google SEO categories at the stage
+  their artefacts support (packet ready → frontier analysis → critical review → adjudication → integrated), with a
+  stage filter, an artefact checklist per category, task and paper links and live node counts.
+- **`data/research/gseo-research-progress.json`** (`smc.research-progress.v1`): derived by `progress.mjs` in the
+  KB, validated strictly here (fixed keys, 400-character string cap, no paths, stage == the stage its artefacts
+  support, node counts equal to the chain, committed task/paper ids, `integrated` backed by a paper or an applied
+  change) and re-derived by `validate-kb.mjs`.
+- **Run-log totals**: `totals.scope: "newest-run"`, `totals.runId`, `totals.note`, `totals.records` →
+  `totals.recordsAtRun`; the old key still validates with a migration warning; only a snapshot above the current
+  total warns (`docs/DECISIONS.md` D-019).
+- **Six research tasks activated** with the KB's `tasks.mjs import --apply` — the queue is 11 tasks, all open.
+- **KB import path** (`imports.mjs`): papers merged into `smc-research-papers.json` with validation and rollback;
+  adjudication proposals kept in the KB; evidence proposals staged with the record JSON printed. Neither
+  adjudication nor evidence is ever applied while Milestone 2 is paused (`docs/DECISIONS.md` D-021).
+- **PDF text**: the nine vault PDFs are text-layer files; MuPDF (PyMuPDF) extracts them into the gitignored
+  `kb/pdf-text/`, keyed by each PDF's sha256; the index grew 966 → 1,245 chunks. Originals untouched
+  (`docs/DECISIONS.md` D-022).
+
+### Definition of done (M5.5)
+
+- `npm run validate` PASS — 719 records now, 713 at `run-20261227T123129Z`, 11 tasks (11 open), 16 categories
+  packet-ready, 0 errors, 1 known warning (empty repository register).
+- `screenshots/tmp/test-m55.mjs` 36 checks pass; `screenshots/tmp/cdp-m55.mjs` → ALL CHECKS PASSED (40 checks).
+- KB: `npm run validate -- --drift` → 45 checks passed.
+- `docs/DECISIONS.md` D-019…D-022, `AGENTS.md` M5.5 mandate, `.clinerules/10` and `20`, project memory and
+  `CHANGELOG.md` updated; committed and pushed; live Pages check recorded.
+
+### Not changed
+
+No node status, evidence record, register entry or record `reviewStatus` moved. Milestone 2 stays paused. Patent
+collection (source in `error` after the throttle) and the `workflow` scope stay open, independent items.
+
+---
+
+## Previous task — KB1
+
 KB1 — the local SMC Knowledge Base built over the read-only vault `D:\google-algo-wiki` (delivered 2026-12-27,
 Astra-approved). The workspace is **`D:\SMC Knowledge Base`**: a separate local repository with **no remote**,
 built from `docs/AUDIT-GOOGLE-ALGO-WIKI.md` §8 and kept outside this public repository. Nothing from the vault is
@@ -83,9 +130,9 @@ awaiting Astra's decision; nothing was copied out of the vault).
 - Verdict: it can be the foundation of a local SMC Knowledge Base without being rebuilt — consumed **in place,
   read-only**, with a gitignored local index and evidence packets, never vendored into this public repository.
 
-Next: **M5.5 (evidence integration and monitoring)** per `docs/NEXT_STEPS.md`. Owner items still open: the `workflow`
-scope for `.github/workflows/collect-sources.yml`, the SparkToro leak record, the first SMC paper, and the patent
-throttle pause.
+Next (at the time): **M5.5 (evidence integration and monitoring)** per `docs/NEXT_STEPS.md` — **since delivered**,
+see the current task above. Owner items still open: the `workflow` scope for `.github/workflows/collect-sources.yml`,
+the SparkToro leak record, the first SMC paper, and the patent throttle pause.
 
 ## Definition of done (M5.4)
 

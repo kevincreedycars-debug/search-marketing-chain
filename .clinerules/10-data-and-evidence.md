@@ -53,6 +53,12 @@ Chain prefixes: `gseo`, `bseo`, `gaeo`, `caeo` (ChatGPT AEO), `claeo` (Claude AE
   `succeeded`, `failed`, `checkOnly`, `skippedNotDue`, `added`, `revised`, per-repository `repositories[]` and
   `failures[]`; plus top-level `lastSuccessAt`, `totals` and `updated`/`collectedAt`. The collector writes it; nothing
   else edits it. `scripts/validate-data.mjs` enforces the schema, run-id uniqueness, ordering and count consistency.
+- `totals` is a **snapshot of the newest run**, never the current repository totals: `totals.scope` is
+  `"newest-run"`, `totals.runId` names the run, and the record count is `totals.recordsAtRun` (renamed from
+  `totals.records` in D-019; the old key still validates with a migration warning). A snapshot below the current
+  total is normal drift after a hand-committed paper or task import and is not warned about; a snapshot above it
+  is warned about because records were removed. The current totals are computed from the records files by the
+  validator and shown beside the snapshot in the dashboard.
 - Per-source health lives in `data/research/sources.json`: `lastRunOutcome` (`connected` | `blocked` | `disconnected`
   | `error` | `check-only`), `lastRunRecords`, `consecutiveFailures`, `lastAttemptedCheck`, `lastSuccessfulCheck`.
   Written only from a real fetch — never inferred from a listed URL.
@@ -128,8 +134,37 @@ and a note in `docs/DECISIONS.md`. Run `npm run validate` after any data edit.
   package does not confirm a claim, a weighting or a mechanism, and no packet may change a node `status` or add an
   evidence record. `exact` (leaked identifier) and `semantic` (description or prose) matches are labelled and never
   conflated.
-- The only KB write into this repository is `data/research/research-tasks.json` via the KB's validated
-  `tasks.mjs import --apply` (own task rules + `scripts/validate-data.mjs`, rollback on failure); task candidates
-  are `owner-authored`, `unreviewed`, `details.state: "open"` and never `promoted`.
+- The only KB writes into this repository are two validated imports, each with a backup and a rollback on failure:
+  `data/research/research-tasks.json` via `tasks.mjs import --apply` (own task rules) and
+  `data/research/smc-research-papers.json` via `imports.mjs paper --apply` (own paper rules); task candidates are
+  `owner-authored`, `unreviewed`, `details.state: "open"` and never `promoted`.
+- Adjudication proposals (`imports.mjs adjudication`) stay in the KB workspace and evidence proposals
+  (`imports.mjs evidence`) are staged in `proposals/evidence/`: neither ever writes `data/evidence.json`, a chain
+  file or `research-register.json` (`docs/DECISIONS.md` D-021). Milestone 2 stays paused.
+- The one derived artefact that crosses into this repository is `data/research/gseo-research-progress.json`
+  (`smc.research-progress.v1`), written by `progress.mjs derive --apply`: stage flags, counts and dates per Google
+  SEO category only. The validator allows only fixed keys, caps every string at 400 characters and refuses
+  filesystem paths, so no packet text, vault path or field name can ride along (`docs/DECISIONS.md` D-020).
+- The vault PDFs are indexed from locally extracted text (`kb/pdf-text/`, MuPDF/PyMuPDF), keyed by each PDF's
+  sha256; the PDFs themselves are never modified or copied (`docs/DECISIONS.md` D-022).
 - The public audit document `docs/AUDIT-GOOGLE-ALGO-WIKI.md` carries no verbatim leaked extract; the KB validator
   fails if the paraphrased phrasing returns or any KB output appears in this repository.
+
+## Research monitoring and progress (M5.5)
+
+- `data/research/gseo-research-progress.json` (`smc.research-progress.v1`): `chain`, `updated`, `stages[]` (the
+  five stages in order: `packet-ready`, `frontier-analysis`, `critical-review`, `adjudication`, `integrated`, each
+  with its `artefact`) and `categories[]` in chain order, each with `categoryId`, `categoryName`, `stage`,
+  `nodes`, `confirmed`, `artefacts` (`packet` `{ready, at, words}`, `analysis`/`review` `{completed, at}`,
+  `adjudication` `{completed, at, proposals}`, `integrated` `{completed, at, applied}`), `tasks[]`, `papers[]`
+  and `updated`. A stage must equal the stage its artefacts support; `integrated` needs a committed paper or a
+  recorded applied change. Only `progress.mjs derive --apply` writes it.
+- The monitoring rules live once in `assets/js/research-health.js` (`FREQUENCY_HOURS`, `isDue`, `sourceHealth`,
+  `healthDigest`, `runSnapshotTotals`, `currentTotals`, `reReviewSchedule`, `REVIEW_WINDOW_DAYS` 180,
+  `REVIEW_SOON_DAYS` 30). `scripts/collect-sources.mjs` imports `FREQUENCY_HOURS` and `isDue` from it — never
+  re-declare the due-gate anywhere else.
+- Both monitoring views derive everything at render time from loaded data (registry, run log, repositories,
+  chains, tasks, ledger). No hardcoded counts, run ids, dates or source outcomes; nothing on either view writes to
+  a chain, a node, an evidence record or the register.
+- The re-review schedule is a schedule, not a review: it derives a due date from `lastReviewed` and files an
+  overdue node under "past due" without touching its `status`.

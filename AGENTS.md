@@ -196,17 +196,52 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
   its SQLite index (`kb/`), coverage matrices and task bundles (`out/`) and research packets (`packets/`) are
   gitignored and machine-local. `docs/DECISIONS.md` D-018 is the decision; `docs/AUDIT-GOOGLE-ALGO-WIKI.md` is the
   audit that preceded it.
-- **This repository is read-only to the Knowledge Base**, with one guarded exception: `tasks.mjs import --apply`
-  writes `data/research/research-tasks.json`, validates with `assets/js/task-rules.js` and `scripts/validate-data.mjs`
-  and rolls back on failure. No KB script may write anywhere else here, and no KB output (database, packet, matrix)
-  may be committed here.
+- **This repository is read-only to the Knowledge Base**, with two guarded exceptions, both validated and rolled
+  back on failure: `tasks.mjs import --apply` writes `data/research/research-tasks.json` (checked with
+  `assets/js/task-rules.js`), and `imports.mjs paper --apply` writes `data/research/smc-research-papers.json`
+  (checked with `assets/js/paper-templates.js`). `scripts/validate-data.mjs` runs after each write. No KB script may
+  write anywhere else here, and no KB output (database, packet, matrix, proposal) may be committed here.
+- **Adjudication proposals and evidence proposals are staged, never applied.** `imports.mjs adjudication` keeps a
+  proposal in the KB (`research/google-seo/<category>/adjudication.json`) and `imports.mjs evidence` stages a
+  proposed record in `proposals/evidence/` with the record JSON printed for the owner. Neither writes
+  `data/evidence.json`, a chain file or `research-register.json`: Milestone 2 is paused (`docs/DECISIONS.md`
+  D-021).
+- **The one derived artefact that does cross the boundary** is `data/research/gseo-research-progress.json`
+  (`smc.research-progress.v1`): stage flags, counts and dates per Google SEO category, derived by
+  `progress.mjs` from the KB's own artefacts and validated against the chain. It carries no packet text, no
+  vault extract and no field name; the validator caps every string at 400 characters and refuses filesystem paths
+  (`docs/DECISIONS.md` D-020).
 - A leaked identifier is a **lead**, not evidence: `exact` means a leaked attribute or module name, `semantic` means
   a description or prose match only. Neither proves weighting, deployment or current behaviour, and `[HEXDOC]` is the
   vault's own name-match claim — never an SMC `primaryChecked` evidence record.
 - A packet carries `status: "lead-document"`, its exact queries and the standing prohibitions. It never changes a
   node `status`, adds an evidence record, edits `research-register.json` or promotes anything.
-- M5.5 (source-health digest and re-review scheduling in the dashboard) is still **not started**; do not describe the
-  KB as M5.5.
+- The nine vault PDFs are **readable**: MuPDF (PyMuPDF, a local interpreter inside the KB workspace) extracts their
+  text layers into `kb/pdf-text/`, keyed by each PDF's sha256 so a changed original is never indexed with stale
+  text. The PDFs are untouched; no OCR was needed (`docs/DECISIONS.md` D-022).
+
+## Current monitoring mandate (M5.5, 2026-12-27)
+
+- Two monitoring destinations exist: **`#/research-health`** (source-health digest, collection backlog, run
+  snapshot against current totals, re-review schedule, tasks with a review date) and **`#/research-progress`**
+  (the sixteen Google SEO categories at the stage their artefacts support). The sidebar lists **19 destinations**
+  and the version chip reads "Milestone 5.5 · Research monitoring".
+- The monitoring rules live once in `assets/js/research-health.js` — `FREQUENCY_HOURS`, `isDue`, `sourceHealth`,
+  `healthDigest`, `runSnapshotTotals`, `currentTotals`, `reReviewSchedule`, the 180-day review window and the
+  30-day notice. `scripts/collect-sources.mjs` imports the same `FREQUENCY_HOURS` / `isDue`, so the collector and
+  the dashboard cannot disagree about when a source is due. Never re-declare the due-gate in another file.
+- **Re-review scheduling is a schedule, not a review.** It derives a due date from each node's `lastReviewed`
+  and never changes a status, adds an evidence record or edits `research-register.json`; re-adjudication is
+  Milestone 2, which is paused.
+- **The run log is a snapshot** (`totals.scope: "newest-run"`, `totals.recordsAtRun`): a record committed by hand
+  after the newest run moves the repository total, not the log. `totals.records` is the pre-D-019 name and is
+  read with a migration warning (`docs/DECISIONS.md` D-019).
+- **Research progress is derived.** `data/research/gseo-research-progress.json` is written by
+  `progress.mjs derive --apply` in the KB; the stage is the last stage whose artefact exists and the artefacts
+  must form a contiguous run from the packet upwards. The validator refuses a stage the artefacts do not support,
+  and `validate-kb.mjs` re-derives the ledger, so a hand-edited stage fails. Never type a stage by hand.
+- The monitor and progress views are read-only renderers: no control writes to a chain, a node, an evidence
+  record or the register.
 
 ## Core architecture rules
 

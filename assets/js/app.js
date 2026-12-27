@@ -8,12 +8,21 @@ import { renderResearchView, destroyResearchView } from './research-view.js';
 import { renderRepositoryView, destroyRepositoryView } from './research-repository.js';
 import { renderPapersView, destroyPapersView } from './research-papers.js';
 import { renderTasksView, destroyTasksView } from './research-tasks.js';
+import { renderMonitorView, destroyMonitorView } from './research-monitor.js';
+import { renderProgressView, destroyProgressView } from './research-progress.js';
 import * as store from './research-store.js';
 
 const DEFAULT_DEST = 'google-seo';
 const RESEARCH_DESTS = {
   'research-inbox': { mode: 'inbox', title: 'Research Inbox', sub: 'Capture and triage sources in this browser' },
   'research-ingested': { mode: 'ingested', title: 'Research Ingested', sub: 'Browser records marked ingested, plus the repository register' }
+};
+
+// The two monitoring views (M5.5) are destinations of their own: the source-health digest and the
+// per-category research progress. Both render from data the shell has already loaded.
+const MONITOR_DESTS = {
+  'research-health': { title: 'Research Health', sub: 'Source health, collection backlog and the re-review schedule' },
+  'research-progress': { title: 'Research Progress', sub: 'Google SEO categories at the research stage their artefacts support' }
 };
 
 const els = {};
@@ -162,6 +171,25 @@ function renderRoute() {
   destroyRepositoryView();
   destroyPapersView();
   destroyTasksView();
+  destroyMonitorView();
+  destroyProgressView();
+
+  const monitor = MONITOR_DESTS[dest];
+  if (monitor) {
+    markActiveNav(dest);
+    setHead(monitor.title, monitor.sub, monitor.title);
+    els.view.innerHTML = '';
+    renderEvidenceEmpty(els.evidenceBody);
+    if (dest === 'research-health') {
+      renderMonitorView(els.view);
+      activeCleanup = () => destroyMonitorView();
+    } else {
+      renderProgressView(els.view);
+      activeCleanup = () => destroyProgressView();
+    }
+    window.scrollTo(0, 0);
+    return;
+  }
 
   const research = RESEARCH_DESTS[dest];
   if (research) {
