@@ -1161,6 +1161,166 @@ body.intake-open { overflow: hidden; }
   .btn[data-action="expand"], .btn[data-action="collapse"] { padding: 8px 7px; }
 }
 
+/* ---------- Architecture overview (M7) ----------
+   The platform map: graphite surfaces, one illuminated rail per layer and travelling light only
+   where a module is actually running. Colour comes from the palette tokens and the shared status
+   badges, never a hardcoded status hex, and a planned or paused module stays dim and still. */
+
+.arch-view { display: flex; flex-direction: column; gap: 18px; max-width: 1180px; }
+
+.arch-intro { position: relative; overflow: hidden; margin-top: 0; padding: 20px 20px 18px; }
+.arch-intro::after {
+  content: ""; position: absolute; left: -10%; right: 30%; top: -70%; height: 240px;
+  background: radial-gradient(closest-side, rgba(var(--face-glow), 0.12), transparent 72%);
+  pointer-events: none;
+}
+.arch-eyebrow { position: relative; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #6EE7B7; }
+.arch-title { position: relative; font-size: 22px; letter-spacing: -0.02em; margin: 4px 0 10px; }
+.arch-lede { position: relative; font-size: 13px; color: var(--text-2); max-width: 92ch; }
+.arch-lede-quiet { margin-top: 8px; color: var(--muted); }
+.arch-legend {
+  position: relative; list-style: none; padding: 0; margin: 14px 0 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 16px;
+}
+.arch-legend-item { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.arch-legend-text { font-size: 11.5px; color: var(--muted); }
+.arch-digest { position: relative; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.arch-digest .chip { white-space: normal; }
+.arch-tools { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.arch-tool-note { font-size: 11.5px; color: var(--muted); }
+
+.arch-stages { display: flex; flex-direction: column; gap: 14px; }
+
+.arch-stage {
+  padding: 14px 16px 16px; border-radius: 14px;
+  background: linear-gradient(180deg, #0D1217 0%, #090D11 100%);
+  border: 1px solid var(--edge);
+}
+.arch-stage[data-operational="1"] {
+  border-color: #26313C;
+  box-shadow: 0 0 0 1px rgba(16,185,129,0.05), 0 14px 34px rgba(0,0,0,0.4);
+}
+.arch-stage[data-operational="0"] { box-shadow: none; }
+.arch-stage[data-operational="0"] .arch-stage-title h3 { color: var(--text-2); }
+
+.arch-stage-head {
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 12px;
+  padding-bottom: 12px; border-bottom: 1px solid var(--edge-soft);
+}
+.arch-stage-index { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--muted); padding-top: 3px; }
+.arch-stage-title { flex: 1 1 280px; min-width: 0; }
+.arch-stage-title h3 { font-size: 15px; letter-spacing: -0.01em; }
+.arch-stage-note { font-size: 12px; color: var(--text-2); margin-top: 4px; max-width: 90ch; }
+.arch-stage-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); padding-top: 3px; white-space: nowrap; }
+
+.arch-modules { position: relative; margin-top: 12px; padding-left: 46px; }
+.arch-module-list { display: flex; flex-direction: column; gap: 10px; }
+.arch-links { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+
+.arch-rail { fill: none; stroke: rgba(147,161,175,0.2); stroke-width: 1.6; }
+.arch-stub { fill: none; stroke: rgba(147,161,175,0.26); stroke-width: 1.6; }
+.arch-node { fill: #0A1015; stroke: var(--confirmed); stroke-width: 1.5; filter: drop-shadow(0 0 5px rgba(0,255,136,0.55)); }
+/* A travelling light runs only on a stub that enters a running module and on the rail between two
+   running modules: dash period 40 matches the shared flow keyframes. */
+.arch-flow {
+  fill: none; stroke: #86FFC9; stroke-width: 2.4; stroke-linecap: round;
+  stroke-dasharray: 8 32; opacity: 0.72; animation: flow 4s linear infinite;
+}
+.arch-stub-flow { opacity: 0.85; }
+
+.arch-module {
+  position: relative; padding: 10px 12px 11px; border-radius: 11px;
+  background: linear-gradient(180deg, #12181E 0%, #0E1318 100%);
+  border: 1px solid #222D37; box-shadow: 0 2px 0 #0A0E12;
+}
+.arch-module.is-live {
+  border-color: rgba(16,185,129,0.3);
+  box-shadow: 0 2px 0 #0A0E12, 0 0 18px rgba(0,255,136,0.07), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.arch-module.is-local {
+  border-color: #2A3642;
+  box-shadow: 0 2px 0 #0A0E12, inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.arch-module.is-paused {
+  border-color: rgba(245,158,11,0.28);
+  background: linear-gradient(180deg, #15130D 0%, #0E0F12 100%);
+}
+.arch-module.is-planned {
+  border-style: dashed; border-color: #212A34;
+  background: linear-gradient(180deg, #0F1418 0%, #0B0F13 100%);
+  box-shadow: none;
+}
+.arch-module.is-planned .arch-module-name,
+.arch-module.is-paused .arch-module-name { color: var(--text-2); }
+
+.arch-module-head {
+  display: flex; align-items: center; gap: 9px; width: 100%;
+  padding: 0; background: none; border: 0; text-align: left; cursor: pointer;
+}
+.arch-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #3A4650; }
+.arch-module.is-live .arch-dot { background: var(--confirmed); box-shadow: 0 0 10px rgba(0,255,136,0.85); }
+.arch-module.is-local .arch-dot { background: #93A1AF; box-shadow: 0 0 8px rgba(147,161,175,0.5); }
+.arch-module.is-paused .arch-dot { background: var(--suspected); box-shadow: 0 0 8px rgba(245,158,11,0.5); }
+.arch-module.is-planned .arch-dot { background: none; border: 1px dashed #4A5764; }
+.arch-module-name { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 650; overflow-wrap: anywhere; }
+.arch-maturity { flex: none; }
+.arch-caret {
+  flex: none; width: 8px; height: 8px; margin-right: 3px;
+  border-right: 1.6px solid var(--text-2); border-bottom: 1.6px solid var(--text-2);
+  transform: rotate(45deg); transition: transform 0.16s ease;
+}
+.arch-module-head[aria-expanded="true"] .arch-caret { transform: rotate(-135deg); }
+
+.arch-module-summary { font-size: 12.5px; color: var(--text-2); margin-top: 8px; max-width: 96ch; }
+.arch-module-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.arch-module-chips .chip { white-space: normal; }
+
+.arch-module-body { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #1E2831; }
+.arch-facts { margin: 0; padding-left: 16px; }
+.arch-facts li { font-size: 12px; color: var(--text-2); margin-bottom: 5px; max-width: 96ch; }
+.arch-rows { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.arch-row { margin: 0; }
+.arch-row-link, .arch-row-plain {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px;
+  padding: 6px 9px; border-radius: 8px; font-size: 12.5px;
+  background: #0C1217; border: 1px solid #1B242C;
+}
+.arch-row-link:hover { border-color: #2F3B47; text-decoration: none; color: #6EE7B7; }
+.arch-row-main { min-width: 0; overflow-wrap: anywhere; }
+.arch-row-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.arch-module-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.arch-link { font-size: 12px; }
+.arch-module-empty { font-size: 12px; color: var(--muted); }
+
+/* Tablets and phones: the gutter stays 46px so the measured connector geometry still lines up; the
+   cards, headings and touch targets tighten instead. */
+@media (max-width: 1080px) {
+  .arch-view { gap: 14px; }
+  .arch-intro { padding: 16px 16px 14px; }
+}
+
+@media (max-width: 760px) {
+  .arch-title { font-size: 19px; }
+  .arch-lede { font-size: 12.5px; }
+  .arch-legend { grid-template-columns: 1fr; }
+  .arch-stage { padding: 12px 12px 14px; border-radius: 12px; }
+  .arch-stage-meta { white-space: normal; }
+  .arch-stage-title { flex: 1 1 100%; }
+  .arch-module { padding: 8px 10px 10px; }
+  .arch-module-head { min-height: 40px; }
+  .arch-module-name { font-size: 13px; }
+  .arch-tool { min-height: 40px; }
+}
+
+@media (max-width: 420px) {
+  .arch-stage-index { display: none; }
+  .arch-module-chips .chip { max-width: 100%; word-break: break-word; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-flow { animation: none; opacity: 0.5; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;

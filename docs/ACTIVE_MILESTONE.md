@@ -6,14 +6,24 @@ Search Marketing Chain dashboard — public live proof of concept.
 
 ## Current Milestone
 
-Milestone 6 — Research intake and experiment management (2026-12-27)
+Milestone 7 — the Search Marketing Engine and the architecture map (2026-12-27)
 
-*Milestone 5 (Research Intelligence Automation, M5.1 → M5.5) and the local Knowledge Base (KB1) are complete; the
-research programme R1 is delivered. Milestone 2 (evidence adjudication) remains paused.*
+*Milestones 5 and 6 and the local Knowledge Base (KB1) are complete; the research programme R1 is delivered.
+Milestone 2 (evidence adjudication) remains paused.*
 
 ## Status
 
-In progress (2026-12-27) — **M6 (research intake and experiment management)** is code-complete, validated,
+Delivered (2026-12-27) — **M7 (the rebrand to the Search Marketing Engine and the architecture overview)** is
+code-complete, validated (`npm run validate` PASS), browser-verified (`screenshots/tmp/cdp-m7.mjs` → ALL CHECKS
+PASSED, 42 checks), committed, pushed and live-verified with `screenshots/tmp/live-m7.mjs`: the platform map
+(`#/architecture`) is the landing route of the twenty-two destination sidebar, the brand reads "Search Marketing
+Engine" everywhere the platform speaks about itself, 45 modules sit on nine layers with derived maturity
+(`32 Live | 7 Local only | 1 Paused | 5 Planned`), planned and paused modules carry no counts and an idle layer
+draws no moving light, and the connector/expand/deep-link/reduced-motion journeys all behave. Two defects found
+during verification were fixed in the same change: `Date.now()` handed to the monitoring rules that expect a
+`Date` (the view threw and rendered empty) and a chip on a paused module. See `docs/DECISIONS.md` D-025 (the
+rebrand and what it deliberately leaves alone) and D-026 (the architecture map as a derived, honest view).
+**M6 (research intake and experiment management)** is code-complete, validated,
 browser-verified (`screenshots/tmp/cdp-m6.mjs` → ALL CHECKS PASSED, 56 checks), committed, pushed and live-verified:
 `+ Add Research` on every screen, the private intake queue (`#/research-intake`), the loopback bridge and ingest in
 the local Knowledge Base, the outcome-classification infrastructure and the SEO Experiment Register

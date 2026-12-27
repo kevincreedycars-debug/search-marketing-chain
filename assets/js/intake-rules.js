@@ -78,8 +78,8 @@ export const OUTCOMES = [
 
 export const OUTCOME_LABELS = {
   unclassified: 'Not classified yet',
-  'supports-claim': 'Supports an existing SMC claim',
-  'challenges-claim': 'Challenges an existing SMC claim',
+  'supports-claim': 'Supports an existing claim',
+  'challenges-claim': 'Challenges an existing claim',
   'proposes-mechanism': 'Proposes a new mechanism or node',
   'proposes-experiment': 'Proposes an SEO experiment',
   'no-action': 'No further action required'

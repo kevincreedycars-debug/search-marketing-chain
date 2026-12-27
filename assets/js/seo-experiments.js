@@ -59,7 +59,7 @@ function experimentMarkup(record, proposed) {
         (dates ? '<span class="chip">' + esc(dates) + '</span>' : '') +
         ((record.nodeIds || []).length ? nodeChips(record.nodeIds) : '') +
       '</div>' +
-      field('Associated SMC hypothesis', record.hypothesis) +
+      field('Associated claim or hypothesis', record.hypothesis) +
       field('Test methodology', record.methodology) +
       field('Control', record.control) +
       field('Treatment', record.treatment) +

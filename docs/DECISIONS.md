@@ -491,3 +491,65 @@ proposed with "+ Add Research" stays in the intake until the owner commits a rec
 enforces the shape (required fields, dates, a completed experiment needs conclusions, node ids must resolve) and
 refuses `promoted`, `evidenceId` and `evidenceIds`: an experiment result is an observation on one site, never
 evidence for a node.
+
+## D-025 — The platform is the Search Marketing Engine; the old acronym stays out of the UI but the identifiers stay put (2026-12-27)
+
+**Context:** the owner rebranded the platform to the **Search Marketing Engine**. The repository name
+(`search-marketing-chain`), the GitHub Pages URL, every storage key (`smc.intake.v1`, `smc-intake/files`,
+`smc.papers.draft.v1`, `smc.tasks.draft.v1`, …), every record-id prefix (`gseo`, `spap`, `sub`, `exp`, `ev`,
+`RES-`, `run-`) and every route already existed and are referenced by committed data, the Knowledge Base and the
+owner's browser. Renaming any of them would break a stored queue, a committed record or a validator rule.
+
+**Decision:** the rebrand is a **presentation change**.
+
+- The name shown to a reader is "Search Marketing Engine": `<title>`, meta description, the sidebar brand and
+  sub-line, the document-title suffix in `app.js` and the user-facing strings in the intake and experiment views.
+  The sidebar keeps `.btn-long` / `.btn-short` and every existing control unchanged.
+- The *Search Marketing Chain* is now the name of the optimisation chain **inside** the Engine; the repository,
+  the Pages URL and the `smc` prefix keep their names, and this is stated in `docs/STARTUP.md`.
+- **Storage keys, record ids, prefixes, routes and URLs are untouched.** The old acronym never appears as a brand
+  in the interface, and it is stripped from user-facing copy ("Supports an existing claim", "Node references",
+  "Associated claim or hypothesis") while the schema keys (`supports-claim`, …) keep their spelling.
+- The old acronym that remains in `data/research/sources.json` (the repository named "SMC Research Papers" and its
+  description), the `index.html` nav label for that destination, prose in `assets/js/research-papers.js` and copy
+  in `scripts/collect-sources.mjs` / `scripts/validate-data.mjs` is **data and an owner decision, not part of this
+  change**: the repository id, its `spap` record prefix and its 24 collected records are one package, and M5.3
+  rules key on `repo.templatesFile` and that prefix.
+
+**Why:** a rename that reaches into stored keys, committed ids or the Knowledge Base's import rules would silently
+orphan the owner's queue and invalidate validated records, for no reader-visible gain. Rebranding the surface while
+freezing the identifiers keeps every existing browser, record and validator working, and leaves the repository-name
+decision where it belongs — with the owner.
+
+## D-026 — The architecture overview is a derived view that admits what is not built (2026-12-27)
+
+**Context:** the owner asked for an animated architecture overview as the landing screen: what the platform is
+made of, in the order a signal travels through it. A map like this can easily flatter a project — a diagram that
+draws every box the same way implies every box runs.
+
+**Decision:** `assets/js/architecture.js` renders `#/architecture`, the **default route**, as nine layers
+(`inputs`, `intake`, `knowledge-base`, `evidence`, `chain`, `modules`, `portfolio`, `experiments`, `feedback`)
+holding 45 modules, and it derives every fact it prints.
+
+- **Maturity is derived from what backs a module**, never typed as a wish: `live` (a committed records file or a
+  shipped view), `local` (browser-local or a local-only tool such as the Knowledge Base), `paused` (an explicitly
+  paused step — evidence adjudication, Milestone 2), `planned` (design only).
+- **Honesty is structural, not copy.** A planned or paused module is given `chips: []` at build time, so no count
+  can appear on it; a layer whose modules are all non-operational (`data-operational="0"`) draws no `.arch-flow`,
+  so no moving light runs through an unimplemented part. The feedback layer is that idle layer today.
+- Counts, connection states and the digest line are read from the loaded data (chains, evidence, registry, run
+  log, progress ledger) at render time; nothing on the map is hardcoded and the view writes no data.
+- Connectors are drawn by `drawLinks` / `scheduleLinks` from the rendered layout (a rail per layer in the gutter
+  plus travelling-light paths), rebuilt on expand/collapse and re-measured on resize; colours come from the
+  existing per-status material and connector tokens. `prefers-reduced-motion` stops the travelling light and
+  leaves the static path.
+- A module row that names a chain node deep-links to that node, and `destroyArchitectureView()` runs on every
+  route change so the map's observers and timers cannot leak into the next view.
+- **The monitoring rules were not loosened to make the map work.** `sourceHealth`, `healthDigest` and
+  `reReviewSchedule` in `assets/js/research-health.js` take a `Date`; the first build passed `Date.now()` (a
+  number), which threw `now.getTime is not a function` and left the screen empty. The call sites were fixed to
+  pass `new Date()` rather than widening the shared contract that the collector also imports.
+
+**Why:** an architecture diagram is a claim about the platform. Deriving maturity, suppressing counts on anything
+not built and refusing to draw flow through an idle layer makes the honest reading the only one the code can
+produce — and keeps the map a view of data, never a second source of truth.

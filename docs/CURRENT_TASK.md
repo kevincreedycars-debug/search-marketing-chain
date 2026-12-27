@@ -2,6 +2,54 @@
 
 ## Task
 
+Milestone 7 — the Search Marketing Engine and the architecture map (2026-12-27). The owner asked for the platform
+to be rebranded to the **Search Marketing Engine** and for an animated, cyberpunk-flavoured **architecture
+overview** that is the first thing a visitor sees: what the platform is made of, in the order a signal travels
+through it, with every layer stating honestly whether it is running, local only, paused or still planned.
+
+### What was built
+
+- **`assets/js/architecture.js` (new)** — the map. Nine stage builders (`inputsStage`, `intakeStage`,
+  `knowledgeBaseStage`, `evidenceStage`, `chainStage`, `modulesStage`, `portfolioStage`, `experimentsStage`,
+  `feedbackStage`) composed by `buildStages(now)` into **45 modules** across nine layers. Each module carries a
+  name, a summary, chips and facts read from the loaded data at render time, and a maturity derived from what
+  actually backs it: `32 Live | 7 Local only | 1 Paused | 5 Planned`. `headerMarkup` prints the intro, the legend
+  and the digest chips; `drawLinks` / `scheduleLinks` draw the per-layer rail and the illuminated flow paths and
+  re-measure after layout; `renderArchitectureView` / `destroyArchitectureView` mount and tear down.
+- **Honesty rules are structural**: a planned or paused module gets `chips: []`, and a layer whose modules are all
+  non-operational (`data-operational="0"`, the feedback layer) draws no flow path at all.
+- **`assets/js/app.js`** — `ARCH_DEST = 'architecture'` is now `DEFAULT_DEST`. The map renders before the intake
+  and chain branches, `destroyArchitectureView()` runs on every route change and as the active cleanup; unknown
+  routes fall back to the map while a chain whose data file failed to load keeps its own message.
+- **`index.html`** — the rebrand (title, description, brand, sub-line) plus a **Platform** nav group with
+  `#/architecture` first (sidebar **22** destinations) and the chip "Milestone 7 · Platform map".
+- **`assets/css/app.css`** — the M7 block: map header, legend, digest, rails, module cards, flow paths, phone
+  tier. No new palette; colours come from the existing per-status material and connector tokens.
+- **Copy** — `intake-rules.js`, `research-intake.js` and `seo-experiments.js` no longer print the old acronym in
+  user-facing strings; the outcome keys and every storage key are unchanged.
+- **Two defects fixed during browser verification**: `Date.now()` (a number) was passed to `sourceHealth`,
+  `healthDigest` and `reReviewSchedule`, which call `now.getTime()` — the view threw and rendered empty; both call
+  sites now pass `new Date()`. A paused module printed a chip; it now prints none.
+
+### Definition of done
+
+- `npm run validate` PASS (0 errors, 1 known warning); `screenshots/tmp/cdp-m7.mjs` → **ALL CHECKS PASSED (42
+  checks)**; `screenshots/tmp/live-m7.mjs` → ALL CHECKS PASSED against the deployed Pages URL; committed, pushed
+  and live-verified.
+- `docs/CHANGELOG.md`, `docs/SESSION_NOTES.md`, `docs/CURRENT_STATE.md`, `docs/ACTIVE_MILESTONE.md` and
+  `docs/DECISIONS.md` (D-025, D-026) updated.
+
+### Not done, by design
+
+- The old acronym in `data/research/sources.json` (repository name and description), the `index.html` nav label for
+  that repository, `assets/js/research-papers.js` prose and the collector/validator copy are **data and owner
+  decisions**, not part of the UI rebrand: renaming the repository would change the `spap` record prefix the M5.3
+  paper rules depend on.
+- No research, evidence, node status, register or chain data was touched. Milestone 2 stays paused.
+- `.github/workflows/collect-sources.yml` stays untracked (the `gh` token has no `workflow` scope).
+
+## Previous task — Milestone 6: research intake and experiment management (delivered 2026-12-27)
+
 Milestone 6 — research intake and experiment management (2026-12-27). The owner asked for a quick "+ Add Research"
 journey for every kind of research they collect (links, X posts and threads, Substack articles, PDF/DOCX/TXT/Markdown
 uploads, images and screenshots, pasted text, personal notes, SEO experiments and test sites), a permanent id, a

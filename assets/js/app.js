@@ -15,8 +15,13 @@ import { renderExperimentsView, destroyExperimentsView } from './seo-experiments
 import { intakeCounts } from './intake-rules.js';
 import * as intakeStore from './intake-store.js';
 import * as store from './research-store.js';
+import { renderArchitectureView, destroyArchitectureView } from './architecture.js';
 
-const DEFAULT_DEST = 'google-seo';
+// M7: the architecture overview is the landing map of the Search Marketing Engine — what exists,
+// what runs only in this browser, what is paused and what is still planned. It is a destination of
+// its own and the default route, so the app opens on the map instead of on one engine's chain.
+const ARCH_DEST = 'architecture';
+const DEFAULT_DEST = ARCH_DEST;
 const RESEARCH_DESTS = {
   'research-inbox': { mode: 'inbox', title: 'Research Inbox', sub: 'Capture and triage sources in this browser' },
   'research-ingested': { mode: 'ingested', title: 'Research Ingested', sub: 'Browser records marked ingested, plus the repository register' }
@@ -147,7 +152,7 @@ function syncScrim() {
 function setHead(title, sub, pageTitle) {
   els.crumb.textContent = title;
   els.sub.textContent = sub || '';
-  document.title = (pageTitle || title) + ' — Search Marketing Chain';
+  document.title = (pageTitle || title) + ' — Search Marketing Engine';
 }
 
 function sendToInbox(payload) {
@@ -190,6 +195,18 @@ function renderRoute() {
   destroyProgressView();
   destroyIntakeView();
   destroyExperimentsView();
+  destroyArchitectureView();
+
+  if (dest === ARCH_DEST) {
+    markActiveNav(dest);
+    setHead('Architecture', 'How the Search Marketing Engine is built, layer by layer', 'Architecture');
+    els.view.innerHTML = '';
+    renderEvidenceEmpty(els.evidenceBody);
+    renderArchitectureView(els.view);
+    activeCleanup = () => destroyArchitectureView();
+    window.scrollTo(0, 0);
+    return;
+  }
 
   const intake = INTAKE_DESTS[dest];
   if (intake) {
@@ -262,7 +279,8 @@ function renderRoute() {
 
   const chain = getChain(dest);
   if (!chain) {
-    if (dest === DEFAULT_DEST) {
+    // A chain whose file did not load keeps its own message; anything else falls back to the map.
+    if (state.order.includes(dest)) {
       els.view.innerHTML = '<div class="empty-state"><strong>Chain data could not be found</strong>Reload the page or check the files in the data folder.</div>';
       return;
     }

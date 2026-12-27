@@ -1,7 +1,11 @@
-# STARTUP — Search Marketing Chain
+# STARTUP — Search Marketing Engine
 
 The first document every session must read. Adapted from the `trading-agent-dashboard` harness (`CODEX_STARTUP.md`)
 for the Astro/Cline implementation model.
+
+> **Brand (M7, 2026-12-27):** the platform is the **Search Marketing Engine**. The repository is still
+> `search-marketing-chain`, the Pages URL and every storage key (`smc.*`) are unchanged — the *Search Marketing
+> Chain* is now the optimisation chain inside the Engine. See `docs/DECISIONS.md` D-025.
 
 ## Purpose
 

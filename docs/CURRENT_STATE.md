@@ -9,6 +9,54 @@ Last updated: 2026-12-27
 - Live URL: https://kevincreedycars-debug.github.io/search-marketing-chain/ — GitHub Pages from `main` root,
   build `built`, HTTP 200 on 2026-12-21.
 - Stack: static HTML + CSS + native ES modules, no build step, no runtime dependencies.
+- **Brand since M7: the Search Marketing Engine** (the repository, the Pages URL and the storage-key prefix `smc`
+  keep their names; the *Search Marketing Chain* is the optimisation chain inside the Engine).
+
+## Milestone 7 — the Search Marketing Engine and the architecture map (2026-12-27)
+
+- **The platform is the Search Marketing Engine.** `<title>` "Search Marketing Engine — SEO & AEO research
+  platform", a rewritten description, the sidebar brand and its sub-line "Evidence-classified search
+  intelligence", the document-title suffix in `app.js` (`setHead`) and the user-facing wording in the intake and
+  experiment views. Storage keys (`smc.intake.v1`, `smc-intake/files`, `smc.*`), record ids, routes and URLs are
+  unchanged, so a browser that already holds a queue keeps it.
+- **`assets/js/architecture.js` (new) — the platform map, now the landing route** (`#/architecture`, sidebar **22
+  destinations**, version chip "Milestone 7 · Platform map"). Nine layers in the order a signal travels through
+  the system — `inputs`, `intake`, `knowledge-base`, `evidence`, `chain`, `modules`, `portfolio`, `experiments`,
+  `feedback` — with **45 modules**. Each card states what the module is for, what it holds (records, sources,
+  nodes), and its **maturity**: `32 Live | 7 Local only | 1 Paused | 5 Planned`. The header legend and the digest
+  chips (26 registered sources · 15 connected, 25 evidence records · 19 primary checked, 158 research nodes · 35
+  confirmed, progress ledger date) are read from the loaded data at render time.
+- **Maturity is derived, and the honesty rules are code, not copy**: a planned or paused module carries no count
+  chip, and a layer whose `data-operational` is `0` draws no `.arch-flow` — nothing on the map can suggest an
+  unimplemented part of the platform is running. `feedback` is the one idle layer.
+- **Connectors** (`drawLinks` / `scheduleLinks`): one rail per layer in the gutter (9 rails) plus travelling-light
+  paths between the running modules (71 paths), measured after layout and rebuilt on expand/collapse;
+  `prefers-reduced-motion` stops the travelling light (`animation: none`) and keeps the static path. The
+  connector svg is measured to `46`px of gutter width — the anchors come from the same `--depth-*` tokens as the
+  chain view.
+- **Interaction**: modules start collapsed, a click opens one, **Expand all** / **Collapse all**, and a row that
+  names a chain node deep-links to it (`#/master-optimisation/moc-technical-accessibility-robots-audit` opens the
+  node in Master Optimisation plus the evidence panel and tears the map down — `destroyArchitectureView()` also
+  runs on every other route change).
+- **Fixed while verifying**: the map rendered empty and threw `TypeError: now.getTime is not a function` because
+  `buildStages` / the overview builder passed `Date.now()` (a number) to `sourceHealth`, `healthDigest` and
+  `reReviewSchedule`, which take a `Date`. Both call sites now pass `new Date()`; `assets/js/research-health.js`
+  is unchanged, so the collector and both monitoring views still share one due-gate. A paused module also printed
+  a chip; it now prints none.
+- **Verification**: `npm run validate` PASS (6 chains, 158 nodes / 35 confirmed, 25 evidence records, 26 sources,
+  719 collector records, 11 open tasks, 0 experiment records, 0 errors, 1 known warning);
+  `screenshots/tmp/cdp-m7.mjs` → **ALL CHECKS PASSED (42 checks)** including the landing route, the nine layers in
+  order, 45 modules, the legend and digest, 0 chips on planned/paused, 0 flows on idle layers, 9 rails, 71 flows,
+  `46xh` connector, collapse/open/close, Expand all / Collapse all, the node deep link, reduced motion on and off,
+  the Google SEO chain unchanged (37 nodes / 16 categories), `#/research-intake`, `#/seo-experiments`, 11 task
+  cards, 390px phone (0px overflow, 40px module heads, 9 layers) and no console errors;
+  `screenshots/tmp/live-m7.mjs` checks the deployed Pages URL.
+- **Owner decisions left open** (deliberately not changed): the old acronym still appears in
+  `data/research/sources.json` (the repository named "SMC Research Papers" and its description), the `index.html`
+  nav label for that destination, prose in `assets/js/research-papers.js`, and copy in
+  `scripts/collect-sources.mjs` / `scripts/validate-data.mjs`. Renaming the repository would touch the `spap`
+  record prefix that the M5.3 paper rules depend on. The `.github/workflows/collect-sources.yml` file is still
+  untracked (the `gh` token lacks the `workflow` scope).
 
 ## Milestone 6 — Research intake and experiment management (2026-12-27)
 

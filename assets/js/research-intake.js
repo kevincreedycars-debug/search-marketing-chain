@@ -104,7 +104,7 @@ function dialogMarkup() {
           '<div class="intake-panel" data-intake-panel="experiment" hidden>' +
             '<div class="field"><label for="intake-exp-name">Experiment name</label><input class="input" id="intake-exp-name" name="expName" type="text" placeholder="Internal links to money pages — anchor text"></div>' +
             '<div class="field"><label for="intake-exp-site">Test site URL</label><input class="input" id="intake-exp-site" name="expSite" type="text" placeholder="https://test.example.com"></div>' +
-            '<div class="field"><label for="intake-exp-hypothesis">Associated SMC hypothesis</label><textarea class="textarea" id="intake-exp-hypothesis" name="expHypothesis" placeholder="Which claim or node this tests"></textarea></div>' +
+            '<div class="field"><label for="intake-exp-hypothesis">Associated claim or hypothesis</label><textarea class="textarea" id="intake-exp-hypothesis" name="expHypothesis" placeholder="Which claim or node this tests"></textarea></div>' +
             '<div class="field"><label for="intake-exp-method">Test methodology</label><textarea class="textarea" id="intake-exp-method" name="expMethod" placeholder="How the test is set up and measured"></textarea></div>' +
             '<div class="field"><label for="intake-exp-control">Control</label><input class="input" id="intake-exp-control" name="expControl" type="text" placeholder="Untouched pages / baseline"></div>' +
             '<div class="field"><label for="intake-exp-treatment">Treatment</label><input class="input" id="intake-exp-treatment" name="expTreatment" type="text" placeholder="The change applied"></div>' +
@@ -113,7 +113,7 @@ function dialogMarkup() {
           '</div>' +
 
           '<div class="field">' +
-            '<label for="intake-nodes">SMC node references (optional)</label>' +
+            '<label for="intake-nodes">Node references (optional)</label>' +
             '<input class="input" id="intake-nodes" name="nodes" type="text" placeholder="gseo-quality-helpful-core, gseo-crawl-budget">' +
           '</div>' +
           '<p class="intake-hint">Every submission is given a permanent id, a submission date, a source type and the status <strong>Submitted</strong>. A submission is a pointer, never evidence: it changes no node status and confirms nothing.</p>' +
@@ -446,7 +446,7 @@ function recordMarkup(record) {
           '</select>' +
         '</div>' +
         '<div class="field">' +
-          '<label for="nodes-' + id + '">SMC node references</label>' +
+          '<label for="nodes-' + id + '">Node references</label>' +
           '<input class="input" id="nodes-' + id + '" type="text" data-nodes value="' + esc((record.nodeIds || []).join(', ')) + '" placeholder="gseo-quality-helpful-core">' +
         '</div>' +
         '<div class="field">' +

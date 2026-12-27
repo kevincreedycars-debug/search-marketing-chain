@@ -1,5 +1,74 @@
 # CHANGELOG
 
+## 2026-12-27 — Milestone 7: the Search Marketing Engine and the architecture map
+
+### Added
+
+- **`assets/js/architecture.js` — the platform map**, now the landing route (`#/architecture`, sidebar
+  **22 destinations**, version chip "Milestone 7 · Platform map"). Nine layers in the order a signal travels
+  through the platform — inputs, intake, knowledge-base, evidence, chain, modules, portfolio, experiments,
+  feedback — holding 45 modules, each card stating what it is for, the records it holds, the sources behind it and
+  its **maturity**: `32 Live | 7 Local only | 1 Paused | 5 Planned`.
+- **Honesty rules in code, not copy.** Maturity is derived from what actually backs each module (a committed
+  records file, a browser-local store, a paused adjudication step, a design-only module). A planned or paused
+  module carries **no count chip**, and a layer with nothing running draws **no moving light** — a reader cannot
+  mistake an unimplemented part of the platform for a running one.
+- **Illuminated connectors between the running modules** (`drawLinks`, `scheduleLinks`): a rail per layer in the
+  gutter plus travelling-light paths, measured after layout (`ResizeObserver`), rebuilt on expand and collapse,
+  using the existing connector tokens rather than new colours. `prefers-reduced-motion` stops the travelling light
+  and leaves the static path.
+- **Module controls**: each card opens on click (40px heads and 40px tools on a phone), **Expand all** /
+  **Collapse all**, rows
+  that deep-link into the chain node they name (for example
+  `#/master-optimisation/moc-technical-accessibility-robots-audit`), and a digest header read from loaded data
+  (registered sources and connection states, evidence records and primary-checked count, research nodes and
+  confirmed count, progress-ledger date).
+- **The rebrand to Search Marketing Engine**: `<title>` and description, the sidebar brand and its sub-line
+  ("Evidence-classified search intelligence"), the document title suffix and the user-facing copy in
+  the intake and experiment views. Storage keys (`smc.intake.v1`, `smc-intake/files`, `smc.*`), record ids,
+  routes and URLs are **unchanged** — a browser that already holds a queue keeps it.
+
+### Changed
+
+- `assets/js/app.js`: `ARCH_DEST = 'architecture'` with `DEFAULT_DEST = ARCH_DEST`; the map renders before the
+  intake/chain branches, `destroyArchitectureView()` runs on every route change and the active cleanup tears down
+  its observers and timers. An unknown route still falls back to the map, while a chain whose data file did not
+  load keeps its own "could not be found" message.
+- `assets/css/app.css`: the M7 block (map header, legend, digest chips, layer rails, module cards, flow paths,
+  phone tier). No new palette and no hardcoded status colour — the connectors read the existing material tokens.
+- `index.html`: the Platform nav group with `#/architecture`, the rebranded brand, sub-line and title.
+- `assets/js/intake-rules.js`, `assets/js/research-intake.js`, `assets/js/seo-experiments.js`: user-facing strings
+  no longer use the old acronym ("Supports an existing claim", "Node references", "Associated claim or
+  hypothesis"). The outcome keys (`supports-claim`, …) are schema and stay as they are.
+
+### Fixed
+
+- **The map rendered empty and threw on load.** `buildStages` and the overview builder handed `Date.now()` — a
+  number — to `sourceHealth`, `healthDigest` and `reReviewSchedule`, which call `now.getTime()`:
+  `TypeError: now.getTime is not a function`. Both call sites now pass `new Date()`. The monitoring rules in
+  `assets/js/research-health.js` were left alone, so the collector and both monitoring views keep one contract.
+- A paused module printed a chip ("proposals stay in the Knowledge Base"); planned and paused modules now carry
+  none, matching the honesty rule above.
+
+### Verification
+
+- `npm run validate` PASS — 6 chains, 158 nodes / 35 confirmed, 25 evidence records, 26 sources, 719 collector
+  records, 11 open tasks, 0 experiment records, 0 errors, 1 known warning.
+- `screenshots/tmp/cdp-m7.mjs` → **ALL CHECKS PASSED (42 checks)** in a headless Edge over a local static server:
+  title, brand, 22 destinations and the Architecture landing; the nine layers in order and 45 modules; the legend
+  and the data-driven digest; 0 chips on planned/paused modules, 0 flows on idle layers, 9 rails, 71 flow paths;
+  the connector svg measured to `46xh`; collapse → open → close, Expand all, Collapse all; the node deep link
+  opening its node and evidence panel and tearing the map down; reduced motion (`none` → `flow`); the Google SEO
+  chain unchanged (37 nodes / 16 categories); `#/research-intake` and `#/seo-experiments`; 11 task cards; 390px
+  phone (0px overflow, 40px toggles, 9 layers); no console errors. **"Search Marketing Engine" is the only brand
+  the view writes** — the registered research-paper repository still names itself with the old acronym in
+  `data/research/sources.json`, which is data and was not edited.
+- `screenshots/tmp/live-m7.mjs` verifies the deployed Pages URL (M7 files byte-identical to the commit, the map
+  live: 9 layers / 45 modules, deep link, chain, intake, register, 390px, no console errors).
+- Deferred (owner decision, not done here): the old acronym still appears in `data/research/sources.json`
+  (repository name and description), the `index.html` nav label "SMC Research Papers", prose in
+  `assets/js/research-papers.js`, and copy in `scripts/collect-sources.mjs` / `scripts/validate-data.mjs`.
+
 ## 2026-12-27 — Milestone 6: research intake and experiment management
 
 ### Added
