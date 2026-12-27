@@ -1,4 +1,9 @@
-# AGENTS.md — Search Marketing Chain
+# AGENTS.md — Search Marketing Engine
+
+> **Brand since M7 (2026-12-27):** the platform is the **Search Marketing Engine**. The repository, the GitHub
+> Pages URL and every `smc*` storage key keep their names; the *Search Marketing Chain* is the optimisation chain
+> inside the Engine. See `docs/DECISIONS.md` D-025.
+
 
 ## Role split
 
@@ -279,7 +284,38 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
   refuses `promoted` / `evidenceId` on an experiment.
 - Sidebar: **21 destinations**; version chip "Milestone 6 · Research intake". `intake/` stays gitignored in the
   Knowledge Base and `validate-kb.mjs` proves the ledger, files, texts and index agree (62 checks with the intake
-  tables present).
+  tables present). *(Historical: M7 below brings the sidebar to 22 destinations and the chip to "Milestone 7 ·
+  Platform map".)*
+
+## Current platform map mandate (M7, 2026-12-27)
+
+- **The platform is the Search Marketing Engine** (D-025). The rebrand is presentation only: `<title>` and meta
+  description, the sidebar brand and sub-line, the document-title suffix in `app.js`, `README.md`, and the
+  user-facing intake / experiment wording. **Storage keys (`smc.*`), the IndexedDB store, record ids, prefixes,
+  routes, the repository name and the Pages URL are unchanged** — renaming any of them would orphan the owner's
+  queue or break a validator rule. The old acronym that still lives in `data/research/sources.json` (the paper
+  repository's name and description) is data and an owner decision, not a find-and-replace: that repository id,
+  its `spap` prefix and its 24 records are one package.
+- **`#/architecture` is the default route** (`ARCH_DEST`, `DEFAULT_DEST` in `app.js`), rendered by
+  `assets/js/architecture.js`: nine layers — `inputs`, `intake`, `knowledge-base`, `evidence`, `chain`, `modules`,
+  `portfolio`, `experiments`, `feedback` — holding 45 modules. Each module states its purpose, what it holds and
+  its **maturity**, derived from what actually backs it: `live`, `local`, `paused` or `planned`
+  (`32 Live | 7 Local only | 1 Paused | 5 Planned`). Never type a maturity or a count: they come from the loaded
+  chains, evidence, registry, run log and progress ledger.
+- **The honesty rules are code.** A planned or paused module is built with `chips: []`, so no count can appear on
+  it; a layer whose modules are all non-operational (`data-operational="0"` — the feedback layer) draws no
+  `.arch-flow`, so no moving light runs through an unimplemented part. Do not add a flow, a count or a "live"
+  badge to something that is not built.
+- Connectors (`drawLinks` / `scheduleLinks`) are measured from the rendered layout — a rail per layer plus the
+  travelling-light paths — rebuilt on expand/collapse and on resize; colours come from the existing per-status
+  material and connector tokens (no new palette, no hardcoded status colour). `prefers-reduced-motion` stops the
+  travelling light and keeps the static path. `destroyArchitectureView()` runs on every route change.
+- A module row that names a chain node deep-links to it; the map is a view of data and writes nothing — no chain
+  edit, no evidence record, no `research-register.json` write, no node `status` change (D-026).
+- **Monitoring rules take a `Date`, not a number**: `sourceHealth`, `healthDigest` and `reReviewSchedule` in
+  `assets/js/research-health.js` call `now.getTime()`. Pass `new Date()`; never widen the shared contract that
+  `scripts/collect-sources.mjs` also imports.
+- Sidebar: **22 destinations**; version chip "Milestone 7 · Platform map".
 
 ## Core architecture rules
 

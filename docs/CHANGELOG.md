@@ -63,11 +63,21 @@
   phone (0px overflow, 40px toggles, 9 layers); no console errors. **"Search Marketing Engine" is the only brand
   the view writes** — the registered research-paper repository still names itself with the old acronym in
   `data/research/sources.json`, which is data and was not edited.
-- `screenshots/tmp/live-m7.mjs` verifies the deployed Pages URL (M7 files byte-identical to the commit, the map
-  live: 9 layers / 45 modules, deep link, chain, intake, register, 390px, no console errors).
+- Live verification (commit `dfc9193`): `screenshots/tmp/live-m7.mjs` → **ALL CHECKS PASSED (25 checks)** against
+  `https://kevincreedycars-debug.github.io/search-marketing-chain/` — the eleven M7 files served byte-identical to
+  the commit, the landing page titled "Architecture — Search Marketing Engine", the brand "Search Marketing
+  Engine", 22 destinations, the "Milestone 7 · Platform map" chip, Architecture active, 9 layers / 45 modules, the
+  legend `32 Live | 7 Local only | 1 Paused | 5 Planned` and the digest read from the live data (26 registered
+  sources · 15 connected, 25 evidence records · 19 primary checked, 158 research nodes · 35 confirmed), 71 flows
+  and 9 rails, no chip on a planned or paused module, no moving light on the idle layer, a module opening on click,
+  the row deep link `#/master-optimisation/moc-technical-accessibility-robots-audit` landing on that node
+  ("Audit robots.txt and noindex directives") with the map torn down, the Google SEO chain unchanged, the intake
+  and register empty states, 390px (0px overflow, 40px toggles, 9 layers) and no console errors. Screenshots
+  `live-m7-architecture.png`, `live-m7-architecture-mobile.png`.
 - Deferred (owner decision, not done here): the old acronym still appears in `data/research/sources.json`
-  (repository name and description), the `index.html` nav label "SMC Research Papers", prose in
-  `assets/js/research-papers.js`, and copy in `scripts/collect-sources.mjs` / `scripts/validate-data.mjs`.
+  (repository name and description), the `index.html` nav label and the `README.md` destination row for that
+  repository ("SMC Research Papers"), prose in `assets/js/research-papers.js`, and copy in
+  `scripts/collect-sources.mjs` / `scripts/validate-data.mjs`.
 
 ## 2026-12-27 — Milestone 6: research intake and experiment management
 

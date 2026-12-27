@@ -190,3 +190,21 @@ and a note in `docs/DECISIONS.md`. Run `npm run validate` after any data edit.
   a chain, a node, an evidence record or the register.
 - The re-review schedule is a schedule, not a review: it derives a due date from `lastReviewed` and files an
   overdue node under "past due" without touching its `status`.
+
+## Platform map (M7)
+
+- `assets/js/architecture.js` renders `#/architecture`, the default route (D-026). It is a **derived view**: nine
+  layers and 45 modules whose counts, connection states and maturity come from the loaded chains, evidence,
+  registry, run log and progress ledger at render time. It writes nothing — no chain, node `status`, evidence
+  record, register, task, paper or experiment.
+- Maturity is one of `live` | `local` | `paused` | `planned` and must be derived from what backs the module. A
+  planned or paused module carries `chips: []`; a layer whose modules are all non-operational has
+  `data-operational="0"` and draws no `.arch-flow`. Never add a count, a flow or a "live" state to something that
+  is not built, and never edit a maturity to flatter the map.
+- The monitoring rules (`assets/js/research-health.js`) are shared with `scripts/collect-sources.mjs` and take a
+  `Date`: call them with `new Date()`, never `Date.now()`.
+- The platform names itself the **Search Marketing Engine**; the old acronym is not used as a brand in copy.
+  Storage keys (`smc.*`), the IndexedDB store, record-id prefixes, routes and the repository/Pages URL are
+  **unchanged** by the rebrand (D-025). The remaining old acronym in `data/research/sources.json` is data and an
+  owner decision — do not edit it.
+

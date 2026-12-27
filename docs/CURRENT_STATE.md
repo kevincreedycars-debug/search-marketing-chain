@@ -49,8 +49,12 @@ Last updated: 2026-12-27
   order, 45 modules, the legend and digest, 0 chips on planned/paused, 0 flows on idle layers, 9 rails, 71 flows,
   `46xh` connector, collapse/open/close, Expand all / Collapse all, the node deep link, reduced motion on and off,
   the Google SEO chain unchanged (37 nodes / 16 categories), `#/research-intake`, `#/seo-experiments`, 11 task
-  cards, 390px phone (0px overflow, 40px module heads, 9 layers) and no console errors;
-  `screenshots/tmp/live-m7.mjs` checks the deployed Pages URL.
+  cards, 390px phone (0px overflow, 40px module heads, 9 layers) and no console errors. **Live verification
+  (commit `dfc9193`): `screenshots/tmp/live-m7.mjs` → ALL CHECKS PASSED (25 checks)** against the deployed Pages
+  URL — the eleven M7 files byte-identical to the commit, the map landing live, 9 layers / 45 modules, the legend
+  and digest, 71 flows / 9 rails, no chip on a planned or paused module, the deep link opening
+  `moc-technical-accessibility-robots-audit` and tearing the map down, the chain, the intake and register empty
+  states, 390px (0px overflow, 40px toggles) and no console errors.
 - **Owner decisions left open** (deliberately not changed): the old acronym still appears in
   `data/research/sources.json` (the repository named "SMC Research Papers" and its description), the `index.html`
   nav label for that destination, prose in `assets/js/research-papers.js`, and copy in

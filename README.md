@@ -1,8 +1,13 @@
-# Search Marketing Chain
+# Search Marketing Engine
 
 An interactive, evidence-classified research dashboard for SEO and AEO. It maps the factors that plausibly
 influence organic ranking in Google and Bing and answer visibility in Google AEO, ChatGPT and Claude, then bridges
 them with a Master Optimisation chain of cross-engine actions.
+
+The platform lands on its **architecture map** (`#/architecture`): nine layers and 45 modules in the order a
+signal travels through the system, each stating whether it is live, local only, paused or still planned. The
+*Search Marketing Chain* is the optimisation chain inside the Engine; the repository, the Pages URL and the
+`smc` storage prefix keep their original names.
 
 Static site: plain HTML, CSS and native ES modules. No build step, no framework, no backend, no API keys, no
 runtime dependencies.
@@ -24,6 +29,7 @@ questions, recommendations, related nodes and (for optimisation actions) the eng
 
 | Destination | What it holds |
 | --- | --- |
+| Architecture | The platform map (landing route): nine layers, 45 modules, their maturity and what each holds. |
 | Google SEO | Organic ranking and visibility in Google Search. |
 | Bing SEO | Organic ranking and visibility in Bing and Copilot. |
 | Google AEO | Visibility in Google AI Overviews and AI Mode. |
@@ -63,6 +69,7 @@ Serve the folder over HTTP. Opening `index.html` from disk does not work, becaus
 index.html                   single page shell, hash routing
 assets/css/app.css           design system and 3D chain stage
 assets/js/app.js             router, shell, sidebar, sidebar counters, drawer/sheet, toasts
+assets/js/architecture.js    architecture map: layers, modules, derived maturity, rails and flows
 assets/js/chain-view.js      chain stage, connectors, search, filters, zoom, node selection
 assets/js/evidence-panel.js  contextual evidence panel
 assets/js/research-store.js  localStorage research store, export/import

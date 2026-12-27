@@ -1,4 +1,4 @@
-# ARCHITECTURE — Search Marketing Chain
+# ARCHITECTURE — Search Marketing Engine
 
 ## Shape of the system
 
@@ -14,6 +14,8 @@ data/                     research content (source of truth, edited by agents/As
 assets/
   css/app.css             design system
   js/app.js               router, shell, sidebar counters, drawer/sheet, toasts
+  js/architecture.js      architecture map (default route): nine layers, 45 modules, derived maturity,
+                          per-layer rails and travelling-light flows, module expand/collapse
   js/chain-view.js        chain stage rendering, connectors, search, filters, zoom, node selection
   js/evidence-panel.js    right-hand contextual evidence panel
   js/research-store.js    localStorage research store + export/import

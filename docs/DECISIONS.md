@@ -511,10 +511,10 @@ owner's browser. Renaming any of them would break a stored queue, a committed re
   in the interface, and it is stripped from user-facing copy ("Supports an existing claim", "Node references",
   "Associated claim or hypothesis") while the schema keys (`supports-claim`, …) keep their spelling.
 - The old acronym that remains in `data/research/sources.json` (the repository named "SMC Research Papers" and its
-  description), the `index.html` nav label for that destination, prose in `assets/js/research-papers.js` and copy
-  in `scripts/collect-sources.mjs` / `scripts/validate-data.mjs` is **data and an owner decision, not part of this
-  change**: the repository id, its `spap` record prefix and its 24 collected records are one package, and M5.3
-  rules key on `repo.templatesFile` and that prefix.
+  description), the `index.html` nav label and `README.md` destination row for that repository, prose in
+  `assets/js/research-papers.js` and copy in `scripts/collect-sources.mjs` / `scripts/validate-data.mjs` is **data
+  and an owner decision, not part of this change**: the repository id, its `spap` record prefix and its 24
+  collected records are one package, and M5.3 rules key on `repo.templatesFile` and that prefix.
 
 **Why:** a rename that reaches into stored keys, committed ids or the Knowledge Base's import rules would silently
 orphan the owner's queue and invalidate validated records, for no reader-visible gain. Rebranding the surface while

@@ -2,7 +2,8 @@
 
 ## Current Feature
 
-Search Marketing Chain dashboard — public live proof of concept.
+The **Search Marketing Engine** — public live proof of concept, landed on the animated architecture map
+(`#/architecture`). The *Search Marketing Chain* is the optimisation chain inside it.
 
 ## Current Milestone
 
@@ -15,7 +16,8 @@ Milestone 2 (evidence adjudication) remains paused.*
 
 Delivered (2026-12-27) — **M7 (the rebrand to the Search Marketing Engine and the architecture overview)** is
 code-complete, validated (`npm run validate` PASS), browser-verified (`screenshots/tmp/cdp-m7.mjs` → ALL CHECKS
-PASSED, 42 checks), committed, pushed and live-verified with `screenshots/tmp/live-m7.mjs`: the platform map
+PASSED, 42 checks), committed as `dfc9193`, pushed and live-verified (`screenshots/tmp/live-m7.mjs` → ALL CHECKS
+PASSED, 25 checks against the deployed Pages URL): the platform map
 (`#/architecture`) is the landing route of the twenty-two destination sidebar, the brand reads "Search Marketing
 Engine" everywhere the platform speaks about itself, 45 modules sit on nine layers with derived maturity
 (`32 Live | 7 Local only | 1 Paused | 5 Planned`), planned and paused modules carry no counts and an idle layer
@@ -53,6 +55,32 @@ Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, no
 register entry changed.
 
 ## Completed Work
+
+### Milestone 7 — the Search Marketing Engine and the architecture map (complete, 2026-12-27)
+
+- Trigger: the owner asked for the platform to be renamed the **Search Marketing Engine** and for an animated,
+  cyberpunk-flavoured architecture overview as the first screen — what the platform is made of, in the order a
+  signal travels through it.
+- **`assets/js/architecture.js` (new, 723 lines)** — nine stage builders composed by `buildStages(now)` into nine
+  layers and **45 modules**, each with a name, a summary, chips/facts read from the loaded data and a maturity
+  derived from what backs it (`32 Live | 7 Local only | 1 Paused | 5 Planned`). `drawLinks` / `scheduleLinks` draw a
+  rail per layer plus the travelling-light flows; `renderArchitectureView` / `destroyArchitectureView` mount and
+  tear down.
+- **Honesty is structural**: a planned or paused module carries `chips: []`, and a layer whose modules are all
+  non-operational (`data-operational="0"` — the feedback layer) draws no flow at all.
+- **`assets/js/app.js`**: `ARCH_DEST = 'architecture'` is `DEFAULT_DEST`; the map renders before the intake and
+  chain branches, the view is destroyed on every route change, an unknown route falls back to the map while a
+  chain whose file failed to load keeps its own message.
+- **`index.html` / `assets/css/app.css` / copy**: the rebrand (title, description, brand, sub-line, title suffix),
+  a Platform nav group with `#/architecture` first (**22** sidebar destinations), the chip "Milestone 7 · Platform
+  map", the M7 CSS block (no new palette), and the old acronym removed from the user-facing intake/experiment
+  strings. Storage keys, record ids, prefixes and routes unchanged (`docs/DECISIONS.md` D-025, D-026).
+- **Fixed**: `Date.now()` (a number) passed to `sourceHealth` / `healthDigest` / `reReviewSchedule` — the view threw
+  `now.getTime is not a function` and rendered empty; both call sites now pass `new Date()`. A chip printed on a
+  paused module.
+- **Verification**: `npm run validate` PASS (0 errors, 1 known warning); `screenshots/tmp/cdp-m7.mjs` → ALL CHECKS
+  PASSED (42 checks); commit `dfc9193` pushed; `screenshots/tmp/live-m7.mjs` → ALL CHECKS PASSED (25 checks) against
+  the deployed Pages URL. No data, evidence, node status, register or chain file touched; Milestone 2 stays paused.
 
 ### Milestone 6 — Research intake and experiment management (complete, 2026-12-27)
 
@@ -550,8 +578,16 @@ register entry changed.
 
 ## Remaining Work
 
-- Milestone 4/5: none blocking. The sidebar version chip now reads "Milestone 5.5 · Research monitoring" (was
-  "Milestone 5 · Research automation", before that "Milestone 4 · Research engine").
+- Milestone 7 (owner decision, not started): the old acronym still appears in `data/research/sources.json` (the
+  repository named "SMC Research Papers" and its description), the `index.html` nav label for that destination,
+  prose in `assets/js/research-papers.js` and copy in `scripts/collect-sources.mjs` / `scripts/validate-data.mjs`.
+  Renaming that repository would touch its `spap` record prefix and the 24 committed records, so it stays the
+  owner's call (`docs/DECISIONS.md` D-025).
+- Milestone 7 (optional, only on direction): a human visual pass over the architecture map at desktop and phone
+  widths — it has been verified headlessly (42 local checks, 25 live checks, 390×844 screenshots) but not by eye.
+- Milestone 4/5: none blocking. The sidebar version chip now reads "Milestone 7 · Platform map" (before that
+  "Milestone 6 · Research intake", before that "Milestone 5.5 · Research monitoring", then
+  "Milestone 5 · Research automation", then "Milestone 4 · Research engine").
 - Milestone 5.5 (open, research): the sixteen packets are prepared and every category sits at **Packet ready** on
   `#/research-progress`; work follows the packet prompts in order (Content Quality first). Each finished artefact is
   imported with `imports.mjs` and the ledger re-derived, so the stage advances from the work, not from a typed
@@ -591,7 +627,11 @@ register entry changed.
 
 ## Current Files Being Modified
 
-None committed-and-dirty. The M5.1 work is in `18f7153` (new `scripts/collect-sources.mjs` run log, `data/research/collection-status.json`,
+None committed-and-dirty. The M7 work is in `dfc9193`: the new `assets/js/architecture.js`, the `assets/js/app.js`,
+`assets/css/app.css`, `index.html`, `assets/js/intake-rules.js`, `assets/js/research-intake.js`,
+`assets/js/seo-experiments.js` changes, plus the project memory docs (`docs/CHANGELOG.md`,
+`docs/SESSION_NOTES.md`, `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`, `docs/ACTIVE_MILESTONE.md`,
+`docs/STARTUP.md`, `docs/DECISIONS.md` D-025 / D-026). The M5.1 work is in `18f7153` (new `scripts/collect-sources.mjs` run log, `data/research/collection-status.json`,
 `assets/js/research-repository.js` collection panel, `assets/js/data.js`, `scripts/validate-data.mjs`, plus the project
 memory docs). The M5.2 work is in `83c6940`: `scripts/collect-sources.mjs`, `scripts/validate-data.mjs`,
 `assets/js/research-repository.js`, `index.html`, `data/research/sources.json`, the new `data/research/industry-news.json`,

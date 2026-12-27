@@ -70,6 +70,19 @@ The dashboard must read as search intelligence software, not a generic statistic
   (hypothesis, methodology, control, treatment, baseline list, results, conclusions, dates) and node references as
   deep-link chips.
 
+- The architecture map (M7) is the landing route `#/architecture` and keeps the same graphite language: a header
+  with `.arch-title` / `.arch-lede`, a `.arch-legend` naming every maturity with its label (`Live`, `Local only`,
+  `Paused`, `Planned`), `.arch-digest` chips for the data-derived counts, then one `.arch-stage` per layer in the
+  order a signal travels, each with its index, label, note and a `.arch-stage-meta` count line. Modules are
+  `.arch-module` cards (`data-maturity`, `data-operational` on the layer) whose head is a real button
+  (`[data-arch-toggle]`, `aria-expanded`) with a caret, summary and chips; **a planned or paused module prints no
+  chip at all**. Connector geometry is a `.arch-links` svg measured after layout (`.arch-rail` per layer,
+  `.arch-flow` between running modules only — a layer with `data-operational="0"` draws none), coloured from the
+  existing material/connector tokens and stopped under `prefers-reduced-motion`. No new palette and no status
+  colour hardcoded in a map rule; "Expand all" / "Collapse all" are real buttons in `.arch-tools`.
+- Copy: the platform calls itself the **Search Marketing Engine**. Never print the old acronym as a brand, but never
+  rename a storage key, id prefix or route to match the new name.
+
 ## Accessibility and responsiveness
 
 - All interactive elements are real buttons/links with visible focus outlines and keyboard support.

@@ -51,9 +51,19 @@ Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.
   tearing the map down, reduced motion (`none` → `flow`), the Google SEO chain unchanged (37 nodes / 16
   categories), `#/research-intake`, `#/seo-experiments`, 11 task cards, 390px phone (0px overflow, 40px toggles,
   9 layers) and no console errors. Screenshots `m7-arch-top.png`, `m7-arch-expanded.png`, `m7-arch-mobile.png`.
-- `screenshots/tmp/live-m7.mjs` (extends the M6 live harness) verifies the deployed Pages URL: the eleven M7 files
-  byte-identical to the commit, the map landing live, the legend and digest, a deep link, the chain, the intake
-  queue, the register, 390px and no console errors.
+- **Live verification (commit `dfc9193`)**: `screenshots/tmp/live-m7.mjs` → **ALL CHECKS PASSED (25 checks)**
+  against `https://kevincreedycars-debug.github.io/search-marketing-chain/` — the eleven M7 files byte-identical to
+  the commit, "Architecture — Search Marketing Engine" as the landing title, the brand, 22 destinations, the
+  version chip, 9 layers / 45 modules, the legend and the live digest, 71 flows / 9 rails, no chip on a planned or
+  paused module, no moving light on the idle layer, a module opening, the row deep link landing on
+  `moc-technical-accessibility-robots-audit` with the map torn down, the Google SEO chain unchanged, the intake
+  and register empty states, 390px (0px overflow, 40px toggles, 9 layers) and no console errors. Screenshots
+  `live-m7-architecture.png`, `live-m7-architecture-mobile.png`.
+- **One harness bug found while going live**: the first live run asserted `.node.is-selected`, a class the chain
+  view has never used — selection is `aria-pressed="true"` on `.node` (the local harness checked that). The check
+  now reads `aria-pressed` **and** the evidence title, so it proves the node opened rather than just a class name.
+  The app itself was correct: following the row link in-app routes on the hash change, selects the node and
+  destroys the map.
 
 ### Still the owner's call (not touched here)
 

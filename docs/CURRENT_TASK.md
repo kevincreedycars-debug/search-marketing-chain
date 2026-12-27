@@ -34,8 +34,8 @@ through it, with every layer stating honestly whether it is running, local only,
 ### Definition of done
 
 - `npm run validate` PASS (0 errors, 1 known warning); `screenshots/tmp/cdp-m7.mjs` → **ALL CHECKS PASSED (42
-  checks)**; `screenshots/tmp/live-m7.mjs` → ALL CHECKS PASSED against the deployed Pages URL; committed, pushed
-  and live-verified.
+  checks)**; `screenshots/tmp/live-m7.mjs` → **ALL CHECKS PASSED (25 checks)** against the deployed Pages URL;
+  committed as `dfc9193`, pushed to `main` and live-verified.
 - `docs/CHANGELOG.md`, `docs/SESSION_NOTES.md`, `docs/CURRENT_STATE.md`, `docs/ACTIVE_MILESTONE.md` and
   `docs/DECISIONS.md` (D-025, D-026) updated.
 
