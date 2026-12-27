@@ -74,6 +74,24 @@ Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.
   replace.
 - `.github/workflows/collect-sources.yml` is still untracked (the `gh` token has no `workflow` scope).
 
+### Follow-up: the documentation sweep after the live run
+
+- **Committed `9f49990`** — `docs/CHANGELOG.md`, `docs/SESSION_NOTES.md`, `docs/CURRENT_STATE.md`,
+  `docs/CURRENT_TASK.md`, `docs/ACTIVE_MILESTONE.md`, `docs/DECISIONS.md` (D-025, D-026), `docs/STARTUP.md`,
+  `docs/ARCHITECTURE.md`, `AGENTS.md`, `README.md` and `.clinerules/10` + `.clinerules/20`: the live result, the
+  harness fix, the M7 mandate section in `AGENTS.md`, the M7 visual language and the M7 data rules (derived view,
+  `chips: []` on planned/paused, no flow on an idle layer, `Date` not `Date.now()` for the shared monitoring rules).
+  Later `e5c8143` retitled `docs/CURRENT_STATE.md` with the brand.
+- **`docs/NEXT_STEPS.md` gained its missing Milestone 7 section** (the roadmap had stopped at M6). It records the
+  honest limit of the derivation: maturity is declared per module in `assets/js/architecture.js` and only the
+  repository rows compute it (`browserLocal ? 'local' : 'live'`), so a `planned` module stays planned and the two
+  `paused` ones are the registry-missing fallback and the adjudication pass.
+- **`docs/MASTER_BUILD_BRIEF.md`** keeps its original heading because it is the Milestone 1 brief, now with a
+  historical note under it pointing at D-025 and `docs/NEXT_STEPS.md`.
+- **Nothing shipped changed** in either commit, so `screenshots/tmp/live-m7.mjs` was re-run against the Pages URL
+  after the pushes and still reports **ALL CHECKS PASSED (25 checks)**; `npm run validate` PASS (0 errors, 1 known
+  warning). No chain, evidence, register, task, paper or experiment file was touched.
+
 ## 2026-12-27 — Milestone 6: research intake and experiment management
 
 ### Done (this repository)

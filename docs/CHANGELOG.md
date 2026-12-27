@@ -78,6 +78,10 @@
   (repository name and description), the `index.html` nav label and the `README.md` destination row for that
   repository ("SMC Research Papers"), prose in `assets/js/research-papers.js`, and copy in
   `scripts/collect-sources.mjs` / `scripts/validate-data.mjs`.
+- Documentation after the live run: the M7 mandates in `AGENTS.md` and `.clinerules/10` + `.clinerules/20`, the
+  brand notes in `docs/STARTUP.md`, `docs/ARCHITECTURE.md` and `README.md` (commits `9f49990`, `e5c8143`), a missing
+  Milestone 7 section in `docs/NEXT_STEPS.md`, and a historical-name note under the Milestone 1 heading in
+  `docs/MASTER_BUILD_BRIEF.md`. Docs only — nothing shipped changed, and the live harness was re-run green.
 
 ## 2026-12-27 — Milestone 6: research intake and experiment management
 

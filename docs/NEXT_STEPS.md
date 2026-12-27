@@ -32,6 +32,26 @@ D-012. Optional follow-ups, only on direction:
   sources stay blocked until a permitted retrieval route exists.
 - A record → research-node link (adjudication), which needs Milestone 2 and is the only path from a record to green.
 
+## Milestone 7 — the Search Marketing Engine and the architecture map (complete, 2026-12-27)
+
+Delivered: the platform rebrand to the **Search Marketing Engine** (presentation only — repository, Pages URL, routes,
+record-id prefixes and every `smc*` storage key unchanged, D-025) and `#/architecture`, the new landing route: nine
+layers in the order a signal travels, 45 modules, a maturity derived from what actually backs each module
+(`32 Live | 7 Local only | 1 Paused | 5 Planned`), one rail per layer and travelling-light flows between the running
+modules only. Planned and paused modules carry no chip and an idle layer draws no flow, so the map cannot flatter the
+platform (D-026). Sidebar: 22 destinations; chip "Milestone 7 · Platform map". See `docs/ACTIVE_MILESTONE.md`.
+
+Optional follow-ups, only on direction:
+
+- A human visual pass over the map at desktop and phone widths (verified headlessly: 42 local checks, 25 live checks).
+- The old name still lives in the paper repository's own data — its name and description in `data/research/sources.json`,
+  the `index.html` nav label and the `README.md` destination row — because that repository id, its `spap` prefix and
+  its 24 records are one package. Renaming it is an owner decision, not a find-and-replace (D-025).
+- Maturity is declared per module in `assets/js/architecture.js` from what actually backs it (only the repository rows
+  derive it: `browserLocal ? 'local' : 'live'`), so it is edited when the thing it describes changes — never to flatter
+  the map. The five `planned` modules (the portfolio and feedback layers) stay planned until they are built; the two
+  `paused` modules are the registry-missing fallback and the adjudication pass (Milestone 2).
+
 ## Milestone 6 — Research intake and experiment management (complete, 2026-12-27)
 
 Delivered: `+ Add Research` on every screen (Links, Paste text, Upload, Note, Experiment) with an assigned source

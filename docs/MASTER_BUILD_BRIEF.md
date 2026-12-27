@@ -1,5 +1,9 @@
 # MASTER BUILD BRIEF — Search Marketing Chain
 
+> Historical: this is the Milestone 1 brief, written while the platform carried its original name. Since Milestone 7
+> the platform is the **Search Marketing Engine** and the *Search Marketing Chain* is the optimisation chain inside it
+> (`docs/DECISIONS.md` D-025). The scope below is kept as written; the current roadmap is `docs/NEXT_STEPS.md`.
+
 ## Objective
 
 Build an interactive search marketing research platform covering SEO and AEO across multiple search and answer
