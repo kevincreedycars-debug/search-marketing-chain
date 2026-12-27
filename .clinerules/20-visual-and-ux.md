@@ -41,6 +41,12 @@ The dashboard must read as search intelligence software, not a generic statistic
   revision as a `.paper-revision` disclosure with `.paper-answer` blocks, and triage leads and the collection digest are
   `.paper-lead` / `.paper-digest` read-only lists inside the same panel. No new palette, no per-status colour
   hardcoded in a workbench rule.
+- The research task queue (M5.4) uses the same graphite surfaces: state filters are `aria-pressed` buttons, each task
+  is a `.record.record-collected.task-card` whose state badge pairs colour with the state name (Open / In progress /
+  Answered / Blocked), the review-date chip prints the date and how many days late it is rather than only a colour,
+  and the task → paper → claim → evidence trail sits in a `.task-trail` disclosure with labelled `.task-hop` rows. The
+  JSON output and import blocks reuse the `.paper-output` / `.paper-import-input` classes so the workbench language
+  stays one language.
 
 ## Accessibility and responsiveness
 

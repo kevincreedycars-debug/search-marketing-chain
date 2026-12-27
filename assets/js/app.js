@@ -7,6 +7,7 @@ import { initEvidencePanel, renderEvidence, renderEvidenceEmpty } from './eviden
 import { renderResearchView, destroyResearchView } from './research-view.js';
 import { renderRepositoryView, destroyRepositoryView } from './research-repository.js';
 import { renderPapersView, destroyPapersView } from './research-papers.js';
+import { renderTasksView, destroyTasksView } from './research-tasks.js';
 import * as store from './research-store.js';
 
 const DEFAULT_DEST = 'google-seo';
@@ -160,6 +161,7 @@ function renderRoute() {
   destroyResearchView();
   destroyRepositoryView();
   destroyPapersView();
+  destroyTasksView();
 
   const research = RESEARCH_DESTS[dest];
   if (research) {
@@ -184,6 +186,10 @@ function renderRoute() {
     if (repo.templatesFile) {
       renderPapersView(els.view, { onToast: toast, onChange: updateCounts });
       activeCleanup = () => destroyPapersView();
+    } else if (Array.isArray(repo.kinds) && repo.kinds.includes('task')) {
+      // A repository whose records are tasks (Research Tasks) opens the task queue.
+      renderTasksView(els.view, { onToast: toast, onChange: updateCounts });
+      activeCleanup = () => destroyTasksView();
     } else {
       renderRepositoryView(els.view, { repositoryId: repo.id });
       activeCleanup = () => destroyRepositoryView();

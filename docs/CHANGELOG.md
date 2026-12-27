@@ -1,5 +1,43 @@
 # CHANGELOG
 
+## 2026-12-27 — Research task engine (M5.4) and the local Google leaks vault audit
+
+### Added
+
+- `assets/js/task-rules.js` — pure task rules: the four states, `taskSlug`, `nextTaskId` (never re-uses an id),
+  `dueState` (overdue / due soon / unscheduled), `taskTrail` (task → paper → claim → evidence) and
+  `validateTaskRecord`, kept in step with the validator.
+- `assets/js/research-tasks.js` — the task queue and workbench at `#/research-tasks`: state filters
+  (`aria-pressed`), task cards with a labelled state badge, review-date chip, next step and a
+  "Trail: task → paper → claim → evidence" disclosure, a draft form (state, title, summary, url, claim nodes,
+  paper id, review date, next step, blocking sources) with browser-local draft `smc.tasks.draft.v1`, emitted
+  record JSON with copy/download, and a "Commit a task" import check that refuses an id already recorded.
+- `docs/AUDIT-GOOGLE-ALGO-WIKI.md` — the read-only audit of `D:\google-algo-wiki` (structure, formats, counts,
+  provenance, capabilities, gaps) plus the recommended architecture for evidence packets, for Astra's decision.
+  Nothing was copied out of the vault.
+
+### Changed
+
+- `assets/js/app.js` — a repository whose registry entry declares the `task` kind opens the task queue
+  (data-driven discriminator; no repository id in code).
+- `scripts/validate-data.mjs` — task rules: `details.state` must be one of the four states, a task may not be
+  `promoted` or `auto-collected`, `details.paperId` must name a committed record (resolved after every records
+  file is read), `details.blockedBy` must be registered sources, `details.dueReview` must be `YYYY-MM-DD`; the
+  run summary now prints the task queue by state.
+- `assets/css/app.css` — `.task-*` rules on the existing graphite surfaces and tokens.
+- `docs/DECISIONS.md` D-017, `docs/NEXT_STEPS.md`, `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`,
+  `docs/ACTIVE_MILESTONE.md`, `docs/SESSION_NOTES.md`, `AGENTS.md`, `.clinerules/10-data-and-evidence.md`.
+
+### Verified
+
+- `npm run validate` PASS — 158 nodes, 25 evidence records, 26 sources across 10 repositories, 713 records,
+  5 research tasks (5 open), 6 runs, 1 known warning.
+- `screenshots/tmp/test-task-rules.mjs` — 21 checks pass (pure rules plus a rendered task view against the
+  committed data with a DOM stub).
+- `screenshots/tmp/test-tasks.mjs` — 11 validator cases behave as expected (complete task behind a committed
+  paper passes; uncommitted paper, missing/unknown state, promoted, auto-collected, unregistered blocking
+  source, malformed review date and unknown node all fail).
+
 ## 2026-12-27 — Patent batch throttled: an `error` source keeps its records (D-016)
 
 ### Changed

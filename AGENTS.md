@@ -169,6 +169,34 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
   write `nodeIds` or `reviewStatus`.
 - **Evidence adjudication (Milestone 2) is still paused.**
 
+## Current research task mandate (M5.4, 2026-12-27)
+
+- **`research-tasks` is the queue behind a paper.** A task records a question the research has not answered; it is
+  never evidence. `app.js` opens the task queue for any repository whose registry entry declares the `task` kind
+  (data-driven, no repository id in code).
+- **`details.state` is the only progress a task carries**: `open`, `in-progress`, `answered`, `blocked`. `answered`
+  means the question was answered elsewhere — a committed paper or a committed record — and a task may never be
+  `promoted` or `auto-collected`. Optional fields: `details.paperId` (a committed record id, resolved across every
+  records file), `details.dueReview` (`YYYY-MM-DD`), `details.blockedBy` (registered `src-…` ids) and
+  `details.nextStep`.
+- **The workbench never writes the repository**: draft in `localStorage` (`smc.tasks.draft.v1`), record JSON emitted
+  for copy/download, an import check that refuses an id already recorded (task ids are permanent), and the owner
+  commits the record by hand.
+- **The trail is derived, not asserted**: task → paper → claim → evidence is resolved from loaded data; a paper that is
+  not committed says so, and an evidence chip reads `primary checked` only where the evidence record already carries
+  `primaryChecked`. Nothing on the task view changes a node `status`, adds an evidence record or edits
+  `research-register.json`. `docs/DECISIONS.md` D-017.
+
+## Local source vaults (2026-12-27)
+
+- The owner's `D:\google-algo-wiki` vault (leaked Google Content Warehouse schema, court-case notes and practitioner
+  analysis) is an **external, read-only source root**. It must never be vendored into this public repository, and
+  nothing is uploaded from it.
+- A local index or an evidence packet built from a vault is a **lead document**: a name match against the leaked
+  package proves a name existed in 2024, not a weighting, a threshold or a current mechanism. Such a packet never
+  changes a node `status` and never becomes an `evidence.json` record. `docs/AUDIT-GOOGLE-ALGO-WIKI.md` records the
+  audit and the proposed architecture; no integration code exists and none may be written without Astra's decision.
+
 ## Core architecture rules
 
 1. **Data is separate from presentation.** Chains live in `data/chains/*.json`, evidence in `data/evidence.json`,

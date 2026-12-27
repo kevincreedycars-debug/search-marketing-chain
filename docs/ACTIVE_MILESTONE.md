@@ -461,17 +461,37 @@ scripts, not shipped code, and `screenshots/tmp/` is gitignored.
   (registered, not configured) and the SparkToro leak article 404 (manual entry). The Bing Webmaster blog feed that
   was 404 before M5.2 now collects 10 records.
 
+## Milestone 5.4 — research task engine (complete, 2026-12-27)
+
+Delivered: `research-tasks` is a working queue. `assets/js/task-rules.js` holds the pure rules (four states,
+`taskSlug`, `nextTaskId`, `dueState`, `taskTrail`, `validateTaskRecord`) and `assets/js/research-tasks.js` renders
+the queue, the draft workbench and the import check at `#/research-tasks`; `app.js` routes any repository whose
+registry entry declares the `task` kind there. A task carries `details.state` (`open` | `in-progress` | `answered` |
+`blocked`), optional `paperId`, `dueReview`, `blockedBy` and `nextStep`. The view renders the
+task → paper → claim → evidence trail from loaded data and never writes the repository; the validator refuses a
+`promoted` or `auto-collected` task, resolves `paperId` across every records file and checks `blockedBy` against the
+registry (`docs/DECISIONS.md` D-017). `npm run validate` PASS — 5 research tasks (5 open), 713 collector records,
+26 sources across 10 repositories, 0 errors, 1 known warning.
+
+Also delivered this session: the read-only audit of the owner's local Google leaks vault `D:\google-algo-wiki`
+(`docs/AUDIT-GOOGLE-ALGO-WIKI.md`) with the recommended architecture for a local SMC Knowledge Base and per-category
+evidence packets. Nothing was copied out of the vault and no integration code was written; the proposal awaits
+Astra's decision.
+
 ## Next Immediate Action
 
-M5.3 is committed (`e43f502`), pushed, live-verified and the follow-up documentation is in `5ef9e94`. Next: start
-**Milestone 5.4 (research task engine)** as set out in `docs/NEXT_STEPS.md`; M5.5 (evidence integration and monitoring)
-follows. Patent discovery stays paused on Google's throttle rather than on the cap: `run-20261227T123129Z` answered 0
-of 94 pages at 2500 ms (the previous run answered 52 at 900 ms), so `src-google-patents-document-pages` is
-`connectionStatus: "error"` with its 94 records kept (`docs/DECISIONS.md` D-016); wait hours before the next
-`node scripts/collect-sources.mjs --only=src-google-patents-document-pages` attempt and raise `SMC_POLITE_DELAY_MS` if it
-still throttles. Two owner items remain open: the `workflow` scope for `.github/workflows/collect-sources.yml`, and the
-SparkToro leak record (its article is 404, so the source stays manual; the iPullRank leak report is now recorded).
-Milestone 2 (evidence adjudication) stays paused.
+M5.4 is complete (committed 2026-12-27). Next: **Milestone 5.5 (evidence integration and monitoring)** — the
+source-health digest from the run log (consecutive failures, `lastSuccessfulCheck` age, due-gating backlog) and the
+queue-by-state digest from the research tasks, per `docs/NEXT_STEPS.md`; re-review scheduling from `lastReviewed`
+stays blocked on Milestone 2 being unpaused. The local-vault integration proposed in
+`docs/AUDIT-GOOGLE-ALGO-WIKI.md` (gitignored local index + per-category evidence packets) waits on Astra's decision and
+is not started. Patent discovery stays paused on Google's throttle rather than on the cap: `run-20261227T123129Z`
+answered 0 of 94 pages at 2500 ms (the previous run answered 52 at 900 ms), so
+`src-google-patents-document-pages` is `connectionStatus: "error"` with its 94 records kept (`docs/DECISIONS.md`
+D-016); wait hours before the next `node scripts/collect-sources.mjs --only=src-google-patents-document-pages`
+attempt and raise `SMC_POLITE_DELAY_MS` if it still throttles. Two owner items remain open: the `workflow` scope for
+`.github/workflows/collect-sources.yml`, and the SparkToro leak record (its article is 404, so the source stays manual;
+the iPullRank leak report is now recorded). Milestone 2 (evidence adjudication) stays paused.
 
 ## Last Updated
 

@@ -673,3 +673,87 @@ run log only grows when someone runs `npm run collect` locally.
   `data/research/research-register.json`, and the 7 still-suspected Google SEO nodes. Do not resume until the user has
   approved the dashboard.
 
+## Session 2026-12-27 — M5.4 research task engine + local Google leaks vault audit
+
+### What was asked
+
+1. A **read-only audit** of the owner's existing local repository `D:\google-algo-wiki` — structure, formats, counts,
+   primary vs secondary material, search/index/extraction capability, completeness and provenance — and whether it can
+   become the foundation of a local SMC Knowledge Base without being rebuilt, to generate targeted evidence packets for
+   frontier-model analysis of every Google SEO chain category. Findings to Astra **before** any implementation; do not
+   modify or upload the original material.
+2. **Continue M5.4 independently** (research task engine) per `docs/NEXT_STEPS.md`.
+
+### Audit — `docs/AUDIT-GOOGLE-ALGO-WIKI.md`
+
+Measured on disk (read-only; nothing created, edited, moved or copied out):
+
+- 11,039 files, 71.7 MB, **not a git repository**. Top level: `README.md`, `PROJECT.md`, `SCHEMA.md`, `index.md`,
+  `log.md`, a stray `algo_penalty_reference.html`, and `raw/` + `wiki/`.
+- `raw/reference/` holds the hexdoc: `google_api_content_warehouse` hex packages for **six versions**
+  (0.2.0 → 0.6.1) with `_outer/contents.tar.gz`, `metadata.config`, `CHECKSUM`, an `extracted/` Elixir tree
+  (10,931 `.ex` files) and a per-version `factors-index.json`, plus `version-diffs.json` and `versions-summary.json`.
+- Canonical `factors-index.json` (v0.4.0): **2,593 modules / 14,031 attributes / 129 categories**;
+  **2,033 module summaries** and **9,520 attribute descriptions** — so `PROJECT.md`'s standing claim that descriptions
+  are empty strings is out of date, and semantic (not just name) verification is possible. 789 modules/attributes cite
+  internal `go/…` links, 476 carry internal markers, 6 mention `Qstar`, 30 `NSR`: the text is Google's internal proto
+  commentary, not public API documentation.
+- Version history: 0.2.0 and 0.3.0 identical (2,587 / 14,062 / 128); 0.4.0 is the peak; 0.4.0 → 0.5.0 deletes **2,419
+  modules (93.3%)** and wipes **127 of 129 categories**; 0.6.x adds 14 legitimate public modules.
+- Written knowledge: 39 `.md` files, **21 wiki pages, 79,075 words** (18 source pages, 2 analysis, 1 master reference of
+  504 KB), no front matter, **3,200 wikilinks of which 3,048 are unresolved** (2,712 `factor-*`), authority tags in
+  use: `[SCRUBBED]` 2,675, `[HEXDOC]` 149, `[TESTIMONY]` 60, `[SPECULATIVE]` 37, `[LIKELY]` 31, `[NOT FOUND]` 9.
+- `raw/sources/` 17 captures (11 PDF practitioner articles, 2 TXT, 4 Google Search Central Markdown captures from
+  2026-08-23). The single "patent" raw file is a 0.4 KB secondary blurb, not patent text.
+- **Empty:** `raw/testimonies/`, `raw/assets/`, `wiki/concepts/`, `wiki/entities/`, `wiki/testimonies/` — so the whole
+  DOJ testimony class named in `PROJECT.md` is missing and the 60 `[TESTIMONY]` tags rest on secondary descriptions.
+- No search/index/extraction tooling at all: no SQLite/CSV/Parquet, no scripts of any kind, no saved queries; the
+  extraction script that built `factors-index.json` was not kept; no git and no manifest.
+- Verdict: **yes, it can be the foundation without being rebuilt** — consumed in place, read-only, as an external
+  source root. Recommended architecture (proposal, not implemented): gitignored `local/sources.local.json` +
+  `scripts/local-kb-index.mjs` (field index with per-version survival, page index, manifest) +
+  `scripts/local-kb-packets.mjs` emitting `smc.evidence-packet.v1` per chain category into `local/kb/packets/`
+  (gitignored), with `[HEXDOC]` treated as "the name exists", never as SMC `confirmed`. The vault is never vendored
+  into this public repository.
+
+### M5.4 — what was built
+
+- `assets/js/task-rules.js` (pure): `TASK_STATES` (`open` | `in-progress` | `answered` | `blocked`), labels and badge
+  mapping, `taskState`, `dueState` (overdue / soon within 7 days / unscheduled), `taskSlug`, `nextTaskId` (never
+  re-uses an id), `taskTrail` (task → paper → claim → evidence, reporting a missing paper rather than assuming it) and
+  `validateTaskRecord`.
+- `assets/js/research-tasks.js`: the queue view for any repository whose registry entry declares the `task` kind —
+  header counters per state, `aria-pressed` state filters, task cards (labelled state badge, review-date chip,
+  next step, blocking sources) with a `Trail: task → paper → claim → evidence` `<details>` block, a draft workbench
+  (`localStorage` `smc.tasks.draft.v1`), record JSON with copy/download, and a "Commit a task" import check that
+  refuses an id already in the file.
+- `app.js` routes the `task` kind there (`destroyTasksView` on navigation); `app.css` gains `.task-*` rules on the
+  existing graphite surfaces; `scripts/validate-data.mjs` gains the task rules and prints the queue by state.
+- Style notes: the paper workbench's `.paper-*` classes are reused for the JSON output/import blocks so the language
+  stays one language; state badges use the existing `.badge-*` classes so a state is never conveyed by colour alone.
+
+### Verification
+
+- `npm run validate` PASS — 158 nodes, 25 evidence records, 26 sources across 10 repositories, 713 collector records,
+  **5 research tasks (5 open)**, 6 runs, 0 errors, 1 known warning.
+- `screenshots/tmp/test-task-rules.mjs` — 21 checks (rules + a real render with a DOM stub) all pass.
+- `screenshots/tmp/test-tasks.mjs` — 11 validator cases (mutating `research-tasks.json` and
+  `smc-research-papers.json`, then restoring them) behave as expected.
+- `screenshots/tmp/audit-algo-wiki.mjs` — the read-only measurement script behind the audit numbers.
+- Not verified: human visual review of the task view in a real browser; the live Pages build of this commit.
+
+### Shell quirks seen again
+
+- `npm run validate` prints a literal `pm run validate` prefix from PowerShell; Node's
+  `MODULE_TYPELESS_PACKAGE_JSON` warning on stderr makes `node` exit "1" even when every check passes — read the check
+  lines, not the exit code.
+- A script under `screenshots/tmp/` must import the app with `../../assets/js/…`, not `./assets/js/…`.
+
+### Outstanding
+
+- Human visual review of `#/research-tasks` in a real browser (desktop and 390px).
+- Astra's decision on the local-vault integration (`docs/AUDIT-GOOGLE-ALGO-WIKI.md` §8–§9).
+- Milestone 2 still paused; owner items still open: `workflow` scope for `.github/workflows/collect-sources.yml`, the
+  SparkToro leak record, the first SMC paper, and the patent throttle pause.
+
+

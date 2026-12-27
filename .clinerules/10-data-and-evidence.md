@@ -104,3 +104,24 @@ Chain prefixes: `gseo`, `bseo`, `gaeo`, `caeo` (ChatGPT AEO), `claeo` (Claude AE
 
 Any schema change must be backward compatible or include a migration in `assets/js/research-store.js`
 and a note in `docs/DECISIONS.md`. Run `npm run validate` after any data edit.
+
+## Research tasks (M5.4)
+
+- `data/research/research-tasks.json` (`recordPrefix: task`, kind `task`, source `src-owner-research-tasks`, `manual`)
+  is the queue of open questions. A task is **never evidence**: it may not be `reviewStatus: "promoted"` and its
+  `provenance` is always `owner-authored` (the collector never writes this file).
+- `details.state` is required and one of `open` | `in-progress` | `answered` | `blocked`; it is the only progress a
+  task carries. Optional: `details.paperId` (must name a committed record — checked after every records file is read),
+  `details.dueReview` (`YYYY-MM-DD`), `details.blockedBy` (registered `src-…` ids) and `details.nextStep`.
+- Task ids are permanent: `nextTaskId` in `assets/js/task-rules.js` never re-uses one, and the import check refuses an
+  id already recorded. A task's draft lives in `localStorage` (`smc.tasks.draft.v1`); the view never writes the file.
+- `app.js` routes a repository to the task queue when its registry entry declares the `task` kind — never by a
+  repository id. The task → paper → claim → evidence trail is derived at render time and is a reading aid, not a link
+  record: it never writes `nodeIds` or `reviewStatus`.
+
+## Local source vaults
+
+- An external local vault (for example `D:\google-algo-wiki`) is read-only. Nothing from it is committed, uploaded or
+  copied into `data/`; any derived index or packet belongs in a gitignored local directory.
+- A packet built from a vault is a lead document. A field name existing in a leaked package does not confirm a claim,
+  a weighting or a mechanism, and no packet may change a node `status` or add an evidence record.

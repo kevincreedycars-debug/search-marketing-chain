@@ -36,12 +36,26 @@ D-012. Optional follow-ups, only on direction:
 
 Delivered: M5.1 scheduled collection and the run log (`18f7153`), M5.2 source expansion — the Industry News
 repository (7 publisher feeds, 95 records), two more DOJ sources, patent forward-citation discovery (9 → 45 patents) and
-measured `error` / `disconnected` write-back — and **M5.3, the SMC Research Papers workbench** (2026-12-27): the tenth
+measured `error` / `disconnected` write-back — **M5.3, the SMC Research Papers workbench** (2026-12-27): the tenth
 repository `smc-research-papers` with its three templates, the template → research packet → committed record JSON flow,
-read-only evidence triage over the whole collection and the `spap-…` paper schema. Registry: 26 sources across 10
-repositories; 713 records across 9 records files (one of them, `smc-research-papers`, empty by design until the owner
-commits the first paper); 6 runs logged; patents at 94 of a 150 watch cap. See `docs/ACTIVE_MILESTONE.md` and
-`docs/DECISIONS.md` D-013 / D-014 / D-015 / D-016.
+read-only evidence triage over the whole collection and the `spap-…` paper schema — and **M5.4, the research task
+engine** (2026-12-27): the `research-tasks` queue with its four states, optional paper link, review date, blocking
+sources and next step, the task → paper → claim → evidence trail, the draft workbench and the import check
+(`docs/DECISIONS.md` D-017). Registry: 26 sources across 10 repositories; 713 records across 9 records files (one of
+them, `smc-research-papers`, empty by design until the owner commits the first paper); 5 research tasks (5 open);
+6 runs logged; patents at 94 of a 150 watch cap. See `docs/ACTIVE_MILESTONE.md` and `docs/DECISIONS.md`
+D-013 / D-014 / D-015 / D-016 / D-017.
+
+**Next: M5.5 — evidence integration and monitoring**, as described above. Scheduled re-review from `lastReviewed`
+stays blocked until Milestone 2 is unpaused.
+
+**Proposed, awaiting Astra's decision — local Knowledge Base from `D:\google-algo-wiki`.** The owner's local Google
+leaks vault was audited read-only (`docs/AUDIT-GOOGLE-ALGO-WIKI.md`): it can be the foundation of a local SMC Knowledge
+Base without being rebuilt, consumed in place as an external read-only source root, with a gitignored local index
+(`scripts/local-kb-index.mjs`) and per-chain-category evidence packets (`scripts/local-kb-packets.mjs`,
+`smc.evidence-packet.v1`) for frontier-model analysis. It must never be vendored into this public repository, and a
+packet is a lead document — never evidence, never a promotion. No code written yet; the audit's recommendations 1–4 in
+§9 are the proposed sequence.
 
 Not yet landed: `.github/workflows/collect-sources.yml` (owner action: `gh auth refresh -h github.com -s workflow`, then
 commit and push the untracked file) — until then the daily schedule does not exist and the run log only grows from local

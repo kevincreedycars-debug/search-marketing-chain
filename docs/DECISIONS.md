@@ -276,3 +276,30 @@ whole repository the source had already built.
   **Consequence:** `google-patents.json` keeps 94 records while its source reads `error`; the next patents batch waits
   for the throttle to clear.
 
+## D-017 — Research tasks are a queue, and a task is never evidence (2026-12-27)
+
+Milestone 5.4 makes `research-tasks` actionable: a task now carries a state, an optional paper link, an optional
+review date, the claim nodes it concerns and the sources that block it, drafted in the browser and committed by hand.
+
+- **The four states.** `details.state` is `open`, `in-progress`, `answered` or `blocked`, and it is the only progress
+  a task carries. `answered` means the question was answered elsewhere — a committed paper, a committed record — not
+  that the task is proof of anything. A task with no state, or with a state outside that list, is an error.
+- **A task is never evidence.** `scripts/validate-data.mjs` refuses a `task` record whose `reviewStatus` is
+  `promoted`, and refuses one whose `provenance` is `auto-collected`: tasks are written by the owner, never fetched.
+  Nothing in the task view writes a node `status`, adds an `evidence.json` record or touches
+  `data/research/research-register.json`.
+- **Links are resolved, not assumed.** `details.paperId` must name a record that exists in some records file; because
+  the paper may live in another file, the validator checks it after every records file has been read, so repository
+  order cannot change the answer. `details.blockedBy` entries must be registered `src-…` ids. `details.dueReview` is
+  a `YYYY-MM-DD` date; a task with no date is unscheduled, not late.
+- **The trail is derived.** The task view renders task → paper → claim → evidence from the loaded data, printing
+  `primary checked` only where an evidence record already carries `primaryChecked`. A hop that cannot be resolved
+  says so ("Not committed yet").
+- **Routing is declared, not hardcoded.** `app.js` opens the task queue for any repository whose registry entry
+  declares the `task` kind — the same data-driven discriminator that `repo.templatesFile` provides for papers — so no
+  repository id appears in presentation code.
+- **Why:** the paper workbench needed a queue behind it, and a queue is only honest if completing a task cannot by
+  itself promote anything. **Consequence:** `research-tasks` renders the queue and the task workbench instead of the
+  plain records list; its five owner-authored tasks stay as they were, all `open`, and any new task arrives as a
+  record the owner commits. Evidence adjudication (Milestone 2) is untouched and still paused.
+

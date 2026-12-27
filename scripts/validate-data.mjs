@@ -667,6 +667,12 @@ if (templatesDoc) {
 const PROVENANCE = ['auto-collected', 'owner-authored'];
 const REVIEW_STATUS = ['unreviewed', 'reviewed', 'promoted', 'excluded'];
 const recordIds = new Set();
+// A research task (M5.4) records a question that is still open. Its state is the only progress it
+// carries, and details.paperId is resolved against every records file once they have all been
+// read, so the order of the repositories in the registry cannot change the answer.
+const TASK_STATES = ['open', 'in-progress', 'answered', 'blocked'];
+const taskPaperLinks = [];
+const taskStats = { total: 0, open: 0, 'in-progress': 0, answered: 0, blocked: 0 };
 
 function countRecords(records) {
   return {
@@ -825,6 +831,50 @@ for (const repo of repoIndex.values()) {
       }
     }
 
+    // ---- Research task (M5.4): the queue behind a paper. A task records a question that is still
+    // open, so details.state is the only progress it carries. It is never evidence, it is never
+    // promoted, and the sources it names as blocking must be registered.
+    if (record.kind === 'task') {
+      if (record.reviewStatus === 'promoted') {
+        err(at + ': a task cannot be "promoted": it records an open question, it is not an evidence record');
+      }
+      if (record.provenance !== 'owner-authored') {
+        err(at + ': a task is written by the owner: provenance must be "owner-authored"');
+      }
+      const details = record.details && typeof record.details === 'object' ? record.details : {};
+      if (!TASK_STATES.includes(details.state)) {
+        err(at + ': details.state must be one of ' + TASK_STATES.join(', '));
+      }
+      taskStats.total += 1;
+      if (TASK_STATES.includes(details.state)) taskStats[details.state] += 1;
+      if (details.nextStep !== undefined && !text(details.nextStep)) {
+        err(at + ': details.nextStep must be a non-empty string when present');
+      }
+      if (details.dueReview !== undefined && !isoDate(details.dueReview)) {
+        err(at + ': details.dueReview must be YYYY-MM-DD');
+      }
+      if (details.paperId !== undefined) {
+        if (!text(details.paperId) || !SLUG.test(details.paperId)) {
+          err(at + ': details.paperId must be a record id');
+        } else {
+          taskPaperLinks.push({ at: at, paperId: details.paperId });
+        }
+      }
+      if (details.blockedBy !== undefined) {
+        if (!Array.isArray(details.blockedBy)) {
+          err(at + ': details.blockedBy must be an array of source ids');
+        } else {
+          details.blockedBy.forEach((id) => {
+            if (!text(id) || !/^src-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) {
+              err(at + ': details.blockedBy entry "' + id + '" must be a source id');
+            } else if (!sourceIndex.has(id)) {
+              err(at + ': details.blockedBy entry "' + id + '" is not a registered source');
+            }
+          });
+        }
+      }
+    }
+
     if (record.provenance === 'auto-collected') {
       const source = sourceIndex.get(record.sourceId);
       if (!declaredSources.includes(record.sourceId)) err(at + ': sourceId "' + record.sourceId + '" is not declared in sourceIds');
@@ -868,6 +918,14 @@ for (const repo of repoIndex.values()) {
   registryStats.records += doc.records.length;
   registryStats.unreviewed += doc.records.filter((record) => record.reviewStatus === 'unreviewed').length;
 }
+
+// A task may name the paper it is behind, and the paper may live in another records file, so the
+// link is only resolvable once every records file has been read.
+taskPaperLinks.forEach((link) => {
+  if (!recordIds.has(link.paperId)) {
+    err(link.at + ': details.paperId "' + link.paperId + '" is not a committed record');
+  }
+});
 
 // ------------------------------------------------------ collection status (M5.1)
 
@@ -1054,6 +1112,10 @@ console.log(
 );
 console.log(
   '  ' + registryStats.records + ' collector record(s), ' + registryStats.unreviewed + ' unreviewed'
+);
+console.log(
+  '  ' + taskStats.total + ' research task(s): ' + taskStats.open + ' open, ' + taskStats['in-progress'] + ' in progress, ' +
+    taskStats.answered + ' answered, ' + taskStats.blocked + ' blocked'
 );
 console.log(
   '  collection status: ' + statusStats.runs + ' run(s) logged, newest ' + statusStats.lastRunId +

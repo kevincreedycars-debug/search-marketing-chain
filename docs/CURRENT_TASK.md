@@ -2,6 +2,63 @@
 
 ## Task
 
+Milestone 5.4 — the research task engine (done 2026-12-27), plus the read-only audit of the owner's local Google
+algorithm leak vault `D:\google-algo-wiki` (findings and recommended architecture in `docs/AUDIT-GOOGLE-ALGO-WIKI.md`,
+awaiting Astra's decision; nothing was copied out of the vault).
+
+### M5.4 — research task engine
+
+- **Repository:** `research-tasks` (`dest: research-tasks`, `recordPrefix: task`, kind `task`,
+  `data/research/research-tasks.json`, 5 owner-authored records, all `details.state: "open"`). Routing is
+  data-driven: `app.js` opens the task queue for any repository whose registry entry declares the `task` kind.
+- **States:** `details.state` is `open` | `in-progress` | `answered` | `blocked`; `answered` means the question was
+  answered elsewhere, and the task itself proves nothing. `details.dueReview` is an optional `YYYY-MM-DD` review
+  date (overdue / due within seven days / unscheduled), `details.paperId` an optional link to a committed paper,
+  `details.blockedBy` an optional list of registered source ids, `details.nextStep` the next check to run.
+- **View** (`#/research-tasks`): header counters per state, state filters (`aria-pressed` buttons), task cards with a
+  labelled state badge, review-date chip, next step and a `Trail: task → paper → claim → evidence` disclosure that
+  resolves every hop from loaded data (a paper that is not committed says "Not committed yet"; evidence chips read
+  `primary checked` only where the evidence record already carries `primaryChecked`).
+- **Workbench:** draft form for the fields above with the draft in `localStorage` (`smc.tasks.draft.v1`), emitted
+  record JSON with copy/download, and a "Commit a task" import check that refuses an id already recorded (task ids are
+  permanent and never re-used). **The view never writes the repository**; the owner pastes the JSON and commits it.
+- **Validator:** `details.state` must be one of the four, a task may not be `promoted` or `auto-collected`,
+  `details.paperId` must name a committed record (resolved after every records file is read, so registry order
+  cannot change the answer), `details.blockedBy` entries must be registered `src-…` sources, `details.dueReview` must
+  be `YYYY-MM-DD`; the run summary now prints the queue by state.
+
+### Audit of `D:\google-algo-wiki` (read-only)
+
+- 11,039 files / 71.7 MB, Obsidian vault, not a git repository; hexdoc `factors-index.json` 2,593 modules /
+  14,031 attributes / 129 categories (2,033 summaries, 9,520 descriptions), six archived versions, 21 wiki pages
+  (79,075 words), 17 raw captures, `raw/testimonies/`, `raw/assets/`, `wiki/concepts/` and `wiki/entities/` empty.
+- Verdict: it can be the foundation of a local SMC Knowledge Base without being rebuilt — consumed **in place,
+  read-only**, with a gitignored local index and evidence packets, never vendored into this public repository.
+
+Next: **M5.5 (evidence integration and monitoring)** per `docs/NEXT_STEPS.md`. Owner items still open: the `workflow`
+scope for `.github/workflows/collect-sources.yml`, the SparkToro leak record, the first SMC paper, and the patent
+throttle pause.
+
+## Definition of done (M5.4)
+
+- `assets/js/task-rules.js` and `assets/js/research-tasks.js` added; `app.js`, `app.css`, `scripts/validate-data.mjs`
+  extended; no repository id hardcoded (routing on the declared `task` kind).
+- `npm run validate` PASS (0 errors, 1 known warning) and the summary reports the task queue by state.
+- `screenshots/tmp/test-task-rules.mjs` (21 checks) and `screenshots/tmp/test-tasks.mjs` (11 validator cases) pass.
+- `docs/DECISIONS.md` D-017, mandates, project memory and `CHANGELOG.md` updated; committed and pushed.
+
+## Status
+
+Complete on 2026-12-27: `npm run validate` PASS — 158 nodes, 25 evidence records, 26 sources across 10 repositories,
+713 collector records, **5 research tasks (5 open, 0 in progress, 0 answered, 0 blocked)**, 6 runs logged, 1 known
+warning (`research-register.json: no repository-backed research ingested yet`). The task view renders all five
+committed tasks with their labels and trails; nothing in the milestone writes a node status, an evidence record or
+`research-register.json`. Evidence adjudication (Milestone 2) remains **paused**.
+
+---
+
+## Previous task
+
 Milestone 5.3 — the SMC Research Papers workbench: templates, a research packet, validated record import and the tenth
 repository (done 2026-12-27).
 

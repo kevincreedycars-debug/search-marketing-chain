@@ -32,6 +32,23 @@ Last updated: 2026-12-27
     with `minWords` on the required ones) and `data/research/smc-research-papers.json`, which holds **0 records** by
     design. Source `src-owner-smc-papers` is `manual`. A paper is a versioned report (`details.revisions[]` 1…n),
     never an evidence record; it can never be `promoted`.
+  - Research task engine (Milestone 5.4, 2026-12-27): `research-tasks` (`dest: research-tasks`, `recordPrefix: task`,
+    kind `task`, 5 owner-authored records, all `details.state: "open"`) is now a queue rather than a records list.
+    `assets/js/task-rules.js` holds the pure rules (the four states, `taskSlug`, `nextTaskId`, `dueState`,
+    `taskTrail`, `validateTaskRecord`) and `assets/js/research-tasks.js` renders the queue, the workbench and the
+    import check at `#/research-tasks`; `app.js` routes any repository whose registry entry declares the `task` kind
+    there. A task carries `details.state` (`open` | `in-progress` | `answered` | `blocked`), optional `paperId`,
+    `dueReview`, `blockedBy` and `nextStep`, and the view resolves task → paper → claim → evidence from loaded data.
+    A task is never evidence: the validator refuses `promoted` and `auto-collected` tasks, and the view never writes
+    the repository (`docs/DECISIONS.md` D-017).
+  - Local Google leaks vault (audit only, 2026-12-27): `D:\google-algo-wiki` was audited read-only at the owner's
+    request — 11,039 files, 71.7 MB, Obsidian vault, not a git repository; hexdoc `factors-index.json` 2,593 modules /
+    14,031 attributes / 129 categories (2,033 summaries, 9,520 attribute descriptions — `PROJECT.md`'s "descriptions
+    are empty" note is out of date), six archived versions, 21 wiki pages (79,075 words), 17 raw captures;
+    `raw/testimonies/`, `raw/assets/`, `wiki/concepts/` and `wiki/entities/` are empty and 3,048 of 3,200 wikilinks
+    are unresolved. Findings and the recommended architecture (a gitignored local index plus per-category evidence
+    packets, the vault consumed in place and never vendored into this public repository) are in
+    `docs/AUDIT-GOOGLE-ALGO-WIKI.md`, awaiting Astra's decision. Nothing was copied out of the vault.
   - Industry News and patent discovery (Milestone 5.2, 2026-12-26): `industry-news` (`dest: research-news`,
     `recordPrefix: ind`, kind `industry-post`) collects seven publisher RSS feeds — Search Engine Journal 20, Search
     Engine Roundtable 15, Semrush 20, Ahrefs 10, WordStream 10, Bing Webmaster blog 10, Moz 10 — each source with its own
@@ -54,9 +71,9 @@ Last updated: 2026-12-27
     and each source in the registry carries `lastRunOutcome`, `lastRunRecords` and `consecutiveFailures`. The
     collector fetches a source only when its `collectionFrequency` is due (`--force` / `--only=` bypass) and never
     changes a node status, an evidence record or a record's `reviewStatus`.
-- Dashboard: `index.html`, `assets/css/app.css`, ten ES modules in `assets/js/` (`app.js`, `chain-view.js`,
+- Dashboard: `index.html`, `assets/css/app.css`, twelve ES modules in `assets/js/` (`app.js`, `chain-view.js`,
   `evidence-panel.js`, `research-store.js`, `research-view.js`, `research-repository.js`, `research-papers.js`,
-  `paper-templates.js`, `research-triage.js`, `data.js`).
+  `paper-templates.js`, `research-tasks.js`, `task-rules.js`, `research-triage.js`, `data.js`).
   - v0.2 north-star redesign (2026-12-23): extruded graphite stage bars, branching module rows, stage bands drawn
     from the optional `stages` metadata in each chain file, flowing SVG connectors, emerald/amber status badges and a
     restyled contextual evidence panel. Re-clicking the selected node (or Escape) clears the selection and the panel.
@@ -374,6 +391,24 @@ Last updated: 2026-12-27
 - **Not verified for M5.3:** the workflow-driven run (file still untracked, see above); the first SMC paper itself —
   `data/research/smc-research-papers.json` holds 0 records until the owner commits one. The live check is an HTTP/JSON
   read of the deployed assets (the browser harness ran locally, not against the live URL).
+- **Milestone 5.4 validation (2026-12-27):** `npm run validate` PASS — 158 nodes, 25 evidence records, 26 sources
+  across 10 repositories (15 connected, 4 blocked, 1 error, 1 not-configured, 5 manual), 713 collector records,
+  **5 research tasks (5 open, 0 in progress, 0 answered, 0 blocked)**, 6 runs, 0 errors, 1 known warning.
+  `screenshots/tmp/test-task-rules.mjs` — 21 checks pass: `taskSlug`, `nextTaskId` (never re-uses an id), unknown
+  state falling back to `open`, overdue vs unscheduled review dates, a valid task accepted and a `promoted` task
+  refused, then the real task view rendered against the committed data with a DOM stub (header, queue, all five
+  committed tasks, the labelled state badge, the trail disclosure, the blocking-source hop, the four workbench
+  states and the import panel). `screenshots/tmp/test-tasks.mjs` — 11 validator cases behave as expected: the
+  committed queue passes, a complete task behind a committed paper passes, and a task whose paper is not committed,
+  a missing or unknown state, a `promoted` task, an `auto-collected` task, an unregistered `blockedBy` source, a
+  malformed `dueReview` and an unknown node id all fail. Not verified: human visual review in a real browser (the
+  task view has only been rendered headlessly) and the live Pages build of this commit.
+- **Local vault audit (2026-12-27, read-only):** `D:\google-algo-wiki` inspected without writing — 11,039 files /
+  71.7 MB, not a git repository, 39 Markdown files (21 wiki pages, 79,075 words), hexdoc `factors-index.json`
+  2,593 modules / 14,031 attributes / 129 categories with 2,033 module summaries and 9,520 attribute descriptions,
+  six archived hex versions with computed diffs, 17 raw captures, empty `raw/testimonies/`, `raw/assets/`,
+  `wiki/concepts/` and `wiki/entities/`, 3,048 of 3,200 wikilinks unresolved. Report and proposal:
+  `docs/AUDIT-GOOGLE-ALGO-WIKI.md`.
 
 
 ## Known state of the research content
