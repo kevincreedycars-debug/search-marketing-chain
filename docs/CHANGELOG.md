@@ -30,6 +30,13 @@
 - Nothing in this repository. No new view, no new data file, no new schema: no infrastructure milestone was
   started.
 
+### Verified
+
+Live check of commit `43071c1` against the deployed Pages URL (`screenshots/tmp/live-m55-views.mjs`, Chrome
+DevTools Protocol): 39 checks, ALL CHECKS PASSED — the refreshed ledger is served (`gseo-quality` packet words
+3196), `#/research-health` and `#/research-progress` render from the live files, 0px overflow at 390×844, no
+console errors.
+
 ### Not changed
 
 No node status, evidence record, register entry or record `reviewStatus` moved. Evidence adjudication

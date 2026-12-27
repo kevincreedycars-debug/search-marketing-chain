@@ -46,6 +46,30 @@ Infrastructure is finished; this is the first session of the research programme.
 - `npm run validate` PASS — 158 nodes, 719 records (713 at the newest run), 11 tasks, 16 categories
   (16 packet-ready), 6 task links, 0 errors, 1 known warning (empty repository register).
 
+### Verification
+
+- KB: `npm run validate -- --drift` → **53 checks passed**; `progress.mjs derive --apply` → SMC validator PASS;
+  `npm run packets -- --all` → 16 packets on the rebuilt index; `npm run packets -- --category=gseo-quality --astra`
+  → handoff written.
+- SMC: `npm run validate` PASS — 158 nodes, 719 records (713 at the newest run), 11 tasks (11 open), 16 categories
+  (16 packet-ready), 6 task links, 0 papers, 0 errors, 1 known warning (empty repository register).
+- **Live check of the two views against the deployed Pages URL** (`screenshots/tmp/live-m55-views.mjs`, run after
+  commit `43071c1` was pushed): **39 checks, ALL CHECKS PASSED** — the deployed ledger is the refreshed one
+  (`gseo-quality` packet words 3196, matching the commit) and both views render from the live files: 19 nav links;
+  `#/research-health` digest "15 of 26 sources connected | 16 automated · 10 manual or not configured | 1 need
+  attention | 3 due now", the patents row with its `Error` badge and "1 consecutive failed attempt", backlog
+  "3 due now | 13 waiting for their next slot | 10 manual or not configured", run panel "Records now 719 across 9
+  records files | At the newest run run-20261227T123129Z: 713 records (snapshot)" with the 6-record difference
+  explained, 5 run rows, schedule "0 past due | 0 due within 30 days | 158 scheduled | 158 nodes dated",
+  "11 tasks in the queue | 0 with a review date"; `#/research-progress` header "16 categories | 37 nodes · 30
+  confirmed | 16 at packet ready | 0 beyond packet ready | Ledger derived 2026-12-27", 16 cards all `packet-ready`,
+  5 stage rows, 6 filter buttons, 80 artefact rows, 16 done, the Content Quality card naming its 2 tasks, the
+  empty-state filter round trip; `#/google-seo` 37 nodes / 16 categories, `#/research-tasks` 11 cards,
+  `#/research-papers` 24 cards; 0px horizontal overflow at 390×844 on both views, 44px Menu button and stage-filter
+  targets; no console errors. Captures `live-r1-{health,progress,health-mobile,progress-mobile}.png`, report
+  `live-r1-views.txt`.
+- Not done: a human visual pass over the two views (headless captures only so far).
+
 ### Findings worth keeping
 
 - The evidence bug (`links['smc-evidence']` vs `smcEvidence`) had been invisible since KB1 because no validation

@@ -73,6 +73,16 @@ Last updated: 2026-12-27
   from PDF text — 3 SMC evidence records, 4 gaps, no patent or court record), the two open research tasks, the
   artefact paths that move the ledger (`research/google-seo/gseo-quality/{analysis.md,review.md,
   adjudication.json}`), Prompt 1 ready to paste and the standing prohibitions.
+- **Live-verified (2026-12-27, commit `43071c1`)**: `screenshots/tmp/live-m55-views.mjs` drove `#/research-health`
+  and `#/research-progress` against the Pages URL over the Chrome DevTools Protocol — **39 checks, ALL CHECKS
+  PASSED**. The deployed ledger is the refreshed one (`gseo-quality` packet words 3196) and matches the commit;
+  the health digest read "15 of 26 sources connected | 16 automated · 10 manual or not configured | 1 need
+  attention | 3 due now"; the run panel read "Records now 719 across 9 records files | At the newest run
+  run-20261227T123129Z: 713 records (snapshot)" with the 6-record difference explained; the progress header read
+  "16 categories | 37 nodes · 30 confirmed | 16 at packet ready | 0 beyond packet ready | Ledger derived
+  2026-12-27" over 16 `packet-ready` cards; 0px horizontal overflow at 390×844 on both views; no console errors.
+  Captures `screenshots/tmp/live-r1-{health,progress,health-mobile,progress-mobile}.png`. A human visual pass is
+  still outstanding.
 
 ## Research monitoring (M5.5, 2026-12-27)
 
