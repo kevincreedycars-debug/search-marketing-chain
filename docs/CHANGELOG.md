@@ -51,7 +51,7 @@
   `screenshots/tmp/test-intake-rules.mjs` 46 checks; `screenshots/tmp/cdp-m6.mjs` → **ALL CHECKS PASSED (56
   checks)** over the real journey (URL, X post, Substack article, pasted text, note, PDF, DOCX, screenshot,
   experiment proposal → bridge → ingest → status round trip); KB `validate-kb.mjs` → 62 checks.
-- Live verification (`screenshots/tmp/live-m6.mjs`, commit `904fd71`) → **ALL CHECKS PASSED (21 checks)** against
+- Live verification (`screenshots/tmp/live-m6.mjs`, commit `904fd71`) → **ALL CHECKS PASSED (22 checks)** against
   the GitHub Pages URL: the nine M6 files match the commit byte for byte, "+ Add Research" opens the dialog, the
   bridge reads as not running on Pages, a note submitted live stays in that browser and nothing reached the
   Knowledge Base, both new views render (queue with its card, register empty), `#/google-seo` unchanged at 37

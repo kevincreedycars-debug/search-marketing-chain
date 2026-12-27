@@ -50,7 +50,7 @@ Last updated: 2026-12-27
   an OAuth client secret cannot live on a public static site and the other routes need a token server). No
   frontier-model analysis was run; Milestone 2 stays paused.
 - **Live-verified (2026-12-27, commits `b3a46af` and `904fd71`)**: `screenshots/tmp/live-m6.mjs` drove the deployed
-  Pages URL over the Chrome DevTools Protocol — **21 checks, ALL CHECKS PASSED**. The live `index.html` and all nine
+  Pages URL over the Chrome DevTools Protocol — **22 checks, ALL CHECKS PASSED**. The live `index.html` and all nine
   M6 files are byte-identical to the commit; the sidebar lists 21 destinations and the chip reads "Milestone 6 ·
   Research intake"; "+ Add Research" is in the live top bar; the dialog opens with its five tabs and reports the
   local bridge as **not running** (correct on Pages — a loopback request from an https page is blocked); a note
