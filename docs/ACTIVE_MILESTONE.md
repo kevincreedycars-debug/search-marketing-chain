@@ -22,9 +22,10 @@ committed and pushed as `10766d6`, and live-verified (recorded in `1271ca5`).
 **KB1 (the local Knowledge Base over `D:\google-algo-wiki`, Astra-approved 2026-12-27)** is built and validated as a
 separate local workspace at `D:\SMC Knowledge Base` — outside this repository, no remote, derived material
 gitignored, vault untouched. **M5.5 (evidence integration and source-health monitoring)** is code-complete,
-validated, browser-verified, committed and pushed — `#/research-health` and `#/research-progress`, the derived
-progress ledger, the run-log totals distinction (D-019), the six activated research tasks, the KB import path for
-papers / adjudication proposals / evidence proposals (D-021) and PDF text extraction (D-022).
+validated, browser-verified, committed and pushed as `02f4b14`, and live-verified against the Pages URL —
+`#/research-health` and `#/research-progress`, the derived progress ledger, the run-log totals distinction (D-019),
+the six activated research tasks, the KB import path for papers / adjudication proposals / evidence proposals
+(D-021) and PDF text extraction (D-022).
 Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, node status, evidence record or
 register entry changed.
 

@@ -516,6 +516,15 @@ Last updated: 2026-12-27
   tasks (5 → 11 tasks).
 - **Not verified for M5.5:** human visual review of the two new views in a real browser (headless Edge plus
   screenshot review only); the live Pages build of this commit (verified after the push, see below).
+- **Live verification for M5.5 (commit `02f4b14`, 2026-12-27, harness `screenshots/tmp/live-m55.mjs`):** pushed to
+  `main`; the deployed `index.html` is HTTP 200 and carries both new nav links and the chip "Milestone 5.5 ·
+  Research monitoring"; `assets/js/research-health.js` (8,070), `research-monitor.js` (16,699),
+  `research-progress.js` (11,658), `data.js`, `app.js` and `assets/css/app.css` are HTTP 200 and byte-identical to
+  the committed files after CRLF normalisation; the served `data/research/gseo-research-progress.json` is
+  `smc.research-progress.v1` with 16 categories all `packet-ready` and 6 task links; the served run log has 6 runs,
+  `scope: "newest-run"`, `recordsAtRun: 713` and no legacy `records` key; `research-tasks.json` serves 11 records,
+  all `open`; `sources.json` serves 26 sources with the patents source at `error`, `consecutiveFailures: 1`. The
+  browser harness ran locally only.
 
 
 ## Known state of the research content

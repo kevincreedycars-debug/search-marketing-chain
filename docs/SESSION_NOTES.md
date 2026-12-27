@@ -79,6 +79,10 @@ Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.
   reverted; `tasks.mjs import --apply` merged the six candidates.
 - Not verified: human visual review of the two views in a real browser; the live Pages check is recorded in
   `docs/CURRENT_STATE.md` after the push.
+- Live check of commit `02f4b14` (`screenshots/tmp/live-m55.mjs`): both nav links and the Milestone 5.5 chip on the
+  deployed `index.html`; all five JS/CSS files byte-identical to the commit; the ledger serves 16 categories at
+  `packet-ready` with 6 task links; the run log serves `scope: newest-run`, `recordsAtRun: 713`, no legacy
+  `records`; 11 tasks all `open`; 26 sources with the patents source at `error`.
 - Scratch harnesses left in `screenshots/tmp/` (gitignored): `test-m55.mjs`, `cdp-m55.mjs`, `probe-m55.mjs`,
   `balance.mjs`, `rm-check.mjs`, `bisect.mjs`, `m55-*.txt/png`, `cdp-profile-m55`.
 
