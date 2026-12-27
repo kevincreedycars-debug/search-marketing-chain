@@ -1114,6 +1114,73 @@ function validateProgressCategory(entry, index, at, chainCategory) {
 }
 
 
+// ------------------------------------------------------ SEO experiment register (M6)
+
+// data/research/seo-experiments.json is the owner-committed register of tests on the owner's own
+// sites. The dashboard reads it and never writes it, and it never creates or launches a test. An
+// experiment result is an observation on one site: it is not evidence for a node, so nothing here
+// changes a node status, adds an evidence record or promotes anything.
+const EXPERIMENT_FILE = 'data/research/seo-experiments.json';
+const EXPERIMENT_SCHEMA = 'smc.seo-experiments.v1';
+const EXPERIMENT_STATUSES = ['proposed', 'approved', 'active', 'paused', 'completed', 'abandoned'];
+const EXPERIMENT_ID = /^exp-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const experimentStats = { total: 0, byStatus: {} };
+
+function validateExperiments(doc) {
+  const at = EXPERIMENT_FILE + ': ';
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) {
+    err(at + 'must be a JSON object');
+    return;
+  }
+  if (doc.schema !== EXPERIMENT_SCHEMA) err(at + 'schema must be "' + EXPERIMENT_SCHEMA + '"');
+  if (!isoDate(doc.updated)) err(at + 'updated must be a date');
+  if (!Array.isArray(doc.records)) {
+    err(at + 'records must be an array');
+    return;
+  }
+  const seen = new Set();
+  doc.records.forEach((record, index) => {
+    const recAt = at + 'records[' + index + ']: ';
+    if (!record || typeof record !== 'object' || Array.isArray(record)) {
+      err(recAt + 'must be an object');
+      return;
+    }
+    experimentStats.total += 1;
+    if (typeof record.id !== 'string' || !EXPERIMENT_ID.test(record.id)) err(recAt + 'id must be exp-<slug>');
+    else if (seen.has(record.id)) err(recAt + 'duplicate id "' + record.id + '"');
+    else seen.add(record.id);
+    if (!text(record.name)) err(recAt + 'name is required');
+    if (!EXPERIMENT_STATUSES.includes(record.status)) err(recAt + 'status must be one of ' + EXPERIMENT_STATUSES.join(', '));
+    else experimentStats.byStatus[record.status] = (experimentStats.byStatus[record.status] || 0) + 1;
+    if (!isUrl(record.testSite)) err(recAt + 'testSite must be an absolute https URL');
+    ['hypothesis', 'methodology', 'control', 'treatment'].forEach((key) => {
+      if (!text(record[key])) err(recAt + key + ' is required');
+    });
+    if (!Array.isArray(record.baseline)) err(recAt + 'baseline must be an array of measurements');
+    if (record.startDate !== undefined && !isoDate(record.startDate)) err(recAt + 'startDate must be YYYY-MM-DD');
+    if (record.endDate !== undefined && !isoDate(record.endDate)) err(recAt + 'endDate must be YYYY-MM-DD');
+    if (record.status === 'completed' && !text(record.conclusions)) {
+      err(recAt + 'a completed experiment records its conclusions');
+    }
+    ['results', 'conclusions'].forEach((key) => {
+      if (record[key] !== undefined && typeof record[key] !== 'string') err(recAt + key + ' must be text');
+    });
+    if (record.nodeIds !== undefined) {
+      if (!Array.isArray(record.nodeIds)) err(recAt + 'nodeIds must be an array');
+      else record.nodeIds.forEach((id) => {
+        if (!globalNodes.has(id)) err(recAt + 'nodeIds entry "' + id + '" is not a known node');
+      });
+    }
+    // An experiment is a test, not proof: the register may not carry an evidence record or a
+    // promotion of any kind.
+    ['promoted', 'evidenceId', 'evidenceIds'].forEach((key) => {
+      if (record[key] !== undefined) err(recAt + key + ' is not allowed: an experiment never carries evidence or a promotion');
+    });
+  });
+}
+
+validateExperiments(readJson(EXPERIMENT_FILE));
+
 // ------------------------------------------------------ collection status (M5.1)
 
 // data/research/collection-status.json is the run log written by scripts/collect-sources.mjs:
@@ -1340,6 +1407,12 @@ console.log(
   '  research progress: ' + progressStats.categories + ' categor' + (progressStats.categories === 1 ? 'y' : 'ies') + ' (' +
     Object.keys(progressStats.byStage).sort().map((key) => progressStats.byStage[key] + ' ' + key).join(', ') +
     '), ' + progressStats.tasks + ' task link(s), ' + progressStats.papers + ' paper link(s)'
+);
+console.log(
+  '  seo experiments: ' + experimentStats.total + ' committed record(s)' +
+    (experimentStats.total
+      ? ' (' + Object.keys(experimentStats.byStatus).sort().map((key) => experimentStats.byStatus[key] + ' ' + key).join(', ') + ')'
+      : ' (the register is empty until the owner commits one)')
 );
 console.log('');
 

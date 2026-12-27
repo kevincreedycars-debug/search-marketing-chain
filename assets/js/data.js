@@ -50,6 +50,7 @@ export const state = {
   registry: { updated: null, repositories: [], sources: [] },
   collectionStatus: null,
   researchProgress: null,
+  experiments: null,
   repositories: new Map(),
   templates: new Map()
 };
@@ -119,6 +120,15 @@ async function loadRepositories() {
   } catch (error) {
     state.researchProgress = null;
     console.warn('Research progress ledger unavailable:', error);
+  }
+
+  // The SEO Experiment Register (M6) is a committed data file the owner writes. It ships empty
+  // and the register view renders without it.
+  try {
+    state.experiments = await fetchJson('data/research/seo-experiments.json');
+  } catch (error) {
+    state.experiments = null;
+    console.warn('SEO experiment register unavailable:', error);
   }
 }
 

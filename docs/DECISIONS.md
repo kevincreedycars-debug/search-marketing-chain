@@ -446,3 +446,48 @@ the place to add OCR (tesseract) if such a file ever appears.
 index, and the nine PDFs become searchable (966 → 1,245 chunks). `scripts/validate-kb.mjs` checks that all nine
 are indexed with chunks and that the extraction hashes match the manifest.
 
+
+## D-023 — Private research intake runs through a loopback bridge into the local Knowledge Base (2026-12-27)
+
+**Context:** the owner asked for a "+ Add Research" intake that accepts links, X posts and threads, Substack
+articles, PDF/DOCX/TXT/Markdown uploads, screenshots, pasted text, notes and proposed SEO experiments, gives each
+one a permanent id, a date, a source type and a processing status, and keeps the private material off the public
+GitHub Pages site — while staying reachable by the Knowledge Base and future research sessions. The browser-local
+Research Inbox cannot do that on its own: Astra cannot see `localStorage`.
+
+**Decision:** the dashboard keeps the record in the browser (`localStorage smc.intake.v1` for the submission,
+IndexedDB `smc-intake/files` for the uploaded bytes) and offers it to `scripts/intake-server.mjs` in
+`D:\SMC Knowledge Base` — a loopback HTTP server on `127.0.0.1:8788` that writes bundle files into the gitignored
+`intake/incoming/`. `npm run intake -- ingest --apply` then validates each submission with
+`assets/js/intake-rules.js`, stores the file bytes, extracts text (PDF via MuPDF, DOCX via `node:zlib`,
+TXT/Markdown/pasted text as it stands, an image stored without OCR), dedupes against the ledger and against
+`smc_records.url`, indexes it and reports a status back through `intake/status.json`. Without the bridge the queue
+exports the same bundle as a download the owner drops into `intake/incoming/`.
+
+Rules that follow: a submission never changes a node status, adds an evidence record or writes
+`research-register.json`; the six statuses are `submitted`, `processing`, `awaiting-analysis`, `analysed`,
+`integrated`, `blocked`; an outcome classification (supports / challenges a claim, proposes a mechanism or node,
+proposes an experiment, no further action) is a lead, never a promotion; a submitted URL is a pointer and is not
+fetched, so pasted text or a screenshot is the stated alternative for an inaccessible page; nothing is published —
+`intake/` and `kb/intake-text/` are gitignored and `validate-kb.mjs` proves the ledger, files, texts and index
+agree (62 checks with the intake tables present).
+
+**Why not Google Drive:** the simplest authenticated route to a private Drive folder needs an OAuth client, and a
+static public site cannot hold a client secret; an API key or service account would need a token server this
+project does not have (and would add an external account). It stays an owner-authorised option with no code until
+the owner decides to authorise it; the loopback bridge already meets the requirement that nothing has to be found
+by hand.
+
+## D-024 — The SEO Experiment Register is owner-committed data; the dashboard never creates or launches a test (2026-12-27)
+
+**Context:** the owner asked for a dedicated section for proposed and active SEO tests carrying name, test site,
+hypothesis, methodology, control and treatment, baseline, dates, results, conclusions and status — with the
+explicit rule that experiments are never created or launched automatically.
+
+**Decision:** `data/research/seo-experiments.json` (`smc.seo-experiments.v1`, `exp-<slug>` ids) is a committed
+file the owner writes; `#/seo-experiments` renders it read-only, filters by status, links each node reference to
+its chain and lists experiment *proposals* from the private intake beside it as proposals only. An experiment
+proposed with "+ Add Research" stays in the intake until the owner commits a record. `scripts/validate-data.mjs`
+enforces the shape (required fields, dates, a completed experiment needs conclusions, node ids must resolve) and
+refuses `promoted`, `evidenceId` and `evidenceIds`: an experiment result is an observation on one site, never
+evidence for a node.

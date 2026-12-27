@@ -10,6 +10,10 @@ import { renderPapersView, destroyPapersView } from './research-papers.js';
 import { renderTasksView, destroyTasksView } from './research-tasks.js';
 import { renderMonitorView, destroyMonitorView } from './research-monitor.js';
 import { renderProgressView, destroyProgressView } from './research-progress.js';
+import { initIntake, renderIntakeView, destroyIntakeView } from './research-intake.js';
+import { renderExperimentsView, destroyExperimentsView } from './seo-experiments.js';
+import { intakeCounts } from './intake-rules.js';
+import * as intakeStore from './intake-store.js';
 import * as store from './research-store.js';
 
 const DEFAULT_DEST = 'google-seo';
@@ -23,6 +27,13 @@ const RESEARCH_DESTS = {
 const MONITOR_DESTS = {
   'research-health': { title: 'Research Health', sub: 'Source health, collection backlog and the re-review schedule' },
   'research-progress': { title: 'Research Progress', sub: 'Google SEO categories at the research stage their artefacts support' }
+};
+
+// The private research intake (M6) and the SEO experiment register are destinations of their own
+// too: the queue of submissions and the tests proposed or committed on the owner's own sites.
+const INTAKE_DESTS = {
+  'research-intake': { title: 'Research Intake', sub: 'Private submissions, their processing status and the local Knowledge Base hand-off' },
+  'seo-experiments': { title: 'SEO Experiments', sub: 'Proposed and active tests — hypothesis, method, baseline and result' }
 };
 
 const els = {};
@@ -65,6 +76,10 @@ function updateCounts() {
   const counts = store.counts(store.loadRecords());
   setCount('research-inbox', counts.pending + counts.underReview, counts.pending + ' pending · ' + counts.underReview + ' under review');
   setCount('research-ingested', counts.ingested, counts.ingested + ' marked ingested in this browser');
+  const intake = intakeCounts(intakeStore.loadSubmissions());
+  setCount('research-intake', intake.total, intake.total + ' submission' + (intake.total === 1 ? '' : 's') + ' · ' + (intake.byStatus['awaiting-analysis'] || 0) + ' awaiting analysis');
+  const experiments = state.experiments && Array.isArray(state.experiments.records) ? state.experiments.records.length : 0;
+  setCount('seo-experiments', experiments, experiments + ' committed experiment' + (experiments === 1 ? '' : 's'));
   (state.registry.repositories || []).forEach((repo) => {
     const doc = state.repositories.get(repo.id);
     if (!doc) return;
@@ -173,6 +188,25 @@ function renderRoute() {
   destroyTasksView();
   destroyMonitorView();
   destroyProgressView();
+  destroyIntakeView();
+  destroyExperimentsView();
+
+  const intake = INTAKE_DESTS[dest];
+  if (intake) {
+    markActiveNav(dest);
+    setHead(intake.title, intake.sub, intake.title);
+    els.view.innerHTML = '';
+    renderEvidenceEmpty(els.evidenceBody);
+    if (dest === 'research-intake') {
+      renderIntakeView(els.view, { onToast: toast, onChange: updateCounts });
+      activeCleanup = () => destroyIntakeView();
+    } else {
+      renderExperimentsView(els.view, { onToast: toast });
+      activeCleanup = () => destroyExperimentsView();
+    }
+    window.scrollTo(0, 0);
+    return;
+  }
 
   const monitor = MONITOR_DESTS[dest];
   if (monitor) {
@@ -311,6 +345,8 @@ async function boot() {
     onSendToInbox: sendToInbox,
     onClose: () => setSheet(false)
   });
+  // "+ Add Research" is part of the shell, so it is available on every screen.
+  initIntake({ onToast: toast, onChange: updateCounts });
 
   try {
     await loadAll();

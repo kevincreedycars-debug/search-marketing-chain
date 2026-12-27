@@ -32,6 +32,25 @@ D-012. Optional follow-ups, only on direction:
   sources stay blocked until a permitted retrieval route exists.
 - A record → research-node link (adjudication), which needs Milestone 2 and is the only path from a record to green.
 
+## Milestone 6 — Research intake and experiment management (complete, 2026-12-27)
+
+Delivered: `+ Add Research` on every screen (Links, Paste text, Upload, Note, Experiment) with an assigned source
+type, a permanent `sub-YYYYMMDD-xxxx` id, the submission date and a six-state processing status; the private intake
+queue `#/research-intake`; the loopback intake bridge and the `npm run intake` ingest in the local Knowledge Base
+(PDF text via MuPDF, DOCX text via `node:zlib`, dedupe, index, status feed); the outcome-classification
+infrastructure that never promotes; and the SEO Experiment Register `#/seo-experiments` over the owner-committed
+`data/research/seo-experiments.json`. See `docs/ACTIVE_MILESTONE.md` and `docs/DECISIONS.md` D-023 / D-024.
+
+Optional follow-ups, only on direction:
+
+- Run `npm run intake-server` in `D:\SMC Knowledge Base` while adding research, then `npm run intake -- ingest
+  --apply`; `npm run intake -- show <id>` is how Astra reads a submission.
+- The first committed experiment record in `data/research/seo-experiments.json` (the register ships empty).
+- A classification workflow that files a submission's outcome against a task or a paper — this is Milestone 2
+  (paused), and nothing in the intake may be promoted without it.
+- A Google Drive inbox, only if the owner authorises an OAuth client and a token server (D-023 explains why it is
+  not built); URL fetching and screenshot OCR are likewise deliberate non-goals for now.
+
 ## Milestone 5 — Automation (in progress, 2026-12-27)
 
 Delivered: M5.1 scheduled collection and the run log (`18f7153`), M5.2 source expansion — the Industry News

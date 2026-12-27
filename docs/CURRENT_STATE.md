@@ -10,6 +10,46 @@ Last updated: 2026-12-27
   build `built`, HTTP 200 on 2026-12-21.
 - Stack: static HTML + CSS + native ES modules, no build step, no runtime dependencies.
 
+## Milestone 6 — Research intake and experiment management (2026-12-27)
+
+- **`+ Add Research` on every screen**: `#addResearchBtn` in the top bar (`index.html`), bound once at boot by
+  `assets/js/research-intake.js`. One dialog with five tabs — Links, Paste text, Upload, Note, Experiment —
+  accepting single or multiple URLs, X posts and threads, Substack articles, PDF/DOCX/TXT/Markdown uploads, images
+  and screenshots, pasted text, personal notes and proposed SEO experiments. The source type is assigned from the
+  input (host, extension, mime, form), never typed; each submission gets a permanent `sub-YYYYMMDD-xxxx` id, the
+  submission date, its type and the status `Submitted`. On phones the dialog docks as a bottom sheet and the button
+  reads "+ Add".
+- **Two new destinations** (sidebar **21**, version chip "Milestone 6 · Research intake"): **`#/research-intake`**
+  (the queue: status counters, `aria-pressed` status filters, one card per submission with its type, date, delivery
+  and processing chips, the finding classification, the node reference field and the finding textarea, plus Deliver
+  / Add pasted content instead / Mark blocked / Delete) and **`#/seo-experiments`** (the SEO Experiment Register from
+  the owner-committed `data/research/seo-experiments.json`, read-only, with the intake's experiment proposals listed
+  separately as proposals).
+- **Rules live once** in `assets/js/intake-rules.js`: the eleven source types, the six statuses, the five outcome
+  classifications, `canonicalUrl`, `fingerprint`, `sourceTypeFor`, `nextSubmissionId`, `dedupeKey`,
+  `validateSubmission`, `validateExperiment`, bundle build/parse and the merge rule. The Knowledge Base imports the
+  same file, so a submission the browser accepts is the submission the ingest validates.
+- **Private by construction**: the record is in `localStorage smc.intake.v1`, the uploaded bytes in IndexedDB
+  `smc-intake/files` with a sha256; both are offered to the loopback intake bridge in the Knowledge Base
+  (`scripts/intake-server.mjs`, `127.0.0.1:8788`) and never to the public site. Without the bridge the queue exports
+  the same bundle (with the file bytes) for a manual drop into `intake/incoming/` (`docs/DECISIONS.md` D-023).
+- **Knowledge Base side** (`D:\SMC Knowledge Base`, local only): `scripts/intake-server.mjs` (`npm run
+  intake-server`), `scripts/intake.mjs` (`npm run intake -- status | show <id> | ingest [--apply]`), the three
+  additive intake tables in `scripts/lib/schema.sql`, `intake/` allowed by `scripts/lib/config.mjs` and gitignored,
+  and nine intake checks in `scripts/validate-kb.mjs` — **62 checks passed** with the tables present.
+- **Verification**: `npm run validate` PASS (158 nodes, 719 records, 11 tasks, 0 experiments committed, 0 errors,
+  1 known warning); `screenshots/tmp/test-intake-rules.mjs` → **46 checks passed**; `screenshots/tmp/cdp-m6.mjs` →
+  **ALL CHECKS PASSED (56 checks)** driving the real journey: a URL, an X post, a Substack article, pasted text, a
+  note, a PDF (149 words extracted by PyMuPDF), a DOCX (69 words from `word/document.xml`), a screenshot (stored,
+  not OCR'd) and an experiment proposal → the bridge → `npm run intake -- ingest --apply` → the status round trip
+  back into the queue, plus `#/google-seo` (37 nodes / 16 categories), `#/research-tasks` (11 cards), 0px overflow
+  at 390px on both new views, no console errors. The journey's nine test submissions were removed from the KB intake
+  afterwards, so the owner's queue starts empty.
+- **Not built, by design**: a URL is never fetched (a link is a pointer; pasted text or a screenshot is the stated
+  alternative), screenshots are not OCR'd, and no Google Drive inbox exists yet (D-023 records the investigation:
+  an OAuth client secret cannot live on a public static site and the other routes need a token server). No
+  frontier-model analysis was run; Milestone 2 stays paused.
+
 ## Local Knowledge Base (KB1, 2026-12-27)
 
 - Location: **`D:\SMC Knowledge Base`** — a separate local workspace with its own git repository and **no remote**;
@@ -180,10 +220,11 @@ Last updated: 2026-12-27
     and each source in the registry carries `lastRunOutcome`, `lastRunRecords` and `consecutiveFailures`. The
     collector fetches a source only when its `collectionFrequency` is due (`--force` / `--only=` bypass) and never
     changes a node status, an evidence record or a record's `reviewStatus`.
-- Dashboard: `index.html`, `assets/css/app.css`, fifteen ES modules in `assets/js/` (`app.js`, `chain-view.js`,
+- Dashboard: `index.html`, `assets/css/app.css`, nineteen ES modules in `assets/js/` (`app.js`, `chain-view.js`,
   `evidence-panel.js`, `research-store.js`, `research-view.js`, `research-repository.js`, `research-papers.js`,
   `paper-templates.js`, `research-tasks.js`, `task-rules.js`, `research-triage.js`, `research-health.js`,
-  `research-monitor.js`, `research-progress.js`, `data.js`).
+  `research-monitor.js`, `research-progress.js`, `intake-rules.js`, `intake-store.js`, `research-intake.js`,
+  `seo-experiments.js`, `data.js`).
   - v0.2 north-star redesign (2026-12-23): extruded graphite stage bars, branching module rows, stage bands drawn
     from the optional `stages` metadata in each chain file, flowing SVG connectors, emerald/amber status badges and a
     restyled contextual evidence panel. Re-clicking the selected node (or Escape) clears the selection and the panel.

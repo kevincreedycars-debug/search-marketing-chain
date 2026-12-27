@@ -243,6 +243,44 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
 - The monitor and progress views are read-only renderers: no control writes to a chain, a node, an evidence
   record or the register.
 
+## Current research intake mandate (M6, 2026-12-27)
+
+- **`+ Add Research` is in the top bar on every screen** (`#addResearchBtn`, `assets/js/research-intake.js`). It
+  opens one dialog with five tabs — Links, Paste text, Upload, Note, Experiment — and accepts single or multiple
+  URLs, X posts and threads, Substack articles, PDF/DOCX/TXT/Markdown uploads, images and screenshots, pasted text,
+  personal notes and proposed SEO experiments. The **source type is assigned, never typed**: the host for a link
+  (`x-thread`, `substack`, `url`), the file type for an upload, the form otherwise.
+- **Every submission gets a permanent id** (`sub-YYYYMMDD-xxxx`), a submission date, a source type and the status
+  `Submitted`. The six statuses are `submitted`, `processing`, `awaiting-analysis`, `analysed`, `integrated`,
+  `blocked` (`assets/js/intake-rules.js`). `analysed` and `integrated` are never set by an intake action.
+- **Private by construction.** The record lives in `localStorage smc.intake.v1`, uploaded bytes in IndexedDB
+  `smc-intake/files`, and both are offered to the local intake bridge (`scripts/intake-server.mjs` in
+  `D:\SMC Knowledge Base`, loopback `127.0.0.1:8788`) which writes bundles into the gitignored `intake/incoming/`.
+  Nothing private is ever committed to this repository or served by Pages: the public site only renders the
+  queue this browser holds. Without the bridge the queue exports the same bundle for a manual drop.
+- **Processing belongs to the Knowledge Base** (`npm run intake -- ingest --apply`): it validates each submission
+  with `assets/js/intake-rules.js`, stores the bytes, extracts text (PDF via MuPDF, DOCX via `node:zlib`, pasted
+  text as it stands, an image stored without OCR), dedupes against the ledger and `smc_records.url`, indexes the
+  text and reports the status back (`intake/status.json`, `GET /status`). **No Astra call, no paid LLM API, no
+  network fetch of a submitted URL**: a link is a pointer, and pasted text or a screenshot is the stated
+  alternative for a page that cannot be read. Google Drive was investigated and deferred (`docs/DECISIONS.md`
+  D-023).
+- **A submission is a pointer, never evidence.** It never changes a node `status`, adds an evidence record or edits
+  `research-register.json`. The outcome classification (`supports-claim`, `challenges-claim`,
+  `proposes-mechanism`, `proposes-experiment`, `no-action`) is a lead for adjudication (Milestone 2, paused); the
+  finding keeps its provenance (URL / file / pasted text) and its `nodeIds`.
+- **`#/research-intake`** is the queue: status filters, one `.record.record-collected.intake-card` per submission
+  with its type, date, delivery state and processing chips, plus the classification, node reference and finding
+  fields. `Blocked` is the one status the owner sets in the browser; everything else comes from the Knowledge Base.
+- **`#/seo-experiments`** is the **SEO Experiment Register** (D-024): `data/research/seo-experiments.json`
+  (`smc.seo-experiments.v1`, `exp-<slug>`, ships empty) read-only, plus the experiment proposals from the private
+  intake listed as proposals. The dashboard never creates, schedules or launches a test, and an experiment result
+  is an observation on one site, never evidence for a node. `scripts/validate-data.mjs` enforces the shape and
+  refuses `promoted` / `evidenceId` on an experiment.
+- Sidebar: **21 destinations**; version chip "Milestone 6 · Research intake". `intake/` stays gitignored in the
+  Knowledge Base and `validate-kb.mjs` proves the ledger, files, texts and index agree (62 checks with the intake
+  tables present).
+
 ## Core architecture rules
 
 1. **Data is separate from presentation.** Chains live in `data/chains/*.json`, evidence in `data/evidence.json`,

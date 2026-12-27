@@ -56,6 +56,20 @@ The dashboard must read as search intelligence software, not a generic statistic
   tasks") and a difference between the run snapshot and the current totals is explained in words, never left as two
   numbers side by side.
 
+- `+ Add Research` (M6) is a `.btn.btn-primary.add-research-btn` in the top bar on every screen, labelled
+  "+ Add Research" on desktop and "+ Add" on phones through the existing `.btn-long` / `.btn-short` spans. Its
+  dialog (`#intakeDialog`, `role="dialog"`, `aria-modal="true"`) uses the graphite surfaces with a row of
+  `aria-selected` mode tabs (Links, Paste text, Upload, Note, Experiment), a scrolling body and a footer that
+  carries the bridge status line (`.intake-bridge.is-on` when connected). On phones it docks as a bottom sheet
+  (`top: auto; bottom: 0; border-radius: 16px 16px 0 0`) the way the evidence panel does. No new palette and no
+  per-status colour: statuses use the shared `.badge-*` classes.
+- `#/research-intake` renders the queue with `aria-pressed` status filters and one `.record.record-collected`
+  `.intake-card` per submission (type, date, delivery and processing chips, classification select, node reference
+  field, finding field) plus the `.intake-caveat` line that says a classification is a lead. `#/seo-experiments`
+  renders each experiment as a `.record.record-collected` `.exp-card` with labelled `.exp-field` rows
+  (hypothesis, methodology, control, treatment, baseline list, results, conclusions, dates) and node references as
+  deep-link chips.
+
 ## Accessibility and responsiveness
 
 - All interactive elements are real buttons/links with visible focus outlines and keyboard support.

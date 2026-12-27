@@ -1,5 +1,58 @@
 # CHANGELOG
 
+## 2026-12-27 — Milestone 6: research intake and experiment management
+
+### Added
+
+- **`+ Add Research` in the top bar of every screen** (`index.html` `#addResearchBtn`, `assets/js/research-intake.js`):
+  one accessible dialog with five tabs — Links, Paste text, Upload, Note, Experiment. Multiple URLs, X posts and
+  threads and Substack articles typed from the host, PDF/DOCX/TXT/Markdown/image uploads, pasted text, personal
+  notes and proposed SEO experiments; each submission gets a permanent `sub-YYYYMMDD-xxxx` id, the submission date,
+  its source type and the status `Submitted`. On phones the dialog docks as a bottom sheet and the button reads
+  "+ Add".
+- **`assets/js/intake-rules.js`** — the pure rules, also imported by the Knowledge Base: eleven source types, six
+  statuses (`submitted`, `processing`, `awaiting-analysis`, `analysed`, `integrated`, `blocked`), five outcome
+  classifications (supports / challenges a claim, proposes a mechanism or node, proposes an experiment, no further
+  action), `canonicalUrl`, `fingerprint`, `sourceTypeFor`, `nextSubmissionId`, `dedupeKey`, `validateSubmission`,
+  `validateExperiment`, bundle build/parse and the merge rule.
+- **`assets/js/intake-store.js`** — submissions in `localStorage smc.intake.v1`, uploaded bytes in IndexedDB
+  `smc-intake/files` with a sha256, the loopback intake bridge client, the status round trip, bundle export/import.
+- **`#/research-intake`** — the intake queue: status counters, `aria-pressed` filters, one card per submission with
+  its type, date, delivery and processing chips, the finding classification, the node reference field and the
+  finding textarea. `Blocked` is the only status the browser sets.
+- **`#/seo-experiments`** — the SEO Experiment Register (`assets/js/seo-experiments.js`) over the new
+  `data/research/seo-experiments.json` (`smc.seo-experiments.v1`, `exp-<slug>` ids, 0 records): read-only committed
+  experiments with name, test site, hypothesis, methodology, control and treatment, baseline, dates, results,
+  conclusions and status, plus the intake's experiment proposals as proposals. Nothing is created or launched.
+- **Knowledge Base** (`D:\SMC Knowledge Base`, local only): `scripts/intake-server.mjs` (loopback bridge on
+  `127.0.0.1:8788`, writes bundles into the gitignored `intake/incoming/`), `scripts/intake.mjs` (`status`,
+  `show <id>`, `ingest [--apply]` — validates with the SMC rules, stores bytes, extracts PDF text with MuPDF and
+  DOCX text with `node:zlib`, dedupes, indexes `intake_submissions` / `intake_chunks` / `intake_fts`, prunes rows
+  the ledger dropped), three additive tables in `scripts/lib/schema.sql`, `intake/` allowed by
+  `scripts/lib/config.mjs` and gitignored, `npm run intake` / `npm run intake-server`, nine intake checks in
+  `scripts/validate-kb.mjs` (62 checks with the tables present).
+
+### Changed
+
+- `assets/js/app.js`: `INTAKE_DESTS` routes, `initIntake()` at boot, counts for the two new destinations, cleanup on
+  navigation. `assets/js/data.js`: optional load of the experiment register. `assets/css/app.css`: the M6 block
+  (dialog, tabs, queue and register cards) with no new palette. `index.html`: two nav links (sidebar **21**
+  destinations), the top-bar button and the chip "Milestone 6 · Research intake".
+- `scripts/validate-data.mjs` validates the experiment register (required fields, dates, baseline array, a completed
+  experiment needs conclusions, node ids resolve, `promoted` / `evidenceId` refused) and prints its count.
+- Docs: `docs/DECISIONS.md` D-023 (the loopback bridge, the submission rules, the Google Drive investigation) and
+  D-024 (the register is owner-committed; nothing is launched); the M6 mandate in `AGENTS.md`, `.clinerules/10` and
+  `.clinerules/20`; project memory (`CURRENT_STATE`, `CURRENT_TASK`, `ACTIVE_MILESTONE`, `SESSION_NOTES`,
+  `NEXT_STEPS`).
+
+### Verification
+
+- `npm run validate` PASS (158 nodes, 719 records, 11 tasks, 0 experiments, 0 errors, 1 known warning);
+  `screenshots/tmp/test-intake-rules.mjs` 46 checks; `screenshots/tmp/cdp-m6.mjs` → **ALL CHECKS PASSED (56
+  checks)** over the real journey (URL, X post, Substack article, pasted text, note, PDF, DOCX, screenshot,
+  experiment proposal → bridge → ingest → status round trip); KB `validate-kb.mjs` → 62 checks.
+
+
 ## 2026-12-27 — Research programme R1: packets regenerated on the PDF-aware index, provenance validated, Content Quality handoff
 
 ### Changed

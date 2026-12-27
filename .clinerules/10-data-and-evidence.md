@@ -19,6 +19,28 @@
 
 Chain prefixes: `gseo`, `bseo`, `gaeo`, `caeo` (ChatGPT AEO), `claeo` (Claude AEO), `moc`.
 
+## Research intake (M6)
+
+- A submission is a **private pointer**: `sub-YYYYMMDD-xxxx` (permanent, never re-used), `submittedAt`,
+  `sourceType` (`url`, `x-thread`, `substack`, `pdf`, `docx`, `txt`, `markdown`, `image`, `text`, `note`,
+  `experiment`), one of the six statuses (`submitted`, `processing`, `awaiting-analysis`, `analysed`, `integrated`,
+  `blocked`) and a `provenance` block naming the URL, the file (name, mime, bytes, sha256) or the pasted text. The
+  rules live once in `assets/js/intake-rules.js` and are re-used by `scripts/intake.mjs` and
+  `scripts/validate-kb.mjs`.
+- **Nothing private is committed here.** The record lives in `localStorage smc.intake.v1`, file bytes in
+  IndexedDB `smc-intake/files`; both travel only to the loopback bridge (`scripts/intake-server.mjs` in the
+  Knowledge Base) or to an exported bundle the owner drops into `intake/incoming/`. Never add an intake record, a
+  file or a bundle to `data/`, and never fetch a submitted URL.
+- **A submission is never evidence**: no node `status`, no `data/evidence.json` record, no
+  `research-register.json` entry, and a submission is never `promoted`. An outcome classification
+  (`supports-claim`, `challenges-claim`, `proposes-mechanism`, `proposes-experiment`, `no-action`) is a lead; the
+  finding keeps its provenance and its `nodeIds`.
+- **`data/research/seo-experiments.json`** (`smc.seo-experiments.v1`, `exp-<slug>`) is owner-committed: required
+  fields `name`, `testSite`, `hypothesis`, `methodology`, `control`, `treatment`, `baseline[]`, `status`
+  (`proposed`, `approved`, `active`, `paused`, `completed`, `abandoned`); optional `startDate`, `endDate`,
+  `results`, `conclusions`, `nodeIds`; a `completed` experiment needs `conclusions`. It may not carry `promoted`,
+  `evidenceId` or `evidenceIds`, and the dashboard never creates or launches a test.
+
 ## Evidence discipline
 
 - `status` on a node is either `"confirmed"` (green) or `"suspected"` (orange). Orange is the default.

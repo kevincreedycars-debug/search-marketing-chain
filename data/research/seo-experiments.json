@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "schema": "smc.seo-experiments.v1",
+  "updated": "2026-12-27",
+  "description": "SEO Experiment Register: proposed, active and completed tests on the owner's own test sites. Each record states the hypothesis it tests, the site, the methodology, the control and treatment, the baseline measurements, the dates, the results and the conclusion.",
+  "note": "Owner-committed data. The dashboard renders this file and never writes it, and it never creates, schedules or launches an experiment: an experiment proposed through '+ Add Research' stays in the private intake until the owner commits a record here. An experiment result is an observation on one site, never a confirmed node.",
+  "records": []
+}

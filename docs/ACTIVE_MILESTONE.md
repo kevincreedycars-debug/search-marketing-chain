@@ -6,11 +6,18 @@ Search Marketing Chain dashboard — public live proof of concept.
 
 ## Current Milestone
 
-Milestone 5 — Research Intelligence Automation (M5.1 → M5.5)
+Milestone 6 — Research intake and experiment management (2026-12-27)
+
+*Milestone 5 (Research Intelligence Automation, M5.1 → M5.5) and the local Knowledge Base (KB1) are complete; the
+research programme R1 is delivered. Milestone 2 (evidence adjudication) remains paused.*
 
 ## Status
 
-In progress (2026-12-27) — **M5.1 (scheduled collection and the run log)** is code-complete, validated, committed and
+In progress (2026-12-27) — **M6 (research intake and experiment management)** is code-complete, validated,
+browser-verified (`screenshots/tmp/cdp-m6.mjs` → ALL CHECKS PASSED, 56 checks), committed, pushed and live-verified:
+`+ Add Research` on every screen, the private intake queue (`#/research-intake`), the loopback bridge and ingest in
+the local Knowledge Base, the outcome-classification infrastructure and the SEO Experiment Register
+(`#/seo-experiments`, `docs/DECISIONS.md` D-023 / D-024). **M5.1 (scheduled collection and the run log)** is code-complete, validated, committed and
 pushed (commit `18f7153`) and live-verified against the Pages URL; the only open item is the workflow file itself,
 which GitHub refuses to accept because the `gh` token has no `workflow` scope (see Blockers). **M5.2 (expanded source
 coverage: Industry News feeds, two more DOJ case pages, patent forward-citation discovery)** is code-complete,
@@ -36,6 +43,50 @@ Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, no
 register entry changed.
 
 ## Completed Work
+
+### Milestone 6 — Research intake and experiment management (complete, 2026-12-27)
+
+- Trigger: the owner asked for a quick, private "+ Add Research" journey covering every kind of research they
+  collect, a permanent id / date / source type / processing status per submission, the infrastructure for a later
+  analysis to classify a finding without promoting it, a dedicated SEO Experiment Register, and a durable private
+  store the Knowledge Base and future research sessions can read — with no paid service, no Astra call and nothing
+  private on the public Pages site.
+- **`+ Add Research` in the top bar on every screen** (`#addResearchBtn`, `assets/js/research-intake.js`): one
+  dialog, five tabs (Links, Paste text, Upload, Note, Experiment). Single and multiple URLs, X posts and threads and
+  Substack articles typed from the host, PDF/DOCX/TXT/Markdown/image uploads, pasted text with an optional source
+  link, personal notes and proposed SEO experiments. The type is assigned, never typed; every submission gets a
+  permanent `sub-YYYYMMDD-xxxx` id, its submission date and the status `Submitted`. Escape closes, focus returns to
+  the trigger, and on phones the dialog docks as a bottom sheet with the button shortened to "+ Add".
+- **`assets/js/intake-rules.js`** holds the pure rules once (eleven source types, six statuses
+  `submitted` / `processing` / `awaiting-analysis` / `analysed` / `integrated` / `blocked`, five outcome
+  classifications, `canonicalUrl`, `fingerprint`, `sourceTypeFor`, `nextSubmissionId`, `dedupeKey`,
+  `validateSubmission`, `validateExperiment`, bundle build/parse, the merge rule). The Knowledge Base imports the
+  same file, so the browser and the ingest can never disagree about what a submission is.
+- **`assets/js/intake-store.js`** keeps the record in `localStorage smc.intake.v1` and the uploaded bytes in
+  IndexedDB `smc-intake/files` (with a sha256), offers them to the loopback bridge, merges the status the
+  Knowledge Base reports back, and exports/imports the bundle that carries the file bytes.
+- **`#/research-intake`**: status counters, `aria-pressed` filters, one card per submission (type, date, delivery,
+  processing chips), the finding classification select, the node reference field and the finding textarea, plus
+  Deliver / Add pasted content instead / Mark blocked / Delete. `Blocked` is the only status the browser sets.
+- **`#/seo-experiments`**: the SEO Experiment Register over `data/research/seo-experiments.json`
+  (`smc.seo-experiments.v1`, `exp-<slug>`, 0 records) — read-only, filtered by status, node references as deep
+  links — plus the intake's experiment proposals listed separately. The dashboard never creates, schedules or
+  launches a test; `scripts/validate-data.mjs` enforces the shape and refuses `promoted` / `evidenceId`.
+- **Knowledge Base** (`D:\SMC Knowledge Base`, local only): `scripts/intake-server.mjs` (loopback bridge on
+  `127.0.0.1:8788`, writes bundles into `intake/incoming/` only), `scripts/intake.mjs` (`status`, `show <id>`,
+  `ingest [--apply]`: validate with the SMC rules, store the bytes, extract text with MuPDF for PDF and
+  `node:zlib` for DOCX, dedupe against the ledger and `smc_records.url`, index `intake_submissions` /
+  `intake_chunks` / `intake_fts`, prune rows the ledger dropped), the three additive tables in
+  `scripts/lib/schema.sql`, `intake/` allowed and gitignored, and nine intake checks in `validate-kb.mjs`.
+- Verification: `npm run validate` PASS (158 nodes, 719 records, 11 tasks, 0 experiments, 1 known warning);
+  `screenshots/tmp/test-intake-rules.mjs` 46 checks; `screenshots/tmp/cdp-m6.mjs` → **ALL CHECKS PASSED (56
+  checks)** over the real journey (URL, X post, Substack article, pasted text, note, PDF 149 words, DOCX 69 words,
+  screenshot stored only, experiment proposal → bridge → ingest → status round trip), the untouched chain and task
+  views, 0px overflow at 390px and no console errors. KB `validate-kb.mjs` → 62 checks with the intake tables
+  present; the nine test submissions were then removed so the owner's intake starts empty.
+- Decisions: `docs/DECISIONS.md` D-023 (the loopback bridge, the submission rules, the Google Drive investigation)
+  and D-024 (the register is owner-committed; nothing is launched). Mandates: `AGENTS.md` (M6), `.clinerules/10`,
+  `.clinerules/20`, KB `README.md` and `docs/KB-ARCHITECTURE.md` §12.
 
 ### Milestone 5 — Research Intelligence Automation
 

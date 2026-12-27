@@ -2,6 +2,80 @@
 
 ## Task
 
+Milestone 6 — research intake and experiment management (2026-12-27). The owner asked for a quick "+ Add Research"
+journey for every kind of research they collect (links, X posts and threads, Substack articles, PDF/DOCX/TXT/Markdown
+uploads, images and screenshots, pasted text, personal notes, SEO experiments and test sites), a permanent id, a
+submission date, an assigned source type and a six-state processing status for each submission, the infrastructure
+for a future analysis to classify a finding (supports / challenges a claim, proposes a mechanism or node, proposes
+an experiment, no action) without ever promoting it to confirmed, and a dedicated SEO Experiment Register — with the
+private material kept off the public Pages site and made reachable by the Knowledge Base and future research
+sessions. No Astra call and no paid LLM API.
+
+### What was built (this repository)
+
+- **`+ Add Research` on every screen** (`index.html` top bar `#addResearchBtn`, `assets/js/research-intake.js`): one
+  dialog with five tabs (Links, Paste text, Upload, Note, Experiment). Multiple URLs per submission, an optional
+  title after a pipe, X/Twitter and Substack recognised from the host, PDF/DOCX/TXT/Markdown/image uploads,
+  pasted text with an optional source link, notes and experiments. `Esc` closes; on phones the dialog docks as a
+  bottom sheet and the button reads "+ Add".
+- **`assets/js/intake-rules.js`** — the pure rules, reused by the Knowledge Base: source types, the six statuses,
+  the outcome classifications, `canonicalUrl`, `fingerprint`, `sourceTypeFor`, `nextSubmissionId`
+  (`sub-YYYYMMDD-xxxx`, permanent), `dedupeKey`, `validateSubmission`, `validateExperiment`, bundle build/parse and
+  the merge rule (a known id is skipped).
+- **`assets/js/intake-store.js`** — the browser side: submissions in `localStorage smc.intake.v1`, file bytes in
+  IndexedDB `smc-intake/files` with a sha256, the loopback bridge client (`/ping`, `/intake`, `/status`,
+  `x-smc-intake-token`), the status round trip and the bundle export/import.
+- **`#/research-intake`** (`assets/js/research-intake.js`) — the queue: header counters per status, status filters
+  (`aria-pressed`), one card per submission with type/date/delivery/processing chips, the finding classification
+  select, the node reference field and the finding textarea, plus Deliver / Add pasted content instead / Mark
+  blocked / Delete. `Blocked` is the only status the browser sets; the rest come from the Knowledge Base.
+- **`#/seo-experiments`** (`assets/js/seo-experiments.js` + `data/research/seo-experiments.json`,
+  `smc.seo-experiments.v1`, 0 records) — the register: read-only committed experiments with every field the owner
+  asked for, a status filter, node references as deep links, and the experiment proposals from the private intake
+  listed separately as proposals. Nothing is created, scheduled or launched.
+- **`scripts/validate-data.mjs`** validates the register (required fields, `exp-<slug>` ids, dates, baseline array,
+  a completed experiment needs conclusions, node ids resolve, `promoted` / `evidenceId` refused) and the report
+  prints the experiment count. `data.js` loads the register optionally; `app.js` routes the two destinations,
+  initialises the intake on boot and counts both in the sidebar; `app.css` gains the M6 block (no new palette).
+- Sidebar **21 destinations**, version chip "Milestone 6 · Research intake".
+
+### What was built (Knowledge Base `D:\SMC Knowledge Base`, local only)
+
+- **`scripts/intake-server.mjs`** (`npm run intake-server`) — the loopback intake bridge on `127.0.0.1:8788`: it
+  writes bundle files into `intake/incoming/` only, allows localhost pages without a token and any other origin only
+  with the token (`intake/bridge.json`), serves `/ping` and `/status`, and never ingests.
+- **`scripts/intake.mjs`** (`npm run intake -- status | show <id> | ingest [--apply]`) — validates each submission
+  with this repository's `assets/js/intake-rules.js`, stores the bytes under `intake/files/<id>/`, extracts text
+  (PDF via MuPDF, DOCX from `word/document.xml` with `node:zlib`, TXT/Markdown/pasted text as it stands, images
+  stored without OCR, links as pointers), dedupes against the ledger and `smc_records.url`, writes
+  `kb/intake-text/<id>.txt`, indexes `intake_submissions` / `intake_chunks` / `intake_fts`, prunes rows the ledger no
+  longer holds and writes `intake/submissions.json` + `intake/status.json`.
+- **`scripts/lib/schema.sql`** gains the three additive intake tables; `scripts/lib/config.mjs` allows `intake/`;
+  `.gitignore` ignores it; **`scripts/validate-kb.mjs`** gained nine intake checks (62 with the tables present).
+
+### Definition of done
+
+- `npm run validate` PASS (0 errors, 1 known warning); `screenshots/tmp/test-intake-rules.mjs` 46 checks;
+  `screenshots/tmp/cdp-m6.mjs` → **ALL CHECKS PASSED (56 checks)** — the submission journey with a URL, an X post,
+  a Substack article, pasted text, a note, a PDF, a DOCX, a screenshot and an experiment proposal; the queue; the
+  bridge; the bundle; the ingest; the status round trip.
+- KB `validate-kb.mjs` → **62 checks passed** with the intake tables and ledger present; the journey data was then
+  removed so the owner's intake starts empty.
+- Docs: `docs/DECISIONS.md` D-023 and D-024, the mandate in `AGENTS.md`, `.clinerules/10` and `.clinerules/20`,
+  the KB's `README.md` and `docs/KB-ARCHITECTURE.md` §12, project memory and `CHANGELOG.md`; committed, pushed and
+  live-verified.
+
+### Not done, by design
+
+A submitted URL is not fetched (a link stays a pointer; pasted text or a screenshot is the stated alternative); a
+screenshot is not OCR'd; no Google Drive inbox was built (investigated and deferred in D-023: a public static site
+cannot hold an OAuth client secret and the alternatives need a token server); no frontier-model analysis was run;
+Milestone 2 (evidence adjudication) stays paused.
+
+---
+
+## Previous task — R1
+
 Research programme R1 — regenerate the sixteen research packets on the improved Knowledge Base index, validate
 their provenance and coverage, refresh the research progress register, verify the two monitoring views against the
 live deployment, and prepare the updated Content Quality packet for Astra (2026-12-27). No new infrastructure

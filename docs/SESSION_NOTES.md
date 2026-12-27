@@ -3,6 +3,89 @@
 Temporary handoff memory — the newest session entry comes first and earlier entries are kept below it as history.
 Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-27 — Milestone 6: research intake and experiment management
+
+### Done (this repository)
+
+- **`+ Add Research` on every screen**: `#addResearchBtn` in the top bar of `index.html` (`.btn-long` "Add Research"
+  / `.btn-short` "Add" on phones), bound once at boot by `initIntake()` in `assets/js/research-intake.js`. The
+  dialog (`#intakeDialog`, `role="dialog"`, `aria-modal`, five `aria-selected` tabs) covers Links, Paste text,
+  Upload, Note and Experiment. Submitting creates one record per item with an assigned `sub-YYYYMMDD-xxxx` id, the
+  submission date, the source type (host, extension, mime or form — never typed) and the status `Submitted`, then
+  offers it to the local intake bridge.
+- **`assets/js/intake-rules.js`** — pure rules reused by the Knowledge Base: eleven source types, the six statuses,
+  the five outcome classifications, `canonicalUrl`, `fingerprint`, `sourceTypeFor`, `nextSubmissionId`,
+  `dedupeKey` / `dedupeKeyFor` (a paste that rescues a link is its own submission; URLs dedupe on the canonical
+  form; files on the sha256), `validateSubmission`, `validateExperiment`, `buildBundle` / `parseBundle`,
+  `mergeSubmissions`, `intakeCounts`, `experimentFromSubmission`.
+- **`assets/js/intake-store.js`** — `localStorage smc.intake.v1` for records, IndexedDB `smc-intake/files` for the
+  bytes (sha256 via `crypto.subtle`), the bridge client (`/ping`, `POST /intake`, `GET /status`,
+  `x-smc-intake-token`), `refreshStatuses()` and bundle export/import.
+- **`#/research-intake`** (queue) and **`#/seo-experiments`** (register over the new
+  `data/research/seo-experiments.json`, `smc.seo-experiments.v1`, 0 records); `assets/js/seo-experiments.js`, `app.js`
+  routes (`INTAKE_DESTS`), `data.js` optional load of the register, `app.css` M6 block (no new palette), sidebar
+  **21** destinations, version chip "Milestone 6 · Research intake".
+- **`scripts/validate-data.mjs`** validates the register (required fields, `exp-<slug>`, dates, baseline array,
+  completed needs conclusions, node ids resolve, `promoted`/`evidenceId` refused) and prints the experiment count.
+
+### Done (Knowledge Base `D:\SMC Knowledge Base`, local only)
+
+- **`scripts/intake-server.mjs`** (`npm run intake-server`): loopback bridge on `127.0.0.1:8788`, writes
+  `intake/incoming/bundle-*.json` atomically, localhost pages need no token (a public origin needs
+  `x-smc-intake-token`, kept in `intake/bridge.json`), serves `/ping` and `/status`, never ingests.
+- **`scripts/intake.mjs`** (`npm run intake -- status | show <id> | ingest [--apply]`): validates with the SMC
+  rules, stores bytes under `intake/files/<id>/`, extracts text (MuPDF for PDF through `scripts/lib/pdf_text.py`,
+  DOCX from `word/document.xml` via `node:zlib`, TXT/Markdown/pasted text as it stands, image `stored-only`, link
+  `url-only`), dedupes against the ledger and `smc_records.url`, writes `kb/intake-text/<id>.txt`, upserts
+  `intake_submissions` / `intake_chunks` / `intake_fts`, **prunes rows the ledger no longer holds**, writes
+  `intake/submissions.json` + `intake/status.json`.
+- `scripts/lib/schema.sql`: three additive intake tables; `scripts/lib/config.mjs` allows `intake/`; `.gitignore`
+  adds `intake/`; `scripts/validate-kb.mjs`: nine intake checks (gitignore, ledger schema, SMC rules, statuses,
+  files present, texts present, duplicate references resolve, index holds every submission, FTS covers every text).
+
+### Verification
+
+- `npm run validate` PASS — 158 nodes, 719 records, 11 tasks, 0 experiments, 0 errors, 1 known warning.
+- `screenshots/tmp/test-intake-rules.mjs` → **ALL 46 CHECKS PASSED** (types, ids, dedupe, validation, experiments,
+  bundles, counts, proposals).
+- `screenshots/tmp/cdp-m6.mjs` → **ALL CHECKS PASSED (56 checks)**: the button on `#/google-seo` and the task
+  queue, the dialog and its bridge line, a URL · an X post · a Substack article · pasted text · a note · a PDF · a
+  DOCX · a screenshot · an experiment proposal, duplicate refusal on the canonical URL, 9 submissions each with id,
+  date, type, status and delivery, the queue (cards, chips, filters), a saved classification, the export toast, the
+  bundle with file bytes, `npm run intake -- ingest --apply` (9 new, 5 chunks, no problems), the ledger
+  (PDF 149 words · PyMuPDF 2.3, DOCX 69 words · node:zlib, image `stored-only`), the status round trip into the
+  queue, the register (0 committed, 1 proposal, never launches), `#/google-seo` 37 nodes / 16 categories,
+  `#/research-tasks` 11 cards, 0px overflow at 390px on both new views, the phone bottom sheet, no console errors.
+  Captures `screenshots/tmp/m6-{dialog,intake-queue,intake-awaiting,experiments,intake-mobile,experiments-mobile}.png`,
+  report `m6-run.txt`. Fixtures built by `screenshots/tmp/make-intake-fixtures.mjs` into `screenshots/tmp/fixtures/`.
+- KB `validate-kb.mjs` → **62 checks passed** with the nine test submissions present (then removed, so the owner's
+  intake starts empty; re-validated at 62 with 0 submissions).
+- New helpers kept for later sessions: `screenshots/tmp/serve-static.mjs` (dependency-free static server),
+  `make-intake-fixtures.mjs`.
+
+### Findings worth keeping
+
+- The experiment submission initially failed the Knowledge Base's own `validateSubmission` because its provenance
+  carried the test site as the record `url` but left `provenance.url` empty — the SMC rule caught a real gap in the
+  browser side, which is why the ingest imports the same rules file.
+- The bridge rejected a tokenless `GET /ping` from a non-browser client (`Origin` absent) until `authorised()`
+  accepted a missing Origin; a browser cross-origin request always sends one, so a missing Origin means a local tool.
+- The intake index is a copy of the ledger: rows survive a re-run, so `ingest --apply` prunes any submission the
+  ledger no longer holds and the validator can demand an exact match.
+- `Add-Content` in Windows PowerShell 5.1 writes ANSI: an em dash in a here-string became `0x97`. Use the editor
+  tool (or `-Encoding UTF8`) for docs; the corruption was found and repaired by byte-level replacement.
+
+### Next
+
+1. Owner: run `npm run intake-server` in the Knowledge Base when adding research, then `npm run intake -- ingest
+   --apply`; `npm run intake -- show <id>` is how Astra reads a submission. A submission is a pointer — the
+   adjudication of anything it claims is Milestone 2, still paused.
+2. Owner items unchanged: the `workflow` scope for `.github/workflows/collect-sources.yml`, the patent throttle
+   pause, the SparkToro leak record, the first SMC paper, the first committed experiment record, a human visual pass
+   over the M5.5 monitoring views and the new intake/register views.
+3. Google Drive inbox: deferred with the reasoning in D-023; authorise it only if the owner wants it, since it
+   needs an OAuth client and a token server this project does not have.
+
 ## 2026-12-27 — Research programme R1: packets regenerated on the PDF-aware index, provenance validated, live views checked
 
 Infrastructure is finished; this is the first session of the research programme. No new milestone was started.

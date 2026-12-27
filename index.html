@@ -73,6 +73,16 @@
           <span class="nav-dot" data-engine="repo" aria-hidden="true"></span>
           <span class="nav-name">Research Health</span>
         </a>
+        <a class="nav-link" href="#/research-intake" data-dest="research-intake">
+          <span class="nav-dot" data-engine="inbox" aria-hidden="true"></span>
+          <span class="nav-name">Research Intake</span>
+          <span class="nav-count" data-count="research-intake"></span>
+        </a>
+        <a class="nav-link" href="#/seo-experiments" data-dest="seo-experiments">
+          <span class="nav-dot" data-engine="repo" aria-hidden="true"></span>
+          <span class="nav-name">SEO Experiments</span>
+          <span class="nav-count" data-count="seo-experiments"></span>
+        </a>
         <a class="nav-link" href="#/research-inbox" data-dest="research-inbox">
           <span class="nav-dot" data-engine="inbox" aria-hidden="true"></span>
           <span class="nav-name">Research Inbox</span>
@@ -131,7 +141,7 @@
       </nav>
 
       <div class="sidebar-foot">
-        <span class="chip chip-version">Milestone 5.5 · Research monitoring</span>
+        <span class="chip chip-version">Milestone 6 · Research intake</span>
         <p class="sidebar-note">
           Green means a claim is confirmed against a primary source checked by the researcher.
           Orange is suspected. Absence of green is not evidence of absence.
@@ -153,6 +163,11 @@
           <span class="legend-item"><i class="swatch swatch-confirmed"></i>Confirmed</span>
           <span class="legend-item"><i class="swatch swatch-suspected"></i>Suspected</span>
         </div>
+        <button class="btn btn-primary add-research-btn" id="addResearchBtn" type="button" aria-haspopup="dialog" aria-controls="intakeDialog">
+          <span class="add-research-plus" aria-hidden="true">+</span>
+          <span class="btn-long">Add Research</span>
+          <span class="btn-short">Add</span>
+        </button>
         <button class="icon-btn sheet-btn" id="sheetBtn" type="button" aria-controls="evidence" aria-expanded="false" aria-label="Evidence panel">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 4h9l4 4v12H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h7M9 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           <span class="btn-label">Evidence</span>
