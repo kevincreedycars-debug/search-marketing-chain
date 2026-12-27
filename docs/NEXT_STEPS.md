@@ -60,9 +60,12 @@ index over the six archived hexdoc versions, the vault's written pages and the P
 SEO coverage matrix (16 categories / 37 nodes), one `smc.evidence-packet.v1` packet per category, an evidence-gap
 retrieval plan, task automation with a validated import, a progress ledger and the import path for Astra's papers,
 adjudication proposals and evidence proposals. Nothing is vendored into this repository and a packet is a lead
-document — never evidence, never a promotion (`docs/DECISIONS.md` D-018). Next inside the KB, on direction: work the
-Content Quality packet with Astra, then the other fifteen; refresh the vocabulary in `config\seo-terms.json` where
-the matrix shows `no-leak-match`; refresh the gaps after the patent cooldown clears.
+document — never evidence, never a promotion (`docs/DECISIONS.md` D-018). The sixteen packets were regenerated on
+the rebuilt index on 2026-12-27 (R1: 27 PDF extracts, the nodes' existing evidence records restored, provenance and
+coverage validated, ledger refreshed) and the Content Quality handoff `out/google-seo-astra-gseo-quality.md` is
+ready. Next inside the KB, on direction: Astra works the Content Quality packet, then the other fifteen; refresh
+the vocabulary in `config\seo-terms.json` where the matrix shows `no-leak-match`; refresh the gaps after the patent
+cooldown clears.
 
 Next, only on direction — **the research programme itself**: Astra works a packet's three prompts in order, the
 answers are imported (`imports.mjs`, then `progress -- derive --apply`) and the stage on `#/research-progress`

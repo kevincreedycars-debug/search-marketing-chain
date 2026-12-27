@@ -26,6 +26,12 @@ validated, browser-verified, committed and pushed as `02f4b14`, and live-verifie
 `#/research-health` and `#/research-progress`, the derived progress ledger, the run-log totals distinction (D-019),
 the six activated research tasks, the KB import path for papers / adjudication proposals / evidence proposals
 (D-021) and PDF text extraction (D-022).
+**The research programme has begun (R1, 2026-12-27)**: the Knowledge Base regenerated all sixteen packets on the
+PDF-aware index (27 PDF extracts, 51 existing SMC evidence records, 370 extracts in total), `validate-kb.mjs` now
+checks packet provenance and coverage (53 checks with `--drift`), the derived ledger was refreshed here, the two
+monitoring views were verified against the live Pages URL and the Content Quality handoff
+(`D:\SMC Knowledge Base\out\google-seo-astra-gseo-quality.md`) was prepared for Astra. No new milestone was
+started.
 Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, node status, evidence record or
 register entry changed.
 
@@ -42,7 +48,8 @@ register entry changed.
 - **Index (`kb/smc-kb.sqlite`, 61 MB, `smc.local-kb.schema.v1`):** built by `scripts/build-index.mjs` in ~30 s from
   Node's built-in `node:sqlite` with FTS5. Six archived hexdoc versions (8,317 module rows / 44,009 attribute rows),
   category counts, five version diffs, six tarballs with SHA-256, 18 wiki pages + 1 reference + 2 analysis, 6 root
-  documents, 17 raw captures (9 PDF inventoried but not text-extracted: subset-embedded fonts carry glyph ids),
+  documents, 17 raw captures (9 PDF inventoried without text extraction at KB1 — corrected in M5.5 / D-022:
+  MuPDF reads all nine),
   966 page chunks, authority tags parsed from `SCHEMA.md`, 3,241 wikilink references (162 resolved), 247 field
   citations, and the SMC side (6 chains / 158 nodes, 25 evidence records, 713 repository records, 26 sources,
   5 tasks). `kb/manifest.json` hashes all **11,039 vault files** (69.5 MB) so drift is detectable without a write.
@@ -565,18 +572,45 @@ Also delivered this session: the read-only audit of the owner's local Google lea
 evidence packets. Nothing was copied out of the vault and no integration code was written; the proposal awaits
 Astra's decision.
 
+## Research programme R1 — packets on the PDF-aware index, provenance validated, Content Quality handoff (complete, 2026-12-27)
+
+Infrastructure is finished (M5.1 → M5.5 all delivered); this is the first session of the research programme and it
+started no new milestone. Work was done in the Knowledge Base (`D:\SMC Knowledge Base`, commit `0d6cd0a`, local
+only) plus one data refresh here:
+
+- **All 16 packets regenerated** on the rebuilt index (`builtAt` `2026-12-27T15:31:09Z`, 1,245 chunks, 279 from the
+  nine vault PDFs) and the refreshed matrix (`npm run matrix` → 703 `node_links`; raw captures 27 → 57, 40 of them
+  PDF text line ranges; contradictions 21 → 11; gaps 96 → 90). `npm run gaps` re-run (64 targets, cooldown
+  recorded).
+- **Coverage bug fixed**: `make-packet.mjs` read the evidence links under the wrong key, so no packet had ever
+  shown a node's existing SMC evidence records; 51 evidence extracts now appear (3 in Content Quality).
+- **PDF text in the packets**: 27 PDF extracts across 13 packets (0 before), with `provenance.vaultPdfText` and a
+  `coverage` block in the schema and a coverage line in the Markdown.
+- **Provenance and coverage validated** by `validate-kb.mjs` — 45 → **52 checks (53 with `--drift`)**: built from
+  the current index, node matches the chain, all 37 Google SEO nodes covered exactly once, 370 extracts each
+  traceable to an index row and naming its query, extracts inside the matrix, PDF text quoted, Markdown agrees
+  with the JSON.
+- **Ledger refreshed** here: `data/research/gseo-research-progress.json` re-derived (packet words 2,453–3,732;
+  16 categories at `packet-ready`, 6 task links, 0 papers) — the only data change in this repository.
+- **Content Quality handoff for Astra**: `D:\SMC Knowledge Base\out\google-seo-astra-gseo-quality.md` (918 words),
+  written by the new `make-packet.mjs --astra`, beside the packet
+  `packets/google-seo/gseo-quality.packet.{json,md}`.
+- **Live verification**: `#/research-health` and `#/research-progress` driven over the Chrome DevTools Protocol
+  against the deployed Pages URL, with the refreshed ledger served (details in `docs/SESSION_NOTES.md`).
+
 ## Next Immediate Action
 
-M5.5 is complete (2026-12-27) and M5.1 → M5.5 are all delivered. **Astra works the Content Quality packet**
-(`D:\SMC Knowledge Base\packets\google-seo\gseo-quality.packet.md`, prompts 1 → 2 → 3). Each completed artefact is
-imported with `npm run imports -- <paper|adjudication|evidence> --file=<json> [--apply]` in the KB and the ledger
-refreshed with `npm run progress -- derive --apply`; the stage on `#/research-progress` then advances from the
-artefacts, never by hand. Owner items that stay independent and block nothing: the `workflow` scope for
-`.github/workflows/collect-sources.yml`; the patent throttle (wait hours before another
+**Astra works the Content Quality packet.** Open `D:\SMC Knowledge Base\out\google-seo-astra-gseo-quality.md` and
+`packets/google-seo/gseo-quality.packet.md`, run Prompt 1 → 2 → 3, then save the artefacts as
+`research/google-seo/gseo-quality/{analysis.md,review.md,adjudication.json}` and run
+`npm run progress -- derive --apply` in the KB: the stage on `#/research-progress` advances from the artefacts,
+never by hand (the derivation refuses an out-of-order artefact). The other fifteen packets are ready on the same
+index and can be worked in chain order. Owner items that stay independent and block nothing: the `workflow` scope
+for `.github/workflows/collect-sources.yml`; the patent throttle (wait hours before another
 `node scripts/collect-sources.mjs --only=src-google-patents-document-pages`, raise `SMC_POLITE_DELAY_MS` if it still
 throttles); the SparkToro leak record (article 404, source stays manual); the first SMC paper (the owner commits it
-or imports it with `imports.mjs paper --apply`). Milestone 2 (evidence adjudication) stays paused: an adjudication
-proposal is kept and shown, never applied.
+or imports it with `imports.mjs paper --apply`); a human visual pass over the two monitoring views. Milestone 2
+(evidence adjudication) stays paused: an adjudication proposal is kept and shown, never applied.
 
 ## Last Updated
 

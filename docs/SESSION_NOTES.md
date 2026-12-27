@@ -3,6 +3,72 @@
 Temporary handoff memory — the newest session entry comes first and earlier entries are kept below it as history.
 Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-27 — Research programme R1: packets regenerated on the PDF-aware index, provenance validated, live views checked
+
+Infrastructure is finished; this is the first session of the research programme. No new milestone was started.
+
+### Done (Knowledge Base `D:\SMC Knowledge Base`, commit `0d6cd0a`, local only)
+
+- **All 16 packets regenerated** against the rebuilt index (`builtAt` `2026-12-27T15:31:09Z`, 1,245 chunks, 279 of
+  them from the nine vault PDFs) and the refreshed coverage matrix (`npm run matrix` → 703 `node_links`: 246
+  leak-module, 173 leak-attribute, 90 gap, 57 raw-source, 51 smc-evidence, 44 wiki-page, 17 patent, 14 court, 11
+  contradiction). Against the KB1 matrix, **raw captures 27 → 57**, of which **40 point at PDF text lines**;
+  contradictions 21 → 11; gaps 96 → 90 as PDF text closed six `no-vault-coverage` gaps.
+- **A real coverage bug fixed in `make-packet.mjs`**: `nodeLinks()` keys the evidence links as `smcEvidence` while
+  the packet read `links['smc-evidence']`, so every packet silently omitted the existing SMC evidence records.
+  Packets now print them (0 → **51** evidence extracts across the sixteen packets, 3 in Content Quality).
+- **PDF text now reaches the packets**: **27 PDF extracts** across 13 of the 16 packets (0 before), and the packet
+  `provenance` gained `vaultPdfText` (`documents` 9, `chunks` 279, `indexChunks` 1245, note) plus a `coverage`
+  block (`nodes`, `extracts` per kind incl. `pdfRawSources`); the Markdown prints a coverage line and the PDF
+  provenance line. `coverage-matrix.mjs`'s stale `globalGaps` line ("PDFs inventoried but not text-extracted") is
+  corrected; `npm run gaps` re-run (64 targets, cooldown recorded).
+- **`validate-kb.mjs` now 52 checks (53 with `--drift`)**, up from 45: every packet was built from the current index
+  (`kbBuiltAt` + PDF provenance), every packet node matches the chain (name, status, claim, category,
+  `lastReviewed`), the sixteen packets cover all 37 Google SEO nodes exactly once, every one of the **370 extracts**
+  is traceable to an attribute / module / document line / record / evidence row and names the query that produced
+  it, no packet prints more of a kind than `node_links` holds, packets quote PDF text, and each `.packet.md` agrees
+  with its JSON. All PASS.
+- **`make-packet.mjs --astra`** writes `out/google-seo-astra-<category>.md` from the same packet object: packet and
+  index identity, what the version carries (PDF extract count), a per-node coverage table, the open research tasks,
+  the artefact paths that move the progress ledger, Prompt 1 ready to paste and the standing prohibitions.
+  **Content Quality handoff prepared: `out/google-seo-astra-gseo-quality.md`** (918 words; packet
+  `google-seo/gseo-quality/v1`; 2 nodes; 10 leak identifiers, 1 leak description, 4 vault pages, 4 raw captures —
+  3 from PDF text — 3 SMC evidence records, 4 gaps, 0 patents, 0 court, 0 contradictions).
+- `progress.mjs derive --apply` → `data/research/gseo-research-progress.json` refreshed (packet words 2,453–3,732,
+  total 47,106; still 16 categories at `packet-ready`, 6 task links, 0 papers); backup in `out/backups/`, SMC
+  validator PASS.
+- KB docs updated (`README.md`, `docs/KB-ARCHITECTURE.md` §4 schema, §9 PDF refs, §10 the eight provenance/coverage
+  checks, §11 the handoff; README's SMC write-path list corrected to the two `--apply` paths plus the ledger).
+
+### Done (this repository)
+
+- `data/research/gseo-research-progress.json` refreshed from the regenerated packets (the only data change).
+- `npm run validate` PASS — 158 nodes, 719 records (713 at the newest run), 11 tasks, 16 categories
+  (16 packet-ready), 6 task links, 0 errors, 1 known warning (empty repository register).
+
+### Findings worth keeping
+
+- The evidence bug (`links['smc-evidence']` vs `smcEvidence`) had been invisible since KB1 because no validation
+  ever compared what a packet prints with the matrix it came from — the new subset/traceability checks would have
+  caught it.
+- The per-node raw-capture cap is 2, so PDF extracts displace earlier `.md`/`.txt` captures wherever a PDF ranks
+  higher: total raw-capture extracts shown rose 18 → 37 but 27 are now PDF text. That is the improved index
+  working, not a loss of coverage — the matrix still holds all 57 raw-source links.
+- `validate-kb.mjs` read packet files in directory order, so comparing `packetOrder` with the chain order failed
+  until the comparison was made order-independent.
+- `npm run` banners are written to the terminal outside the captured stream; redirect the `npm run` output to a
+  file (`... --silent > tmp\\x.txt`) when the output matters.
+
+### Next
+
+1. Astra works `out/google-seo-astra-gseo-quality.md` → Prompt 1 → 2 → 3, saving
+   `research/google-seo/gseo-quality/{analysis.md,review.md,adjudication.json}`; then
+   `npm run progress -- derive --apply` and the ledger moves off `packet-ready` (the stage-order guard refuses an
+   out-of-order artefact).
+2. Independent owner items unchanged: the `workflow` scope for `.github/workflows/collect-sources.yml`, the patent
+   throttle cooldown, the SparkToro leak record, the first SMC paper, a human visual pass on the two monitoring
+   views. Milestone 2 (evidence adjudication) stays paused.
+
 ## 2026-12-27 — M5.5: research monitoring, derived progress, the queue activated, readable PDFs
 
 ### Done (this repository)

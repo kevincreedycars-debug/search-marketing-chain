@@ -18,25 +18,61 @@ Last updated: 2026-12-27
   `tasks.mjs import --apply` with validation and rollback). Decision: `docs/DECISIONS.md` D-018.
 - Source root: `D:\google-algo-wiki`, read-only. `kb/manifest.json` hashes all 11,039 vault files (69.5 MB) and
   `npm run validate -- --drift` re-checks them; the vault was unchanged at delivery.
-- Index: `kb/smc-kb.sqlite` (61 MB, `smc.local-kb.schema.v1`, Node 22 `node:sqlite` + FTS5) — six archived hexdoc
+- Index: `kb/smc-kb.sqlite` (62.5 MB, `smc.local-kb.schema.v1`, Node 22 `node:sqlite` + FTS5) — six archived hexdoc
   versions (8,317 module rows / 44,009 attribute rows), category counts, five version diffs, six tarballs with
-  SHA-256, 21 wiki pages, 6 root documents, 17 raw captures (9 PDF inventoried without text extraction), 966
-  chunks, 12 authority tags parsed from the vault's `SCHEMA.md`, 3,241 wikilink references, 247 field citations,
-  plus the SMC side (6 chains / 158 nodes, 25 evidence records, 713 records, 26 sources, 5 tasks).
-- Commands: `npm run index` (~30 s rebuild), `matrix`, `gaps`, `packets -- --all`,
-  `packets -- --category=gseo-quality`, `tasks -- candidates|prompt|import`, `search -- <field|desc|page|record|node|…>`,
+  SHA-256, 21 wiki pages, 6 root documents, 17 raw captures (9 PDF read from MuPDF-extracted text in `kb/pdf-text/`,
+  sha256-keyed), **1,245 chunks (279 from the PDFs)**, 12 authority tags parsed from the vault's `SCHEMA.md`, 3,241
+  wikilink references, 247 field citations, plus the SMC side (6 chains / 158 nodes, 25 evidence records, 719
+  records, 26 sources, 11 tasks). Index `builtAt` as of the last rebuild: `2026-12-27T15:31:09Z`.
+- Commands: `npm run index` (~50 s rebuild), `matrix`, `gaps`, `packets -- --all`,
+  `packets -- --category=gseo-quality [--astra]`, `tasks -- candidates|prompt|import`, `progress -- show|derive`,
+  `imports -- status|paper|adjudication|evidence`, `pdfs`, `search -- <field|desc|page|record|node|…>`,
   `validate -- --drift`.
-- Coverage matrix: 16 categories / 37 Google SEO nodes → 689 `node_links` (173 exact leak-attribute, 246 module,
-  44 vault pages, 27 raw captures, 17 patent, 14 court, 21 contradiction, 51 evidence, 96 gap).
-- Packets: 16 (`smc.evidence-packet.v1`), 21–45 KB JSON / 2.2–3.2k words Markdown each; first packet Content
-  Quality (`packets/google-seo/gseo-quality.packet.{json,md}`).
+- Coverage matrix (rebuilt 2026-12-27 after the PDF text landed): 16 categories / 37 Google SEO nodes → **703
+  `node_links`** (246 leak-module, 173 leak-attribute, 90 gap, 57 raw-source — 40 of them PDF text line ranges — 51
+  smc-evidence, 44 wiki-page, 17 patent, 14 court, 11 contradiction). PDF text closed six `no-vault-coverage` gaps.
+- Packets (regenerated on the PDF-aware index, 2026-12-27): 16 (`smc.evidence-packet.v1`), **23–51 KB JSON /
+  2.5–3.7k words** Markdown each, 370 extracts in total of which 27 are PDF text and 51 are existing SMC evidence
+  records; each carries a `coverage` block and `provenance.vaultPdfText`, and the Markdown prints a coverage line.
+  Content Quality is the lead packet (`packets/google-seo/gseo-quality.packet.{json,md}`) with the handoff
+  `out/google-seo-astra-gseo-quality.md` (918 words, written by `make-packet.mjs --astra`).
 - Evidence gaps: 64 prioritised retrieval targets (30 patent searches, 32 DOJ court targets, 2 local-vault
   vocabularies); the patent source's cooldown (`src-google-patents-document-pages`, `error`) is recorded and no
   request was made.
 - Task automation: 6 candidate tasks generated (priority ordered, packet-linked, copyable Astra prompts in
-  `out/google-seo-astra-prompts.md`); `tasks.mjs import --apply` was proven end to end (11 tasks, validator PASS,
-  then reverted) so the committed queue is still 5 tasks.
-- Validation: `npm run validate -- --drift` inside the KB — **40 checks passed**.
+  `out/google-seo-astra-prompts.md`); the six were imported into this repository (`tasks.mjs import --apply`) and
+  the queue is **11 tasks, all open**.
+- Validation: `npm run validate -- --drift` inside the KB — **53 checks passed** (52 without `--drift`), including
+  the eight packet provenance/coverage checks: built from the current index, node matches the chain, all 37 nodes
+  covered exactly once, every extract traceable to an index row, every query listed in `queriesUsed`, extracts
+  inside the coverage matrix, PDF text quoted, Markdown agrees with the JSON.
+
+## Research programme (R1, 2026-12-27)
+
+- **Infrastructure is finished; the research programme has begun.** No new milestone was started. The Knowledge
+  Base (`D:\SMC Knowledge Base`, commit `0d6cd0a`, local only) regenerated all sixteen packets on the PDF-aware
+  index, added the eight provenance/coverage checks and the `--astra` handoff, and refreshed the ledger. The only
+  data change in this repository is `data/research/gseo-research-progress.json`.
+- **Packets regenerated** on the rebuilt index (`builtAt` `2026-12-27T15:31:09Z`, 1,245 chunks of which 279 from
+  the nine vault PDFs): 16 packets, 370 extracts — 195 leak identifiers, 26 leak descriptions, 30 vault pages, 37
+  raw captures (**27 of them PDF text**, up from 0), 13 patents, 8 court records, 10 contradictions, 51 existing
+  SMC evidence records (up from 0), 90 gaps. `make-packet.mjs` also fixed a coverage bug that had omitted every
+  node's existing SMC evidence records (`links['smc-evidence']` → `links.smcEvidence`), and `coverage-matrix.mjs`
+  no longer claims the PDFs are unreadable.
+- **Provenance and coverage validated** in `validate-kb.mjs` (52 checks, 53 with `--drift`; was 45): each packet
+  was built from the current index, each node matches the chain (name, status, claim, category, `lastReviewed`),
+  the sixteen packets cover all 37 Google SEO nodes exactly once, every extract resolves to an attribute, module,
+  document line, record or evidence row and names the query listed in `queriesUsed`, no packet prints more of a
+  kind than `node_links` holds, packets quote PDF text, and each Markdown agrees with its JSON.
+- **Progress register refreshed**: `progress.mjs derive --apply` rewrote
+  `data/research/gseo-research-progress.json` (packet words 2,453–3,732 per category; still 16 categories at
+  `packet-ready`, 6 task links, 0 papers); backup kept in the KB's `out/backups/`, SMC validator PASS.
+- **Content Quality handoff for Astra**: `D:\SMC Knowledge Base\out\google-seo-astra-gseo-quality.md` (918
+  words) beside the packet `packets/google-seo/gseo-quality.packet.{json,md}`: packet and index identity, the
+  coverage table per node (2 nodes, 10 leak identifiers, 1 leak description, 4 vault pages, 4 raw captures — 3
+  from PDF text — 3 SMC evidence records, 4 gaps, no patent or court record), the two open research tasks, the
+  artefact paths that move the ledger (`research/google-seo/gseo-quality/{analysis.md,review.md,
+  adjudication.json}`), Prompt 1 ready to paste and the standing prohibitions.
 
 ## Research monitoring (M5.5, 2026-12-27)
 
@@ -82,10 +118,10 @@ Last updated: 2026-12-27
   - 25 evidence records, 19 primary-checked.
   - Repository register: header only, `records: []` by design.
   - Research repositories (v0.5 + M5.2 + M5.3): `data/research/sources.json` registers **10 repositories and 26
-    sources** — 15 connected, 4 blocked, 1 error, 1 not-configured, 5 manual — and **nine records files hold 713 collected
+    sources** — 15 connected, 4 blocked, 1 error, 1 not-configured, 5 manual — and **nine records files hold 719 collected
     records** (`algorithm-updates` 13, `google-documentation` 74, `algorithm-leaks` 1, `google-patents` 94,
     `google-court-cases` 407 — court-filing 113 / trial-exhibit 294, `industry-news` 95, `research-papers` 24,
-    `research-tasks` 5, `smc-research-papers` 0), all `reviewStatus: "unreviewed"` with `nodeIds: []`.
+    `research-tasks` 11, `smc-research-papers` 0), all `reviewStatus: "unreviewed"` with `nodeIds: []`.
     `industry-research` is browser-local (Research Inbox) and has no records file. Connection status is measured by
     `scripts/collect-sources.mjs`, never assumed; it may be `error` or `disconnected` when a real fetch says so.
   - SMC Research Papers (Milestone 5.3, 2026-12-27): `smc-research-papers` (`dest: research-smc-papers`,

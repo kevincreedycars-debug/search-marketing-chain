@@ -2,6 +2,49 @@
 
 ## Task
 
+Research programme R1 — regenerate the sixteen research packets on the improved Knowledge Base index, validate
+their provenance and coverage, refresh the research progress register, verify the two monitoring views against the
+live deployment, and prepare the updated Content Quality packet for Astra (2026-12-27). No new infrastructure
+milestone was started; M5.1 → M5.5 are all delivered and closed.
+
+### What was done (Knowledge Base `D:\SMC Knowledge Base`, commit `0d6cd0a`, local only)
+
+- **All 16 packets regenerated** on the PDF-aware index (`builtAt` `2026-12-27T15:31:09Z`, 1,245 chunks, 279 from
+  the nine vault PDFs) and the refreshed coverage matrix (`npm run matrix` → 703 `node_links`; raw captures
+  27 → 57, 40 of them PDF text line ranges; contradictions 21 → 11; gaps 96 → 90). `npm run gaps` re-run
+  (64 targets, patent cooldown recorded).
+- **Coverage bug fixed in `make-packet.mjs`**: the evidence links were keyed `smcEvidence` but read as
+  `links['smc-evidence']`, so every packet had been omitting the node's existing SMC evidence records. Now 51
+  evidence extracts across the packets (3 in Content Quality).
+- **PDF text in the packets**: 27 PDF extracts across 13 packets (0 before); packet `provenance.vaultPdfText`
+  (`documents` 9, `chunks` 279, `indexChunks` 1245) and a `coverage` block added; the Markdown prints a coverage
+  line and the PDF provenance line; `coverage-matrix.mjs`'s stale "PDFs not text-extracted" gap is corrected.
+- **Provenance and coverage validated**: `validate-kb.mjs` grew 45 → **52 checks (53 with `--drift`)**: built from
+  the current index, node matches the chain, all 37 nodes covered exactly once, every one of the 370 extracts
+  traceable to an index row and naming its query, extracts inside the coverage matrix, PDF text quoted, Markdown
+  agrees with the JSON. All PASS.
+- **`make-packet.mjs --astra`** writes the handoff `out/google-seo-astra-<category>.md`;
+  **`out/google-seo-astra-gseo-quality.md`** (918 words) is the Content Quality handoff for Astra.
+- **Progress register refreshed**: `progress.mjs derive --apply` rewrote `data/research/gseo-research-progress.json`
+  (packet words 2,453–3,732; still 16 categories at `packet-ready`, 6 task links, 0 papers).
+
+### Definition of done (R1)
+
+- KB `npm run validate -- --drift` → **53 checks passed**; SMC `npm run validate` PASS (158 nodes, 719 records,
+  11 tasks, 16 categories packet-ready, 0 errors, 1 known warning).
+- The two monitoring views verified against the live Pages URL (see `docs/SESSION_NOTES.md`).
+- `docs/CURRENT_STATE.md`, `docs/ACTIVE_MILESTONE.md`, `docs/SESSION_NOTES.md`, `docs/CHANGELOG.md` updated;
+  committed and pushed.
+
+### Not changed
+
+No node status, evidence record, register entry or record `reviewStatus` moved; no new milestone, feature, view or
+data schema. Milestone 2 (evidence adjudication) stays paused.
+
+---
+
+## Previous task — Milestone 5.5
+
 Milestone 5.5 — evidence integration and source-health monitoring (complete 2026-12-27). Delivered in the same
 session as the final KB1 infrastructure work: the run-log totals distinction, the activation of the six research
 tasks, the validated import path for Astra's artefacts, PDF text extraction, and the Google SEO research progress

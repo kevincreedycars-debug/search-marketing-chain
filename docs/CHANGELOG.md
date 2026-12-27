@@ -1,5 +1,40 @@
 # CHANGELOG
 
+## 2026-12-27 — Research programme R1: packets regenerated on the PDF-aware index, provenance validated, Content Quality handoff
+
+### Changed
+
+- `data/research/gseo-research-progress.json` — the derived progress ledger refreshed by the Knowledge Base after
+  the sixteen packets were regenerated (packet word counts 2,453–3,732 per category; still 16 categories at
+  `packet-ready`, 6 task links, 0 papers). The only data change in this repository; `npm run validate` PASS.
+- Knowledge Base (`D:\SMC Knowledge Base`, commit `0d6cd0a`, local only): all sixteen packets regenerated on the
+  rebuilt index (1,245 chunks, 279 from the nine vault PDFs) and the refreshed coverage matrix (703 `node_links`;
+  raw captures 27 → 57, 40 of them PDF text line ranges; contradictions 21 → 11; gaps 96 → 90) — 370 extracts, of
+  which 27 are PDF text and 51 are the nodes' existing SMC evidence records that the packets had silently omitted
+  (`links['smc-evidence']` → `links.smcEvidence`); packet schema gained `coverage` and `provenance.vaultPdfText`;
+  `coverage-matrix.mjs` no longer claims the PDFs are unreadable.
+- Knowledge Base validation: `scripts/validate-kb.mjs` 45 → **52 checks (53 with `--drift`)** — packet
+  provenance (built from the current index, node matches the chain, every extract traceable to an index row and
+  named by a query in `queriesUsed`, extracts inside the coverage matrix) and coverage (all 37 Google SEO nodes
+  covered exactly once, PDF text quoted, Markdown agrees with the JSON).
+- Knowledge Base tooling: `make-packet.mjs --astra` writes `out/google-seo-astra-<category>.md` from the same packet
+  object; the Content Quality handoff `out/google-seo-astra-gseo-quality.md` (918 words) is the one prepared for
+  Astra. `README.md` and `docs/KB-ARCHITECTURE.md` (§4, §9, §10, §11) document the schema, the checks and the
+  handoff.
+- Documentation: `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`, `docs/ACTIVE_MILESTONE.md`,
+  `docs/SESSION_NOTES.md` record the research programme start (R1) and the live verification of the two
+  monitoring views.
+
+### Added
+
+- Nothing in this repository. No new view, no new data file, no new schema: no infrastructure milestone was
+  started.
+
+### Not changed
+
+No node status, evidence record, register entry or record `reviewStatus` moved. Evidence adjudication
+(Milestone 2) stays paused.
+
 ## 2026-12-27 — M5.5: research monitoring, derived progress, activated queue, readable PDFs
 
 ### Added
