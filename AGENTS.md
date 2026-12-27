@@ -96,7 +96,8 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
 - Evidence adjudication (Milestone 2) is still **paused**. Do not re-adjudicate claims, change node status or add
   evidence records as a side effect of repository work.
 - *(v0.5 counts above are historical: the M5.2 mandate below brings it to eight commit-backed repositories, eight
-  `index.html` nav links and 16 sidebar destinations.)*
+  `index.html` nav links and 16 sidebar destinations; the M5.3 mandate below brings it to nine commit-backed
+  repositories, nine `index.html` nav links and 17 sidebar destinations.)*
 
 ## Current research automation mandate (M5.1, 2026-12-26)
 
@@ -122,8 +123,9 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
 
 - **`industry-news` is the eighth commit-backed repository** (`dest: research-news`, nav label "Industry News",
   `recordPrefix: ind`, kind `industry-post`, `data/research/industry-news.json`), fed by seven publisher RSS feeds
-  registered one per source. The sidebar now lists **16 destinations** and the registry holds 24 sources across
-  9 repositories. Each feed source carries its own `idPrefix` (`ind-sej`, `ind-srt`, …): ids from two feeds can never
+  registered one per source. The sidebar now lists **16 destinations** *(historical — M5.3 below brings it to 17)*
+  and the registry held 24 sources across 9 repositories *(same: 26 across 10)*. Each feed source carries its own
+  `idPrefix` (`ind-sej`, `ind-srt`, …): ids from two feeds can never
   collide, and a record is the publisher's own headline, summary, author, categories, date and printed URL — never the
   article text. Publisher footers ("… appeared first on …") and redirect links are stored as printed and explained in
   that source's `limitations`; a stale feed is registered with its staleness recorded, not quietly dropped.
@@ -143,6 +145,29 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
   (`docs/DECISIONS.md` D-014).
 - **The workflow file is still not on GitHub** (owner action: `gh auth refresh -h github.com -s workflow`). Until it
   lands, collection is run locally with `npm run collect`, and the run log grows only from those local runs.
+
+## Current SMC Research Papers mandate (M5.3, 2026-12-27)
+
+- **`smc-research-papers` is the tenth repository** (`dest: research-smc-papers`, nav label "SMC Research Papers",
+  `recordPrefix: spap`, kind `paper`, `submission: owner`, `data/research/smc-research-papers.json`, source
+  `src-owner-smc-papers`). The sidebar now lists **17 destinations**; the registry holds 26 sources across 10
+  repositories. It currently holds **0 records** by design — the owner writes the first paper.
+- **Templates are data.** `data/research/smc-paper-templates.json` (`smc.paper-templates.v1`) carries four principles
+  and the three templates `tpl-evidence-review`, `tpl-node-status-audit`, `tpl-chain-brief`. Section ids use
+  `SECTION_ID` (`snake_case`); record and template ids use `SLUG`. Required sections must declare `minWords`
+  (8–40 across the templates).
+- **`repo.templatesFile` is the discriminator**, never `kind === "paper"`: the 24 arXiv `paper` records in
+  `research-papers` keep their original rules. `app.js` routes any repository that declares `templatesFile` to the
+  workbench view.
+- **The workbench never writes the repository.** Draft → research packet (`smc.research-packet.v1`) → answered packet
+  imported back → record JSON the owner commits by hand. The draft lives in `localStorage` (`smc.papers.draft.v1`); the
+  pending list is memory only. Import merge rule: a new id is accepted; an existing id only when the incoming revision
+  continues at `latest + 1`, and earlier revisions are kept verbatim.
+- **A paper is a versioned report, never an evidence record.** `details.revisions[]` runs 1…n, `url` may be `null` only
+  here, `reviewStatus` can never be `promoted`, and the paper changes no node `status`, adds nothing to
+  `data/evidence.json` and leaves `research-register.json` alone. Triage suggestions are a lead, not a link: they never
+  write `nodeIds` or `reviewStatus`.
+- **Evidence adjudication (Milestone 2) is still paused.**
 
 ## Core architecture rules
 

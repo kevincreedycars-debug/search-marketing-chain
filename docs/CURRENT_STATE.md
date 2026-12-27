@@ -1,6 +1,6 @@
 # CURRENT STATE — Search Marketing Chain
 
-Last updated: 2026-12-26
+Last updated: 2026-12-27
 
 ## Repository
 
@@ -18,21 +18,33 @@ Last updated: 2026-12-26
   - 6 chains, 80 categories, 158 nodes — 35 confirmed, 123 suspected.
   - 25 evidence records, 19 primary-checked.
   - Repository register: header only, `records: []` by design.
-  - Research repositories (v0.5 + M5.2): `data/research/sources.json` registers **9 repositories and 24 sources** —
-    16 connected, 4 blocked, 1 not-configured, 3 manual — and **eight records files hold 663 collected records**
-    (`algorithm-updates` 13, `google-documentation` 74, `algorithm-leaks` 0, `google-patents` 45,
+  - Research repositories (v0.5 + M5.2 + M5.3): `data/research/sources.json` registers **10 repositories and 26
+    sources** — 16 connected, 4 blocked, 1 not-configured, 5 manual — and **nine records files hold 713 collected
+    records** (`algorithm-updates` 13, `google-documentation` 74, `algorithm-leaks` 1, `google-patents` 94,
     `google-court-cases` 407 — court-filing 113 / trial-exhibit 294, `industry-news` 95, `research-papers` 24,
-    `research-tasks` 5), all `reviewStatus: "unreviewed"` with `nodeIds: []`. `industry-research` is browser-local
-    (Research Inbox) and has no records file. Connection status is measured by `scripts/collect-sources.mjs`, never
-    assumed; it may be `error` or `disconnected` when a real fetch says so.
+    `research-tasks` 5, `smc-research-papers` 0), all `reviewStatus: "unreviewed"` with `nodeIds: []`.
+    `industry-research` is browser-local (Research Inbox) and has no records file. Connection status is measured by
+    `scripts/collect-sources.mjs`, never assumed; it may be `error` or `disconnected` when a real fetch says so.
+  - SMC Research Papers (Milestone 5.3, 2026-12-27): `smc-research-papers` (`dest: research-smc-papers`,
+    `recordPrefix: spap`, kind `paper`, `submission: owner`) is the tenth repository; it ships
+    `templatesFile: data/research/smc-paper-templates.json` (`smc.paper-templates.v1` — four principles and the
+    templates `tpl-evidence-review`, `tpl-node-status-audit`, `tpl-chain-brief`, each a list of `snake_case` questions
+    with `minWords` on the required ones) and `data/research/smc-research-papers.json`, which holds **0 records** by
+    design. Source `src-owner-smc-papers` is `manual`. A paper is a versioned report (`details.revisions[]` 1…n),
+    never an evidence record; it can never be `promoted`.
   - Industry News and patent discovery (Milestone 5.2, 2026-12-26): `industry-news` (`dest: research-news`,
     `recordPrefix: ind`, kind `industry-post`) collects seven publisher RSS feeds — Search Engine Journal 20, Search
     Engine Roundtable 15, Semrush 20, Ahrefs 10, WordStream 10, Bing Webmaster blog 10, Moz 10 — each source with its own
     `idPrefix`; a record is the publisher's headline, summary, author, categories and printed URL, never the article
-    text. `src-google-patents-document-pages` grew from 9 to 45 patents by following the "Cited By" rows printed on the
-    watched pages (assignee-filtered, `discovery.maxWatch: 45`, one generation per run); the 36 discovered records carry
-    `details.discoveredFrom`. Two more DOJ sources were added (`src-doj-google-case-2023` 16,
-    `src-doj-google-remedies-exhibits-2020` 70).
+    text. `src-google-patents-document-pages` grew from 9 patents to 45 by following the "Cited By" rows printed on the
+    watched pages (assignee-filtered, one generation per run), and to **94** on 2026-12-27 after `discovery.maxWatch`
+    was raised 45 → 150 (94 watch entries used); every discovered record carries `details.discoveredFrom`. Two more DOJ
+    sources were added (`src-doj-google-case-2023` 16, `src-doj-google-remedies-exhibits-2020` 70). The 2026-12-27 run
+    that followed added 0: 52 of the 94 watched pages answered at the fixed 900 ms delay and `errors` keeps four
+    `HTTP 429` samples.
+  - Leak records: `algorithm-leaks` holds one owner-authored record, `gleak-ipullrank-content-warehouse-docs` (the
+    iPullRank report on the 2024 Content Warehouse leak), with the registry source `src-ipullrank-algo-leak`
+    (`manual`). `src-sparktoro-document-leak` is untouched (article 404, manual, 0 records).
   - Collection automation (Milestone 5.1): `.github/workflows/collect-sources.yml` (written, **not yet on GitHub** —
     the `gh` token lacks the `workflow` scope, see Verification) collects daily at 05:17 UTC and on
     `workflow_dispatch` (`only`, `force`, `dry_run`), commits the changed research files and requests a Pages rebuild.
@@ -40,8 +52,9 @@ Last updated: 2026-12-26
     and each source in the registry carries `lastRunOutcome`, `lastRunRecords` and `consecutiveFailures`. The
     collector fetches a source only when its `collectionFrequency` is due (`--force` / `--only=` bypass) and never
     changes a node status, an evidence record or a record's `reviewStatus`.
-- Dashboard: `index.html`, `assets/css/app.css`, seven ES modules in `assets/js/` (`app.js`, `chain-view.js`,
-  `evidence-panel.js`, `research-store.js`, `research-view.js`, `research-repository.js`, `data.js`).
+- Dashboard: `index.html`, `assets/css/app.css`, ten ES modules in `assets/js/` (`app.js`, `chain-view.js`,
+  `evidence-panel.js`, `research-store.js`, `research-view.js`, `research-repository.js`, `research-papers.js`,
+  `paper-templates.js`, `research-triage.js`, `data.js`).
   - v0.2 north-star redesign (2026-12-23): extruded graphite stage bars, branching module rows, stage bands drawn
     from the optional `stages` metadata in each chain file, flowing SVG connectors, emerald/amber status badges and a
     restyled contextual evidence panel. Re-clicking the selected node (or Escape) clears the selection and the panel.
@@ -79,6 +92,14 @@ Last updated: 2026-12-26
   - M5.2 front-end (2026-12-26): the `industry-post` kind label, `disconnected` / `error` source badges and a
     "Cited by &lt;publication number&gt;" chip for a discovered patent; `index.html` gained the `#/research-news` nav
     link and the version chip now reads "Milestone 5 · Research automation".
+  - M5.3 SMC Research Papers workbench (2026-12-27): `#/research-smc-papers` (17 sidebar destinations); `app.js`
+    routes any repository that ships `templatesFile` to `renderPapersView()`. `assets/js/research-papers.js` renders the
+    claim card, the answer form (one textarea per template section with a live `n / min words` chip), the research
+    packet (`smc.research-packet.v1`), committed papers, templates, evidence triage and "Commit a paper". The draft is
+    kept in `localStorage` (`smc.papers.draft.v1`); the pending list is memory-only and the view **never writes the
+    repository** — it emits record JSON for the owner to commit. `assets/js/paper-templates.js` holds the pure rules
+    (also mirrored in `scripts/validate-data.mjs`) and `assets/js/research-triage.js` the IDF-weighted suggestions
+    (`docs/DECISIONS.md` D-015).
 - Research Inbox and Research Ingested backed by `localStorage` with JSON export/import.
 - v0.5.1 collection automation (2026-12-26): `scripts/collect-sources.mjs` gained due-gating and per-source health,
   run aggregation, a `GITHUB_STEP_SUMMARY` table and the run log; `.github/workflows/collect-sources.yml` runs it on a
@@ -300,9 +321,35 @@ Last updated: 2026-12-26
   `#/research-news` nav link and the chip "Milestone 5 · Research automation".
 - **Not verified for M5.2:** the workflow-driven collection run — `.github/workflows/collect-sources.yml` is still
   untracked (no `workflow` scope), so the run log holds local runs only.
-- Milestone 5.2 decision: `discovery.maxWatch` stays at **45**. The watch list is saturated (45/45), so patent
-  discovery adds nothing further until the cap is raised deliberately; the saturation is recorded in that source's
-  `limitations` (6 entries) rather than hidden.
+- Milestone 5.2 decision (superseded in M5.3): `discovery.maxWatch` stayed at **45** on 2026-12-26 because the watch
+  list was saturated (45/45). M5.3 raised it 45 → **150** on 2026-12-27, and the same day's two `--only=` runs took
+  patents 45 → 94 (watch 94/150). Discovery now pauses on pacing, not on the cap.
+- **Milestone 5.3 validation (2026-12-27):** `npm run validate` PASS — 158 nodes across 6 chains, 26 sources across 10
+  repositories (16 connected, 4 blocked, 1 not-configured, 5 manual), **713 records, 713 unreviewed**, 5 runs logged,
+  0 errors, 1 pre-existing warning (empty repository register). The validator now checks `smc-paper-templates.json`
+  (`tpl-` ids, `SECTION_ID`, ≥ 2 sections, ≥ 1 required with `minWords`, required sections must declare `minWords`),
+  the `templatesFile` agreement between the registry and `smc-research-papers.json`, and every SMC paper record (id
+  prefix, `url: null` allowed only there, `reviewStatus` never `promoted`, template exists, revisions 1…n, every
+  required answer of every version at or above its minimum). Paper rules key on `repo.templatesFile`, so the 24 arXiv
+  `paper` records in `research-papers` are unaffected. Unit checks `screenshots/tmp/test-papers.mjs`,
+  `test-triage.mjs` and `test-paper-validate.mjs` run clean; browser harness `screenshots/tmp/cdp-m53.mjs` → ALL CHECKS
+  PASSED (output in `screenshots/tmp/m53-browser-out.txt`): 17 nav links, header `0 papers | 0 recorded versions |
+  3 templates`, 3 templates, 158 node suggestions, 4 principles, claim card `Google SEO | Crawl Accessibility |
+  1 evidence record` (Confirmed), 7 answer fields, word chip `46 / 40 words · is-ok`, packet
+  `smc.research-packet.v1` / `tpl-evidence-review` / `gseo-crawl-robots-txt · confirmed`, record
+  `spap-sitemap-inclusion-as-a-canonicalisation-signal` (`paper · unreviewed · url null`, v1 with 7 sections,
+  `src-owner-smc-papers`), import accepted as pending, same-version re-import refused, continuation accepted as v2,
+  draft restored after reload while the uncommitted import is not, 5 triage leads with digest `713 collected records
+  scanned | 713 unreviewed | 50 new on 2026-12-27`, `#/research-papers` still 24 arXiv cards with no workbench,
+  `#/chain/google-seo` still `37 Nodes | 30 Confirmed | 7 Suspected`, and at 390px: 0px overflow, Menu reachable, sheet
+  closed, drawer opens and closes on navigation, no console errors. Captures
+  `screenshots/tmp/m53-papers-{workbench,import,mobile,mobile-drawer}.png`.
+- Milestone 5.3 collections (local, 2026-12-27): `run-20261227T115828Z` (`--only=src-google-patents-document-pages`)
+  +49 → patents 94; `run-20261227T120038Z` (`--only=…`) +0 with 52 of 94 watched pages answering and four `HTTP 429`
+  samples in `errors`. `discovery.maxWatch` raised 45 → 150 in the same edit stream, so watch is 94/150 and discovery is
+  paused by pacing rather than by the cap.
+- **Not verified for M5.3:** the workflow-driven run (file still untracked, see above); the first SMC paper itself —
+  `data/research/smc-research-papers.json` holds 0 records until the owner commits one.
 
 
 ## Known state of the research content

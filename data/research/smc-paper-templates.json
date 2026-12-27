@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "schema": "smc.paper-templates.v1",
+  "description": "Section templates for SMC Research Papers. A paper is written against one of these templates: the sections are the questions the paper has to answer, and the ones marked required, with a minimum word count, are checked by scripts/validate-data.mjs before an import is committed.",
+  "updated": "2026-12-27",
+  "principles": [
+    "A paper reports evidence that is already recorded. It never adds an evidence record and never changes a node status.",
+    "Every section is scoped to what the cited source states. A mechanism documented to exist is not a weight that is known.",
+    "A leak report, a patent or an industry post may be described in a paper. None of them can confirm a claim.",
+    "An import never rewrites history: each import appends a version to details.revisions, and the earlier versions stay in the file."
+  ],
+  "templates": [
+    {
+      "id": "tpl-evidence-review",
+      "name": "Evidence review",
+      "purpose": "Take one claim on a chain and state exactly what the recorded evidence supports, scoped to what the sources actually say.",
+      "sections": [
+        {
+          "id": "question",
+          "label": "Question",
+          "prompt": "What claim is being reviewed, in which chain and node, worded as the node words it?",
+          "required": true,
+          "minWords": 10
+        },
+        {
+          "id": "scope",
+          "label": "Scope",
+          "prompt": "Which part of the claim is in scope, and what is explicitly left out? Separate 'the mechanism exists' from 'its weight or threshold is known'.",
+          "required": true,
+          "minWords": 15
+        },
+        {
+          "id": "method",
+          "label": "Method",
+          "prompt": "How the evidence was assembled: which records were read, which sources were checked at source, and what was not checked.",
+          "required": true,
+          "minWords": 20
+        },
+        {
+          "id": "findings",
+          "label": "What the evidence shows",
+          "prompt": "One point per source, quoting only wording printed in the source and naming the record id it comes from.",
+          "required": true,
+          "minWords": 40
+        },
+        {
+          "id": "limits",
+          "label": "What the evidence cannot show",
+          "prompt": "State the limits: deployment vs described mechanism, weighting, currency, jurisdiction, and the scope the source itself claims.",
+          "required": true,
+          "minWords": 30
+        },
+        {
+          "id": "open_questions",
+          "label": "Open questions",
+          "prompt": "What is still unanswered, and which primary document or test would answer each question?"
+        },
+        {
+          "id": "next_checks",
+          "label": "Next checks",
+          "prompt": "The single next check that would change the reading, and the task id in data/research/research-tasks.json that records it."
+        }
+      ]
+    },
+    {
+      "id": "tpl-node-status-audit",
+      "name": "Node status audit",
+      "purpose": "Explain why a node carries the status it carries, and what would have to be true to change it.",
+      "sections": [
+        {
+          "id": "node",
+          "label": "Node",
+          "prompt": "The node id, its chain, its category and its current status.",
+          "required": true,
+          "minWords": 8
+        },
+        {
+          "id": "current_status",
+          "label": "Current status and why",
+          "prompt": "The status today and the sentence in the node's own limitation field that keeps it there.",
+          "required": true,
+          "minWords": 20
+        },
+        {
+          "id": "supporting",
+          "label": "What supports it",
+          "prompt": "Each evidence record cited by the node, what it says and how strongly it supports the claim as worded.",
+          "required": true,
+          "minWords": 30
+        },
+        {
+          "id": "contradicting",
+          "label": "What cuts against it",
+          "prompt": "Anything recorded that contradicts or narrows the claim. Write 'none recorded' rather than leaving this blank."
+        },
+        {
+          "id": "gaps",
+          "label": "Gaps that hold the status",
+          "prompt": "What is missing: the primary source, the test, the wording that would have to be narrowed. Be specific about what evidence would be enough.",
+          "required": true,
+          "minWords": 30
+        },
+        {
+          "id": "decision",
+          "label": "Decision",
+          "prompt": "Why the status stays as it is, or the exact wording of a revised claim that the cited sources could support."
+        }
+      ]
+    },
+    {
+      "id": "tpl-chain-brief",
+      "name": "Chain brief",
+      "purpose": "Describe one engine's chain stage by stage from the data: what is confirmed, what is suspected, and what is still open.",
+      "sections": [
+        {
+          "id": "question",
+          "label": "Question",
+          "prompt": "Which chain is being briefed, for which reader, and against which question?",
+          "required": true,
+          "minWords": 10
+        },
+        {
+          "id": "scope",
+          "label": "Scope",
+          "prompt": "Which stages and categories are covered, and which are deliberately excluded.",
+          "required": true,
+          "minWords": 12
+        },
+        {
+          "id": "method",
+          "label": "Method",
+          "prompt": "How the brief was built from the chain data: counts read, categories walked, evidence records opened.",
+          "required": true,
+          "minWords": 20
+        },
+        {
+          "id": "stage_findings",
+          "label": "Stage findings",
+          "prompt": "Stage by stage: what the data shows, which nodes are confirmed, which are suspected and why.",
+          "required": true,
+          "minWords": 40
+        },
+        {
+          "id": "limits",
+          "label": "What this brief cannot show",
+          "prompt": "State what a conceptual research map cannot establish: execution order, weighting, thresholds, or what an engine does today.",
+          "required": true,
+          "minWords": 30
+        },
+        {
+          "id": "open_questions",
+          "label": "Open questions",
+          "prompt": "The questions this brief leaves open, each with the stage it belongs to."
+        }
+      ]
+    }
+  ]
+}

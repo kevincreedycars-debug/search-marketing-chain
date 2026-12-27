@@ -49,7 +49,8 @@ export const state = {
   registerUpdated: null,
   registry: { updated: null, repositories: [], sources: [] },
   collectionStatus: null,
-  repositories: new Map()
+  repositories: new Map(),
+  templates: new Map()
 };
 
 // Loads the source registry (data/research/sources.json) and then every committed
@@ -81,6 +82,24 @@ async function loadRepositories() {
   state.repositories = new Map();
   withRecords.forEach((repo, index) => {
     if (loaded[index]) state.repositories.set(repo.id, loaded[index]);
+  });
+
+  // A repository whose records document names a templatesFile (SMC Research Papers) also loads
+  // its section templates. Both are plain data: the templates describe the questions a paper
+  // answers and never contribute a claim, a status or an evidence record.
+  const templatesFiles = [...new Set(
+    withRecords
+      .map((repo) => state.repositories.get(repo.id))
+      .filter((doc) => doc && typeof doc.templatesFile === 'string' && doc.templatesFile)
+      .map((doc) => doc.templatesFile)
+  )];
+  const templateDocs = await Promise.all(templatesFiles.map((path) => fetchJson(path).catch((error) => {
+    console.warn('Paper templates unavailable:', path, error);
+    return null;
+  })));
+  state.templates = new Map();
+  templatesFiles.forEach((path, index) => {
+    if (templateDocs[index]) state.templates.set(path, templateDocs[index]);
   });
 
   // The collection run log (M5.1) is optional: without it the repository views still render,

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "description": "Central source registry for the Search Marketing Chain research engine. Every automated or owner-submitted source is declared here with its repository, collection method, access rules and measured connection status. Connection status is written by scripts/collect-sources.mjs from a real fetch result: a source is never marked connected because its URL is listed.",
   "repositories": [
     {
@@ -112,6 +112,21 @@
       "submission": "collector",
       "tagline": "Scholarly work on retrieval, ranking and generative search, collected from the OpenAlex index of research works.",
       "description": "Research papers found through the OpenAlex search API for a small set of standing queries. Each record holds the bibliographic facts OpenAlex returns — title, authors, venue, publication date, identifiers and the abstract it indexes — and the query that surfaced it. A paper reports its authors' method and result on their data; it is never a description of a production ranking system."
+    },
+    {
+      "id": "smc-research-papers",
+      "name": "SMC Research Papers",
+      "dest": "research-smc-papers",
+      "recordPrefix": "spap",
+      "kinds": [
+        "paper"
+      ],
+      "recordsFile": "data/research/smc-research-papers.json",
+      "templatesFile": "data/research/smc-paper-templates.json",
+      "storage": "repository",
+      "submission": "owner",
+      "tagline": "Search Marketing Chain's own papers: written against a structured template, versioned on import and exported as a research packet for Astra.",
+      "description": "The repository for work SMC writes itself. A paper is drafted from a template in data/research/smc-paper-templates.json (question, method, what the evidence shows, what it cannot show, open questions), exported as a research packet for Astra, and committed here by import. Every import is a new version: the collector never writes this file, the browser never edits it, and a paper is a report on evidence already recorded, not a new evidence record."
     },
     {
       "id": "research-tasks",
@@ -283,10 +298,15 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T21:44:55Z",
-      "lastSuccessfulCheck": "2026-12-26T21:44:55Z",
-      "discoveredRecords": 45,
-      "errors": [],
+      "lastAttemptedCheck": "2026-12-27T12:00:38Z",
+      "lastSuccessfulCheck": "2026-12-27T12:00:38Z",
+      "discoveredRecords": 52,
+      "errors": [
+        "2026-12-27: HTTP 429 for US9576042B2",
+        "2026-12-27: HTTP 429 for US20140040271A1",
+        "2026-12-27: HTTP 429 for US10459952B2",
+        "2026-12-27: HTTP 429 for US20240320855A1"
+      ],
       "watch": [
         "US9916366B1",
         "US8024326B2",
@@ -332,24 +352,73 @@
         "US20150161129A1",
         "US9195717B2",
         "US11775535B2",
-        "US9436742B1"
+        "US9436742B1",
+        "US9037581B1",
+        "US8762373B1",
+        "US9875313B1",
+        "US8838619B1",
+        "US9400789B2",
+        "US20150169562A1",
+        "US9659097B1",
+        "US10437861B1",
+        "US11176181B2",
+        "US20160295290A1",
+        "US10678807B1",
+        "US8965882B1",
+        "US9152700B2",
+        "US8909627B1",
+        "US9152698B1",
+        "US8965875B1",
+        "US9141672B1",
+        "US8959103B1",
+        "US8832088B1",
+        "US9146966B1",
+        "US10394911B1",
+        "US11809502B1",
+        "US9449095B1",
+        "US20140344258A1",
+        "US9348922B2",
+        "US9959322B1",
+        "US10169711B1",
+        "US20150006526A1",
+        "US9298831B1",
+        "US9747304B2",
+        "US10635676B2",
+        "US20160328404A1",
+        "US20150088878A1",
+        "US9390183B1",
+        "US9244972B1",
+        "US9779140B2",
+        "US20140143222A1",
+        "US10997227B2",
+        "US11714841B2",
+        "US11461336B2",
+        "US10289648B2",
+        "US9305063B1",
+        "US9043304B1",
+        "US9442990B1",
+        "US9552375B2",
+        "US20240320855A1",
+        "US10459952B2",
+        "US20140040271A1",
+        "US9576042B2"
       ],
       "discovery": {
         "relation": "forwardReferences",
         "assigneeFilter": "Google",
-        "maxWatch": 45
+        "maxWatch": 150
       },
       "limitations": [
         "Searching the site is off limits: patents.google.com robots.txt is 'Disallow: /*' with Allow only for /, /advanced, /patent/ and /sitemap/. A document is read only when its publication number is already on the watch list.",
         "The watch list grows from one place only: the 'Cited By' rows printed on a watched document's own page, kept only when the row names an assignee containing 'Google', capped by discovery.maxWatch. A Google patent that no watched document cites is never found this way.",
         "Discovery follows one generation per run: the 'Cited By' rows of the documents watched at the start of a run are read, a matching number is fetched once and appended to the watch list in that same run, and its own citation rows are only followed from the next run on.",
-  "Growth stops at discovery.maxWatch entries (45, reached on 2026-12-26 when the nine seed numbers became 45). While the watch list is that long, discovery adds nothing until the owner raises the cap or edits the list.",
+        "Growth stops at discovery.maxWatch entries. The cap was 45 on 2026-12-26 (nine seed numbers became 45 in one run) and was raised to 150 on 2026-12-27 so that further generations of Google-assignee forward references can be followed; when the list reaches 150 discovery adds nothing until the owner raises the cap or edits the list.",
         "Family data (family identifier, per-country status) is exposed only by the search endpoint that robots.txt disallows, so family information is not captured.",
         "A patent is a mechanism an applicant chose to claim at a point in time. It does not show that the mechanism was deployed, that it still exists, or how much weight it would carry."
       ],
       "notes": "Watch numbers were chosen during the 2026-12-26 investigation and are re-verified here from the robots-permitted document pages: title, assignee, inventors, priority, filing and publication dates, abstract and the first claim. Since M5.2 the same pages also supply discovery: the forward-reference ('Cited By') rows that name Google are read as new watch numbers, each record keeping the citing document and the printed assignee in details.discoveredFrom. Every record is stored as suspected evidence about a described mechanism, never as proof of deployment.",
       "lastRunOutcome": "connected",
-      "lastRunRecords": 45,
+      "lastRunRecords": 52,
       "consecutiveFailures": 0
     },
     {
@@ -543,6 +612,32 @@
         "The algorithm-leaks repository is owner-submitted by design (decision D-012), so the collector never writes records here."
       ],
       "notes": "Registered in M5.2 because an earlier guessed URL for this report returned HTTP 404 and the SparkToro sitemap index paths (/sitemap_index.xml, /wp-sitemap.xml) answer 404 as well. The publisher's robots.txt names https://sparktoro.com/blog/post-sitemap.xml, which lists 483 posts including this one; the page answers 200 with the headline recorded here and structured data giving datePublished 2024-05-28."
+    },
+    {
+      "id": "src-ipullrank-algo-leak",
+      "name": "iPullRank — SEO Secrets from the Algorithm: Google Search's Internal Engineering Documentation Has Leaked",
+      "publisher": "iPullRank",
+      "repository": "algorithm-leaks",
+      "url": "https://ipullrank.com/google-algo-leak",
+      "homepage": "https://ipullrank.com/",
+      "collectionMethod": "owner-submitted",
+      "collectionFrequency": "manual",
+      "automated": false,
+      "parser": null,
+      "robotsPolicy": "unknown",
+      "access": "public",
+      "connectionStatus": "manual",
+      "lastAttemptedCheck": null,
+      "lastSuccessfulCheck": null,
+      "discoveredRecords": 1,
+      "errors": [],
+      "limitations": [
+        "Secondary analysis: the author's reading of documents he says he obtained. The documents themselves are not reproduced in the article or here, and the article states the author chose not to link to them, so no field name, module name or 'ranking factor' in this reporting can be checked against a primary document from this source alone.",
+        "A commentary article is not a feed, so there is nothing to poll and no automatic retrieval is registered. The page was read once by the owner on 2026-12-27; robots.txt for the host was not inspected, which is why the policy is recorded as unknown rather than allowed.",
+        "The article carries the author's own framing (it says Google 'lied' to practitioners) and promotes the publisher's webinar and book. Those are the publisher's claims about the documents, not findings this repository can adopt.",
+        "The algorithm-leaks repository is owner-submitted by design (decision D-012), so the collector never writes records here."
+      ],
+      "notes": "Registered in M5.3 alongside the SparkToro report because it is a second publisher's account of the same 2024 leak, written from a different vantage point. The page answered 200 on 2026-12-27 with the headline recorded on the record, the byline Mike King and the printed date 05.27.2024. One record was entered from it; every statement in the record is scoped to what the article itself says."
     },
     {
       "id": "src-sej-feed",
@@ -860,6 +955,31 @@
         "The collector never writes this file: its records are not produced by a fetch."
       ],
       "notes": "The queue that keeps the research honest: a node may not be promoted to confirmed while the task that records its missing primary source is still open."
+    },
+    {
+      "id": "src-owner-smc-papers",
+      "name": "Search Marketing Chain — SMC Research Papers (owner authored)",
+      "publisher": "Repository owner",
+      "repository": "smc-research-papers",
+      "url": "https://kevincreedycars-debug.github.io/search-marketing-chain/#/research-smc-papers",
+      "homepage": "https://kevincreedycars-debug.github.io/search-marketing-chain/",
+      "collectionMethod": "owner-submitted",
+      "collectionFrequency": "continuous",
+      "automated": false,
+      "parser": null,
+      "robotsPolicy": "not-applicable",
+      "access": "public",
+      "connectionStatus": "manual",
+      "lastAttemptedCheck": null,
+      "lastSuccessfulCheck": null,
+      "discoveredRecords": 0,
+      "errors": [],
+      "limitations": [
+        "Papers are drafted in the browser against a template, exported as a research packet and committed by import; there is no server and no automatic writing.",
+        "A paper is a synthesis of evidence already in the repository. It is not an evidence record, it changes no node status and it never promotes a claim to confirmed.",
+        "The collector never writes this file: its records are not produced by a fetch."
+      ],
+      "notes": "The tenth repository and the only one whose records SMC authors itself. Templates live in data/research/smc-paper-templates.json; every import appends a version to the paper's details.revisions so a paper's history is kept in git."
     }
   ]
 }

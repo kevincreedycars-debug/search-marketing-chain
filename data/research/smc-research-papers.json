@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "repository": "smc-research-papers",
+  "name": "SMC Research Papers",
+  "prefix": "spap",
+  "recordKinds": [
+    "paper"
+  ],
+  "sourceIds": [
+    "src-owner-smc-papers"
+  ],
+  "templatesFile": "data/research/smc-paper-templates.json",
+  "updated": "2026-12-27",
+  "counts": {
+    "total": 0,
+    "unreviewed": 0,
+    "reviewed": 0,
+    "promoted": 0,
+    "excluded": 0,
+    "kinds": {}
+  },
+  "kindLimitations": {
+    "paper": "An SMC paper is this project's own synthesis of evidence already recorded. It reports what the evidence supports and what it cannot show; it is not an evidence record, it changes no node status, and it cannot confirm a claim by itself."
+  },
+  "repositoryNote": "No SMC paper has been written yet. A paper starts from a template in data/research/smc-paper-templates.json: choose the template, gather the records and the node it rests on in the draft panel below, export the research packet, then bring the answer back through the import panel. Importing shows the record JSON to commit to this file; the import panel itself never writes the repository.",
+  "records": []
+}

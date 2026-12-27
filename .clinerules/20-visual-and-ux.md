@@ -35,6 +35,12 @@ The dashboard must read as search intelligence software, not a generic statistic
   cards with the summary clamped to three lines, kind filters as `aria-pressed` buttons, and a registered-sources panel
   of `.source-row` cards whose status badge pairs colour with text (Connected / Blocked / Manual entry / Not configured).
   Limits and recorded errors read as real lists, not footnotes.
+- The SMC Research Papers workbench (M5.3) reuses those graphite surfaces rather than inventing a second language: the
+  claim card is a `.paper-claim` panel, the answer form is one `.paper-field` per section with a live `.paper-words`
+  chip that prints `n / min words` (so `is-ok` / `is-short` never relies on colour alone), committed papers render each
+  revision as a `.paper-revision` disclosure with `.paper-answer` blocks, and triage leads and the collection digest are
+  `.paper-lead` / `.paper-digest` read-only lists inside the same panel. No new palette, no per-status colour
+  hardcoded in a workbench rule.
 
 ## Accessibility and responsiveness
 

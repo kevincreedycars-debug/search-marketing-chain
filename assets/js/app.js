@@ -6,6 +6,7 @@ import { renderChainView } from './chain-view.js';
 import { initEvidencePanel, renderEvidence, renderEvidenceEmpty } from './evidence-panel.js';
 import { renderResearchView, destroyResearchView } from './research-view.js';
 import { renderRepositoryView, destroyRepositoryView } from './research-repository.js';
+import { renderPapersView, destroyPapersView } from './research-papers.js';
 import * as store from './research-store.js';
 
 const DEFAULT_DEST = 'google-seo';
@@ -158,6 +159,7 @@ function renderRoute() {
   }
   destroyResearchView();
   destroyRepositoryView();
+  destroyPapersView();
 
   const research = RESEARCH_DESTS[dest];
   if (research) {
@@ -177,8 +179,15 @@ function renderRoute() {
     setHead(repo.name, repo.tagline || '', repo.name);
     els.view.innerHTML = '';
     renderEvidenceEmpty(els.evidenceBody);
-    renderRepositoryView(els.view, { repositoryId: repo.id });
-    activeCleanup = () => destroyRepositoryView();
+    // A repository that ships templates (SMC Research Papers) opens the paper
+    // workbench instead of the plain records list.
+    if (repo.templatesFile) {
+      renderPapersView(els.view, { onToast: toast, onChange: updateCounts });
+      activeCleanup = () => destroyPapersView();
+    } else {
+      renderRepositoryView(els.view, { repositoryId: repo.id });
+      activeCleanup = () => destroyRepositoryView();
+    }
     window.scrollTo(0, 0);
     return;
   }

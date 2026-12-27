@@ -19,6 +19,9 @@ assets/
   js/research-store.js    localStorage research store + export/import
   js/research-view.js     Research Inbox and Research Ingested views
   js/research-repository.js read-only repository view (collected records + registered sources)
+  js/research-papers.js   SMC Research Papers workbench (claim card, answer form, packet, import, commit JSON)
+  js/paper-templates.js   paper template rules: sections, word minimums, record shape
+  js/research-triage.js   read-only node suggestions + collection digest
   js/data.js              data loading + derived progress counters
 index.html                single page shell (hash routing)
 scripts/validate-data.mjs offline data integrity validator (npm run validate)
@@ -103,6 +106,8 @@ scripts/collect-sources.mjs source collector: fetches, writes records files, con
       "recordsFile": "data/research/google-patents.json",
       "storage": "repository",           // repository | browser-local
       "submission": "watchlist",         // collector | watchlist | owner
+      // a templated repository (smc-research-papers, M5.3) also declares
+      // "templatesFile": "data/research/smc-paper-templates.json"
       "tagline": "…",
       "description": "…"
     }
@@ -202,9 +207,75 @@ read, and the discovered numbers are watched from the next run on.
 answering) and `disconnected` (a source that never produced records) both require `consecutiveFailures >= 1` and a
 recorded reason in `errors`; the validator enforces that and the views show them as labelled badges.
 
+### SMC Research Papers (M5.3)
+
+The tenth repository, `smc-research-papers` (`dest: research-smc-papers`, `recordPrefix: spap`, kind `paper`,
+`submission: owner`, source `src-owner-smc-papers`), is the one repository the owner writes. It is also the only one
+that declares `templatesFile`, and that field — not `kind: "paper"` — is what marks a repository as templated, so the
+24 arXiv `paper` records in `research-papers` keep their original rules.
+
+```jsonc
+// data/research/smc-paper-templates.json — smc.paper-templates.v1
+{
+  "version": 1, "schema": "smc.paper-templates.v1", "updated": "2026-12-27",
+  "principles": ["A paper reports evidence that is already recorded. …"],   // 4 statements, shown in the workbench
+  "templates": [
+    {
+      "id": "tpl-evidence-review",         // tpl-<slug>
+      "name": "Evidence review",
+      "purpose": "…",
+      "sections": [
+        { "id": "findings",                // SECTION_ID (snake_case), not the record SLUG
+          "label": "What the evidence shows",
+          "prompt": "…",
+          "required": true,                // required sections must declare minWords
+          "minWords": 40 }                 // 8–40 across the 3 templates
+      ]
+    }
+  ]
+}
+```
+
+Templates shipped: `tpl-evidence-review` (7 sections), `tpl-node-status-audit` (6) and `tpl-chain-brief` (6).
+
+```jsonc
+// a paper record in data/research/smc-research-papers.json
+{
+  "id": "spap-sitemap-inclusion-as-a-canonicalisation-signal",   // spap-<slug>, permanent
+  "repository": "smc-research-papers", "kind": "paper",
+  "title": "…", "summary": "…",
+  "url": null,                             // allowed only in this repository: the paper has no external URL
+  "publishedAt": "2026-12-27",
+  "sourceId": "src-owner-smc-papers",
+  "provenance": "owner-authored",
+  "reviewStatus": "unreviewed",            // never "promoted": a paper is not evidence
+  "nodeIds": ["gseo-crawl-robots-txt"],    // the node the paper is about (optional, must exist)
+  "details": {
+    "templateId": "tpl-evidence-review", "templateName": "Evidence review",
+    "revisions": [
+      { "version": 1, "importedAt": "2026-12-27", "template": "tpl-evidence-review",
+        "templateSchema": "smc.paper-templates.v1", "packetSchema": "smc.research-packet.v1",
+        "sections": [{ "id": "question", "label": "Question", "answer": "…" }] }
+    ]
+  },
+  "firstSeen": "2026-12-27", "lastSeen": "2026-12-27"
+}
+```
+
+The flow is template → research packet (`smc.research-packet.v1`: the template, the principles, the chain/node and the
+records that concern it) → the answered packet imported back → record JSON the owner commits. Import merge rule: a new
+id is accepted; an existing id is accepted only when the incoming revision continues at `latest + 1`, and the earlier
+revisions are kept verbatim. The workbench keeps the draft in `localStorage` (`smc.papers.draft.v1`) and the pending
+list in memory, and **never writes the repository** — `data/research/smc-research-papers.json` holds 0 records until the
+owner commits one. `assets/js/paper-templates.js` mirrors the validator's rules (`scripts/validate-data.mjs`);
+`assets/js/research-triage.js` suggests nodes for a record and builds the collection digest, read-only
+(`docs/DECISIONS.md` D-015).
+
 ### Collection run log (`data/research/collection-status.json`)
 
 ```jsonc
+// example: the run-20261226T214455Z snapshot (the file's newest run is run-20261227T120038Z; live totals: 26
+// sources, 713 records across nine records files)
 {
   "version": 1,
   "schema": "smc.collection-status.v1",
@@ -242,19 +313,19 @@ the rules (due-gating, per-source health fields, the Pages rebuild the workflow 
 
 Counting vocabulary, kept identical in the collector, the validator and the views:
 
-- `totals.sources` — every source in the registry at the time of the newest run (24). Because that is a snapshot,
-  registering a source makes it smaller than the registry until the next collect: the validator warns on that drift and
-  only errors when the total is *larger* than the registry (M5.2, `docs/DECISIONS.md` D-014).
+- `totals.sources` — every source in the registry at the time of the newest run (26 in the current log). Because that is
+  a snapshot, registering a source makes it smaller than the registry until the next collect: the validator warns on
+  that drift and only errors when the total is *larger* than the registry (M5.2, `docs/DECISIONS.md` D-014).
 - `totals.automated` — sources flagged `automated: true` (16): the ones the collector is expected to fetch records from.
 - `attempted` — every source the run actually called this time: the automated ones that were due plus a check-only
   robots verification such as the Google Patents site search (`src-google-patents-query`), which never yields records.
-  The `--only=` run of 2026-12-26 shows the minimum (1, the newest run in the file).
+  The `--only=` run of 2026-12-27 shows the minimum (1, the newest run in the file).
 - `checkOnly` — attempted sources that only verified access; `succeeded` — attempted sources that returned records;
   `failed` — attempted sources that did not (outcome blocked / error / disconnected); `skippedNotDue` — automated
   sources whose `collectionFrequency` had not elapsed; `uncollectable` — registry sources with no parser (manual,
   not-configured and browser-local ones).
 - `added` / `revised` — new records and existing records whose reported details changed; `totals.records` — the record
-  count across the repository files after the run (663).
+  count across the repository files after the run (713 today).
 
 ## Rendering approach
 
@@ -273,6 +344,8 @@ Counting vocabulary, kept identical in the collector, the validator and the view
 ## Research persistence
 
 - `assets/js/research-store.js` owns `localStorage["smc.research.v1"]`.
+- `assets/js/research-papers.js` owns `localStorage["smc.papers.draft.v1"]` (one in-progress paper draft). The pending
+  import list is memory only, so a reload restores the draft but never re-queues an uncommitted import.
 - Records: `id`, `title`, `url`, `addedAt`, `engines[]`, `status` (`pending` | `under-review` | `ingested`), `notes`,
   `findings`, `nodeIds[]`, `reviewedAt`, `ingestedAt`.
 - URL dedupe uses a normalised key (lower-cased host, no trailing slash, tracking parameters stripped).

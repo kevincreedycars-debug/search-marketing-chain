@@ -39,10 +39,12 @@ questions, recommendations, related nodes and (for optimisation actions) the eng
 | Industry News | Search industry and vendor publications collected from each publisher's own RSS feed. |
 | Research Papers | Scholarly works on retrieval, ranking and generative search (OpenAlex). |
 | Research Tasks | Owner-authored open research questions and next checks. |
+| SMC Research Papers | The owner's own templated, versioned papers, drafted in the workbench and committed by hand. |
 | Research Ingested | Browser records marked ingested, plus the committed repository research register. |
 
-The eight repository destinations show collected records **read-only** together with the measured health of the
-sources that feed them; no record changes a node's claim or status.
+The nine repository destinations show collected records **read-only** together with the measured health of the
+sources that feed them; no record changes a node's claim or status. SMC Research Papers is the one repository whose
+records are written by the owner: the workbench emits record JSON and never writes the file itself.
 
 ## Run locally
 
@@ -66,6 +68,9 @@ assets/js/evidence-panel.js  contextual evidence panel
 assets/js/research-store.js  localStorage research store, export/import
 assets/js/research-view.js   Research Inbox and Research Ingested views
 assets/js/research-repository.js read-only repository view (records + registered sources)
+assets/js/research-papers.js SMC Research Papers workbench (draft, packet, import, commit JSON)
+assets/js/paper-templates.js paper template rules (sections, minimums, record shape)
+assets/js/research-triage.js read-only node suggestions and the collection digest
 assets/js/data.js            data loading and derived counters
 data/chains/*.json           one file per engine chain
 data/master-optimisation.json optimisation actions with cross-engine links
@@ -73,6 +78,7 @@ data/evidence.json           evidence records cited by nodes
 data/research/research-register.json committed, validated research
 data/research/sources.json   source registry: repositories and sources with connection status
 data/research/collection-status.json  collection run log (newest first, 30 runs)
+data/research/smc-paper-templates.json paper templates for the SMC Research Papers workbench
 data/research/<repo>.json    collected records for one repository (read-only pointers)
 scripts/validate-data.mjs    data integrity validator
 scripts/collect-sources.mjs  source collector: writes records files, connection status and the run log
@@ -118,6 +124,11 @@ docs/, .clinerules/, AGENTS.md  project memory and development harness
   configured assignee, and grows the watch list up to `discovery.maxWatch`. A discovered record carries
   `details.discoveredFrom`, shown as a "Cited by …" chip. One watch list is watched per run: newly found numbers are
   followed from the next run on.
+- `smc-research-papers` is the owner-written repository. Its templates (`data/research/smc-paper-templates.json`,
+  `smc.paper-templates.v1`) define the questions — `tpl-evidence-review`, `tpl-node-status-audit`, `tpl-chain-brief` —
+  and each required section carries a `minWords` minimum. A paper is a versioned report (`spap-…`,
+  `details.revisions[]` 1…n): draft it in `#/research-smc-papers`, copy the emitted record JSON and commit it into
+  `data/research/smc-research-papers.json`. A paper is never an evidence record and can never be `promoted`.
 
 ## Automated collection (Milestone 5)
 

@@ -39,6 +39,14 @@ const RELATION_TYPES = ['sequential', 'parallel', 'conditional', 'feedback'];
 const NODE_STATUS = ['confirmed', 'suspected'];
 const RESEARCH_STATUS = ['pending', 'under-review', 'ingested'];
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+// SMC Research Papers (M5.3): the template file every paper record is written against.
+const PAPER_TEMPLATES = 'data/research/smc-paper-templates.json';
+const TEMPLATE_SCHEMA = 'smc.paper-templates.v1';
+const paperTemplates = new Map();
+// Section ids are snake_case (question, open_questions) and are used as the answer key and the
+// form field name, so they are lowercase letters, digits and single underscores.
+const SECTION_ID = /^[a-z0-9]+(?:_[a-z0-9]+)*$/;
+const words = (value) => String(value || '').trim().split(/\s+/).filter(Boolean).length;
 
 const errors = [];
 const warnings = [];
@@ -427,6 +435,14 @@ if (registryDoc) {
     if (repo.submission === 'collector' && !text(repo.recordsFile)) {
       err(at + ': submission "collector" needs a recordsFile');
     }
+    // A repository that ships paper templates is the SMC Research Papers repository: the
+    // template file is validated below and every paper record is checked against it.
+    if (repo.templatesFile !== undefined && repo.templatesFile !== null) {
+      if (!text(repo.templatesFile) || repo.templatesFile !== PAPER_TEMPLATES) {
+        err(at + ': templatesFile must be "' + PAPER_TEMPLATES + '"');
+      }
+      if (!kindsList.includes('paper')) err(at + ': only a repository holding "paper" records may declare templatesFile');
+    }
   });
 
   const sources = Array.isArray(registryDoc.sources) ? registryDoc.sources : [];
@@ -576,6 +592,76 @@ if (registryDoc) {
   });
 }
 
+// ------------------------------------------------------ paper templates (M5.3)
+
+// data/research/smc-paper-templates.json holds the section templates an SMC paper is written
+// against: the questions a paper has to answer and, for the ones marked required, how many
+// words the answer needs. The shape is checked here and the paper records below are checked
+// against it, so a paper that does not answer what its template requires cannot be committed.
+// The constants it needs are declared with the other shared rules at the top of this file.
+const templatesDoc = readJson(PAPER_TEMPLATES);
+if (templatesDoc) {
+  const label = PAPER_TEMPLATES;
+  if (templatesDoc.version !== 1) err(label + ': "version" must be 1');
+  if (templatesDoc.schema !== TEMPLATE_SCHEMA) err(label + ': schema must be "' + TEMPLATE_SCHEMA + '"');
+  if (!text(templatesDoc.description)) err(label + ': description is required');
+  if (!isoDate(templatesDoc.updated)) err(label + ': "updated" must be YYYY-MM-DD');
+  stringList(label, templatesDoc, 'principles', { min: 1 });
+
+  const templates = Array.isArray(templatesDoc.templates) ? templatesDoc.templates : null;
+  if (!templates || templates.length < 1) {
+    err(label + ': "templates" must hold at least one template');
+  } else {
+    templates.forEach((template, index) => {
+      const at = label + ' templates[' + index + '] (' + ((template && template.id) || 'no id') + ')';
+      if (!template || typeof template !== 'object' || Array.isArray(template)) {
+        err(at + ': a template must be an object');
+        return;
+      }
+      if (!text(template.id) || !SLUG.test(template.id) || !template.id.startsWith('tpl-')) {
+        err(at + ': id must be a lowercase slug starting "tpl-"');
+      } else if (paperTemplates.has(template.id)) {
+        err(at + ': duplicate template id');
+      }
+      if (!text(template.name)) err(at + ': name is required');
+      if (!text(template.purpose)) err(at + ': purpose is required');
+
+      const sections = Array.isArray(template.sections) ? template.sections : null;
+      if (!sections || sections.length < 2) {
+        err(at + ': sections must hold at least two sections');
+        return;
+      }
+      const sectionIds = new Set();
+      let checkedSections = 0;
+      sections.forEach((section, sectionIndex) => {
+        const sectionAt = at + ' sections[' + sectionIndex + '] (' + ((section && section.id) || 'no id') + ')';
+        if (!section || typeof section !== 'object' || Array.isArray(section)) {
+          err(sectionAt + ': a section must be an object');
+          return;
+        }
+        if (!text(section.id) || !SECTION_ID.test(section.id)) err(sectionAt + ': id must be a snake_case key');
+        else if (sectionIds.has(section.id)) err(sectionAt + ': duplicate section id in this template');
+        else sectionIds.add(section.id);
+        if (!text(section.label)) err(sectionAt + ': label is required');
+        if (!text(section.prompt)) err(sectionAt + ': prompt is required');
+        if (section.required !== undefined && typeof section.required !== 'boolean') {
+          err(sectionAt + ': required must be true or false');
+        }
+        if (section.minWords !== undefined && (!Number.isInteger(section.minWords) || section.minWords < 1)) {
+          err(sectionAt + ': minWords must be a positive whole number');
+        } else if (section.required === true) {
+          // A required section without a length rule could be answered with one word, so the
+          // template has to say how long its answer has to be.
+          if (section.minWords === undefined) err(sectionAt + ': a required section needs a minWords count');
+          else checkedSections += 1;
+        }
+      });
+      if (sectionIds.size && !checkedSections) err(at + ': at least one section must be required with a minWords count');
+      if (text(template.id) && !paperTemplates.has(template.id)) paperTemplates.set(template.id, template);
+    });
+  }
+}
+
 // ------------------------------------------------------ repository records
 
 const PROVENANCE = ['auto-collected', 'owner-authored'];
@@ -605,6 +691,14 @@ for (const repo of repoIndex.values()) {
   if (!isoDate(doc.updated)) err(label + ': "updated" must be YYYY-MM-DD');
   if (doc.collectedAt !== undefined && !isMoment(doc.collectedAt)) {
     err(label + ': collectedAt must be an ISO UTC timestamp');
+  }
+  // A repository that ships templates has to say so in its own records file as well, so the
+  // file and the registry cannot disagree about which templates its records are written to.
+  if (repo.templatesFile || doc.templatesFile !== undefined) {
+    if (doc.templatesFile !== repo.templatesFile) {
+      err(label + ': templatesFile is "' + (doc.templatesFile || 'none') + '", the registry says "' +
+        (repo.templatesFile || 'none') + '"');
+    }
   }
 
   const kinds = Array.isArray(doc.recordKinds) ? doc.recordKinds : [];
@@ -642,7 +736,14 @@ for (const repo of repoIndex.values()) {
     else kindCounts[record.kind] = (kindCounts[record.kind] || 0) + 1;
     if (!text(record.title)) err(at + ': title is required');
     if (!text(record.summary)) err(at + ': summary is required');
-    if (!isUrl(record.url)) err(at + ': url must be an absolute https URL');
+    // An SMC paper (the repository that ships templates) is written inside this repository, so
+    // it has no external URL to point at; every other record, including an arXiv paper, is a
+    // pointer to something published and needs an https URL.
+    if (repo.templatesFile && record.kind === 'paper') {
+      if (record.url !== null && record.url !== undefined && !isUrl(record.url)) {
+        err(at + ': url must be null or an absolute https URL');
+      }
+    } else if (!isUrl(record.url)) err(at + ': url must be an absolute https URL');
     if (record.publishedAt !== undefined && record.publishedAt !== null && !isoDate(record.publishedAt)) {
       err(at + ': publishedAt must be YYYY-MM-DD or null');
     }
@@ -656,6 +757,73 @@ for (const repo of repoIndex.values()) {
     stringList(at, record, 'nodeIds').forEach((id) => {
       if (!globalNodes.has(id)) err(at + ': nodeIds entry "' + id + '" is not a known node');
     });
+
+    // ---- SMC paper (M5.3): a paper in the repository that ships templates answers the template
+    // it names, version by version. Each version is kept, so an earlier version is still checked
+    // by the rules it was written to.
+    if (repo.templatesFile && record.kind === 'paper') {
+      if (record.reviewStatus === 'promoted') {
+        err(at + ': a paper cannot be "promoted": it reports evidence, it is not an evidence record');
+      }
+      const details = record.details && typeof record.details === 'object' ? record.details : {};
+      const template = paperTemplates.get(details.templateId);
+      if (!template) {
+        err(at + ': details.templateId "' + (details.templateId || '') + '" is not in ' + PAPER_TEMPLATES);
+      }
+      const revisions = Array.isArray(details.revisions) ? details.revisions : null;
+      if (!revisions || !revisions.length) {
+        err(at + ': details.revisions must hold at least one version');
+      } else {
+        let expected = 1;
+        revisions.forEach((revision, revisionIndex) => {
+          const revAt = at + ' details.revisions[' + revisionIndex + ']';
+          if (!revision || typeof revision !== 'object' || Array.isArray(revision)) {
+            err(revAt + ': a revision must be an object');
+            expected += 1;
+            return;
+          }
+          if (revision.version !== expected) err(revAt + ': version must be ' + expected);
+          expected += 1;
+          if (!isoDate(revision.importedAt)) err(revAt + ': importedAt must be YYYY-MM-DD');
+
+          const sections = Array.isArray(revision.sections) ? revision.sections : null;
+          if (!sections) {
+            err(revAt + ': sections must be an array');
+            return;
+          }
+          const answers = new Map();
+          sections.forEach((section, sectionIndex) => {
+            const sectionAt = revAt + ' sections[' + sectionIndex + ']';
+            if (!section || typeof section !== 'object' || Array.isArray(section)) {
+              err(sectionAt + ': a section must be an object');
+              return;
+            }
+            if (!text(section.id)) {
+              err(sectionAt + ': id is required');
+              return;
+            }
+            if (template && !(template.sections || []).some((known) => known.id === section.id)) {
+              err(revAt + ': section "' + section.id + '" is not part of template "' + template.id + '"');
+            }
+            if (section.answer !== undefined && section.answer !== null && typeof section.answer !== 'string') {
+              err(sectionAt + ': answer must be a string');
+            }
+            answers.set(section.id, section.answer);
+          });
+          if (!template) return;
+          (template.sections || []).forEach((section) => {
+            if (!section.required) return;
+            const answer = answers.get(section.id);
+            if (!text(answer)) {
+              err(revAt + ': required section "' + section.id + '" has no answer');
+            } else if (words(answer) < Number(section.minWords || 0)) {
+              err(revAt + ': section "' + section.id + '" has ' + words(answer) + ' words, the template asks for ' +
+                section.minWords);
+            }
+          });
+        });
+      }
+    }
 
     if (record.provenance === 'auto-collected') {
       const source = sourceIndex.get(record.sourceId);

@@ -210,3 +210,47 @@ Milestone 5.2 widens what the collector reads without widening what it may claim
   from 446 to 663 records across 9 repositories, `industry-post` is a commentary kind that can never confirm a node,
   and no node `status`, evidence record or `research-register.json` entry changed.
 
+## D-015 — SMC Research Papers: templated, versioned papers the owner commits by hand (2026-12-27)
+
+Milestone 5.3 adds the first repository whose records this project writes itself, and a workbench to draft them.
+
+- **The tenth repository.** `smc-research-papers` — `dest: "research-smc-papers"`, `recordPrefix: "spap"`,
+  `kinds: ["paper"]`, `recordsFile: "data/research/smc-research-papers.json"`,
+  `templatesFile: "data/research/smc-paper-templates.json"`, `storage: "repository"`, `submission: "owner"`, with one
+  source `src-owner-smc-papers` (`connectionStatus: "manual"`, `collectionMethod: "owner-submitted"`). Sidebar count
+  goes to 17 destinations. `industry-research` stays browser-local; nothing else about the registry changes.
+- **A template is the question list.** `data/research/smc-paper-templates.json` (`schema: "smc.paper-templates.v1"`)
+  holds `principles[]` and `templates[]` (`id: "tpl-…"`, `name`, `purpose`, `sections[]`). A section has a
+  `snake_case` `id` (`SECTION_ID`, not the plain slug used for record ids), a `label`, a `prompt`, an optional
+  `required` flag and an optional `minWords`. At least two sections per template, at least one of them required with a
+  `minWords` count, and a required section may not omit `minWords` — otherwise "required" could be satisfied with one
+  word. Three templates ship: `tpl-evidence-review`, `tpl-node-status-audit`, `tpl-chain-brief`.
+- **A paper record is a report, not an evidence record.** `kind: "paper"`, `id: "spap-<slug>"`, `provenance:
+  "owner-authored"`, `reviewStatus` never `"promoted"` (the validator says why), `nodeIds` naming real chain nodes,
+  `details.templateId` naming a template in the templates file, and `details.revisions[]` numbered 1…n, each with
+  `importedAt` and `sections[]` answers. Every required section of every version must be answered with at least its
+  `minWords`, and every revision is re-checked, so an older reading keeps the rules it was written to. Because the
+  paper is written inside this repository, `url` may be `null` here — the only records in the dataset allowed that.
+- **The discriminator is the repository, not the kind.** arXiv records in `research-papers` are also `kind: "paper"`,
+  and they have no template and no revisions. Every paper rule in `scripts/validate-data.mjs` is therefore scoped to
+  `repo.templatesFile && record.kind === 'paper'`, and the registry refuses `templatesFile` on a repository that does
+  not hold `paper` records. The records file must carry the same `templatesFile` as the registry so the two cannot
+  drift.
+- **The workbench never writes the repository.** `app.js` routes a repository that ships `templatesFile` to
+  `renderPapersView()` instead of the plain records list. The view (`assets/js/research-papers.js`) keeps a draft in
+  `localStorage` (`smc.papers.draft.v1`), exports a research packet (`smc.research-packet.v1`) to write against, and
+  turns the finished draft into record JSON the owner pastes into `data/research/smc-research-papers.json` by hand.
+  Import validates the JSON and shows what is waiting to be committed; a new id is accepted, an existing id only when
+  its incoming revisions continue from the recorded latest + 1, and anything else is refused. Imported-but-uncommitted
+  papers live in memory only and are gone on reload, like a draft — so the browser state can never look committed.
+  `assets/js/paper-templates.js` holds the pure rules the view and the validator share; `assets/js/research-triage.js`
+  holds the derived helpers (`chainIndex`, `nodeProposalsFor`, `recordDigest`, `buildResearchPacket`).
+- **Triage is a lead, not a finding.** The "Evidence triage" panel shows the newest run's record digest and, for the
+  chosen claim, at most five collected records whose wording overlaps the node's own name and claim (IDF-weighted, at
+  least two distinct terms or a hit on the node's name). Nothing is stored, no `suggestedNode` is written back into a
+  record, and `reviewStatus` / `nodeIds` stay as they were.
+- **Why:** the owner asked for SMC's own research papers to be drafted, versioned and kept in the repository without a
+  backend. **Consequence:** a paper can never confirm a claim; the collector never writes the file; and Milestone 2
+  (evidence adjudication) stays paused, because no part of this milestone changes a node `status`, adds an evidence
+  record or touches `research-register.json`.
+

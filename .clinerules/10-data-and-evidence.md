@@ -80,6 +80,26 @@ Chain prefixes: `gseo`, `bseo`, `gaeo`, `caeo` (ChatGPT AEO), `claeo` (Claude AE
 - `totals.sources` is the registry size at the newest run, so it may be smaller than the registry after a new source is
   registered (validator warning, `docs/DECISIONS.md` D-014); it is an error only when larger.
 
+## SMC Research Papers (M5.3)
+
+- `data/research/smc-paper-templates.json` (`smc.paper-templates.v1`) is data, not code: `principles[]` (four
+  statements) and `templates[]` (`tpl-<slug>`, `name`, `purpose`, `sections[]`). Section ids use `SECTION_ID`
+  (`snake_case`, e.g. `open_questions`); template and record ids use `SLUG`. Every template needs at least two
+  sections and at least one required section, and a required section must declare `minWords` (8–40 in the current set).
+- `data/research/smc-research-papers.json` (`recordPrefix: spap`, kind `paper`, `submission: owner`, source
+  `src-owner-smc-papers`) is the owner-written repository. It declares `templatesFile`; **that field is the
+  discriminator**, never `kind === "paper"` — the 24 arXiv `paper` records in `research-papers` are untouched by the
+  paper rules. The file holds 0 records until the owner commits one.
+- A paper record is a **versioned report**: `details.templateId`, `details.templateName` and `details.revisions[]`
+  running 1…n, each revision carrying `version`, `importedAt`, `template`, `templateSchema`, `packetSchema` and
+  `sections[]` (`id`, `label`, `answer`). `url` may be `null` here and nowhere else in the collection.
+- `reviewStatus` can never be `promoted`: a paper reports evidence that is already recorded. It never adds an evidence
+  record, never changes a node `status`, and never edits `evidence.json` or `research-register.json`. Every required
+  section of every revision must meet its `minWords` before it can be committed.
+- The workbench never writes the repository. The draft lives in `localStorage` (`smc.papers.draft.v1`), the pending
+  import list is memory only, and the import merge rule accepts a new id or a revision at `latest + 1` — an earlier
+  revision is never rewritten. Triage suggestions are a lead: they never write `nodeIds` or `reviewStatus`.
+
 ## Compatibility
 
 Any schema change must be backward compatible or include a migration in `assets/js/research-store.js`

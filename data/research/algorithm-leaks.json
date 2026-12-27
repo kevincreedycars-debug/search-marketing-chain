@@ -8,20 +8,47 @@
   ],
   "sourceIds": [
     "src-sel-search-documentation-leak",
-    "src-sel-google-response-to-leak"
+    "src-sel-google-response-to-leak",
+    "src-ipullrank-algo-leak"
   ],
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "counts": {
-    "total": 0,
-    "unreviewed": 0,
+    "total": 1,
+    "unreviewed": 1,
     "reviewed": 0,
     "promoted": 0,
     "excluded": 0,
-    "kinds": {}
+    "kinds": {
+      "leak-report": 1
+    }
   },
   "kindLimitations": {
     "leak-report": "A leak report describes documents the reporter says are internal and quotes or characterises fields from them. It establishes what was reported; it does not establish that the mechanism is used, how it is weighted, or that the quoted wording is current."
   },
-  "repositoryNote": "No records are committed yet. Both registered sources block automated retrieval (HTTP 403 to the collector, HTTP 429 from the Internet Archive), so the report has to be read in a browser by the owner and entered by hand. See the open task task-read-sel-leak-report in data/research/research-tasks.json. Nothing is recorded here from memory or from second-hand summaries.",
-  "records": []
+  "repositoryNote": "One record is committed: the iPullRank analysis of the 2024 Content Warehouse documentation leak, entered by the owner from the published page because the registry holds no automatic retrieval for it. The two Search Engine Land sources still block automated retrieval (HTTP 403 to the collector, HTTP 429 from the Internet Archive), so the reporting they describe has not been read and no record exists for it — see the open task task-read-sel-leak-report in data/research/research-tasks.json.",
+  "records": [
+    {
+      "id": "gleak-ipullrank-content-warehouse-docs",
+      "repository": "algorithm-leaks",
+      "kind": "leak-report",
+      "title": "SEO Secrets from the Algorithm: Google Search's Internal Engineering Documentation Has Leaked",
+      "summary": "iPullRank's Mike King reports that internal documentation for Google Search's Content Warehouse API was published in a public code repository and captured by an external automated documentation service. He writes that the documentation is for the deprecated Document AI Warehouse, that the repository mistake was fixed on 7 May while the automated documentation stayed live, and that he chose not to link to it. He states that in the documentation he reviewed there is \"no detail about Google's scoring functions\" but \"a wealth of information about data stored for content, links, and user interactions\", and that he contextualised the API reference docs with earlier Google leaks, DOJ antitrust testimony and his own patent and whitepaper research for an upcoming book.",
+      "url": "https://ipullrank.com/google-algo-leak",
+      "publishedAt": "2024-05-27",
+      "sourceId": "src-ipullrank-algo-leak",
+      "provenance": "owner-authored",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "iPullRank",
+        "author": "Mike King",
+        "documents": "Google Search Content Warehouse API internal documentation (reported)",
+        "namedOutlets": [
+          "Search Engine Land follow-up: How SEO moves forward with the Google Content Warehouse API leak"
+        ]
+      },
+      "firstSeen": "2026-12-27",
+      "lastSeen": "2026-12-27"
+    }
+  ]
 }

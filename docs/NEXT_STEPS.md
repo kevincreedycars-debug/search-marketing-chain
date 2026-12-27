@@ -32,28 +32,40 @@ D-012. Optional follow-ups, only on direction:
   sources stay blocked until a permitted retrieval route exists.
 - A record → research-node link (adjudication), which needs Milestone 2 and is the only path from a record to green.
 
-## Milestone 5 — Automation (in progress, 2026-12-26)
+## Milestone 5 — Automation (in progress, 2026-12-27)
 
-Delivered: M5.1 scheduled collection and the run log (`18f7153`) and M5.2 source expansion — the Industry News
+Delivered: M5.1 scheduled collection and the run log (`18f7153`), M5.2 source expansion — the Industry News
 repository (7 publisher feeds, 95 records), two more DOJ sources, patent forward-citation discovery (9 → 45 patents) and
-measured `error` / `disconnected` write-back. Registry: 24 sources across 9 repositories; 663 records across 8 records
-files; 3 runs logged. See `docs/ACTIVE_MILESTONE.md` and `docs/DECISIONS.md` D-013 / D-014.
+measured `error` / `disconnected` write-back — and **M5.3, the SMC Research Papers workbench** (2026-12-27): the tenth
+repository `smc-research-papers` with its three templates, the template → research packet → committed record JSON flow,
+read-only evidence triage over the whole collection and the `spap-…` paper schema. Registry: 26 sources across 10
+repositories; 713 records across 9 records files (one of them, `smc-research-papers`, empty by design until the owner
+commits the first paper); 5 runs logged; patents at 94 of a 150 watch cap. See `docs/ACTIVE_MILESTONE.md` and
+`docs/DECISIONS.md` D-013 / D-014 / D-015.
 
 Not yet landed: `.github/workflows/collect-sources.yml` (owner action: `gh auth refresh -h github.com -s workflow`, then
 commit and push the untracked file) — until then the daily schedule does not exist and the run log only grows from local
 `npm run collect` runs.
 
-Next candidates (M5.3 → M5.5), only on direction:
+Open owner items carried from M5.3:
 
-- **M5.3 — record triage without adjudication:** a read-only "suggested nodes" view for a record (a *proposal*, never a
-  status change) plus a per-repository "newest first" digest, so Astra can triage 663 records by eye without touching
-  `reviewStatus` or `nodeIds`.
-- **M5.4 — feed and discovery breadth within the rules:** raise `discovery.maxWatch` deliberately (45 is saturated and
-  documented), add further publisher feeds only when their robots policy and feed licence allow a headline/summary
-  record, and add a stale-feed guard that reports a feed whose newest item has stopped advancing.
-- **M5.5 — monitoring:** schedule re-review of confirmed nodes from `lastReviewed` (still blocked on Milestone 2 being
-  unpaused) and a source-health digest from the run log.
+- **The first paper.** `data/research/smc-research-papers.json` holds 0 records; the workbench drafts a paper and emits
+  the record JSON, and the owner commits it (the view never writes the file).
+- **Patent pacing.** Watch is 94/150. The last run answered 52 of 94 pages at the fixed 900 ms `POLITE_DELAY_MS` and
+  recorded four `HTTP 429` samples; raise the delay before the next `--only=src-google-patents-document-pages` batch.
+- **The SparkToro leak record** stays owner-supplied (`src-sparktoro-document-leak` is `manual`, 0 records); never
+  overwrite it — the committed leak record is iPullRank's.
+
+Next candidates (M5.4 → M5.5), only on direction:
+
+- **M5.4 — research task engine:** make `research-tasks` the actionable queue behind a paper — tasks with `status`
+  (`open` / `in-progress` / `answered` / `blocked`), `nodeIds`, a `paperId` link to an SMC paper and a due-review date,
+  drafted in a browser view (draft in `localStorage`, emitted record JSON committed by hand, the same never-writes rule as
+  M5.3), plus the task → paper → evidence trail shown in the repository view.
+- **M5.5 — evidence integration and monitoring:** a source-health digest from the run log (consecutive failures,
+  `lastSuccessfulCheck` age, due-gating backlog) and re-review scheduling from `lastReviewed` (still blocked on
+  Milestone 2 being unpaused).
 
 Still requires Milestone 2 (paused): article retrieval and extraction into draft research records for Astra review,
 the evidence adjudication workflow with Astra sign-off, and a record → research-node link (the only path from a record
-to green).
+to green). A paper reports recorded evidence; it never adds evidence, changes a node `status` or is `promoted`.

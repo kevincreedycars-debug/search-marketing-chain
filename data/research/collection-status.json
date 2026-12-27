@@ -2,16 +2,16 @@
   "version": 1,
   "schema": "smc.collection-status.v1",
   "description": "One entry per collection run written by scripts/collect-sources.mjs. It records what was attempted, what was added or revised and what failed. Counts describe collection, not evidence: a collected record is an unreviewed pointer and changes no node status.",
-  "updated": "2026-12-26",
-  "collectedAt": "2026-12-26T21:44:55Z",
-  "runId": "run-20261226T214455Z",
+  "updated": "2026-12-27",
+  "collectedAt": "2026-12-27T12:00:38Z",
+  "runId": "run-20261227T120038Z",
   "trigger": "local",
   "workflowRunUrl": null,
-  "startedAt": "2026-12-26T21:44:55Z",
-  "finishedAt": "2026-12-26T21:45:44Z",
+  "startedAt": "2026-12-27T12:00:38Z",
+  "finishedAt": "2026-12-27T12:02:31Z",
   "lastSuccessAt": "2026-12-26T21:43:45Z",
   "totals": {
-    "sources": 24,
+    "sources": 26,
     "automated": 16,
     "attempted": 1,
     "checkOnly": 0,
@@ -19,11 +19,133 @@
     "uncollectable": 0,
     "succeeded": 1,
     "failed": 0,
-    "added": 36,
+    "added": 0,
     "revised": 0,
-    "records": 663
+    "records": 713
   },
   "runs": [
+    {
+      "runId": "run-20261227T120038Z",
+      "trigger": "local",
+      "partial": true,
+      "only": "src-google-patents-document-pages",
+      "startedAt": "2026-12-27T12:00:38Z",
+      "finishedAt": "2026-12-27T12:02:31Z",
+      "workflowRunUrl": null,
+      "attempted": 1,
+      "checkOnly": 0,
+      "skippedNotDue": 0,
+      "succeeded": 1,
+      "failed": 0,
+      "added": 0,
+      "revised": 0,
+      "repositories": [
+        {
+          "repository": "algorithm-updates",
+          "total": 13,
+          "added": 0,
+          "revised": 0,
+          "written": false
+        },
+        {
+          "repository": "google-documentation",
+          "total": 74,
+          "added": 0,
+          "revised": 0,
+          "written": false
+        },
+        {
+          "repository": "google-patents",
+          "total": 94,
+          "added": 0,
+          "revised": 0,
+          "written": false
+        },
+        {
+          "repository": "google-court-cases",
+          "total": 407,
+          "added": 0,
+          "revised": 0,
+          "written": false
+        },
+        {
+          "repository": "industry-news",
+          "total": 95,
+          "added": 0,
+          "revised": 0,
+          "written": false
+        },
+        {
+          "repository": "research-papers",
+          "total": 24,
+          "added": 0,
+          "revised": 0,
+          "written": false
+        }
+      ],
+      "failures": []
+    },
+    {
+      "runId": "run-20261227T115828Z",
+      "trigger": "local",
+      "partial": true,
+      "only": "src-google-patents-document-pages",
+      "startedAt": "2026-12-27T11:58:28Z",
+      "finishedAt": "2026-12-27T12:00:09Z",
+      "workflowRunUrl": null,
+      "attempted": 1,
+      "checkOnly": 0,
+      "skippedNotDue": 0,
+      "succeeded": 1,
+      "failed": 0,
+      "added": 49,
+      "revised": 0,
+      "repositories": [
+        {
+          "repository": "algorithm-updates",
+          "total": 13,
+          "added": 0,
+          "revised": 0,
+          "written": false
+        },
+        {
+          "repository": "google-documentation",
+          "total": 74,
+          "added": 0,
+          "revised": 0,
+          "written": false
+        },
+        {
+          "repository": "google-patents",
+          "total": 94,
+          "added": 49,
+          "revised": 0,
+          "written": true
+        },
+        {
+          "repository": "google-court-cases",
+          "total": 407,
+          "added": 0,
+          "revised": 0,
+          "written": false
+        },
+        {
+          "repository": "industry-news",
+          "total": 95,
+          "added": 0,
+          "revised": 0,
+          "written": false
+        },
+        {
+          "repository": "research-papers",
+          "total": 24,
+          "added": 0,
+          "revised": 0,
+          "written": false
+        }
+      ],
+      "failures": []
+    },
     {
       "runId": "run-20261226T214455Z",
       "trigger": "local",

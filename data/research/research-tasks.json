@@ -50,7 +50,7 @@
       "repository": "research-tasks",
       "kind": "task",
       "title": "Re-check whether Google Patents search may be read automatically",
-      "summary": "robots.txt on patents.google.com disallows /xhr/query, so new patents cannot be discovered automatically and collection is limited to the nine watched publication numbers. Re-read robots.txt before assuming that is still true. If the path becomes allowed, a discovery parser can be written against the permitted endpoint; if it does not, the watch list stays the scope and new numbers are added by hand.",
+      "summary": "robots.txt on patents.google.com disallows /xhr/query, so patents cannot be searched for automatically. Since M5.2 the watch list grows from the 'Cited By' rows printed on watched document pages instead, one generation per run, capped by discovery.maxWatch (raised from 45 to 150 on 2026-12-27). Re-read robots.txt before assuming the search exclusion still holds. If the path becomes allowed, a discovery parser can be written against the permitted endpoint; if it does not, the watch list stays the only discovery path.",
       "url": "https://patents.google.com/robots.txt",
       "provenance": "owner-authored",
       "reviewStatus": "unreviewed",

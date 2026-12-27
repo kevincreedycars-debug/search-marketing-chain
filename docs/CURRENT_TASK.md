@@ -2,47 +2,57 @@
 
 ## Task
 
-Milestone 5.2 — Research Intelligence Automation: source expansion (Industry News feeds, two more DOJ case pages,
-patent forward-citation discovery).
+Milestone 5.3 — the SMC Research Papers workbench: templates, a research packet, validated record import and the tenth
+repository (done 2026-12-27).
 
-- **Industry News repository:** `industry-news` (`dest: research-news`, nav label "Industry News", `recordPrefix: ind`,
-  kind `industry-post`, `data/research/industry-news.json`) collects seven publisher RSS feeds — Search Engine Journal,
-  Search Engine Roundtable, Semrush, Ahrefs, WordStream, the Bing Webmaster blog and Moz — one registry source each with
-  its own `idPrefix`. Records are the publisher's own headline, summary, author, categories and printed URL.
-- **DOJ coverage:** `src-doj-google-case-2023` (16 records) and `src-doj-google-remedies-exhibits-2020` (70 records)
-  bring Google Court Cases to 407 records across four DOJ sources.
-- **Patent discovery:** `src-google-patents-document-pages` follows the "Cited By" rows printed on its watched document
-  pages, keeps only rows naming the configured assignee, grows `watch[]` up to `discovery.maxWatch` (45, one generation
-  per run), and stores `details.discoveredFrom` on each discovered record — 36 discovered, patents 9 → 45.
-- **Measured failure written back:** `connectionStatus` may be `error` or `disconnected`, never inferred; the validator
-  requires `consecutiveFailures >= 1` and a reason, and the view shows a labelled badge.
-- **Visible in the dashboard:** the new `#/research-news` destination, the `industry-post` kind label, the
-  `disconnected`/`error` badges and a "Cited by …" chip on discovered patents.
+- **Repository:** `smc-research-papers` (`dest: research-smc-papers`, nav label "SMC Research Papers",
+  `recordPrefix: spap`, kind `paper`, `data/research/smc-research-papers.json` — 0 records by design,
+  `templatesFile: data/research/smc-paper-templates.json`, source `src-owner-smc-papers` manual). Sidebar: 17
+  destinations; registry: 26 sources across 10 repositories.
+- **Templates:** four principles and three templates (`tpl-evidence-review` 7 sections, `tpl-node-status-audit` 6,
+  `tpl-chain-brief` 6) with `snake_case` section ids, prompts and `minWords` on the required sections (8–40 words).
+- **Workbench** (`#/research-smc-papers`): claim card, answer form with live word-count chips, research packet
+  (`smc.research-packet.v1`), committed papers, templates, evidence triage (newest-run digest + up to five suggested
+  records per claim) and "Commit a paper" (paste a record JSON → validated → listed as waiting to be committed). The
+  draft is browser-local (`smc.papers.draft.v1`); the pending list is memory-only; **the workbench never writes the
+  repository** — the owner pastes the emitted JSON and commits it.
+- **Record shape:** `spap-<slug>`, `kind: "paper"`, `provenance: "owner-authored"`, `reviewStatus` never `"promoted"`,
+  `nodeIds` of real nodes, `details.templateId`, `details.revisions[]` 1…n with `importedAt` and `sections[]`; every
+  required answer of every version checked against the template minimum; `url: null` allowed for this repository only.
+- **Validator scope:** the paper rules key on `repo.templatesFile`, never on `kind === 'paper'`, so the 24 arXiv paper
+  records in `research-papers` are untouched.
 
-Expansion is **coverage, not adjudication**: no repository work changes a node `status`, adds an evidence record or
-edits a record's `reviewStatus`, `nodeIds` or `firstSeen`. Evidence adjudication (Milestone 2) is still **paused**.
+A paper reports recorded evidence: it never adds an evidence record, never changes a node `status`, `evidence.json`,
+`reviewStatus`, `nodeIds` or `firstSeen`, and can never be `promoted`. Evidence adjudication (Milestone 2) is still
+**paused**.
 
 ## Definition of done
 
-- Registry holds 24 sources across 9 repositories with measured connection status; eight records files hold 663
-  records, every one `reviewStatus: "unreviewed"` with `nodeIds: []`.
-- Two collection runs logged (`run-20261226T214341Z`, `run-20261226T214455Z`) with 0 failures among attempted sources.
-- `npm run validate` PASS (validator accepts `error`/`disconnected`, `watch`, `discovery`, `idPrefix`; `totals.sources`
-  drift is a warning).
-- Browser harness `screenshots/tmp/cdp-m52.mjs` passes for the three affected repositories and `#/google-seo` is
-  unaffected.
-- Project memory, mandate rules, decision record (`D-014`) and changelog updated; committed.
+- Templates file and empty records file registered in `data/research/sources.json`; `#/research-smc-papers` in
+  `index.html`; `app.js`, `data.js`, `app.css` and `scripts/validate-data.mjs` extended.
+- `npm run validate` PASS (0 errors, 1 pre-existing warning: 158 nodes, 26 sources, 713 records, 5 runs).
+- `screenshots/tmp/test-papers.mjs`, `test-triage.mjs`, `test-paper-validate.mjs` pass.
+- Browser harness `screenshots/tmp/cdp-m53.mjs` → ALL CHECKS PASSED (draft, packet, record JSON, import, refused
+  duplicate, v2 continuation, reload persistence, `#/research-papers` and `#/chain/google-seo` unchanged, 390px clean,
+  no console errors).
+- Decision `D-015`, mandates (`AGENTS.md`, `.clinerules/10-data-and-evidence.md`), project memory and `CHANGELOG.md`
+  updated; committed.
 
 ## Status
 
-Complete on 2026-12-26: code, registry, records, docs and the browser harness all pass, `npm run validate` is clean
-(0 errors, 1 pre-existing warning), the milestone is committed (`83c6940`) and the live GitHub Pages site serves it
-(`industry-news.json` 95 records, patents 45, court 407, newest run `run-20261226T214455Z`, 16 nav links).
+Complete on 2026-12-27: code, registry, templates, docs and the browser harness all pass, `npm run validate` is clean
+(0 errors, 1 pre-existing warning), and the milestone is committed. Live verification against the Pages URL is recorded
+in `docs/CURRENT_STATE.md`.
+
+Carried in the same commit: `data/research/algorithm-leaks.json` gained the owner-authored
+`gleak-ipullrank-content-warehouse-docs` record with `src-ipullrank-algo-leak` (manual), and patent discovery continued
+(`discovery.maxWatch` 45 → 150; patents 45 → 94, watch 94/150; the latest run added 0, with 52 of the 94 watched pages
+answering and four `HTTP 429` samples kept in `errors`).
 
 Two owner items remain open and are **not** part of this milestone's code: the `workflow` scope needed to push
 `.github/workflows/collect-sources.yml` (see `docs/SESSION_NOTES.md` → "Blocked: the workflow file is not on GitHub
-yet"), and submitting the SparkToro leak record through the Research Inbox (its article is 404, so
-`src-sparktoro-document-leak` stays a manual-entry source with 0 records).
+yet"), and the SparkToro leak record (`src-sparktoro-document-leak` stays a manual-entry source with 0 records). The
+first SMC paper itself is also owner work: the records file stays empty until the owner commits one.
 
-Next: Milestone 5.3 as set out in `docs/NEXT_STEPS.md`; the workflow file stays the first thing to land once the owner
-provisions the scope.
+Next: resume patent discovery in paced batches, then Milestone 5.4 (research task engine) and M5.5 (evidence
+integration) per `docs/NEXT_STEPS.md`.

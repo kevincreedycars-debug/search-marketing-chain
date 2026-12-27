@@ -3,6 +3,101 @@
 Temporary handoff memory — the newest session entry comes first and earlier entries are kept below it as history.
 Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-27 — Milestone 5.3: SMC Research Papers workbench, triage, tenth repository
+
+### Done
+
+- **Templates (`data/research/smc-paper-templates.json`, `schema: smc.paper-templates.v1`).** `principles[]` plus three
+  templates — `tpl-evidence-review` (7 sections), `tpl-node-status-audit` (6), `tpl-chain-brief` (6) — each section a
+  `snake_case` id, a label, a prompt and, where required, a `minWords` count (8–40 words); 4 principles.
+- **The tenth repository.** `smc-research-papers` — `dest: research-smc-papers`, `recordPrefix: spap`, kind `paper`,
+  `recordsFile: data/research/smc-research-papers.json`, `templatesFile: data/research/smc-paper-templates.json`,
+  `submission: owner`, source `src-owner-smc-papers` (`connectionStatus: "manual"`). The records file holds **0
+  records** on purpose: it is the contract the first paper is committed into. `#/research-smc-papers` added to
+  `index.html` → **17 sidebar destinations**, **26 sources across 10 repositories**.
+- **Paper workbench (`assets/js/research-papers.js`).** `app.js` routes a repository that ships `templatesFile` to
+  `renderPapersView()` instead of the plain records list. Panels: claim card (node, status, claim, evidence count),
+  **Paper workbench** (template select, node datalist of all 158 nodes, title, summary, one textarea per template
+  section with a live word-count chip `46 / 40 words` → `is-ok` / `is-short`), **Research packet**
+  (`smc.research-packet.v1` JSON with the claim, its recorded evidence and the template questions), **Committed
+  papers**, **Templates**, **Evidence triage** (newest-run digest + up to five suggested records per claim) and
+  **Commit a paper** (paste a record JSON → validated → merged). The draft lives in `localStorage`
+  (`smc.papers.draft.v1`); imported-but-uncommitted papers live in memory only and are gone on reload.
+- **Pure rules (`assets/js/paper-templates.js`).** `templateFor`, `templateOptions`, `sectionsState`, `sectionState`,
+  `validatePaperRecord`, `appendRevision`, `nextVersion`, `latestRevision`, `answerFor`, `paperSlug`, `PACKET_SCHEMA` —
+  the view and the validator apply the same rules, so the panel cannot accept what `npm run validate` rejects.
+- **Triage (`assets/js/research-triage.js`).** `buildNodeIndex` / `chainIndex` (IDF over node name + claim across all
+  158 nodes), `nodeProposalsFor` (at most 5, ≥ 1.6 score, ≥ 2 distinct terms or a hit on the node's name, relative
+  floor 0.45), `recordDigest` (fresh + suggested + unreviewed counts for the newest run's day), `buildResearchPacket`,
+  `wordCount`. Nothing is stored: no `suggestedNode` is written back into a record.
+- **Validator (`scripts/validate-data.mjs`).** Templates file validated (`tpl-` slug ids, ≥ 2 sections, ≥ 1 required
+  with `minWords`, required sections must declare `minWords`, `SECTION_ID = /^[a-z0-9]+(?:_[a-z0-9]+)*$/` for section
+  ids); the registry refuses `templatesFile` on a repository without `paper` records; the records file must carry the
+  same `templatesFile` as the registry; an SMC paper may have `url: null`; `reviewStatus: "promoted"` is an error; every
+  revision 1…n is re-checked and required answers are counted by whitespace words.
+- **Owner data (uncommitted work carried into this commit).** `data/research/algorithm-leaks.json` holds one
+  owner-authored record (`gleak-ipullrank-content-warehouse-docs`, iPullRank on the 2024 Content Warehouse leak) with
+  the registry source `src-ipullrank-algo-leak` (`manual`); the SparkToro source and its notes were left untouched.
+- **Patent discovery continued.** `discovery.maxWatch` raised 45 → 150 (data edit only, recorded in that source's
+  `limitations`); `run-20261227T115828Z` (+49) took patents 45 → **94** with watch 94/150; `run-20261227T120038Z`
+  added 0 at the fixed 900 ms polite delay: 52 of the 94 watched document pages answered (`lastRunRecords` 52) and
+  `errors` holds four `HTTP 429 for …` entries (`MAX_ERRORS = 4` keeps a sample, so 42 pages were not retrieved).
+  `data/research/research-tasks.json` was updated so the patents task describes the citation path and the raised cap.
+
+### Verification
+
+- `npm run validate` PASS — 158 nodes across 6 chains, 26 sources across 10 repositories (16 connected, 4 blocked,
+  1 not-configured, 5 manual), **713 records, 713 unreviewed**, 5 runs logged, 0 errors, 1 pre-existing warning
+  (empty repository register).
+- `node --experimental-default-type=module screenshots/tmp/test-papers.mjs` and `test-triage.mjs` run clean;
+  `test-paper-validate.mjs` exercises the rules directly (a complete paper passes; a promoted status, an unknown node,
+  a made-up section, a missing required answer and a short answer are each rejected; a version append leaves the
+  original untouched).
+- Browser harness `screenshots/tmp/cdp-m53.mjs` (Edge via CDP, local preview) → **ALL CHECKS PASSED** (output kept in
+  `screenshots/tmp/m53-browser-out.txt`): 17 nav links, header "SMC Research Papers" with `0 papers | 0 recorded
+  versions | 3 templates`, the three templates offered, 158 node suggestions, 4 principles, the claim card
+  (`Google SEO | Crawl Accessibility | 1 evidence record`, status Confirmed), 7 answer fields, the word-count chip
+  (`46 / 40 words`, `is-ok`), the packet (`smc.research-packet.v1` / `tpl-evidence-review` /
+  `gseo-crawl-robots-txt · confirmed`), the record (`spap-sitemap-inclusion-as-a-canonicalisation-signal`,
+  `paper · unreviewed · url null`, v1 with 7 sections, `src-owner-smc-papers`), import accepted as pending and
+  re-import of the same version refused ("carries no version newer than v1"), a continuation accepted as v2 (both
+  versions on one card), the draft restored after a reload while the uncommitted import is not, 5 triage leads with
+  the digest `713 collected records scanned | 713 unreviewed | 50 new on 2026-12-27`, `#/research-papers` still 24
+  arXiv cards with no workbench, the Google SEO chain unchanged (`37 Nodes | 30 Confirmed | 7 Suspected`), and a
+  390px phone: 0px overflow, Menu reachable, sheet closed, drawer opens and closes on navigation, no console errors.
+  Captures `screenshots/tmp/m53-papers-{workbench,import,mobile,mobile-drawer}.png`.
+- Live verification: recorded in `docs/CURRENT_STATE.md` after the push.
+
+### Notes / gotchas (for the next session)
+
+- **The discriminator for an SMC paper is `repo.templatesFile`, never `kind === 'paper'`.** arXiv records in
+  `research-papers` are also `kind: "paper"` but carry no template and no revisions; scoping the rules by kind alone
+  would reject all 24 arXiv records.
+- **Section ids are `snake_case`** (`open_questions`, `next_checks`), not plain slugs, hence the separate `SECTION_ID`
+  regex; `SLUG` is still used for record ids and template ids.
+- **`Page.captureScreenshot` must go over the page-level WebSocket** on this Edge build, and the reused CDP profile
+  keeps `localStorage` — the harness clears `smc.papers.draft.v1` and reloads before it starts. Run the harness with
+  `--experimental-default-type=module` (static server 4188, Edge CDP 9353).
+- **The workbench never writes the repository.** Import is a check-and-merge that emits JSON to paste into
+  `data/research/smc-research-papers.json`; the pending list is memory-only, so a browser state can never look
+  committed.
+- **Patent discovery is rate-limited, not broken.** At the fixed 900 ms `POLITE_DELAY_MS` only 52 of the 94 watched
+  document pages answered on the second run (`lastRunRecords` 52) and `errors` keeps four `HTTP 429 for …` entries
+  (`MAX_ERRORS = 4`); the watch list, the records and the health fields are only written from a real fetch, so a
+  429 run is logged honestly as +0. Further generations need pacing (wait between batches) rather than a code change;
+  the raised cap leaves 56 entries of headroom.
+- `screenshots/tmp/` is gitignored, so the harnesses, the capture images and this session's test scripts never appear
+  in `git status`.
+
+### Next
+
+- Owner items: the `workflow` scope for `.github/workflows/collect-sources.yml` (still untracked, see the M5.1 entry
+  below) and the SparkToro leak record (the iPullRank report is now recorded; SparkToro stays a manual source with 0
+  records).
+- Resume patents discovery in paced batches from watch 94/150, then M5.4 (research task engine) and M5.5 (evidence
+  integration) per `docs/NEXT_STEPS.md`. Milestone 2 (evidence adjudication) stays paused: no chain file,
+  `data/evidence.json` or `data/research/research-register.json` was touched.
+
 ## 2026-12-26 — Milestone 5.2: Industry News feeds, DOJ pages, patent citation discovery
 
 ### Done

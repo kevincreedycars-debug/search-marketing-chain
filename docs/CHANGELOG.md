@@ -1,5 +1,60 @@
 # CHANGELOG
 
+## 2026-12-27 — Milestone 5.3: the SMC Research Papers workbench, triage and the tenth repository
+
+### Added
+
+- `data/research/smc-paper-templates.json` (`schema: smc.paper-templates.v1`) — three section templates
+  (`tpl-evidence-review`, `tpl-node-status-audit`, `tpl-chain-brief`), each a list of questions with a
+  `snake_case` id, a label, a prompt, and for the required ones a minimum word count (minimum two sections per
+  template, at least one required with `minWords`).
+- `data/research/smc-research-papers.json` — the tenth registered repository (`smc-research-papers`,
+  `dest: research-smc-papers`, `recordPrefix: spap`, kind `paper`, `templatesFile`), holding **0 records** by design:
+  the file and the templates are the contract, the papers come from the owner's own work.
+- `assets/js/research-papers.js` — the paper workbench rendered for a repository that ships `templatesFile`:
+  the claim card (node status, claim wording, evidence count), the workbench (template, node, title, summary, one
+  textarea and a live word-count chip per section: `46 / 40 words` → `is-ok` / `is-short`), "Research packet"
+  export (`smc.research-packet.v1`), "Committed papers", "Templates", "Evidence triage" (newest-run digest + up to
+  five suggested records per claim) and "Commit a paper" (paste a record JSON, get it validated and merged).
+- `assets/js/paper-templates.js` — the pure paper rules (`templateFor`, `sectionsState`, `sectionState`,
+  `validatePaperRecord`, `appendRevision`, `nextVersion`, `latestRevision`, `paperSlug`, `PACKET_SCHEMA`), shared by
+  the view and mirrored by the validator so the panel and `npm run validate` cannot disagree.
+- `assets/js/research-triage.js` — derived triage helpers (`chainIndex`, `nodeProposalsFor`, `recordDigest`,
+  `buildResearchPacket`, `wordCount`): IDF-weighted wording overlap over node name and claim, at most five proposals,
+  at least two distinct terms or a hit on the node's name. Nothing is stored and no record is written to.
+- `#/research-smc-papers` nav link in `index.html` (17 sidebar destinations); `assets/js/data.js` loads a
+  repository's `templatesFile` into `state.templates`; `assets/js/app.js` routes a templated repository to the
+  workbench.
+- `assets/css/app.css` — the SMC Research Papers panel styling (claim card, section fields, word-count chips,
+  monospace output blocks, revision disclosure), 41 lines, all inside the existing graphite language.
+- `data/research/algorithm-leaks.json` — one owner-authored record (`gleak-ipullrank-content-warehouse-docs`, the
+  iPullRank report on the 2024 Content Warehouse leak) with its registry source `src-ipullrank-algo-leak`
+  (`connectionStatus: "manual"`), registered beside the SparkToro source; the two Search Engine Land leak sources stay
+  blocked.
+
+### Changed
+
+- `scripts/validate-data.mjs` — validates the templates file (`SECTION_ID`, required sections need `minWords`,
+  `tpl-` slugs), the `templatesFile` agreement between registry and records file, and every SMC paper record: id
+  prefix, `url` may be `null` (only for a repository that ships templates), `reviewStatus` may never be `promoted`,
+  `details.templateId` must exist, `details.revisions[]` must run 1…n with `importedAt` and every required section of
+  every version answered to its minimum. arXiv `kind: "paper"` records are untouched: the discriminator is
+  `repo.templatesFile`, not the kind.
+- `data/research/google-patents.json` 45 → 94 records (49 discovered), `data/research/sources.json` — the patents
+  `discovery.maxWatch` raised 45 → 150 so further generations can be followed, **94 watch entries** used; two further
+  patents-only runs logged (`run-20261227T115828Z` +49, `run-20261227T120038Z` +0 — 52 of the 94 watched pages answered
+  and `errors` keeps four `HTTP 429` samples). Registry: **26 sources across 10 repositories** (16 connected, 4 blocked,
+  1 not-configured, 5 manual); collector records **713**.
+- `data/research/research-tasks.json` — the patents task now describes the forward-citation discovery path and the
+  raised cap instead of saying collection is limited to nine watched numbers.
+- `data/research/sources.json` — `smc-research-papers` repository entry gains
+  `templatesFile: data/research/smc-paper-templates.json`.
+
+### Decisions
+
+- `docs/DECISIONS.md` **D-015** — the tenth repository, the template and revision schema, the repository-scoped
+  discriminator, the workbench's never-writes-the-repository rule and triage-as-a-lead.
+
 ## 2026-12-26 — Milestone 5.2: Industry News feeds, DOJ pages, patent citation discovery
 
 ### Added
