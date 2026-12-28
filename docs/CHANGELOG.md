@@ -1,5 +1,64 @@
 # CHANGELOG
 
+## 2026-12-28 — Milestone 8: the optimisation-module framework and the Optimisation Modules dashboard
+
+### Added
+
+- **`data/optimisation-modules.json` — the optimisation-module registry** (`smc.optimisation-modules.v1`,
+  `updated` 2026-12-28): `interface[]` declares the **15 published fields** every module carries (`id`, `name`,
+  `stage`, `categoryId`, `priority`, `dependsOn`, `dataRequirements`, `nodeIds`, `auditLogic`, `recommendations`,
+  `implementation`, `verification`, `performance`, `maturity`, `lastReviewed`) with each field's label, kind,
+  required flag and note; `integrations[]` declares **9 integration interfaces**; `modules[]` declares **12
+  optimisation modules** (`mod-<slug>`, `mod-technical-accessibility` → `mod-governance`), every one
+  `maturity: "planned"`.
+- **`assets/js/module-rules.js` — the module rules, in one place**: `MODULE_SCHEMA`, `MODULE_ID` / `INTEGRATION_ID`,
+  `MODULE_MATURITY` / `OPERATIONAL_MATURITY`, `INTEGRATION_STATES` / `_GROUPS`, `IMPLEMENTATION_MODES`,
+  `PLAN_STATES`, `MODULE_IDENTITY_FIELDS`, `FORBIDDEN_FIELDS`, `priorityOrder`, `integrationIndex`,
+  `dependencyProblems` (unknown, self and cycle detection), `planModules` (dependency first, declared priority second),
+  `evidenceReading`, the label/badge maps and `moduleIntegrationStates`. The validator, the unit checks and the view
+  all import it.
+- **`assets/js/optimisation-modules.js` — `#/optimisation-modules`** (new destination, sidebar **23 destinations**,
+  version chip "Milestone 8 · Optimisation modules"): a derived digest header ("12 modules in the plan | 12 planned |
+  1 awaiting data | 11 waiting on a dependency | 0 executable | 9 integration interfaces · 0 implemented"), the
+  orchestration plan with one card per module in plan order (state badge, maturity badge, priority, step, stage name,
+  human category name, review date, derived evidence reading, blocker chips spelled out in words), the 9 integration
+  interfaces with "Needed by n modules" / purpose / recorded limitation / using modules, and the 15-field module
+  interface. **Expand all** / **Collapse all**; node references deep-link into the chain; the view writes nothing.
+- **`scripts/test-module-rules.mjs`** — `npm run test:modules`, 32 checks over the rules and the committed registry
+  (plan order, state precedence, cycle refusal, placeholder-versus-implemented, refusal of an executable module while
+  every interface is a placeholder, forbidden fields).
+- **The validator's M8 section** (`scripts/validate-data.mjs`): top-level and per-module key allow-lists, the
+  15-field interface parity check, integration ids and shape, `implementedBy` must be a file that exists here and a
+  placeholder may not name one, unknown / self / circular dependencies, `dataRequirements` against the registered
+  interfaces, `stage` / `categoryId` cross-checks against `master-optimisation`, an **error** for an operational
+  maturity on a module that needs a placeholder, an **error** for `executable > 0` while every interface is a
+  placeholder, and refusal of `promoted`, `status`, `evidenceId`, `evidenceIds` and `reviewStatus`.
+
+### Changed
+
+- `assets/js/app.js`: `MODULES_DEST = 'optimisation-modules'`, the import, the render branch and the teardown; the
+  architecture map remains the default route.
+- `assets/js/data.js`: the registry is loaded optionally, so the view renders nothing rather than failing if the file
+  is absent.
+- `index.html`: the nav link (**23 destinations**) and the version chip "Milestone 8 · Optimisation modules".
+- `assets/css/app.css`: the `.opt-*` rules built on the existing graphite surfaces — no new palette, and every state
+  or maturity badge pairs its colour with a word.
+- `package.json`: `test:modules` script.
+
+### Verification
+
+- `npm run validate` PASS (6 chains, 158 nodes / 35 confirmed, 25 evidence records, 26 sources, 719 collector
+  records, 11 open tasks, 0 experiment records, 12 modules / 9 integrations, 0 errors, 1 known warning).
+- `npm run test:modules` → **ALL CHECKS PASSED (32 checks)**.
+- `screenshots/tmp/cdp-m8.mjs` → **ALL CHECKS PASSED (42 checks)** in headless Edge (desktop and 390×844 phone):
+  title, chip, 23 nav links with the destination active, 12 cards in plan order, card state parity with the rules,
+  the digest chips, no confirmed badge on a planned module, blockers as words, 9 placeholder integrations, 15
+  interface fields, expand/collapse and Expand all / Collapse all, a node deep link, teardown on the next route, the
+  architecture map still rendering afterwards, reduced motion, nothing written to `localStorage`, 0px overflow at
+  390px with ≥40px toggles, no console errors. Screenshots `m8-modules-{top,expanded,mobile}.png`.
+- No chain file, node status, evidence record, `research-register.json` entry, task, paper or experiment changed.
+  Milestone 2 (evidence adjudication) stays paused.
+
 ## 2026-12-27 — Milestone 7: the Search Marketing Engine and the architecture map
 
 ### Added

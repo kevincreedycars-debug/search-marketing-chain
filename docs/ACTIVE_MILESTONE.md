@@ -7,12 +7,26 @@ The **Search Marketing Engine** — public live proof of concept, landed on the 
 
 ## Current Milestone
 
-Milestone 7 — the Search Marketing Engine and the architecture map (2026-12-27)
+Milestone 8 — the optimisation-module framework and the Optimisation Modules dashboard (2026-12-28)
 
-*Milestones 5 and 6 and the local Knowledge Base (KB1) are complete; the research programme R1 is delivered.
+*Milestones 5, 6 and 7 and the local Knowledge Base (KB1) are complete; the research programme R1 is delivered.
 Milestone 2 (evidence adjudication) remains paused.*
 
 ## Status
+
+Delivered (2026-12-28) — **M8 (the optimisation-module framework and the Optimisation Modules dashboard)** is
+code-complete, validated (`npm run validate` PASS, `npm run test:modules` → ALL CHECKS PASSED, 32 checks) and
+browser-verified (`screenshots/tmp/cdp-m8.mjs` → ALL CHECKS PASSED, 42 checks): one standard 15-field module
+interface and a registry of 12 optimisation modules (`data/optimisation-modules.json`,
+`smc.optimisation-modules.v1`) with 9 integration interfaces, every one of them a **placeholder**, so no module is
+executable (`12 planned | 1 awaiting data | 11 waiting on a dependency | 0 executable`). The pure rules live once in
+`assets/js/module-rules.js` and are shared by the validator, the unit checks and the new view; `#/optimisation-modules`
+(sidebar **23 destinations**, version chip "Milestone 8 · Optimisation modules") renders the digest, the orchestration
+plan in dependency-then-priority order, the integration interfaces and the module interface, and writes nothing. A
+module is a definition, not a finding: maturity is what backs a module in this build, evidence confidence is derived
+from the nodes it names, and `promoted` / `status` / `evidenceId` / `reviewStatus` are refused on the registry
+(`docs/DECISIONS.md` D-027). No chain, node status, evidence record or register entry was touched; Milestone 2 stays
+paused.
 
 Delivered (2026-12-27) — **M7 (the rebrand to the Search Marketing Engine and the architecture overview)** is
 code-complete, validated (`npm run validate` PASS), browser-verified (`screenshots/tmp/cdp-m7.mjs` → ALL CHECKS
@@ -55,6 +69,59 @@ Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, no
 register entry changed.
 
 ## Completed Work
+
+### Milestone 8 — the optimisation-module framework and the Optimisation Modules dashboard (complete, 2026-12-28)
+
+- Trigger: the owner asked for the optimisation-module framework — every optimisation module defined once against one
+  standard interface (what it rests on, what data it needs, how it audits, what it recommends, how a change is
+  implemented and verified, how the outcome is measured) — and a dashboard destination that shows the modules, what
+  stands between each one and running, and the integration interfaces they depend on.
+- **`data/optimisation-modules.json` (new)** — `smc.optimisation-modules.v1`: `interface[]` (the 15-field contract:
+  `id`, `name`, `stage`, `categoryId`, `priority`, `dependsOn`, `dataRequirements`, `nodeIds`, `auditLogic`,
+  `recommendations`, `implementation`, `verification`, `performance`, `maturity`, `lastReviewed`, each with its label,
+  kind, required flag and note), `integrations[]` (**9** interfaces — website portfolio, CMS, Google Search Console,
+  GA4 and the rest — every one a **placeholder**) and `modules[]` (**12** modules, `mod-<slug>`,
+  `mod-technical-accessibility` first).
+- **`assets/js/module-rules.js` (new, 347 lines)** — the pure rules: `MODULE_SCHEMA`, the id patterns,
+  `MODULE_MATURITY` / `OPERATIONAL_MATURITY`, `INTEGRATION_STATES` / `_GROUPS`, `IMPLEMENTATION_MODES`,
+  `PLAN_STATES`, `MODULE_IDENTITY_FIELDS`, `FORBIDDEN_FIELDS`, `priorityOrder`, `integrationIndex`,
+  `dependencyProblems` (unknown, self, cycle — each cycle reported once from a stable start), `planModules`,
+  `evidenceReading`, the label/badge maps and `moduleIntegrationStates`. Imported by the validator, the unit checks
+  and the view, so the three cannot disagree.
+- **`assets/js/optimisation-modules.js` (new, 420 lines)** — `#/optimisation-modules`: the digest header (derived
+  counts plus Expand all / Collapse all), the orchestration plan (one `.record.record-collected.opt-card` per module
+  in plan order, with its state badge, maturity badge, priority, step, stage name, **human category name**,
+  review date, the derived evidence reading and blocker chips spelled out in words), the integration interfaces
+  (`.source-row.opt-integration`: state badge, group, mode, "Needed by n modules", purpose, the recorded limitation
+  and the using modules) and the module interface (`.source-row.opt-interface`, 15 rows). Delegated listeners with an
+  `AbortController`; `destroyOptimisationModulesView()` on route change; node references are deep-link chips.
+- **`assets/js/app.js`** — `MODULES_DEST = 'optimisation-modules'`; the branch renders the view and registers the
+  teardown; the map is still the default route (`DEFAULT_DEST`).
+- **`index.html` / `assets/css/app.css`** — the nav link under the optimisation group (**23** destinations), the
+  version chip "Milestone 8 · Optimisation modules", and the `.opt-*` rules on the existing graphite surfaces (no new
+  palette; state and maturity badges reuse the existing `.badge-*` classes so nothing is conveyed by colour alone).
+- **`scripts/validate-data.mjs`** — the M8 validators: top-level and per-module key allow-lists, the 15-field
+  interface parity with `MODULE_IDENTITY_FIELDS`, integration shape (`int-<slug>`, group, mode, state, purpose, note),
+  `implementedBy` must be a file that exists in this repository and a placeholder may not name one, `dependsOn`
+  unknown/self/cycle detection, `dataRequirements` against the registered interfaces, `stage` / `categoryId`
+  cross-checks against `master-optimisation`, maturity-versus-placeholder (an operational maturity on a module that
+  needs a placeholder is an **error**), the plan totals (`executable > 0` while every interface is a placeholder is an
+  error) and the forbidden fields.
+- **`scripts/test-module-rules.mjs` (new, 147 lines)** — `npm run test:modules`, 32 checks over the rules and the
+  committed registry.
+- Verification: `npm run validate` PASS (158 nodes, 6 chains, 26 sources, 0 errors, 1 known warning);
+  `npm run test:modules` → ALL CHECKS PASSED (32 checks); `screenshots/tmp/cdp-m8.mjs` → **ALL CHECKS PASSED (42
+  checks)** in a headless Edge: the route, the title and chip, 23 nav links with the destination active, 12 cards in
+  plan order, per-card `data-state` parity with `planModules`, the digest chips ("12 modules in the plan | 12 planned
+  | 1 awaiting data | 11 waiting on a dependency | 0 executable | 9 integration interfaces · 0 implemented"), no
+  confirmed badge on a planned module, blocker chips as words, 9 integration rows all placeholder, 15 interface
+  fields, expand/collapse and Expand all / Collapse all, a node deep link, teardown on the next route, the
+  architecture map still rendering 9 stages afterwards, reduced motion, no old-acronym brand text, nothing written to
+  `localStorage`, 390px phone (0 overflow, ≥40px toggles) and no console errors. Screenshots
+  `m8-modules-{top,expanded,mobile}.png`.
+- Decisions: `docs/DECISIONS.md` D-027 (the standard interface, implemented-versus-placeholder, maturity ≠ evidence
+  confidence, the human category chip). Nothing written to a chain, a node, an evidence record or
+  `research-register.json`; Milestone 2 stays paused.
 
 ### Milestone 7 — the Search Marketing Engine and the architecture map (complete, 2026-12-27)
 
@@ -578,6 +645,17 @@ register entry changed.
 
 ## Remaining Work
 
+- Milestone 8 (open, by design): every integration interface in `data/optimisation-modules.json` is a **placeholder**
+  (9 of 9), so no module is executable (`0 executable`). An interface becomes `implemented` only when something in
+  this repository actually reads or writes through it and `implementedBy` names that file; until then a module stays
+  at awaiting data or waiting on a dependency, and the validator refuses an operational maturity on a module that
+  needs a placeholder (`docs/DECISIONS.md` D-027). A real integration (for example a Search Console reader) is a new
+  milestone sized change, not a data edit.
+- Milestone 8 (open, data): 12 optimisation modules are declared against the interface with `maturity: "planned"`.
+  Their `auditLogic` / `recommendations` / `verification` / `performance` text is a definition for review, not a
+  verified procedure — tightening any wording against the nodes a module names is a data edit with no new nodes.
+- Milestone 8 (optional, only on direction): a human visual pass over `#/optimisation-modules` at desktop and phone
+  widths — verified headlessly (42 checks, 390×844 screenshot) but not by eye.
 - Milestone 7 (owner decision, not started): the old acronym still appears in `data/research/sources.json` (the
   repository named "SMC Research Papers" and its description), the `index.html` nav label for that destination,
   prose in `assets/js/research-papers.js` and copy in `scripts/collect-sources.mjs` / `scripts/validate-data.mjs`.
@@ -585,8 +663,8 @@ register entry changed.
   owner's call (`docs/DECISIONS.md` D-025).
 - Milestone 7 (optional, only on direction): a human visual pass over the architecture map at desktop and phone
   widths — it has been verified headlessly (42 local checks, 25 live checks, 390×844 screenshots) but not by eye.
-- Milestone 4/5: none blocking. The sidebar version chip now reads "Milestone 7 · Platform map" (before that
-  "Milestone 6 · Research intake", before that "Milestone 5.5 · Research monitoring", then
+- Milestone 4/5: none blocking. The sidebar version chip now reads "Milestone 8 · Optimisation modules" (before that
+  "Milestone 7 · Platform map", "Milestone 6 · Research intake", "Milestone 5.5 · Research monitoring", then
   "Milestone 5 · Research automation", then "Milestone 4 · Research engine").
 - Milestone 5.5 (open, research): the sixteen packets are prepared and every category sits at **Packet ready** on
   `#/research-progress`; work follows the packet prompts in order (Content Quality first). Each finished artefact is
@@ -627,7 +705,12 @@ register entry changed.
 
 ## Current Files Being Modified
 
-None committed-and-dirty. The M7 work is in `dfc9193`: the new `assets/js/architecture.js`, the `assets/js/app.js`,
+None committed-and-dirty. The M8 work is: the new `assets/js/module-rules.js`, `assets/js/optimisation-modules.js`,
+`data/optimisation-modules.json`, `scripts/test-module-rules.mjs`, and the `assets/js/app.js`, `assets/js/data.js`,
+`assets/css/app.css`, `index.html`, `package.json`, `scripts/validate-data.mjs` changes, plus the project memory docs
+(`docs/CHANGELOG.md`, `docs/SESSION_NOTES.md`, `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`,
+`docs/ACTIVE_MILESTONE.md`, `docs/DECISIONS.md` D-027, `docs/NEXT_STEPS.md`, `AGENTS.md`, `.clinerules/10` and
+`.clinerules/20`). The M7 work is in `dfc9193`: the new `assets/js/architecture.js`, the `assets/js/app.js`,
 `assets/css/app.css`, `index.html`, `assets/js/intake-rules.js`, `assets/js/research-intake.js`,
 `assets/js/seo-experiments.js` changes, plus the project memory docs (`docs/CHANGELOG.md`,
 `docs/SESSION_NOTES.md`, `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`, `docs/ACTIVE_MILESTONE.md`,
@@ -707,7 +790,10 @@ only) plus one data refresh here:
 
 ## Next Immediate Action
 
-**Astra works the Content Quality packet.** Open `D:\SMC Knowledge Base\out\google-seo-astra-gseo-quality.md` and
+**Commit, push and live-verify M8, then hand back to the research programme.** The M8 change (code, registry,
+validator, unit checks and these docs) is ready; push it and drive `#/optimisation-modules` against the deployed
+Pages URL with the `screenshots/tmp/live-m7.mjs` harness pattern, confirming the 12 cards, the 9 placeholder
+integration interfaces and `0 executable` are what Pages serves. After that, **Astra works the Content Quality packet.** Open `D:\SMC Knowledge Base\out\google-seo-astra-gseo-quality.md` and
 `packets/google-seo/gseo-quality.packet.md`, run Prompt 1 → 2 → 3, then save the artefacts as
 `research/google-seo/gseo-quality/{analysis.md,review.md,adjudication.json}` and run
 `npm run progress -- derive --apply` in the KB: the stage on `#/research-progress` advances from the artefacts,
@@ -721,4 +807,4 @@ or imports it with `imports.mjs paper --apply`); a human visual pass over the tw
 
 ## Last Updated
 
-2026-12-27
+2026-12-28

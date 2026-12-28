@@ -51,6 +51,7 @@ export const state = {
   collectionStatus: null,
   researchProgress: null,
   experiments: null,
+  modules: null,
   repositories: new Map(),
   templates: new Map()
 };
@@ -152,6 +153,16 @@ export async function loadAll() {
 
   state.register = Array.isArray(registerDoc.records) ? registerDoc.records : [];
   state.registerUpdated = registerDoc.updated || null;
+
+  // The optimisation-module registry (M8) is a committed data file the owner writes. It is optional:
+  // without it every other view still renders, and the modules view says the registry is missing
+  // rather than inventing a module.
+  try {
+    state.modules = await fetchJson('data/optimisation-modules.json');
+  } catch (error) {
+    state.modules = null;
+    console.warn('Optimisation module registry unavailable:', error);
+  }
 
   await loadRepositories();
   return state;

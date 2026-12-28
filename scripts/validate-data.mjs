@@ -8,6 +8,20 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  MODULE_SCHEMA,
+  MODULE_ID,
+  INTEGRATION_ID,
+  MODULE_MATURITY,
+  OPERATIONAL_MATURITY,
+  INTEGRATION_STATES,
+  INTEGRATION_GROUPS,
+  IMPLEMENTATION_MODES,
+  MODULE_IDENTITY_FIELDS,
+  FORBIDDEN_FIELDS,
+  dependencyProblems,
+  planModules
+} from '../assets/js/module-rules.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -1364,6 +1378,225 @@ if (statusDoc) {
   }
 }
 
+// -------------------------------------------------- optimisation modules (M8)
+
+// data/optimisation-modules.json declares every optimisation module once, against the standard
+// interface held in assets/js/module-rules.js, plus every integration interface a module can ask
+// for. A module is a definition, not a finding: it may not carry a status, a promotion, a review
+// status or an evidence id, it changes no node status and it adds no evidence record. Its evidence
+// confidence is derived from the nodes it names at render time, never stored here.
+const MODULES_FILE = 'data/optimisation-modules.json';
+const MODULE_TOP_KEYS = ['schema', 'updated', 'name', 'purpose', 'note', 'interface', 'integrations', 'modules'];
+const INTERFACE_FIELD_KEYS = ['key', 'label', 'kind', 'required', 'note'];
+const INTEGRATION_KEYS = ['id', 'name', 'group', 'state', 'mode', 'purpose', 'note', 'implementedBy'];
+const FIELD_KEY = /^[a-z][A-Za-z0-9]*$/;
+const moduleStats = { modules: 0, integrations: 0, implemented: 0, placeholders: 0, byMaturity: {}, executable: 0 };
+
+function moduleKeys(object, allowed, at) {
+  Object.keys(object || {}).forEach((key) => {
+    if (!allowed.includes(key)) err(at + ': key "' + key + '" is not part of the module interface');
+  });
+}
+
+function validateIntegrations(doc, at, integrationIds) {
+  if (!Array.isArray(doc.integrations)) {
+    err(at + 'integrations must be an array');
+    return;
+  }
+  doc.integrations.forEach((integration, index) => {
+    const label = at + 'integrations[' + index + '] (' + ((integration && integration.id) || 'no id') + ')';
+    if (!integration || typeof integration !== 'object' || Array.isArray(integration)) {
+      err(label + ': must be an object');
+      return;
+    }
+    moduleKeys(integration, INTEGRATION_KEYS, label);
+    if (typeof integration.id !== 'string' || !INTEGRATION_ID.test(integration.id)) err(label + ': id must be int-<slug>');
+    else if (integrationIds.has(integration.id)) err(label + ': duplicate integration id');
+    else integrationIds.set(integration.id, integration);
+    if (!text(integration.name)) err(label + ': name is required');
+    if (!INTEGRATION_GROUPS.includes(integration.group)) err(label + ': group must be one of ' + INTEGRATION_GROUPS.join(', '));
+    if (!IMPLEMENTATION_MODES.includes(integration.mode)) err(label + ': mode must be one of ' + IMPLEMENTATION_MODES.join(', '));
+    ['purpose', 'note'].forEach((key) => { if (!text(integration[key])) err(label + ': ' + key + ' is required'); });
+    if (!INTEGRATION_STATES.includes(integration.state)) {
+      err(label + ': state must be one of ' + INTEGRATION_STATES.join(', '));
+      return;
+    }
+    moduleStats.integrations += 1;
+    if (integration.state === 'implemented') {
+      moduleStats.implemented += 1;
+      // An interface is implemented only when something in this repository already reads or writes
+      // through it, and the record names what. A listed URL or a plan is not an implementation.
+      if (!text(integration.implementedBy)) {
+        err(label + ': an implemented interface must name what reads or writes through it in "implementedBy"');
+      } else if (!fs.existsSync(path.join(ROOT, integration.implementedBy))) {
+        err(label + ': implementedBy "' + integration.implementedBy + '" is not a file in this repository');
+      }
+    } else {
+      moduleStats.placeholders += 1;
+      if (integration.implementedBy !== undefined) {
+        err(label + ': a placeholder interface cannot name an implementation');
+      }
+    }
+  });
+}
+
+function validateModules(doc) {
+  const at = MODULES_FILE + ': ';
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) {
+    err(at + 'must be a JSON object');
+    return;
+  }
+  moduleKeys(doc, MODULE_TOP_KEYS, MODULES_FILE);
+  FORBIDDEN_FIELDS.forEach((key) => {
+    if (doc[key] !== undefined) err(at + '"' + key + '" is not allowed: a module registry is a definition, not a finding');
+  });
+  if (doc.schema !== MODULE_SCHEMA) err(at + 'schema must be "' + MODULE_SCHEMA + '"');
+  if (!isoDate(doc.updated)) err(at + 'updated must be YYYY-MM-DD');
+  ['name', 'purpose', 'note'].forEach((key) => { if (!text(doc[key])) err(at + key + ' is required'); });
+
+  // The interface array is the contract every module is declared against: it must name each
+  // identity field module-rules.js requires, and a module may carry no key the contract omits.
+  const interfaceKeys = [];
+  if (!Array.isArray(doc.interface) || doc.interface.length === 0) {
+    err(at + 'interface must be a non-empty array of field definitions');
+  } else {
+    doc.interface.forEach((field, index) => {
+      const fieldAt = at + 'interface[' + index + ']: ';
+      if (!field || typeof field !== 'object' || Array.isArray(field)) {
+        err(fieldAt + 'must be an object');
+        return;
+      }
+      moduleKeys(field, INTERFACE_FIELD_KEYS, at + 'interface[' + index + ']');
+      if (!text(field.key) || !FIELD_KEY.test(field.key)) err(fieldAt + 'key must be a camelCase field name');
+      else if (interfaceKeys.includes(field.key)) err(fieldAt + 'duplicate key "' + field.key + '"');
+      else interfaceKeys.push(field.key);
+      ['label', 'kind', 'note'].forEach((key) => { if (!text(field[key])) err(fieldAt + key + ' is required'); });
+      if (typeof field.required !== 'boolean') err(fieldAt + 'required must be true or false');
+    });
+    MODULE_IDENTITY_FIELDS.forEach((key) => {
+      if (!interfaceKeys.includes(key)) err(at + 'interface must declare the identity field "' + key + '"');
+    });
+  }
+
+  const integrationIds = new Map();
+  validateIntegrations(doc, at, integrationIds);
+
+  const allowedModuleKeys = [...MODULE_IDENTITY_FIELDS];
+  interfaceKeys.forEach((key) => { if (!allowedModuleKeys.includes(key)) allowedModuleKeys.push(key); });
+
+  const mocCtx = chains.get('master-optimisation');
+  const stageIds = new Set(((mocCtx && mocCtx.chain.stages) || []).map((stage) => stage.id));
+  const stageCategories = new Map(((mocCtx && mocCtx.chain.stages) || []).map((stage) => [stage.id, stage.categories || []]));
+  const categoryIds = new Set(((mocCtx && mocCtx.chain.categories) || []).map((category) => category.id));
+
+  if (!Array.isArray(doc.modules)) {
+    err(at + 'modules must be an array');
+    return;
+  }
+  const moduleIds = new Set();
+  doc.modules.forEach((module, index) => {
+    const label = at + 'modules[' + index + '] (' + ((module && module.id) || 'no id') + ')';
+    if (!module || typeof module !== 'object' || Array.isArray(module)) {
+      err(label + ': must be an object');
+      return;
+    }
+    moduleKeys(module, allowedModuleKeys, label);
+    FORBIDDEN_FIELDS.forEach((key) => {
+      if (module[key] !== undefined) {
+        err(label + ': "' + key + '" is not allowed: a module never changes a node status, adds an evidence record or carries a promotion');
+      }
+    });
+    if (typeof module.id !== 'string' || !MODULE_ID.test(module.id)) err(label + ': id must be mod-<slug>');
+    else if (moduleIds.has(module.id)) err(label + ': duplicate module id');
+    else moduleIds.add(module.id);
+    if (!text(module.name)) err(label + ': name is required');
+    if (!stageIds.has(module.stage)) err(label + ': stage "' + module.stage + '" is not a master-optimisation stage');
+    if (!categoryIds.has(module.categoryId)) {
+      err(label + ': categoryId "' + module.categoryId + '" is not a master-optimisation category');
+    } else if (stageIds.has(module.stage) && !(stageCategories.get(module.stage) || []).includes(module.categoryId)) {
+      err(label + ': categoryId "' + module.categoryId + '" is not grouped in stage "' + module.stage + '"');
+    }
+    if (!Number.isInteger(module.priority) || module.priority < 0) err(label + ': priority must be a non-negative integer');
+    if (!Array.isArray(module.dependsOn)) err(label + ': dependsOn must be an array of module ids');
+    if (!Array.isArray(module.dataRequirements)) {
+      err(label + ': dataRequirements must be an array of integration ids');
+    } else {
+      module.dataRequirements.forEach((id) => {
+        if (!integrationIds.has(id)) err(label + ': data requirement "' + id + '" is not a registered integration interface');
+      });
+    }
+    stringList(label, module, 'nodeIds', { min: 1 }).forEach((id) => {
+      if (!globalNodes.has(id)) err(label + ': nodeIds entry "' + id + '" is not a known node');
+    });
+    stringList(label, module, 'auditLogic', { min: 1 });
+    stringList(label, module, 'recommendations', { min: 1 });
+    stringList(label, module, 'verification', { min: 1 });
+
+    const implementation = module.implementation;
+    if (!implementation || typeof implementation !== 'object' || Array.isArray(implementation)) {
+      err(label + ': implementation must be an object');
+    } else {
+      moduleKeys(implementation, ['mode', 'steps'], label + ' implementation');
+      if (!IMPLEMENTATION_MODES.includes(implementation.mode)) {
+        err(label + ': implementation.mode must be one of ' + IMPLEMENTATION_MODES.join(', '));
+      }
+      stringList(label + ' implementation', implementation, 'steps', { min: 1 });
+    }
+
+    const performance = module.performance;
+    if (!performance || typeof performance !== 'object' || Array.isArray(performance)) {
+      err(label + ': performance must be an object');
+    } else {
+      moduleKeys(performance, ['metrics', 'baseline', 'cadence'], label + ' performance');
+      stringList(label + ' performance', performance, 'metrics', { min: 1 });
+      ['baseline', 'cadence'].forEach((key) => {
+        if (!text(performance[key])) err(label + ': performance.' + key + ' is required');
+      });
+    }
+
+    if (!MODULE_MATURITY.includes(module.maturity)) {
+      err(label + ': maturity must be one of ' + MODULE_MATURITY.join(', '));
+    } else {
+      moduleStats.byMaturity[module.maturity] = (moduleStats.byMaturity[module.maturity] || 0) + 1;
+      // An operational maturity is a claim that the module is built. While an interface it needs is
+      // a placeholder, that claim is not supported, so it is an error rather than a warning.
+      const held = (Array.isArray(module.dataRequirements) ? module.dataRequirements : [])
+        .filter((id) => (integrationIds.get(id) || {}).state !== 'implemented');
+      if (OPERATIONAL_MATURITY.includes(module.maturity) && held.length) {
+        err(label + ': maturity "' + module.maturity + '" is not supported while ' + held.join(', ') +
+          (held.length === 1 ? ' is a placeholder' : ' are placeholders'));
+      }
+    }
+    if (!isoDate(module.lastReviewed)) err(label + ': lastReviewed must be YYYY-MM-DD');
+    moduleStats.modules += 1;
+  });
+
+  const problems = dependencyProblems(doc.modules);
+  problems.unknown.forEach((problem) => {
+    err(at + problem.module + ': dependsOn "' + problem.dependency + '" is not a module in this registry');
+  });
+  problems.self.forEach((problem) => err(at + problem.module + ': a module cannot depend on itself'));
+  problems.cycles.forEach((cycle) => err(at + 'dependency cycle: ' + cycle.join(' -> ')));
+
+  // The plan is a reading of the registry, and it must stay honest: nothing is executable while
+  // the interfaces it needs are placeholders, and every declared module must appear in the plan.
+  const plan = planModules(doc);
+  moduleStats.executable = plan.counts.executable;
+  if (plan.counts.executable > 0 && moduleStats.implemented === 0) {
+    err(at + 'the plan counts ' + plan.counts.executable + ' module(s) executable while every integration interface is a placeholder');
+  }
+  if (plan.counts.total !== doc.modules.length) {
+    err(at + 'the plan places ' + plan.counts.total + ' module(s) but the registry declares ' + doc.modules.length);
+  }
+}
+
+const modulesDoc = readJson(MODULES_FILE);
+if (!modulesDoc) {
+  err(MODULES_FILE + ' is required: the optimisation modules view reads it');
+} else {
+  validateModules(modulesDoc);
+}
+
 // -------------------------------------------------------------------- report
 
 const primaryChecked = [...evidence.values()].filter((record) => record.primaryChecked === true).length;
@@ -1413,6 +1646,12 @@ console.log(
     (experimentStats.total
       ? ' (' + Object.keys(experimentStats.byStatus).sort().map((key) => experimentStats.byStatus[key] + ' ' + key).join(', ') + ')'
       : ' (the register is empty until the owner commits one)')
+);
+console.log(
+  '  optimisation modules: ' + moduleStats.modules + ' module(s) (' +
+    MODULE_MATURITY.map((key) => moduleStats.byMaturity[key] || 0).join(' / ') + ' live / local / paused / planned), ' +
+    moduleStats.integrations + ' integration interface(s) (' + moduleStats.implemented + ' implemented, ' +
+    moduleStats.placeholders + ' placeholder), ' + moduleStats.executable + ' executable'
 );
 console.log('');
 

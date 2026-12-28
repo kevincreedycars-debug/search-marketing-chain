@@ -208,3 +208,28 @@ and a note in `docs/DECISIONS.md`. Run `npm run validate` after any data edit.
   **unchanged** by the rebrand (D-025). The remaining old acronym in `data/research/sources.json` is data and an
   owner decision — do not edit it.
 
+## Optimisation modules (M8)
+
+- `data/optimisation-modules.json` (`smc.optimisation-modules.v1`) is the registry: `interface[]` (the 15 published
+  module fields: `id`, `name`, `stage`, `categoryId`, `priority`, `dependsOn`, `dataRequirements`, `nodeIds`,
+  `auditLogic`, `recommendations`, `implementation`, `verification`, `performance`, `maturity`, `lastReviewed`),
+  `integrations[]` (`int-<slug>`) and `modules[]` (`mod-<slug>`, ids permanent). A module may carry no key the
+  declared interface omits; `stage` and `categoryId` must exist in `master-optimisation`.
+- The rules live once in `assets/js/module-rules.js` (`planModules`, `dependencyProblems`, `integrationIndex`,
+  `moduleIntegrationStates`, `evidenceReading`, `priorityOrder`, `PLAN_STATES`, `MODULE_MATURITY`,
+  `OPERATIONAL_MATURITY`, `FORBIDDEN_FIELDS`). `scripts/validate-data.mjs`, `scripts/test-module-rules.mjs`
+  (`npm run test:modules`) and `assets/js/optimisation-modules.js` all import it — never re-declare a state order, a
+  maturity label or a dependency rule anywhere else.
+- **Implemented means measured.** An interface is `implemented` only when something in this repository reads or
+  writes through it and `implementedBy` names that file (checked); a `placeholder` may not name one. All 9 are
+  placeholders, so **no module is executable** (`0 executable`); an operational maturity on a module that needs a
+  placeholder, or `executable > 0` while every interface is a placeholder, is a validator **error**.
+- **Maturity is not evidence confidence.** `maturity` is what backs the module in this build; the evidence reading
+  (`evidenceReading`) is derived from the nodes the module names. A module carries no evidence id and `promoted`,
+  `status`, `evidenceId`, `evidenceIds` and `reviewStatus` are refused on the registry and on every module. A module
+  is a definition, not a finding: it never changes a node `status`, adds an evidence record or edits
+  `research-register.json`.
+- The plan is a reading, not a runner: dependency before declared `priority`, state precedence `broken` →
+  `waiting-on-dependency` → `awaiting-data` → `ready`, cycles refused and reported. Nothing on
+  `#/optimisation-modules` creates, schedules or launches anything.
+

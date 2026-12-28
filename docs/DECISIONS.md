@@ -553,3 +553,54 @@ holding 45 modules, and it derives every fact it prints.
 **Why:** an architecture diagram is a claim about the platform. Deriving maturity, suppressing counts on anything
 not built and refusing to draw flow through an idle layer makes the honest reading the only one the code can
 produce — and keeps the map a view of data, never a second source of truth.
+
+## D-027 — Optimisation modules are declared data against one interface, never runners (2026-12-28)
+
+**Context:** the owner asked for the optimisation-module framework: every optimisation module defined once against
+one standard interface (the research it rests on, the data it needs, how it audits, what it recommends, how a change
+is implemented and verified, how the outcome is measured) plus a dashboard destination that reads the registry and
+shows what stands between each module and running.
+
+**Decision:** the registry is data and the rules live once.
+
+- **`data/optimisation-modules.json`** (`smc.optimisation-modules.v1`, `updated` 2026-12-28) holds `interface[]` —
+  the 15-field contract, each field with `key`, `label`, `kind`, `required` and `note` — `integrations[]` (9
+  integration interfaces) and `modules[]` (12 modules, ids `mod-<slug>`, permanent). Module ids, stage ids and
+  `categoryId`s are checked against the `master-optimisation` chain, and a module may carry no key the declared
+  interface omits.
+- **The rules live once in `assets/js/module-rules.js`** (`MODULE_SCHEMA`, `MODULE_ID`, `INTEGRATION_ID`,
+  `MODULE_MATURITY`, `OPERATIONAL_MATURITY`, `INTEGRATION_STATES` / `_GROUPS`, `IMPLEMENTATION_MODES`,
+  `PLAN_STATES`, `MODULE_IDENTITY_FIELDS`, `FORBIDDEN_FIELDS`, `priorityOrder`, `integrationIndex`,
+  `dependencyProblems`, `planModules`, `evidenceReading`, the label/badge maps and `moduleIntegrationStates`).
+  `scripts/validate-data.mjs`, `scripts/test-module-rules.mjs` and `assets/js/optimisation-modules.js` all import
+  it, so the validator, the unit checks and the view cannot disagree about what a module is or what blocks it.
+- **Implemented means measured, not promised.** An integration is `implemented` only when something in this
+  repository already reads or writes through it and `implementedBy` names a file the validator confirms exists; a
+  `placeholder` may not name one. Both directions are validator errors. All 9 integration interfaces are
+  placeholders today, so **no module is executable** (`0 executable`), and the validator fails if the plan ever
+  counts an executable module while every interface is a placeholder.
+- **Maturity is not evidence confidence.** `maturity` (`live` | `local` | `paused` | `planned`) is what backs the
+  module in this build. The evidence reading on a card (`evidenceReading`) is derived at render time from the
+  research nodes the module names: `confirmed` only when every node it names is confirmed, `suspected` otherwise
+  (including when it names none). A module carries no evidence id, and `promoted`, `status`, `evidenceId`,
+  `evidenceIds` and `reviewStatus` are refused on the registry and on every module.
+- **A module cannot claim to be built while it waits for data.** An operational maturity (`live`, `local`) on a
+  module that needs a placeholder interface is a validator **error**, not a warning. `executable` needs a `ready`
+  state *and* an operational maturity, so a planned definition with every interface in place is ready to build on,
+  never described as running.
+- **The plan is a reading, not a runner.** The state order is decided in this sequence: `broken` (unknown
+  dependency, self dependency, cycle, unregistered interface), `waiting-on-dependency`, `awaiting-data`, `ready`.
+  `planModules` orders modules by dependency first and declared `priority` second; a module in a cycle (or behind
+  one) is reported in the plan with its reason rather than dropped.
+- **`#/optimisation-modules`** (`assets/js/optimisation-modules.js`) renders four sections from the registry: the
+  digest header ("12 modules in the plan | 12 planned | 1 awaiting data | 11 waiting on a dependency | 0 executable |
+  9 integration interfaces · 0 implemented"), the orchestration plan with one card per module in plan order, the
+  integration interfaces and the module interface. A card prints the human category name read from
+  `master-optimisation` (`Category <Name>`) rather than the raw `moc-*` id, names each blocker as words ("Waits for
+  … · waiting on a dependency", "Needs Google Search Console · placeholder"), and never states a planned module as
+  running. Nothing on the view writes: no chain edit, no evidence record, no register write, no node `status`.
+
+**Why:** one declared interface makes a new module a data edit and nothing else, while a measurable definition of
+"implemented" keeps the registry honest — it cannot become a second evidence ledger, and it cannot describe a module
+as built while the interfaces it needs are placeholders. Milestone 2 (evidence adjudication) stays paused: no claim,
+node status, evidence record or register entry was touched.

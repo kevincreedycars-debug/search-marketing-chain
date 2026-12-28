@@ -1,6 +1,6 @@
 # CURRENT STATE — Search Marketing Engine
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 ## Repository
 
@@ -11,6 +11,52 @@ Last updated: 2026-12-27
 - Stack: static HTML + CSS + native ES modules, no build step, no runtime dependencies.
 - **Brand since M7: the Search Marketing Engine** (the repository, the Pages URL and the storage-key prefix `smc`
   keep their names; the *Search Marketing Chain* is the optimisation chain inside the Engine).
+
+## Milestone 8 — the optimisation-module framework and the Optimisation Modules dashboard (2026-12-28)
+
+- **One standard module interface, declared as data.** `data/optimisation-modules.json`
+  (`smc.optimisation-modules.v1`, `updated` 2026-12-28) holds the 15-field contract in `interface[]` (`id`, `name`,
+  `stage`, `categoryId`, `priority`, `dependsOn`, `dataRequirements`, `nodeIds`, `auditLogic`, `recommendations`,
+  `implementation`, `verification`, `performance`, `maturity`, `lastReviewed` — each with `key`, `label`, `kind`,
+  `required`, `note`), **9 integration interfaces** in `integrations[]` (`int-<slug>`, every one a
+  **placeholder**: website portfolio, CMS, Google Search Console, GA4, …) and **12 modules** in `modules[]`
+  (`mod-<slug>`, `mod-technical-accessibility` → `mod-governance`), all `maturity: "planned"`.
+- **The rules live once** in `assets/js/module-rules.js` (347 lines): `MODULE_SCHEMA`, `MODULE_ID` /
+  `INTEGRATION_ID`, `MODULE_MATURITY`, `OPERATIONAL_MATURITY`, `INTEGRATION_STATES` / `_GROUPS`,
+  `IMPLEMENTATION_MODES`, `PLAN_STATES`, `MODULE_IDENTITY_FIELDS`, `FORBIDDEN_FIELDS`, `priorityOrder`,
+  `integrationIndex`, `dependencyProblems`, `planModules`, `evidenceReading`, the label/badge maps and
+  `moduleIntegrationStates`. `scripts/validate-data.mjs`, `scripts/test-module-rules.mjs` and
+  `assets/js/optimisation-modules.js` all import it, so the validator, the unit checks and the view agree.
+- **`#/optimisation-modules`** (new destination, sidebar **23 destinations**, version chip
+  "Milestone 8 · Optimisation modules") renders four sections from the registry: the digest header (derived counts and
+  Expand all / Collapse all), the **orchestration plan** (12 cards in dependency-then-priority order, each with its
+  plan-state badge, maturity badge, priority, step, stage name, human category name, review date, the derived evidence
+  reading and blocker chips spelled out in words), the **integration interfaces** (state badge, group, mode,
+  "Needed by n modules", purpose, the recorded limitation, the using modules) and the **module interface** (15 rows).
+  Node references are deep-link chips; the view writes nothing.
+- **The reading today**: `12 modules in the plan | 12 planned | 1 awaiting data | 11 waiting on a dependency |
+  0 executable | 9 integration interfaces · 0 implemented`. `mod-technical-accessibility` is the one awaiting data
+  (its dependencies are not blocking it, its interfaces are placeholders); the other eleven wait on dependencies.
+- **Honesty rules in the validator**: `implementedBy` must name a file that exists in this repository and a
+  placeholder may not name one; an operational maturity (`live`, `local`) on a module that needs a placeholder is an
+  **error**; a plan that counts an executable module while every interface is a placeholder is an **error**;
+  `stage` / `categoryId` are cross-checked against `master-optimisation`; unknown, self and circular dependencies are
+  errors; `promoted`, `status`, `evidenceId`, `evidenceIds` and `reviewStatus` are refused on the registry and on
+  every module.
+- **A module is a definition, not a finding**: maturity is what backs a module in this build, and the evidence reading
+  on a card is derived at render time from the research nodes the module names (`evidenceReading`: confirmed only
+  when every node named is confirmed). Supporting evidence records are read from those nodes too — a module stores
+  no evidence id.
+- **Verification**: `npm run validate` PASS (6 chains, 158 nodes / 35 confirmed, 25 evidence records, 26 sources,
+  719 collector records, 11 open tasks, 0 experiment records, 12 modules / 9 integrations, 0 errors, 1 known warning);
+  `npm run test:modules` → **ALL CHECKS PASSED (32 checks)**; `screenshots/tmp/cdp-m8.mjs` → **ALL CHECKS PASSED
+  (42 checks)** headlessly (title, chip, 23 nav links, 12 cards in plan order, card `data-state` parity with the
+  rules, the digest chips, no confirmed badge on a planned module, blockers as words, 9 placeholder integrations,
+  15 interface fields, expand/collapse, Expand all / Collapse all, a node deep link, teardown on the next route, the
+  architecture map still rendering afterwards, reduced motion, nothing written to `localStorage`, 390px with 0px
+  overflow and ≥40px toggles, no console errors). Screenshots `m8-modules-{top,expanded,mobile}.png`.
+- **Not touched**: no chain file, no node status, no evidence record, no `research-register.json` entry, no task,
+  paper or experiment. Milestone 2 (evidence adjudication) stays paused. Decisions: `docs/DECISIONS.md` D-027.
 
 ## Milestone 7 — the Search Marketing Engine and the architecture map (2026-12-27)
 

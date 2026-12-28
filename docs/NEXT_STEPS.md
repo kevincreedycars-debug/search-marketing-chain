@@ -52,6 +52,28 @@ Optional follow-ups, only on direction:
   the map. The five `planned` modules (the portfolio and feedback layers) stay planned until they are built; the two
   `paused` modules are the registry-missing fallback and the adjudication pass (Milestone 2).
 
+## Milestone 8 — the optimisation-module framework (complete, 2026-12-28)
+
+Delivered: one standard 15-field module interface and a registry of 12 optimisation modules
+(`data/optimisation-modules.json`, `smc.optimisation-modules.v1`) with 9 integration interfaces, every one a
+**placeholder**; the pure rules in `assets/js/module-rules.js` (shared by the validator, `npm run test:modules` and the
+view); the destination `#/optimisation-modules` — digest, orchestration plan in dependency-then-priority order,
+integration interfaces and the module interface — reading `12 modules in the plan | 12 planned | 1 awaiting data |
+11 waiting on a dependency | 0 executable | 9 integration interfaces · 0 implemented`. A module is a definition, not a
+finding: maturity is what backs it in this build, the evidence reading is derived from the nodes it names, and
+`promoted` / `status` / `evidenceId` / `reviewStatus` are refused on the registry. Sidebar: 23 destinations; chip
+"Milestone 8 · Optimisation modules". See `docs/ACTIVE_MILESTONE.md` and `docs/DECISIONS.md` D-027.
+
+Optional follow-ups, only on direction:
+
+- The first **real** integration interface: an interface becomes `implemented` (with `implementedBy` naming a file that
+  exists in this repository) only when something actually reads or writes through it. Until then no module can be
+  executable, and the validator fails if one is claimed to be.
+- A human visual pass over `#/optimisation-modules` at desktop and phone widths (verified headlessly: 42 local
+  checks).
+- Module wording review: `auditLogic` / `recommendations` / `verification` / `performance` on the 12 modules are
+  declared definitions for review, tightened against the nodes they name as a data edit with no new nodes.
+
 ## Milestone 6 — Research intake and experiment management (complete, 2026-12-27)
 
 Delivered: `+ Add Research` on every screen (Links, Paste text, Upload, Note, Experiment) with an assigned source

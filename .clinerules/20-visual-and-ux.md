@@ -82,6 +82,15 @@ The dashboard must read as search intelligence software, not a generic statistic
   colour hardcoded in a map rule; "Expand all" / "Collapse all" are real buttons in `.arch-tools`.
 - Copy: the platform calls itself the **Search Marketing Engine**. Never print the old acronym as a brand, but never
   rename a storage key, id prefix or route to match the new name.
+- The Optimisation Modules view (M8, `#/optimisation-modules`) keeps the same graphite language and adds no palette:
+  a `.opt-*` block whose header carries the derived digest chips and real **Expand all** / **Collapse all** buttons;
+  the plan is one `.record.record-collected.opt-card` per module in plan order (`data-state`, `data-maturity`) whose
+  head is a real button with a state badge, maturity badge, priority, step, stage name and the human category name
+  (`categoryName()`, never the raw `moc-*` id), and whose body carries the blocker chips as words ("Waits for <module>
+  · waiting on a dependency", "Needs <integration> · placeholder"), the derived evidence reading, the recorded
+  limitation and node references as deep-link chips. Integration interfaces and the module interface are
+  `.source-row` cards (`.opt-integration`, `.opt-interface`). A planned module never prints a confirmed badge; every
+  state and maturity badge reuses the existing `.badge-*` classes so nothing is conveyed by colour alone.
 
 ## Accessibility and responsiveness
 

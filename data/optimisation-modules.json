@@ -1,0 +1,564 @@
+{
+  "schema": "smc.optimisation-modules.v1",
+  "updated": "2026-12-28",
+  "name": "Search Marketing Engine optimisation modules",
+  "purpose": "One standard definition per optimisation module: what it rests on, what it needs, how it audits, what it recommends, how a change is implemented and verified, and how the outcome is measured.",
+  "note": "A module is a definition, not a runner. Nothing in this repository executes an audit, calls an interface, edits a live website or writes data. A module never changes a node status, adds an evidence record or edits research-register.json, and while every integration interface below is a placeholder no module is executable.",
+  "interface": [
+    { "key": "id", "label": "Module id", "kind": "id", "required": true, "note": "Permanent, mod-<slug>, never re-used." },
+    { "key": "name", "label": "Module name", "kind": "string", "required": true, "note": "Plain-language name of the optimisation module." },
+    { "key": "stage", "label": "Stage", "kind": "stage", "required": true, "note": "The master-optimisation stage the module belongs to." },
+    { "key": "categoryId", "label": "Chain category", "kind": "category", "required": true, "note": "The moc-* category whose actions this module carries out." },
+    { "key": "priority", "label": "Execution priority", "kind": "integer", "required": true, "note": "Lowest runs first; a dependency always wins over priority." },
+    { "key": "dependsOn", "label": "Dependencies", "kind": "modules", "required": true, "note": "Other module ids that must run first; cycles are refused." },
+    { "key": "dataRequirements", "label": "Data requirements", "kind": "integrations", "required": true, "note": "Integration interfaces the module needs; a placeholder holds the module at awaiting data." },
+    { "key": "nodeIds", "label": "Research nodes", "kind": "nodes", "required": true, "note": "The engine nodes whose claims the module executes. Supporting evidence is derived from them: the nodes' own evidence records are read at render time, so a module stores no evidence id." },
+    { "key": "auditLogic", "label": "Audit logic", "kind": "list", "required": true, "note": "What the module checks, in the order it checks it." },
+    { "key": "recommendations", "label": "Recommendations", "kind": "list", "required": true, "note": "What the module recommends when a check fails." },
+    { "key": "implementation", "label": "Implementation", "kind": "object", "required": true, "note": "mode (manual, assisted or automated) and the steps a change goes through." },
+    { "key": "verification", "label": "Verification", "kind": "list", "required": true, "note": "How a change is proved to have taken effect." },
+    { "key": "performance", "label": "Performance measurement", "kind": "object", "required": true, "note": "metrics, baseline and cadence for measuring the outcome." },
+    { "key": "maturity", "label": "Maturity", "kind": "enum", "required": true, "note": "live, local, paused or planned: what backs the module in this build." },
+    { "key": "lastReviewed", "label": "Last reviewed", "kind": "date", "required": true, "note": "Date the definition was last reviewed." }
+  ],
+  "integrations": [
+    {
+      "id": "int-portfolio",
+      "name": "Website portfolio",
+      "group": "planning",
+      "state": "placeholder",
+      "mode": "manual",
+      "purpose": "The list of sites a module is scoped to: domain, owner, stack and which engines matter for it.",
+      "note": "Nothing in this repository holds a portfolio list, so no module can be scoped to a real site yet."
+    },
+    {
+      "id": "int-cms",
+      "name": "CMS",
+      "group": "execution",
+      "state": "placeholder",
+      "mode": "assisted",
+      "purpose": "Read the rendered output and apply the content, template or metadata change a recommendation names.",
+      "note": "No CMS API, credential or publishing permission exists here. A recommendation is read by a person and applied by hand; nothing may modify a live website."
+    },
+    {
+      "id": "int-gsc",
+      "name": "Google Search Console",
+      "group": "analytics",
+      "state": "placeholder",
+      "mode": "automated",
+      "purpose": "Index coverage, URL inspection, query and page performance, sitemap status and Core Web Vitals field data.",
+      "note": "No OAuth credential and no API call: this dashboard fetches nothing from Search Console."
+    },
+    {
+      "id": "int-ga4",
+      "name": "GA4",
+      "group": "analytics",
+      "state": "placeholder",
+      "mode": "automated",
+      "purpose": "Landing-page engagement and conversion outcomes for the pages a change touched.",
+      "note": "No GA4 property, service account or API call is configured."
+    },
+    {
+      "id": "int-google-ads",
+      "name": "Google Ads",
+      "group": "analytics",
+      "state": "placeholder",
+      "mode": "automated",
+      "purpose": "Paid search demand, landing-page and keyword data for the PPC side of the same signal chain.",
+      "note": "No Ads account, developer token or API call is configured."
+    },
+    {
+      "id": "int-supabase",
+      "name": "Supabase",
+      "group": "platform",
+      "state": "placeholder",
+      "mode": "automated",
+      "purpose": "A durable store for audit results, change history, verification evidence and measurement snapshots.",
+      "note": "No project, key or table exists. The dashboard keeps no server-side state."
+    },
+    {
+      "id": "int-n8n",
+      "name": "n8n orchestration",
+      "group": "platform",
+      "state": "placeholder",
+      "mode": "automated",
+      "purpose": "The runner that would schedule a module and pass its findings to the next one in priority order.",
+      "note": "No workflow, webhook or credential exists. The orchestration plan is a reading of this registry, built at render time."
+    },
+    {
+      "id": "int-content-builder",
+      "name": "Content Builder",
+      "group": "execution",
+      "state": "placeholder",
+      "mode": "assisted",
+      "purpose": "Future content production: turn an evidence-backed content recommendation into a brief, a draft and a review.",
+      "note": "Planned, not built. No brief, draft or page is generated here."
+    },
+    {
+      "id": "int-backlink-builder",
+      "name": "Backlink Builder",
+      "group": "execution",
+      "state": "placeholder",
+      "mode": "assisted",
+      "purpose": "Future link and authority work: turn an authority recommendation into a target list, an outreach record and a review.",
+      "note": "Planned, not built. Nothing outreach-related is created, sent or tracked here."
+    }
+  ],
+  "modules": [
+    {
+      "id": "mod-technical-accessibility",
+      "name": "Crawl and render access audit",
+      "stage": "moc-stage-discoverability",
+      "categoryId": "moc-technical-accessibility",
+      "priority": 10,
+      "dependsOn": [],
+      "dataRequirements": ["int-portfolio", "int-cms", "int-gsc", "int-n8n"],
+      "nodeIds": ["moc-technical-accessibility-robots-audit", "gseo-crawl-robots-txt", "gseo-crawl-noindex-behaviour", "bseo-crawl-robots-txt", "bseo-index-noindex", "moc-technical-accessibility-render-parity", "gseo-render-js-pipeline", "gseo-render-rendered-html", "bseo-render-js", "bseo-render-static", "caeo-eligibility-paywall"],
+      "auditLogic": [
+        "Fetch robots.txt and the robots meta directives for every URL the portfolio names.",
+        "Compare the fetched HTML with the rendered DOM to see whether the primary content is present without JavaScript.",
+        "Record every URL, resource or whole page a crawler user-agent cannot fetch."
+      ],
+      "recommendations": [
+        "Allow the crawler user-agents the research names and remove a noindex directive that contradicts the intended index state.",
+        "Serve the primary content in the server HTML and keep the JavaScript render as an enhancement."
+      ],
+      "implementation": {
+        "mode": "assisted",
+        "steps": [
+          "Export the failing URL list with the directive or resource that blocked it.",
+          "Apply the robots.txt or template change by hand in the CMS draft; this dashboard writes nothing.",
+          "Re-run the audit on the same URL list before publishing."
+        ]
+      },
+      "verification": [
+        "robots.txt and the meta robots directives are re-fetched and clean for the audited URLs.",
+        "Rendered and raw HTML are compared again: the content is present in both."
+      ],
+      "performance": {
+        "metrics": ["Crawl requests and response codes for the audited URLs", "Indexed URL count per engine", "Share of URLs whose primary content is in the server HTML"],
+        "baseline": "The first audit run on the same URL list.",
+        "cadence": "Monthly, and after any template or robots.txt change."
+      },
+      "maturity": "planned",
+      "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "mod-indexing-canonicalisation",
+      "name": "Indexing and canonicalisation audit",
+      "stage": "moc-stage-discoverability",
+      "categoryId": "moc-indexing-canonicalisation",
+      "priority": 20,
+      "dependsOn": ["mod-technical-accessibility"],
+      "dataRequirements": ["int-portfolio", "int-cms", "int-gsc"],
+      "nodeIds": ["moc-indexing-canonicalisation-canonical-audit", "gseo-canonical-rel", "gseo-canonical-https", "bseo-canonical-rel", "bseo-canonical-params", "moc-indexing-canonicalisation-sitemap-hygiene", "gseo-discovery-sitemaps", "gseo-discovery-sitemaps-lastmod", "bseo-discovery-sitemaps"],
+      "auditLogic": [
+        "List every indexable URL in the sitemaps and compare it with the canonical each page declares.",
+        "Check that canonicals are absolute, self-consistent and point at the preferred host and protocol.",
+        "Compare the sitemap lastmod with the page's visible update date."
+      ],
+      "recommendations": [
+        "Point each variant at one canonical URL and redirect the duplicates.",
+        "Remove non-canonical, redirected or noindex URLs from the sitemaps and keep lastmod honest."
+      ],
+      "implementation": {
+        "mode": "assisted",
+        "steps": [
+          "Produce the URL table: variant, declared canonical, sitemap entry, lastmod, visible date.",
+          "Apply the canonical and sitemap changes by hand in the CMS.",
+          "Resubmit the sitemaps once the change is live."
+        ]
+      },
+      "verification": [
+        "URL inspection shows the canonical the page declares as the selected one.",
+        "Sitemap status shows the submitted URLs accepted, with any errors listed."
+      ],
+      "performance": {
+        "metrics": ["Indexed versus submitted URLs per engine", "Duplicate and alternate pages reported", "Sitemap errors and warnings"],
+        "baseline": "The first inspection snapshot for the audited URL set.",
+        "cadence": "Fortnightly while the URL set is changing, then monthly."
+      },
+      "maturity": "planned",
+      "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "mod-internal-linking",
+      "name": "Internal link and anchor review",
+      "stage": "moc-stage-discoverability",
+      "categoryId": "moc-internal-linking",
+      "priority": 30,
+      "dependsOn": ["mod-indexing-canonicalisation"],
+      "dataRequirements": ["int-portfolio", "int-cms", "int-content-builder"],
+      "nodeIds": ["moc-internal-linking-descriptive-anchors", "gseo-links-internal", "gseo-links-anchor-text", "bseo-links-anchor"],
+      "auditLogic": [
+        "Crawl the internal links and record each link's target, anchor text and whether it is crawlable without JavaScript.",
+        "Flag key pages reached only through navigation, or reached with anchors that name no topic.",
+        "Measure anchor diversity for the target pages the category's actions name."
+      ],
+      "recommendations": [
+        "Link to the important pages from relevant body content, with anchors that describe the target.",
+        "Render the links as crawlable elements in the server HTML."
+      ],
+      "implementation": {
+        "mode": "assisted",
+        "steps": [
+          "Map the pages that should link to the target and the anchor each one would use.",
+          "Add the links by hand in the CMS or the template.",
+          "Record each added link so its effect can be measured."
+        ]
+      },
+      "verification": [
+        "A re-crawl shows the new links, crawlable and with the intended anchors.",
+        "The target's incoming internal link count rises."
+      ],
+      "performance": {
+        "metrics": ["Internal inlinks per target page", "Crawlable versus JavaScript-only links", "Impressions and position for the target queries"],
+        "baseline": "The link graph before the change.",
+        "cadence": "Monthly."
+      },
+      "maturity": "planned",
+      "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "mod-content-relevance",
+      "name": "Content relevance review",
+      "stage": "moc-stage-relevance",
+      "categoryId": "moc-content-relevance",
+      "priority": 40,
+      "dependsOn": ["mod-indexing-canonicalisation"],
+      "dataRequirements": ["int-portfolio", "int-cms", "int-content-builder"],
+      "nodeIds": ["moc-content-relevance-answer-first", "gseo-relevance-text-match", "gseo-quality-helpful-core", "gaeo-extraction-passage", "claeo-extraction-passage", "caeo-source-discovery-passages", "moc-content-relevance-entity-naming", "gseo-relevance-entities", "bseo-relevance-entities", "gaeo-entity-resolution", "caeo-entity-recognition", "claeo-entity-resolution"],
+      "auditLogic": [
+        "Compare each page's main content with the query and topic it targets: headings, the answer in the opening section, entity coverage.",
+        "Check that the answer appears in a form that can be extracted as a passage.",
+        "Flag thin sections, duplicated passages and claims that carry no source."
+      ],
+      "recommendations": [
+        "Rewrite the opening section as a self-contained answer, then support it with detail and named entities.",
+        "Add named sources for a claim, or remove the claim."
+      ],
+      "implementation": {
+        "mode": "assisted",
+        "steps": [
+          "Draft the new structure and the answer section against the recommendation.",
+          "Hand the brief to the Content Builder interface once it exists; until then publish by hand."
+        ]
+      },
+      "verification": [
+        "The rendered page contains the new passage and the entity names.",
+        "An extraction test returns the passage in isolation."
+      ],
+      "performance": {
+        "metrics": ["Impressions and clicks for the page's queries", "Position for the target queries", "Engagement or conversion on the landing page"],
+        "baseline": "The page's performance over the 28 days before the change.",
+        "cadence": "Weekly for the first month after publication, then monthly."
+      },
+      "maturity": "planned",
+      "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "mod-structured-data",
+      "name": "Structured data coverage",
+      "stage": "moc-stage-relevance",
+      "categoryId": "moc-structured-data",
+      "priority": 50,
+      "dependsOn": ["mod-content-relevance"],
+      "dataRequirements": ["int-portfolio", "int-cms", "int-gsc"],
+      "nodeIds": ["moc-structured-data-schema-coverage", "gaeo-entity-structured-data", "bseo-presentation-snippets", "bseo-relevance-entities"],
+      "auditLogic": [
+        "Inventory the structured-data types the site publishes and compare them with the entity and snippet types the research names.",
+        "Validate each block: required properties present, values matching the visible content, nothing invented.",
+        "Check that the same entity is named the same way on every page."
+      ],
+      "recommendations": [
+        "Add the types that describe content the page actually shows, with the same facts as the visible text.",
+        "Correct or remove markup that contradicts the page."
+      ],
+      "implementation": {
+        "mode": "assisted",
+        "steps": [
+          "List the pages, the types each one should carry and the properties the page can honestly fill.",
+          "Add the JSON-LD to the template or component by hand.",
+          "Validate before publishing and record the change."
+        ]
+      },
+      "verification": [
+        "The validator reports no errors for the added markup.",
+        "The enhanced presentation appears where the research supports it; where it does not, it is recorded as not appearing."
+      ],
+      "performance": {
+        "metrics": ["Pages carrying valid structured data per type", "Rich-result impressions and errors in Search Console"],
+        "baseline": "The first structured-data inventory.",
+        "cadence": "Monthly."
+      },
+      "maturity": "planned",
+      "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "mod-authority-entity",
+      "name": "Authority and entity signals",
+      "stage": "moc-stage-relevance",
+      "categoryId": "moc-authority-entity",
+      "priority": 60,
+      "dependsOn": ["mod-content-relevance"],
+      "dataRequirements": ["int-portfolio", "int-cms", "int-backlink-builder"],
+      "nodeIds": ["moc-authority-entity-ownership-signals", "gseo-authority-expertise", "gseo-authority-site", "bseo-authority-verification", "bseo-authority-site", "claeo-entity-attribution"],
+      "auditLogic": [
+        "Check that authorship, ownership and identity claims on the site are verifiable and consistent.",
+        "Compare the entity description on the site with the entity as the engines and assistants describe it.",
+        "List the authority pages the research names and whether they exist."
+      ],
+      "recommendations": [
+        "Publish named, verifiable authorship and ownership signals: about page, author pages, contact details, profile links.",
+        "State the entity description identically wherever the site states it."
+      ],
+      "implementation": {
+        "mode": "assisted",
+        "steps": [
+          "Write the authority and entity facts once, from sources that can be checked.",
+          "Link them from the pages the category's actions name, by hand.",
+          "Send the link and citation targets to Backlink Builder once it exists."
+        ]
+      },
+      "verification": [
+        "Each named signal is reachable from the site and states the same facts.",
+        "The entity reads the same across engine and assistant surfaces in a recorded spot check."
+      ],
+      "performance": {
+        "metrics": ["Authority pages present and linked", "Entity recognition spot-check results", "Referring domains to the target pages, once Backlink Builder exists"],
+        "baseline": "The first authority and entity inventory.",
+        "cadence": "Quarterly."
+      },
+      "maturity": "planned",
+      "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "mod-page-experience",
+      "name": "Page experience audit",
+      "stage": "moc-stage-experience",
+      "categoryId": "moc-page-experience",
+      "priority": 70,
+      "dependsOn": ["mod-technical-accessibility"],
+      "dataRequirements": ["int-portfolio", "int-cms", "int-gsc", "int-ga4"],
+      "nodeIds": ["moc-page-experience-core-web-vitals", "gseo-experience-cwv", "gseo-experience-mobile", "bseo-experience-cwv", "bseo-experience-mobile"],
+      "auditLogic": [
+        "Collect the Core Web Vitals field and lab data for the site's templates and group it by template.",
+        "Identify the templates where LCP, INP or CLS fails, and the resource responsible.",
+        "Check that the mobile template shows the same primary content as the desktop one."
+      ],
+      "recommendations": [
+        "Fix the element that causes the failing metric on the template with the most traffic.",
+        "Load non-critical resources after the content that matters."
+      ],
+      "implementation": {
+        "mode": "assisted",
+        "steps": [
+          "Record the failing metric, the template and the element responsible.",
+          "Apply the template change by hand in the CMS.",
+          "Re-measure lab data before publishing and watch field data afterwards."
+        ]
+      },
+      "verification": [
+        "The metric returns to the good range on the affected template.",
+        "Field data confirms the improvement over the trailing window."
+      ],
+      "performance": {
+        "metrics": ["LCP, INP and CLS by template", "Mobile usability errors"],
+        "baseline": "The field data over the 28 days before the change.",
+        "cadence": "Monthly; weekly while a fix is being rolled out."
+      },
+      "maturity": "planned",
+      "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "mod-freshness",
+      "name": "Freshness and recrawl signals",
+      "stage": "moc-stage-experience",
+      "categoryId": "moc-freshness",
+      "priority": 80,
+      "dependsOn": ["mod-indexing-canonicalisation"],
+      "dataRequirements": ["int-portfolio", "int-cms", "int-gsc", "int-n8n"],
+      "nodeIds": ["moc-freshness-update-policy", "gseo-freshness-recrawl", "gseo-freshness-deserves", "bseo-freshness-recrawl", "bseo-discovery-indexnow", "gaeo-source-discovery-freshness", "claeo-source-discovery-freshness"],
+      "auditLogic": [
+        "Compare each page's visible update date, its structured-data date and its sitemap lastmod.",
+        "List pages whose content changed but whose dates did not.",
+        "Check that new and changed URLs are submitted through the discovery paths the research names."
+      ],
+      "recommendations": [
+        "Show one honest update date per page and keep the structured data and sitemap lastmod in step with it.",
+        "Submit changed URLs through the sitemap and the indexing interfaces the research names."
+      ],
+      "implementation": {
+        "mode": "assisted",
+        "steps": [
+          "Produce the date table: visible date, structured-data date, sitemap lastmod, actual change date.",
+          "Correct the dates by hand wherever they disagree.",
+          "Resubmit the sitemap for the corrected URLs."
+        ]
+      },
+      "verification": [
+        "The three dates agree for the audited pages.",
+        "Recrawl and indexing follow within the period the research describes."
+      ],
+      "performance": {
+        "metrics": ["Time from publication to indexed", "Impressions for the queries the research treats as freshness-sensitive"],
+        "baseline": "Publication dates and index dates for the audited pages.",
+        "cadence": "Monthly."
+      },
+      "maturity": "planned",
+      "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "mod-ai-extractability",
+      "name": "AI extractability of passages",
+      "stage": "moc-stage-ai",
+      "categoryId": "moc-ai-extractability",
+      "priority": 90,
+      "dependsOn": ["mod-content-relevance"],
+      "dataRequirements": ["int-portfolio", "int-cms", "int-content-builder"],
+      "nodeIds": ["moc-ai-extractability-self-contained-passages", "gaeo-extraction-passage", "gaeo-extraction-structure", "caeo-extraction-page-text", "claeo-extraction-structure", "moc-ai-extractability-comparison-tables", "caeo-extraction-tables"],
+      "auditLogic": [
+        "Extract the main content of each target page the way an assistant would: main text, headings, tables and lists.",
+        "Check that each answer sits in one self-contained passage rather than being split across sections.",
+        "Check that tables carry labelled headers and rows that still read correctly out of context."
+      ],
+      "recommendations": [
+        "Write the answer as one self-contained passage directly under a heading that states the question.",
+        "Use labelled tables for comparisons, with units and sources in the header row."
+      ],
+      "implementation": {
+        "mode": "assisted",
+        "steps": [
+          "Pick the target pages and the questions each one should answer.",
+          "Rewrite the passage and the tables by hand, or hand the brief to Content Builder once it exists.",
+          "Re-run the extraction test before publishing."
+        ]
+      },
+      "verification": [
+        "The extraction returns the passage complete and in order.",
+        "The passage answers the question without the surrounding page."
+      ],
+      "performance": {
+        "metrics": ["Share of target pages with an extractable answer passage", "Citation or mention in AI answers, spot-checked by prompt"],
+        "baseline": "The first extraction run on the target pages.",
+        "cadence": "Monthly."
+      },
+      "maturity": "planned",
+      "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "mod-ai-citability",
+      "name": "AI citability and corroboration",
+      "stage": "moc-stage-ai",
+      "categoryId": "moc-ai-citability",
+      "priority": 100,
+      "dependsOn": ["mod-ai-extractability", "mod-authority-entity"],
+      "dataRequirements": ["int-portfolio", "int-cms", "int-backlink-builder", "int-ga4"],
+      "nodeIds": ["moc-ai-citability-first-party-evidence", "gaeo-corroboration-primary", "gaeo-reliability-corroboration", "caeo-reliability-source-eval", "claeo-corroboration-multi-source", "claeo-citation-native"],
+      "auditLogic": [
+        "List the claims a target page makes and whether each one carries a named, first-party or primary source.",
+        "Compare each claim with how other sources state it: corroborated, contradicted or unmentioned.",
+        "Check that the page names its author and organisation next to the facts it wants cited."
+      ],
+      "recommendations": [
+        "Publish first-party evidence for the claims the page wants cited: measurements, documents, named data.",
+        "State the claim in a form a source can quote, with the publisher and the date attached."
+      ],
+      "implementation": {
+        "mode": "assisted",
+        "steps": [
+          "Choose the claims worth corroborating, from the module's research nodes.",
+          "Publish the evidence on the page by hand, with its author and date.",
+          "Send the corroboration targets to Backlink Builder once it exists."
+        ]
+      },
+      "verification": [
+        "Each claim names its source on the page.",
+        "The page is quoted, with attribution, in the recorded spot-check answers."
+      ],
+      "performance": {
+        "metrics": ["Claims with a named primary source", "Citations attributed to the site in AI answers (spot check)", "Referrals from assistant surfaces, once GA4 is connected"],
+        "baseline": "The first claim and citation inventory.",
+        "cadence": "Monthly."
+      },
+      "maturity": "planned",
+      "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "mod-monitoring",
+      "name": "Visibility and citation monitoring",
+      "stage": "moc-stage-governance",
+      "categoryId": "moc-monitoring",
+      "priority": 110,
+      "dependsOn": ["mod-indexing-canonicalisation"],
+      "dataRequirements": ["int-portfolio", "int-gsc", "int-ga4", "int-google-ads", "int-supabase", "int-n8n"],
+      "nodeIds": ["moc-monitoring-per-engine-visibility", "gseo-index-selection", "gseo-discovery-sitemaps", "bseo-index-url-inspection", "moc-monitoring-ai-citation-tracking", "gaeo-citation-inline", "gaeo-presentation-overviews", "caeo-citation-links", "claeo-presentation-answer"],
+      "auditLogic": [
+        "Read the index, query and page data per engine for the URLs the portfolio names.",
+        "Read the AI answer spot checks: whether the site is cited, for which prompts, and with what attribution.",
+        "Read paid search demand for the same terms, so organic and paid visibility are never read apart."
+      ],
+      "recommendations": [
+        "Where visibility falls after a change, trace it to the module whose change touched the affected URLs first.",
+        "Where paid demand exists for a term the site does not answer, raise a content recommendation."
+      ],
+      "implementation": {
+        "mode": "automated",
+        "steps": [
+          "Connect Search Console, GA4 and Google Ads read-only.",
+          "Store each dated snapshot in Supabase.",
+          "Run the collection on the n8n schedule."
+        ]
+      },
+      "verification": [
+        "Each snapshot carries its date, engine and property.",
+        "A missing snapshot is reported as missing, never filled with zeros."
+      ],
+      "performance": {
+        "metrics": ["Impressions, clicks and position per engine", "AI answer citation rate per prompt set", "Paid search demand and cost per term"],
+        "baseline": "The first complete snapshot per engine.",
+        "cadence": "Weekly."
+      },
+      "maturity": "planned",
+      "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "mod-governance",
+      "name": "Evidence governance review",
+      "stage": "moc-stage-governance",
+      "categoryId": "moc-governance",
+      "priority": 120,
+      "dependsOn": ["mod-monitoring"],
+      "dataRequirements": ["int-portfolio", "int-supabase"],
+      "nodeIds": ["moc-governance-evidence-log", "gseo-retrieval-systems", "gseo-retrieval-spambrain", "gaeo-reliability-quality"],
+      "auditLogic": [
+        "Compare each claim a module rests on with the evidence record behind it and that record's primaryChecked state.",
+        "List nodes whose evidence is suspected but which a recommendation treats as settled.",
+        "Record which change was made, on which site, on which date, and the measurement that followed."
+      ],
+      "recommendations": [
+        "Record the missing evidence as a research task before the recommendation is repeated.",
+        "Keep the wording of a suspected claim scoped to what its source states; never present it as a setting."
+      ],
+      "implementation": {
+        "mode": "manual",
+        "steps": [
+          "Review this registry against data/evidence.json and the chain files.",
+          "File the gaps as research tasks in the task queue.",
+          "Write the change record by hand until Supabase exists."
+        ]
+      },
+      "verification": [
+        "Every recommendation traces to a node and an evidence record.",
+        "A change with no measurement record is flagged in the review."
+      ],
+      "performance": {
+        "metrics": ["Share of recommendations resting on primary-checked evidence", "Changes recorded with a before and after measurement"],
+        "baseline": "The first governance review of the registry.",
+        "cadence": "Quarterly."
+      },
+      "maturity": "planned",
+      "lastReviewed": "2026-12-28"
+    }
+  ]
+}

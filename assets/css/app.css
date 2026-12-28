@@ -1292,6 +1292,40 @@ body.intake-open { overflow: hidden; }
 .arch-link { font-size: 12px; }
 .arch-module-empty { font-size: 12px; color: var(--muted); }
 
+/* ---------- Optimisation modules (M8) ---------- */
+
+.opt-view { display: flex; flex-direction: column; gap: 18px; max-width: 1180px; }
+.opt-intro { position: relative; overflow: hidden; margin-top: 0; padding: 20px 20px 18px; }
+.opt-eyebrow { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #6EE7B7; }
+.opt-title { font-size: 22px; letter-spacing: -0.02em; margin: 4px 0 10px; }
+.opt-lede { font-size: 13px; color: var(--text-2); max-width: 92ch; }
+.opt-lede-quiet { margin-top: 8px; color: var(--muted); }
+.opt-digest { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.opt-digest .chip { white-space: normal; }
+.opt-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.opt-tool-note { font-size: 11.5px; color: var(--muted); }
+.opt-plan { margin-top: 12px; }
+.opt-card[data-state="broken"] { border-left: 3px solid rgba(245,158,11,0.55); }
+.opt-card .record-head { flex-wrap: wrap; gap: 6px 10px; }
+.opt-blockers { margin-top: 6px; }
+.opt-toggle { margin-top: 10px; }
+.opt-body { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #1E2831; }
+.opt-field { margin-top: 10px; }
+.opt-label {
+  display: block; font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 3px;
+}
+.opt-field p { font-size: 12.5px; color: var(--text-2); line-height: 1.55; max-width: 92ch; word-break: break-word; }
+.opt-list { margin: 0 0 0 16px; padding: 0; font-size: 12.5px; color: var(--text-2); line-height: 1.55; max-width: 92ch; }
+.opt-list li { margin-top: 3px; overflow-wrap: anywhere; }
+.opt-nodes { display: flex; flex-wrap: wrap; gap: 5px; }
+.opt-nodes .chip { white-space: normal; max-width: 100%; word-break: break-word; }
+.opt-derivation { font-size: 11.5px; color: var(--muted); margin-top: 6px; max-width: 92ch; }
+.opt-problem { font-size: 12px; color: var(--suspected); margin-bottom: 10px; max-width: 92ch; }
+.opt-integration[data-state="placeholder"] .source-name { color: var(--text-2); }
+.opt-users { margin-top: 8px; }
+.opt-interface-key { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+
 /* Tablets and phones: the gutter stays 46px so the measured connector geometry still lines up; the
    cards, headings and touch targets tighten instead. */
 @media (max-width: 1080px) {
@@ -1319,6 +1353,23 @@ body.intake-open { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .arch-flow { animation: none; opacity: 0.5; }
+}
+
+@media (max-width: 1080px) {
+  .opt-view { gap: 14px; }
+  .opt-intro { padding: 16px 16px 14px; }
+}
+
+@media (max-width: 760px) {
+  .opt-title { font-size: 19px; }
+  .opt-lede { font-size: 12.5px; }
+  .opt-toggle { min-height: 40px; width: 100%; }
+  .opt-tool { min-height: 40px; }
+  .opt-card .record-head { gap: 6px 8px; }
+}
+
+@media (max-width: 420px) {
+  .opt-card .record-id { flex: 1 1 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -315,7 +315,39 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
 - **Monitoring rules take a `Date`, not a number**: `sourceHealth`, `healthDigest` and `reReviewSchedule` in
   `assets/js/research-health.js` call `now.getTime()`. Pass `new Date()`; never widen the shared contract that
   `scripts/collect-sources.mjs` also imports.
-- Sidebar: **22 destinations**; version chip "Milestone 7 · Platform map".
+- Sidebar: **22 destinations**; version chip "Milestone 7 · Platform map". *(Historical: M8 below brings the sidebar
+  to 23 destinations and the chip to "Milestone 8 · Optimisation modules".)*
+
+## Current optimisation-module mandate (M8, 2026-12-28)
+
+- **One standard module interface, declared as data.** `data/optimisation-modules.json`
+  (`smc.optimisation-modules.v1`) holds `interface[]` — the **15 published fields** every module carries (`id`,
+  `name`, `stage`, `categoryId`, `priority`, `dependsOn`, `dataRequirements`, `nodeIds`, `auditLogic`,
+  `recommendations`, `implementation`, `verification`, `performance`, `maturity`, `lastReviewed`) with each field's
+  label, kind, required flag and note — plus `integrations[]` and `modules[]`. Module ids are `mod-<slug>` and
+  permanent; integration interfaces are `int-<slug>`. A module may carry no key the declared interface omits.
+  Adding a module is a data edit; it is never a code change.
+- **The rules live once in `assets/js/module-rules.js`.** `scripts/validate-data.mjs`,
+  `scripts/test-module-rules.mjs` (`npm run test:modules`) and `assets/js/optimisation-modules.js` all import it, so
+  the validator, the unit checks and the view cannot disagree about what blocks a module. Never re-declare a state
+  order, a maturity label or a dependency rule in another file.
+- **Implemented means measured.** An integration interface is `implemented` only when something in this repository
+  already reads or writes through it and `implementedBy` names that file; a `placeholder` may not name one. Today all
+  **9 integration interfaces are placeholders**, so **no module is executable** (`0 executable`). Do not mark an
+  interface implemented, an integration state ready, or a module maturity operational without a real reader/writer.
+- **Maturity is not evidence confidence.** `maturity` (`live` | `local` | `paused` | `planned`) is what backs a module
+  in this build; the evidence reading on a card is derived at render time from the nodes the module names. A module
+  carries no evidence id, and `promoted`, `status`, `evidenceId`, `evidenceIds` and `reviewStatus` are refused on the
+  registry and on every module. A module is a definition, not a finding: it never changes a node `status`, adds an
+  evidence record or edits `research-register.json`.
+- **The plan is a reading, not a runner.** `planModules` orders by dependency first and declared `priority` second;
+  state precedence is `broken` → `waiting-on-dependency` → `awaiting-data` → `ready`; `executable` needs a `ready`
+  state *and* an operational maturity. A cycle is a validator error and is reported in the plan, never dropped.
+  Nothing on `#/optimisation-modules` creates, schedules or launches anything.
+- **`#/optimisation-modules`** renders the digest, the orchestration plan, the integration interfaces and the module
+  interface, and prints the human category name (from `master-optimisation`) rather than the raw `moc-*` id.
+  Blockers are words, not colours. Sidebar: **23 destinations**; version chip "Milestone 8 · Optimisation modules".
+- Evidence adjudication (Milestone 2) is **still paused**.
 
 ## Core architecture rules
 

@@ -36,6 +36,7 @@ questions, recommendations, related nodes and (for optimisation actions) the eng
 | ChatGPT AEO | Visibility in ChatGPT answers that search the web. |
 | Claude AEO | Visibility in Claude answers that use web search. |
 | Master Optimisation | Cross-engine optimisation actions linked to the engine nodes that supply the reasoning. |
+| Optimisation Modules | The optimisation-module registry: 12 modules declared against one standard interface, the orchestration plan and the integration interfaces they wait on. |
 | Research Inbox | Browser-local capture, dedupe, triage and note-taking for sources. |
 | Algorithm Updates | Google Search status incidents — core, spam and ranking disruptions as announced. |
 | Google Documentation | Google Search Central documentation and blog changes from Google's own feeds. |
@@ -58,6 +59,7 @@ records are written by the owner: the workbench emits record JSON and never writ
 npm run serve      # npx serve on http://localhost:4173
 npm run validate   # offline data integrity check (node scripts/validate-data.mjs)
 npm run collect    # re-fetch the registered sources into data/research/*.json (network)
+npm run test:modules  # unit checks for the optimisation-module rules
 ```
 
 Serve the folder over HTTP. Opening `index.html` from disk does not work, because the app loads ES modules and
@@ -70,6 +72,8 @@ index.html                   single page shell, hash routing
 assets/css/app.css           design system and 3D chain stage
 assets/js/app.js             router, shell, sidebar, sidebar counters, drawer/sheet, toasts
 assets/js/architecture.js    architecture map: layers, modules, derived maturity, rails and flows
+assets/js/optimisation-modules.js optimisation-module registry view: digest, plan, integrations, interface
+assets/js/module-rules.js    optimisation-module rules (states, dependency order, placeholder-vs-implemented)
 assets/js/chain-view.js      chain stage, connectors, search, filters, zoom, node selection
 assets/js/evidence-panel.js  contextual evidence panel
 assets/js/research-store.js  localStorage research store, export/import
@@ -81,6 +85,7 @@ assets/js/research-triage.js read-only node suggestions and the collection diges
 assets/js/data.js            data loading and derived counters
 data/chains/*.json           one file per engine chain
 data/master-optimisation.json optimisation actions with cross-engine links
+data/optimisation-modules.json optimisation-module registry: interface, integrations, modules
 data/evidence.json           evidence records cited by nodes
 data/research/research-register.json committed, validated research
 data/research/sources.json   source registry: repositories and sources with connection status
@@ -88,6 +93,7 @@ data/research/collection-status.json  collection run log (newest first, 30 runs)
 data/research/smc-paper-templates.json paper templates for the SMC Research Papers workbench
 data/research/<repo>.json    collected records for one repository (read-only pointers)
 scripts/validate-data.mjs    data integrity validator
+scripts/test-module-rules.mjs  unit checks for the optimisation-module rules (npm run test:modules)
 scripts/collect-sources.mjs  source collector: writes records files, connection status and the run log
 .github/workflows/collect-sources.yml  daily collection run (05:17 UTC), manual dispatch, Pages rebuild
 docs/, .clinerules/, AGENTS.md  project memory and development harness

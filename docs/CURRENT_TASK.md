@@ -2,6 +2,60 @@
 
 ## Task
 
+Milestone 8 — the optimisation-module framework and the Optimisation Modules dashboard (2026-12-28). The owner asked
+for every optimisation module to be defined once against **one standard interface** (the research it rests on, the
+data it needs, how it audits, what it recommends, how a change is implemented and verified, how the outcome is
+measured) and for a dashboard destination that shows the modules, what stands between each one and running, and the
+integration interfaces they depend on.
+
+### What was built
+
+- **`data/optimisation-modules.json` (new)** — `smc.optimisation-modules.v1`: `interface[]` (the 15 published
+  fields), `integrations[]` (**9** interfaces, all **placeholder**) and `modules[]` (**12** modules, `mod-<slug>`,
+  all `maturity: "planned"`). Module ids, stage ids and `categoryId`s are cross-checked against the
+  `master-optimisation` chain.
+- **`assets/js/module-rules.js` (new, 347 lines)** — the pure rules shared by the validator, the unit checks and the
+  view: `MODULE_SCHEMA`, `MODULE_ID` / `INTEGRATION_ID`, `MODULE_MATURITY` / `OPERATIONAL_MATURITY`,
+  `INTEGRATION_STATES` / `_GROUPS`, `IMPLEMENTATION_MODES`, `PLAN_STATES`, `MODULE_IDENTITY_FIELDS`,
+  `FORBIDDEN_FIELDS`, `priorityOrder`, `integrationIndex`, `dependencyProblems`, `planModules`, `evidenceReading`,
+  the label/badge maps and `moduleIntegrationStates`.
+- **`assets/js/optimisation-modules.js` (new, 420 lines)** — `#/optimisation-modules`: the digest header, the
+  orchestration plan (12 cards in dependency-then-priority order, each with its plan-state badge, maturity badge,
+  priority, step, stage name, human category name, review date, derived evidence reading and blocker chips spelled
+  out in words), the 9 integration interfaces ("Needed by n modules", purpose, recorded limitation, using modules) and
+  the 15-field module interface. Delegated listeners on an `AbortController`, `destroyOptimisationModulesView()` on
+  route change, node references as deep-link chips. It writes nothing.
+- **`assets/js/app.js`, `assets/js/data.js`, `index.html`, `assets/css/app.css`, `package.json`** — `MODULES_DEST`
+  and the render branch, the optional registry load, the nav link (**23** destinations) and the version chip
+  "Milestone 8 · Optimisation modules", the `.opt-*` rules on the existing graphite surfaces, and
+  `npm run test:modules`.
+- **`scripts/validate-data.mjs`** — the M8 validators: key allow-lists, interface parity with the 15 fields,
+  integration shape and `implementedBy` existence, placeholder-versus-implemented, dependency unknown/self/cycle,
+  `dataRequirements` against the registered interfaces, chain cross-checks, an operational maturity on a module that
+  needs a placeholder is an **error**, `executable > 0` while every interface is a placeholder is an **error**, and
+  the forbidden fields (`promoted`, `status`, `evidenceId`, `evidenceIds`, `reviewStatus`).
+- **`scripts/test-module-rules.mjs` (new, 147 lines)** — 32 unit checks over the rules and the committed registry.
+
+### Definition of done
+
+- `npm run validate` PASS (0 errors, 1 known warning); `npm run test:modules` → ALL CHECKS PASSED (32 checks);
+  `screenshots/tmp/cdp-m8.mjs` → **ALL CHECKS PASSED (42 checks)**; three screenshots reviewed
+  (`m8-modules-top.png`, `m8-modules-expanded.png`, `m8-modules-mobile.png`).
+- `docs/CHANGELOG.md`, `docs/SESSION_NOTES.md`, `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`,
+  `docs/ACTIVE_MILESTONE.md`, `docs/DECISIONS.md` (D-027), `docs/NEXT_STEPS.md`, `AGENTS.md` and the two
+  `.clinerules` files updated.
+
+### Not done, by design
+
+- Every integration interface stays a **placeholder**, so no module is executable (`0 executable`): an interface
+  becomes `implemented` only when a real reader or writer exists in this repository.
+- Modules are declared with `maturity: "planned"`; nothing on the view creates, schedules or launches an optimisation.
+- No chain, node status, evidence record, register entry, task, paper or experiment was touched. Milestone 2
+  (evidence adjudication) stays paused.
+- `.github/workflows/collect-sources.yml` stays untracked (pre-existing; do not commit).
+
+## Previous task — Milestone 7: the Search Marketing Engine and the architecture map (delivered 2026-12-27)
+
 Milestone 7 — the Search Marketing Engine and the architecture map (2026-12-27). The owner asked for the platform
 to be rebranded to the **Search Marketing Engine** and for an animated, cyberpunk-flavoured **architecture
 overview** that is the first thing a visitor sees: what the platform is made of, in the order a signal travels
@@ -48,7 +102,7 @@ through it, with every layer stating honestly whether it is running, local only,
 - No research, evidence, node status, register or chain data was touched. Milestone 2 stays paused.
 - `.github/workflows/collect-sources.yml` stays untracked (the `gh` token has no `workflow` scope).
 
-## Previous task — Milestone 6: research intake and experiment management (delivered 2026-12-27)
+## Earlier task — Milestone 6: research intake and experiment management (delivered 2026-12-27)
 
 Milestone 6 — research intake and experiment management (2026-12-27). The owner asked for a quick "+ Add Research"
 journey for every kind of research they collect (links, X posts and threads, Substack articles, PDF/DOCX/TXT/Markdown

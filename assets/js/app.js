@@ -16,12 +16,18 @@ import { intakeCounts } from './intake-rules.js';
 import * as intakeStore from './intake-store.js';
 import * as store from './research-store.js';
 import { renderArchitectureView, destroyArchitectureView } from './architecture.js';
+import { renderOptimisationModulesView, destroyOptimisationModulesView } from './optimisation-modules.js';
 
 // M7: the architecture overview is the landing map of the Search Marketing Engine — what exists,
 // what runs only in this browser, what is paused and what is still planned. It is a destination of
 // its own and the default route, so the app opens on the map instead of on one engine's chain.
 const ARCH_DEST = 'architecture';
 const DEFAULT_DEST = ARCH_DEST;
+
+// M8: the optimisation modules are the definitions that carry the Search Marketing Chain's
+// optimisation logic into an audit and a change. The registry is data; the plan on the view is a
+// reading of it, rebuilt at render time, and nothing on the view runs or writes a module.
+const MODULES_DEST = 'optimisation-modules';
 const RESEARCH_DESTS = {
   'research-inbox': { mode: 'inbox', title: 'Research Inbox', sub: 'Capture and triage sources in this browser' },
   'research-ingested': { mode: 'ingested', title: 'Research Ingested', sub: 'Browser records marked ingested, plus the repository register' }
@@ -196,6 +202,7 @@ function renderRoute() {
   destroyIntakeView();
   destroyExperimentsView();
   destroyArchitectureView();
+  destroyOptimisationModulesView();
 
   if (dest === ARCH_DEST) {
     markActiveNav(dest);
@@ -204,6 +211,17 @@ function renderRoute() {
     renderEvidenceEmpty(els.evidenceBody);
     renderArchitectureView(els.view);
     activeCleanup = () => destroyArchitectureView();
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  if (dest === MODULES_DEST) {
+    markActiveNav(dest);
+    setHead('Optimisation Modules', 'The optimisation modules, their standard interface and the plan the registry supports', 'Optimisation Modules');
+    els.view.innerHTML = '';
+    renderEvidenceEmpty(els.evidenceBody);
+    renderOptimisationModulesView(els.view);
+    activeCleanup = () => destroyOptimisationModulesView();
     window.scrollTo(0, 0);
     return;
   }

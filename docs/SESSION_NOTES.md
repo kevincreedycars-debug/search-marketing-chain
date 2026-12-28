@@ -3,6 +3,69 @@
 Temporary handoff memory — the newest session entry comes first and earlier entries are kept below it as history.
 Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-28 — Milestone 8: the optimisation-module framework and the Optimisation Modules dashboard
+
+### Done
+
+- **`data/optimisation-modules.json` (new)** — `smc.optimisation-modules.v1`: the 15-field `interface[]` contract,
+  **9** integration interfaces in `integrations[]` (all **placeholder**) and **12** modules in `modules[]`
+  (`mod-<slug>`, all `maturity: "planned"`). Stage and `categoryId` values are checked against
+  `master-optimisation`.
+- **`assets/js/module-rules.js` (new, 347 lines)** — the pure rules imported by the validator, the unit checks and
+  the view: `planModules` (dependency first, declared `priority` second, state precedence `broken` →
+  `waiting-on-dependency` → `awaiting-data` → `ready`), `dependencyProblems`, `integrationIndex`,
+  `moduleIntegrationStates`, `evidenceReading`, `priorityOrder`, the id patterns, the maturity sets, the label and
+  badge maps and `FORBIDDEN_FIELDS`.
+- **`assets/js/optimisation-modules.js` (new, 420 lines)** — `#/optimisation-modules`: digest header, orchestration
+  plan (12 cards), integration interfaces (9 rows) and the module interface (15 rows). One delegated click handler on
+  an `AbortController`; `destroyOptimisationModulesView()` on route change; a `categoryName()` helper so a card shows
+  the **human category name** from `master-optimisation` rather than the raw `moc-*` id; blocker chips read as words
+  ("Waits for <module> · waiting on a dependency", "Needs <integration> · placeholder", "Problem: <reason>").
+- **`assets/js/app.js`** — `MODULES_DEST = 'optimisation-modules'`, the import, the render branch and the teardown;
+  `#/architecture` is still the default route. **`assets/js/data.js`** loads the registry optionally.
+  **`index.html`** — the nav link (**23 destinations**) and the chip "Milestone 8 · Optimisation modules".
+  **`assets/css/app.css`** — the `.opt-*` block on the existing graphite surfaces, reusing the existing `.badge-*`
+  classes so no state is carried by colour alone. **`package.json`** — `test:modules`.
+- **`scripts/validate-data.mjs`** — the M8 section: key allow-lists, 15-field parity, integration shape,
+  `implementedBy` existence, an operational maturity on a module that needs a placeholder is an **error**,
+  `executable > 0` while every interface is a placeholder is an **error**, unknown/self/cycle dependencies,
+  `dataRequirements` against the interfaces, chain cross-checks and the forbidden fields.
+- **`scripts/test-module-rules.mjs` (new, 147 lines)** — 32 unit checks (`npm run test:modules`).
+- **Docs** — `docs/DECISIONS.md` **D-027**, `docs/ACTIVE_MILESTONE.md`, `docs/CURRENT_STATE.md`,
+  `docs/CURRENT_TASK.md`, `docs/CHANGELOG.md`, `docs/NEXT_STEPS.md`, `AGENTS.md`, `.clinerules/10-data-and-evidence.md`
+  and `.clinerules/20-visual-and-ux.md` (M8 sections).
+
+### Verification
+
+- `npm run validate` → PASS, 0 errors, 1 known warning (`totals.sources` drift, D-014). 6 chains, 158 nodes /
+  35 confirmed, 25 evidence records, 26 sources, 719 collector records, 11 open tasks, 0 experiment records,
+  12 modules / 9 integrations.
+- `npm run test:modules` → **ALL CHECKS PASSED (32 checks)**.
+- `screenshots/tmp/cdp-m8.mjs` → **ALL CHECKS PASSED (42 checks)** (`screenshots/tmp/m8-browser-out.txt`, every line
+  prefixed `ok`): route, title, chip, 23 nav links, 12 cards in plan order with `data-state` parity against
+  `planModules`, the digest chips, no confirmed badge on a planned module, blockers as words, 9 placeholder
+  integrations, 15 interface fields, expand/collapse, Expand all / Collapse all, a node deep link, teardown on the
+  next route, the architecture map still rendering 9 stages afterwards, reduced motion, nothing written to
+  `localStorage`, 390×844 with 0px overflow and ≥40px toggles, no console errors. Screenshots
+  `m8-modules-{top,expanded,mobile}.png`.
+- Temp scripts `scripts/tmp-check-modules.mjs` and `scripts/tmp-strip-evidence.mjs` deleted before the commit.
+
+### Notes
+
+- The `[MODULE_TYPELESS_PACKAGE_JSON]` warning is expected: the repo keeps `package.json` without `"type": "module"`
+  on purpose — do not add it.
+- The reading is `12 modules in the plan | 12 planned | 1 awaiting data | 11 waiting on a dependency | 0 executable |
+  9 integration interfaces · 0 implemented`. `mod-technical-accessibility` is the one awaiting data; the other eleven
+  wait on dependencies. **Do not make an interface `implemented` (or a module operational) without a real reader or
+  writer in this repository** — the validator fails either way.
+- `scripts/validate-data.mjs` is the only place the M8 rules are applied; `assets/js/module-rules.js` is the only
+  place they are declared. A new rule belongs in `module-rules.js` first, then in the validator, then in the unit
+  checks.
+- Nothing was written to a chain, a node, an evidence record, `research-register.json`, a task, a paper or an
+  experiment. Milestone 2 (evidence adjudication) stays paused.
+- `.github/workflows/collect-sources.yml` remains untracked (the `gh` token still has no `workflow` scope) and was
+  deliberately left out of the commit.
+
 ## 2026-12-27 — Milestone 7: the Search Marketing Engine and the architecture map
 
 ### Done
