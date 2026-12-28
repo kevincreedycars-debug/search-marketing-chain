@@ -56,6 +56,13 @@
   interface fields, expand/collapse and Expand all / Collapse all, a node deep link, teardown on the next route, the
   architecture map still rendering afterwards, reduced motion, nothing written to `localStorage`, 0px overflow at
   390px with ≥40px toggles, no console errors. Screenshots `m8-modules-{top,expanded,mobile}.png`.
+- Committed and pushed as **`cd846a2`**. Live verification (2026-12-28): `screenshots/tmp/live-m8.mjs` → **ALL CHECKS
+  PASSED (32 checks)** against the deployed Pages URL — the served `index.html` carries "Milestone 8 · Optimisation
+  modules", all seven M8 files are byte-identical to the commit, the landing route is still `#/architecture` (9
+  layers), 23 nav links with `#/optimisation-modules` active, 12 cards in plan order with `data-state` parity, the
+  digest (`12 modules in the plan | 12 planned | 1 awaiting data | 11 waiting on a dependency | 0 executable |
+  9 integration interfaces · 0 implemented`), no confirmed badge on a planned module, 9 placeholder integrations, 15
+  interface fields, a node deep link that tears the view down, 0px overflow at 390px and no console errors.
 - No chain file, node status, evidence record, `research-register.json` entry, task, paper or experiment changed.
   Milestone 2 (evidence adjudication) stays paused.
 

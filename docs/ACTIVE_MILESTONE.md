@@ -16,7 +16,8 @@ Milestone 2 (evidence adjudication) remains paused.*
 
 Delivered (2026-12-28) — **M8 (the optimisation-module framework and the Optimisation Modules dashboard)** is
 code-complete, validated (`npm run validate` PASS, `npm run test:modules` → ALL CHECKS PASSED, 32 checks) and
-browser-verified (`screenshots/tmp/cdp-m8.mjs` → ALL CHECKS PASSED, 42 checks): one standard 15-field module
+browser-verified (`screenshots/tmp/cdp-m8.mjs` → ALL CHECKS PASSED, 42 checks), committed and pushed as **`cd846a2`**,
+and **live-verified** against the deployed Pages URL (`screenshots/tmp/live-m8.mjs` → ALL CHECKS PASSED, 32 checks): one standard 15-field module
 interface and a registry of 12 optimisation modules (`data/optimisation-modules.json`,
 `smc.optimisation-modules.v1`) with 9 integration interfaces, every one of them a **placeholder**, so no module is
 executable (`12 planned | 1 awaiting data | 11 waiting on a dependency | 0 executable`). The pure rules live once in
@@ -119,6 +120,20 @@ register entry changed.
   architecture map still rendering 9 stages afterwards, reduced motion, no old-acronym brand text, nothing written to
   `localStorage`, 390px phone (0 overflow, ≥40px toggles) and no console errors. Screenshots
   `m8-modules-{top,expanded,mobile}.png`.
+- **Live verification (commit `cd846a2`, pushed to `main`, 2026-12-28):** `screenshots/tmp/live-m8.mjs` →
+  **ALL CHECKS PASSED (32 checks)** against `https://kevincreedycars-debug.github.io/search-marketing-chain/`. The
+  deployed `index.html` serves "Milestone 8 · Optimisation modules" and all seven M8 files (`index.html`,
+  `assets/css/app.css`, `assets/js/app.js`, `assets/js/data.js`, `assets/js/module-rules.js`,
+  `assets/js/optimisation-modules.js`, `data/optimisation-modules.json`) are byte-identical to the commit. In a
+  headless Edge on the live site: the landing route is still `#/architecture` with 9 layers, the sidebar lists 23
+  destinations, `#/optimisation-modules` is the active destination, 12 cards render in plan order with `data-state`
+  parity against `planModules`, the digest reads "12 modules in the plan | 12 planned | 1 awaiting data | 11 waiting
+  on a dependency | 0 executable | 9 integration interfaces · 0 implemented", no planned module carries a confirmed
+  badge, no card is `ready`, 54 blocker chips read as words, 9 integration rows are all `placeholder`, 15 interface
+  fields, definitions start collapsed, a module opens, Expand all / Collapse all work, a node deep link opens
+  `moc-technical-accessibility-robots-audit` in `master-optimisation` and tears the view down, the platform map
+  still renders afterwards, 0px horizontal overflow at 390px with ≥40px toggles, and no console errors. Report
+  `screenshots/tmp/live-m8-run.txt` (every line prefixed `PASS`), screenshots `live-m8-modules{,-mobile}.png`.
 - Decisions: `docs/DECISIONS.md` D-027 (the standard interface, implemented-versus-placeholder, maturity ≠ evidence
   confidence, the human category chip). Nothing written to a chain, a node, an evidence record or
   `research-register.json`; Milestone 2 stays paused.
@@ -790,10 +805,8 @@ only) plus one data refresh here:
 
 ## Next Immediate Action
 
-**Commit, push and live-verify M8, then hand back to the research programme.** The M8 change (code, registry,
-validator, unit checks and these docs) is ready; push it and drive `#/optimisation-modules` against the deployed
-Pages URL with the `screenshots/tmp/live-m7.mjs` harness pattern, confirming the 12 cards, the 9 placeholder
-integration interfaces and `0 executable` are what Pages serves. After that, **Astra works the Content Quality packet.** Open `D:\SMC Knowledge Base\out\google-seo-astra-gseo-quality.md` and
+**M8 is delivered, pushed (`cd846a2`) and live-verified (32 checks) — hand back to the research programme.** The
+next action is research, not code: **Astra works the Content Quality packet.** Open `D:\SMC Knowledge Base\out\google-seo-astra-gseo-quality.md` and
 `packets/google-seo/gseo-quality.packet.md`, run Prompt 1 → 2 → 3, then save the artefacts as
 `research/google-seo/gseo-quality/{analysis.md,review.md,adjudication.json}` and run
 `npm run progress -- derive --apply` in the KB: the stage on `#/research-progress` advances from the artefacts,

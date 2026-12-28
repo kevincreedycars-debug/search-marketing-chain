@@ -49,6 +49,18 @@ Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.
   `localStorage`, 390×844 with 0px overflow and ≥40px toggles, no console errors. Screenshots
   `m8-modules-{top,expanded,mobile}.png`.
 - Temp scripts `scripts/tmp-check-modules.mjs` and `scripts/tmp-strip-evidence.mjs` deleted before the commit.
+- **Live verification (commit `cd846a2`, pushed to `main`):** `screenshots/tmp/live-m8.mjs` → **ALL CHECKS PASSED
+  (32 checks)** (`screenshots/tmp/live-m8-run.txt`, every line prefixed `PASS`) against the deployed Pages URL: the
+  served `index.html` carries "Milestone 8 · Optimisation modules", all seven M8 files are byte-identical to the
+  commit, the landing route is still `#/architecture` (9 layers), 23 nav links with `#/optimisation-modules` active,
+  12 cards in plan order, `data-state` parity with `planModules`, the digest "12 modules in the plan | 12 planned |
+  1 awaiting data | 11 waiting on a dependency | 0 executable | 9 integration interfaces · 0 implemented", no
+  confirmed badge on a planned module, 0 `ready` cards, 54 blocker chips as words, 9 placeholder integrations, 15
+  interface fields, expand/collapse and Expand all / Collapse all, a node deep link
+  (`moc-technical-accessibility-robots-audit`) that tears the view down, the map still rendering afterwards, 0px
+  overflow at 390px with 40px toggles, no console errors. Screenshots `live-m8-modules{,-mobile}.png`. The harness
+  copies the `live-m7.mjs` pattern and computes the expected plan by importing `assets/js/module-rules.js` with
+  `pathToFileURL` (the `[MODULE_TYPELESS_PACKAGE_JSON]` warning is expected and harmless).
 
 ### Notes
 

@@ -41,6 +41,9 @@ integration interfaces they depend on.
 - `npm run validate` PASS (0 errors, 1 known warning); `npm run test:modules` → ALL CHECKS PASSED (32 checks);
   `screenshots/tmp/cdp-m8.mjs` → **ALL CHECKS PASSED (42 checks)**; three screenshots reviewed
   (`m8-modules-top.png`, `m8-modules-expanded.png`, `m8-modules-mobile.png`).
+- Committed and pushed as **`cd846a2`**; `screenshots/tmp/live-m8.mjs` → **ALL CHECKS PASSED (32 checks)** against
+  the deployed GitHub Pages URL (M8 files byte-identical, 23 nav links, 12 cards in plan order, the digest,
+  9 placeholder integrations, 15 interface fields, no console errors).
 - `docs/CHANGELOG.md`, `docs/SESSION_NOTES.md`, `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`,
   `docs/ACTIVE_MILESTONE.md`, `docs/DECISIONS.md` (D-027), `docs/NEXT_STEPS.md`, `AGENTS.md` and the two
   `.clinerules` files updated.

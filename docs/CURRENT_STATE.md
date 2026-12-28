@@ -54,7 +54,10 @@ Last updated: 2026-12-28
   rules, the digest chips, no confirmed badge on a planned module, blockers as words, 9 placeholder integrations,
   15 interface fields, expand/collapse, Expand all / Collapse all, a node deep link, teardown on the next route, the
   architecture map still rendering afterwards, reduced motion, nothing written to `localStorage`, 390px with 0px
-  overflow and ≥40px toggles, no console errors). Screenshots `m8-modules-{top,expanded,mobile}.png`.
+  overflow and ≥40px toggles, no console errors). Screenshots `m8-modules-{top,expanded,mobile}.png`. Committed and
+  pushed as **`cd846a2`**; live-verified against the deployed Pages URL (`screenshots/tmp/live-m8.mjs` → **ALL CHECKS
+  PASSED (32 checks)**: the seven M8 files byte-identical, the 12 cards in plan order, the digest, the 9 placeholder
+  integrations and `0 executable`, 15 interface fields, the node deep link, 0px overflow at 390px, no console errors).
 - **Not touched**: no chain file, no node status, no evidence record, no `research-register.json` entry, no task,
   paper or experiment. Milestone 2 (evidence adjudication) stays paused. Decisions: `docs/DECISIONS.md` D-027.
 
