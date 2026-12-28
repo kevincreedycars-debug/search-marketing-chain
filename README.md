@@ -4,7 +4,7 @@ An interactive, evidence-classified research dashboard for SEO and AEO. It maps 
 influence organic ranking in Google and Bing and answer visibility in Google AEO, ChatGPT and Claude, then bridges
 them with a Master Optimisation chain of cross-engine actions.
 
-The platform lands on its **architecture map** (`#/architecture`): nine layers and 45 modules in the order a
+The platform lands on its **architecture map** (`#/architecture`): nine layers and 47 modules in the order a
 signal travels through the system, each stating whether it is live, local only, paused or still planned. The
 *Search Marketing Chain* is the optimisation chain inside the Engine; the repository, the Pages URL and the
 `smc` storage prefix keep their original names.
@@ -29,7 +29,7 @@ questions, recommendations, related nodes and (for optimisation actions) the eng
 
 | Destination | What it holds |
 | --- | --- |
-| Architecture | The platform map (landing route): nine layers, 45 modules, their maturity and what each holds. |
+| Architecture | The platform map (landing route): nine layers, 47 modules, their maturity and what each holds. |
 | Google SEO | Organic ranking and visibility in Google Search. |
 | Bing SEO | Organic ranking and visibility in Bing and Copilot. |
 | Google AEO | Visibility in Google AI Overviews and AI Mode. |
@@ -37,6 +37,7 @@ questions, recommendations, related nodes and (for optimisation actions) the eng
 | Claude AEO | Visibility in Claude answers that use web search. |
 | Master Optimisation | Cross-engine optimisation actions linked to the engine nodes that supply the reasoning. |
 | Optimisation Modules | The optimisation-module registry: 12 modules declared against one standard interface, the orchestration plan and the integration interfaces they wait on. |
+| Websites | The website registry: portfolios, the synthetic committed websites, the Add Website workflow (browser-local), the data availability and module eligibility matrices and the connector contracts. |
 | Research Inbox | Browser-local capture, dedupe, triage and note-taking for sources. |
 | Algorithm Updates | Google Search status incidents — core, spam and ranking disruptions as announced. |
 | Google Documentation | Google Search Central documentation and blog changes from Google's own feeds. |
@@ -53,6 +54,11 @@ The nine repository destinations show collected records **read-only** together w
 sources that feed them; no record changes a node's claim or status. SMC Research Papers is the one repository whose
 records are written by the owner: the workbench emits record JSON and never writes the file itself.
 
+**The website registry holds synthetic records only.** `data/website-registry.json` names example websites on
+reserved `.example` domains; the owner's real websites are added in the browser and stay in `localStorage
+smc.websites.v1`. No credential is stored anywhere, no connector is connected, and no page crawls, audits or changes
+a website.
+
 ## Run locally
 
 ```bash
@@ -60,6 +66,7 @@ npm run serve      # npx serve on http://localhost:4173
 npm run validate   # offline data integrity check (node scripts/validate-data.mjs)
 npm run collect    # re-fetch the registered sources into data/research/*.json (network)
 npm run test:modules  # unit checks for the optimisation-module rules
+npm run test:websites # unit checks for the website registry rules, the browser store and module eligibility
 ```
 
 Serve the folder over HTTP. Opening `index.html` from disk does not work, because the app loads ES modules and
@@ -74,6 +81,9 @@ assets/js/app.js             router, shell, sidebar, sidebar counters, drawer/sh
 assets/js/architecture.js    architecture map: layers, modules, derived maturity, rails and flows
 assets/js/optimisation-modules.js optimisation-module registry view: digest, plan, integrations, interface
 assets/js/module-rules.js    optimisation-module rules (states, dependency order, placeholder-vs-implemented)
+assets/js/websites.js        website registry view: portfolios, registry, Add Website, matrices, contracts, detail
+assets/js/website-rules.js   website registry rules (domains, duplicates, connections, module eligibility)
+assets/js/website-store.js   browser-local website registry (localStorage smc.websites.v1)
 assets/js/chain-view.js      chain stage, connectors, search, filters, zoom, node selection
 assets/js/evidence-panel.js  contextual evidence panel
 assets/js/research-store.js  localStorage research store, export/import
@@ -86,6 +96,8 @@ assets/js/data.js            data loading and derived counters
 data/chains/*.json           one file per engine chain
 data/master-optimisation.json optimisation actions with cross-engine links
 data/optimisation-modules.json optimisation-module registry: interface, integrations, modules
+data/website-registry.json   website registry: persistence contract, interface, portfolios, synthetic websites
+data/website-connectors.json connector contracts for the ten platforms and data sources
 data/evidence.json           evidence records cited by nodes
 data/research/research-register.json committed, validated research
 data/research/sources.json   source registry: repositories and sources with connection status
@@ -94,6 +106,7 @@ data/research/smc-paper-templates.json paper templates for the SMC Research Pape
 data/research/<repo>.json    collected records for one repository (read-only pointers)
 scripts/validate-data.mjs    data integrity validator
 scripts/test-module-rules.mjs  unit checks for the optimisation-module rules (npm run test:modules)
+scripts/test-website-rules.mjs unit checks for the website registry rules (npm run test:websites)
 scripts/collect-sources.mjs  source collector: writes records files, connection status and the run log
 .github/workflows/collect-sources.yml  daily collection run (05:17 UTC), manual dispatch, Pages rebuild
 docs/, .clinerules/, AGENTS.md  project memory and development harness

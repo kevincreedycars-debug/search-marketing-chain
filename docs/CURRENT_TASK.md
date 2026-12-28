@@ -2,6 +2,65 @@
 
 ## Task
 
+Milestone 9 — the Website Registry and Connectivity Framework (2026-12-28). The owner accepted Milestone 8 and asked
+for the operational infrastructure first: a permanent website registry across multiple portfolios, a private
+persistence contract, the connectivity contracts for ten platforms and sources, the Websites dashboard, and the bridge
+from a registered website to the 12 optimisation modules. Astra research and Milestone 2 were explicitly not to be
+resumed; no live website was to be modified; no account or paid service was to be created.
+
+### What was built
+
+- **`data/website-registry.json` (new)** — `smc.website-registry.v1`: `persistence` (tier `synthetic-committed`,
+  backend `none`, `privateBackend {available: false, provider: supabase, status: not-configured}`, five rules),
+  `interface[]` (**16** fields), `portfolios[]` (2) and `websites[]` (**3 synthetic** records on reserved `.example`
+  domains: Northwind Gear / Harbor Supply / Field Notes).
+- **`data/website-connectors.json` (new)** — `smc.website-connectors.v1`: 16-field `connectorInterface[]` and **10
+  connectors** (WordPress, WooCommerce, Shopify, Magento, generic crawl, GSC, GA4, Google Ads, Supabase, n8n), each
+  with auth, requirements, permissions, data, notCovered, validation, errorHandling, `testStatus: "untested"`.
+- **`assets/js/website-rules.js` (new)** — the rules once: `normaliseDomain`, `isSyntheticDomain`, `nextWebsiteId`,
+  `findDuplicateWebsite`, `CREDENTIAL_KEY`, `validateWebsiteInput`, `applyConnectionChange`, `connectorsForWebsite`,
+  `dataAvailability`, `connectionCounts`, `moduleEngines`, `moduleEligibility` (reuses `planModules` /
+  `integrationIndex`), `outstandingRequirements`, `auditReadiness`, `registrySummary`, label/badge maps.
+- **`assets/js/website-store.js` (new)** — browser-local registry (`smc.websites.v1`): add, connection update
+  (non-operational states only), remove, export, import. Never writes the committed file.
+- **`assets/js/websites.js` (new)** — `#/websites` and `#/websites/<website-id>`: digest, persistence contract,
+  portfolios, registry + `aria-pressed` filters, Add Website form, data availability matrix, module eligibility matrix,
+  connector contracts, detail view (readiness and history, outstanding requirements, connections, eligibility).
+- **`data/optimisation-modules.json`** — `int-portfolio` implemented (`implementedBy: assets/js/websites.js`),
+  `int-crawl` added as a placeholder and to the 10 crawling modules. `10 integration interfaces · 1 implemented`,
+  `0 executable`.
+- **`assets/js/architecture.js`** — portfolio layer rebuilt (4 built modules, 47 modules over nine layers).
+- **`assets/js/app.js`, `assets/js/data.js`, `index.html`, `assets/css/app.css`, `package.json`** — the `websites`
+  route, the optional loads, nav link (**24 destinations**), version chip "Milestone 9 · Website registry", `.site-*`
+  rules, `npm run test:websites`.
+- **`scripts/validate-data.mjs`** — M9 validators (persistence consistency, interface, portfolios, reserved domains,
+  refused credential keys, connection evidence, synthetic never connected, connector interface resolution,
+  `read-verified` evidence) and the report line.
+- **`scripts/test-website-rules.mjs` (new)** — 57 unit checks.
+
+### Definition of done
+
+- `npm run validate` PASS (0 errors, 1 known warning); `npm run test:websites` → ALL CHECKS PASSED (57 checks);
+  `npm run test:modules` → ALL CHECKS PASSED (32 checks); `screenshots/tmp/cdp-m9.mjs` → **ALL CHECKS PASSED (73
+  checks)** at desktop 1440 and phone 390, five screenshots reviewed.
+- Committed and pushed; live verification against the deployed GitHub Pages URL recorded in `docs/ACTIVE_MILESTONE.md`.
+- `docs/CHANGELOG.md`, `docs/SESSION_NOTES.md`, `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`,
+  `docs/ACTIVE_MILESTONE.md`, `docs/DECISIONS.md` (D-028), `docs/NEXT_STEPS.md`, `docs/ARCHITECTURE.md`, `AGENTS.md`
+  and the two `.clinerules` files updated.
+
+### Not done, by design
+
+- No connector is connected or tested: `0 tested`, `0 connected sources`, `0 of 36` module-site pairs eligible. The
+  dashboard cannot set `connected`; only a recorded read test can.
+- The private backend stays unavailable (`available: false`): no Supabase project, key or table exists, and no n8n
+  instance or workflow exists. No account was created and no paid service used.
+- No audit result, ranking factor, performance figure or recommendation was invented; nothing crawls, connects or
+  changes a website.
+- Milestone 6 intake persistence was verified, not expanded; Milestone 2 (evidence adjudication) stays paused;
+  Milestone 10 was not started.
+
+## Previous task — Milestone 8: the optimisation-module framework (delivered 2026-12-28)
+
 Milestone 8 — the optimisation-module framework and the Optimisation Modules dashboard (2026-12-28). The owner asked
 for every optimisation module to be defined once against **one standard interface** (the research it rests on, the
 data it needs, how it audits, what it recommends, how a change is implemented and verified, how the outcome is

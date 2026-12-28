@@ -3,6 +3,75 @@
 Temporary handoff memory — the newest session entry comes first and earlier entries are kept below it as history.
 Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-28 — Milestone 9: the Website Registry and Connectivity Framework
+
+### Done
+
+- **`data/website-registry.json` (new)** — `smc.website-registry.v1`: the `persistence` contract (tier
+  `synthetic-committed`, backend `none`, `privateBackend {available: false, provider: supabase, status:
+  not-configured}`, five rules), the 16-field `interface[]`, 2 portfolios (`pf-ecommerce`, `pf-content`) and 3
+  synthetic websites on reserved `.example` domains (Northwind Gear — WordPress + WooCommerce, with two
+  `missing-credentials`; Harbor Supply — Shopify, with a `blocked` and an `error` source recorded as fixtures; Field
+  Notes — WordPress content site).
+- **`data/website-connectors.json` (new)** — `smc.website-connectors.v1`: 16-field `connectorInterface[]` and 10
+  connectors mapped to M8 interfaces (WordPress / WooCommerce / Shopify / Magento → `int-cms`, crawl → new
+  `int-crawl`, GSC / GA4 / Ads → their interfaces, Supabase / n8n → platform). Every connector `testStatus: "untested"`;
+  credential values are named as a storage rule, never stored.
+- **`assets/js/website-rules.js` (new)** — the rules once (67 exports), including `validateWebsiteInput`,
+  `applyConnectionChange` (refuses `connected`), `connectorsForWebsite`, `dataAvailability`, `moduleEligibility`
+  (reuses `planModules` / `integrationIndex`), `outstandingRequirements`, `auditReadiness`, `registrySummary`.
+- **`assets/js/website-store.js` (new)** — browser-local registry `smc.websites.v1` (add, connection update, remove,
+  export, import); committed records are edited in the data file only.
+- **`assets/js/websites.js` (new)** — `#/websites` and `#/websites/<id>` with every requested section; one
+  `AbortController` delegated handler per render; `destroyWebsitesView()` on route change.
+- **`data/optimisation-modules.json`** — `int-portfolio` implemented (`implementedBy: assets/js/websites.js`),
+  `int-crawl` added as placeholder and to the 10 crawling modules; note updated. Plan unchanged.
+- **`assets/js/architecture.js`** — portfolio layer rebuilt as 4 built modules (registry, connections, private storage,
+  eligibility); 47 modules across nine layers.
+- **Shell** — `data.js` optional loads, `app.js` `WEBSITES_DEST` route + counts + teardown, `index.html` nav link
+  (24 destinations) and chip "Milestone 9 · Website registry", `app.css` `.site-*` block, `package.json`
+  `test:websites`.
+- **Validator + tests** — M9 section in `scripts/validate-data.mjs` (incl. `scanCredentialKeys`, reserved domains,
+  synthetic-never-connected, `read-verified` evidence) and `scripts/test-website-rules.mjs` (57 checks, `localStorage`
+  stubbed so the store itself is exercised in Node).
+
+### Verification
+
+- `npm run validate` → PASS, 0 errors, 1 known warning (`research-register.json` empty); M8 line now
+  `12 module(s) (0/0/0/12), 10 integration interface(s) (1 implemented, 9 placeholder), 0 executable`; M9 line
+  `website registry: 2 portfolio(s), 3 website(s) (3 synthetic), 10 connector(s) (0 tested, 0 read verified), 0
+  connected source(s)`.
+- `npm run test:modules` → ALL CHECKS PASSED (32 checks); `npm run test:websites` → ALL CHECKS PASSED (57 checks).
+- `screenshots/tmp/cdp-m9.mjs` → **ALL CHECKS PASSED (73 checks)** with headless Edge over CDP on a local static server
+  (`4199`), desktop 1440 and phone 390: 24 nav links, digest, 3 synthetic cards, portfolio filter, the Add Website
+  form adding `web-local-check` into `smc.websites.v1`, duplicate refusal, 10-row availability matrix (0 connected
+  cells), 12-row eligibility matrix (0 eligible), 10 untested connector contracts with working collapse, detail view
+  (8 connections, 12 modules, 9 outstanding requirements), connection save on the browser record (`blocked`), the map
+  (9 stages, 47 modules, 4 in the portfolio layer, 0 flows in the idle feedback layer), 0px overflow at 390px, no
+  console errors. Screenshots: `m9-websites-top.png`, `m9-websites-matrix.png`, `m9-websites-detail.png`,
+  `m9-websites-mobile.png`, `m9-websites-detail-mobile.png`.
+- No msedge process left behind.
+
+### Findings worth keeping
+
+- **No Supabase or n8n infrastructure exists** in this repository or in `D:\SMC Knowledge Base`: only the M8
+  placeholder interfaces `int-supabase` / `int-n8n` mention either name. The private backend is therefore declared
+  unavailable rather than half-built.
+- **M6 intake persistence, verified**: submissions live only in the browser (`smc.intake.v1` + IndexedDB
+  `smc-intake/files`); the Knowledge Base ledger `D:\SMC Knowledge Base\intake\submissions.json` is machine-local,
+  gitignored and currently empty (`submissions: []`), with `status.json` present. Nothing was expanded.
+- **M8 view numbers changed by design**: with `int-portfolio` implemented and `int-crawl` added, the M8 digest reads
+  `10 integration interfaces · 1 implemented` and the planned-module blocker chips no longer include the portfolio.
+- **Harness lessons**: an earlier `check()` in the harness failed on `rules.MODULE_MATURITY_LABELS` because that map
+  lives in `module-rules.js`, not `website-rules.js` — the view now imports it from its real home. The harness clears
+  `smc.websites.v1` before counting so a previous run cannot change the numbers.
+
+### Next
+
+- Owner decision: authorise a private backend (Supabase) and/or a read-only owner-held credential for one site, then
+  run the validation check its connector contract names, to move a connector from `untested` to `read-verified`.
+- Milestone 10 not started. Astra research and Milestone 2 stay paused.
+
 ## 2026-12-28 — Milestone 8: the optimisation-module framework and the Optimisation Modules dashboard
 
 ### Done

@@ -17,6 +17,8 @@ import * as intakeStore from './intake-store.js';
 import * as store from './research-store.js';
 import { renderArchitectureView, destroyArchitectureView } from './architecture.js';
 import { renderOptimisationModulesView, destroyOptimisationModulesView } from './optimisation-modules.js';
+import { renderWebsitesView, destroyWebsitesView } from './websites.js';
+import * as websiteStore from './website-store.js';
 
 // M7: the architecture overview is the landing map of the Search Marketing Engine — what exists,
 // what runs only in this browser, what is paused and what is still planned. It is a destination of
@@ -28,6 +30,11 @@ const DEFAULT_DEST = ARCH_DEST;
 // optimisation logic into an audit and a change. The registry is data; the plan on the view is a
 // reading of it, rebuilt at render time, and nothing on the view runs or writes a module.
 const MODULES_DEST = 'optimisation-modules';
+
+// M9: the website registry is the portfolio the optimisation modules are scoped to. `#/websites`
+// is the portfolio overview and `#/websites/<website-id>` is one registered website. The committed
+// registry holds synthetic records only; what the owner adds stays in this browser.
+const WEBSITES_DEST = 'websites';
 const RESEARCH_DESTS = {
   'research-inbox': { mode: 'inbox', title: 'Research Inbox', sub: 'Capture and triage sources in this browser' },
   'research-ingested': { mode: 'ingested', title: 'Research Ingested', sub: 'Browser records marked ingested, plus the repository register' }
@@ -91,6 +98,9 @@ function updateCounts() {
   setCount('research-intake', intake.total, intake.total + ' submission' + (intake.total === 1 ? '' : 's') + ' · ' + (intake.byStatus['awaiting-analysis'] || 0) + ' awaiting analysis');
   const experiments = state.experiments && Array.isArray(state.experiments.records) ? state.experiments.records.length : 0;
   setCount('seo-experiments', experiments, experiments + ' committed experiment' + (experiments === 1 ? '' : 's'));
+  const sites = websiteStore.counts(state.websites);
+  setCount('websites', sites.total, sites.total + ' registered website' + (sites.total === 1 ? '' : 's') + ' · ' +
+    sites.synthetic + ' synthetic, ' + sites.local + ' in this browser');
   (state.registry.repositories || []).forEach((repo) => {
     const doc = state.repositories.get(repo.id);
     if (!doc) return;
@@ -203,6 +213,7 @@ function renderRoute() {
   destroyExperimentsView();
   destroyArchitectureView();
   destroyOptimisationModulesView();
+  destroyWebsitesView();
 
   if (dest === ARCH_DEST) {
     markActiveNav(dest);
@@ -222,6 +233,23 @@ function renderRoute() {
     renderEvidenceEmpty(els.evidenceBody);
     renderOptimisationModulesView(els.view);
     activeCleanup = () => destroyOptimisationModulesView();
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  if (dest === WEBSITES_DEST) {
+    markActiveNav(dest);
+    setHead(
+      'Websites',
+      nodeId
+        ? 'One registered website: its stack, connections, data availability and module eligibility'
+        : 'The website registry, its portfolios, the connector contracts and the module eligibility bridge',
+      nodeId ? 'Website' : 'Websites'
+    );
+    els.view.innerHTML = '';
+    renderEvidenceEmpty(els.evidenceBody);
+    renderWebsitesView(els.view, { websiteId: nodeId, onToast: toast, onChange: updateCounts });
+    activeCleanup = () => destroyWebsitesView();
     window.scrollTo(0, 0);
     return;
   }

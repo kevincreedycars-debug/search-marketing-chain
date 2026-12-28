@@ -233,3 +233,42 @@ and a note in `docs/DECISIONS.md`. Run `npm run validate` after any data edit.
   `waiting-on-dependency` → `awaiting-data` → `ready`, cycles refused and reported. Nothing on
   `#/optimisation-modules` creates, schedules or launches anything.
 
+## Website registry and connectivity (M9)
+
+- `data/website-registry.json` (`smc.website-registry.v1`) is the portfolio the optimisation modules are scoped to:
+  `persistence` (tier, backend, `privateBackend`, committed file, browser key, rules), `interface[]` (**16** fields),
+  `portfolios[]` (`pf-<slug>`) and `websites[]` (`web-<slug>`, permanent). A website carries name, domain, record,
+  portfolio, stack (`cms`, `commerce`), type, objectives, markets, languages, engines, connections, history, notes,
+  `addedAt`, `lastReviewed`; it may carry no key the declared interface omits.
+- **Committed records are synthetic, always.** The domain must be an RFC 2606 reserved name (`.example`, `.test`,
+  `.invalid`, `.localhost`, `example.com|net|org`) and `record` must be `synthetic`; the owner's real websites live in
+  `localStorage smc.websites.v1` (`assets/js/website-store.js`) through the Add Website form and are never committed or
+  served. A domain is registered once — duplicate prevention compares `normaliseDomain()` (scheme, `www`, port and path
+  stripped).
+- **No credential is ever stored.** A connection records `credentialState` (`none` | `owner-held`); the validator
+  refuses any credential-looking key (`CREDENTIAL_KEY`) anywhere in either M9 file and the Add Website input refuses
+  one. Credentials stay in the owner's own store.
+- **`connected` needs a recorded read test**: `validatedAt`, `testRef` and `lastSuccessAt`. A synthetic record may never
+  carry it, and `applyConnectionChange` refuses the state outright, so the dashboard cannot claim a source works. Owner
+  states are `not-configured`, `missing-credentials`, `blocked`, `error`, `disconnected`; a failed state needs its
+  message, `missing-credentials` needs its `requirement`. `lastSuccessAt` / `validatedAt` / `testRef` may not appear on
+  a connection that is not connected.
+- `data/website-connectors.json` (`smc.website-connectors.v1`) declares **10 connectors** (`conn-<slug>`), each mapped
+  to a registered M8 integration interface (`conn-wordpress|woocommerce|shopify|magento` → `int-cms`,
+  `conn-generic-crawl` → `int-crawl`, `conn-gsc` → `int-gsc`, `conn-ga4` → `int-ga4`, `conn-google-ads` →
+  `int-google-ads`, `conn-supabase` → `int-supabase`, `conn-n8n` → `int-n8n`) with auth, requirements, read-only
+  permissions, `credentialStorage`, data, `notCovered`, `validation`, `errorHandling`, `testStatus`, `testNotes`,
+  `limitations`. Every connector is `untested`; a `read-verified` connector must carry `testedAt` and `testRef` and no
+  other connector may.
+- **The rules live once in `assets/js/website-rules.js`** and are imported by the validator,
+  `scripts/test-website-rules.mjs` (`npm run test:websites`), the browser store and the view. `moduleEligibility`
+  reuses `planModules` / `integrationIndex` from `module-rules.js`; never re-declare a state, a label or a duplicate
+  rule elsewhere.
+- **Eligibility is data-in-place, not execution**: a module is relevant when its research-node engines meet the
+  website's engines, and eligible when every interface it needs is covered for that site (implemented in the M8
+  registry or served by a connected connector) and every dependency is eligible too. `int-portfolio` is the one
+  implemented interface (`implementedBy: assets/js/websites.js`); registering a website connects nothing and makes no
+  module executable. Never invent an audit result, a ranking factor, a performance figure or a recommendation.
+- M6 intake persistence was verified, not expanded: submissions stay in the browser and the Knowledge Base ledger stays
+  machine-local.
+

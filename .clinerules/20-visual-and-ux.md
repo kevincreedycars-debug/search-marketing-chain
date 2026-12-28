@@ -107,3 +107,17 @@ The dashboard must read as search intelligence software, not a generic statistic
   13px; the toolbar is three rows (search, filters + zoom, expand/collapse) and the live count note only appears
   while a search or filter is active.
 - No console errors and no external network dependency at runtime: no CDN scripts, fonts or images.
+- The Websites view (M9, `#/websites` and `#/websites/<website-id>`) keeps the same graphite language and adds no
+  palette: a `.site-*` block whose header carries the derived digest chips, "Where the registry lives" as a `.panel` of
+  chips and rules, each portfolio and each website as a `.record.record-collected` card (`.site-portfolio`,
+  `.site-card`) with a labelled record badge (`Synthetic record` / `This browser only`) and an audit-readiness badge
+  (`Not ready to audit` / `Ready for a first audit` / `Audited`), portfolio filters as `aria-pressed` buttons, the Add
+  Website form as a two-column grid that collapses to one on a phone with a 44px submit, the data availability and
+  module eligibility **matrices** as `.site-matrix` tables inside an overflow-x wrapper with every state spelled out
+  in words, and each connector contract as a `.source-row.site-connector` whose head is a real toggle button
+  (`aria-expanded`, bodies collapsed by default). A website detail view (`#/websites/<id>`) renders its head fields,
+  audit readiness and history, the outstanding data requirements, one `.site-connection` row per applicable connector
+  (state badge, requirement or recorded error, the validation check, and connection controls for a browser record
+  only) and one `.site-module` row per optimisation module. Connection and readiness state is never conveyed by colour
+  alone, and no rule hardcodes a status colour: the shared `.badge-confirmed` / `.badge-suspected` / `.badge-evidence`
+  classes carry every state.

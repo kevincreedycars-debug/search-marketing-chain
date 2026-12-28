@@ -22,6 +22,36 @@ import {
   dependencyProblems,
   planModules
 } from '../assets/js/module-rules.js';
+import {
+  WEBSITE_SCHEMA,
+  CONNECTOR_SCHEMA,
+  WEBSITE_ID,
+  PORTFOLIO_ID,
+  CONNECTOR_ID,
+  DOMAIN,
+  CREDENTIAL_KEY,
+  CMS_PLATFORMS,
+  COMMERCE_PLATFORMS,
+  WEBSITE_TYPES,
+  OBJECTIVES,
+  ENGINES,
+  PORTFOLIO_KINDS,
+  CONNECTION_STATES,
+  FAILED_CONNECTION_STATES,
+  CREDENTIAL_STATES,
+  CONNECTOR_KINDS,
+  CONNECTOR_TEST_STATUS,
+  ACCESS_MODES,
+  PERSISTENCE_TIERS,
+  CONNECTOR_PLATFORMS,
+  WEBSITE_IDENTITY_FIELDS,
+  CONNECTION_KEYS,
+  HISTORY_KEYS,
+  HISTORY_KINDS,
+  normaliseDomain,
+  isSyntheticDomain,
+  connectorsForWebsite
+} from '../assets/js/website-rules.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -1391,6 +1421,9 @@ const INTERFACE_FIELD_KEYS = ['key', 'label', 'kind', 'required', 'note'];
 const INTEGRATION_KEYS = ['id', 'name', 'group', 'state', 'mode', 'purpose', 'note', 'implementedBy'];
 const FIELD_KEY = /^[a-z][A-Za-z0-9]*$/;
 const moduleStats = { modules: 0, integrations: 0, implemented: 0, placeholders: 0, byMaturity: {}, executable: 0 };
+// The registered integration ids, kept so the website connector contracts (M9) can be checked
+// against them: a connector serves one of these interfaces or it is not a connector.
+let moduleIntegrationIds = new Map();
 
 function moduleKeys(object, allowed, at) {
   Object.keys(object || {}).forEach((key) => {
@@ -1480,6 +1513,7 @@ function validateModules(doc) {
 
   const integrationIds = new Map();
   validateIntegrations(doc, at, integrationIds);
+  moduleIntegrationIds = integrationIds;
 
   const allowedModuleKeys = [...MODULE_IDENTITY_FIELDS];
   interfaceKeys.forEach((key) => { if (!allowedModuleKeys.includes(key)) allowedModuleKeys.push(key); });
@@ -1597,6 +1631,403 @@ if (!modulesDoc) {
   validateModules(modulesDoc);
 }
 
+// -------------------------------------------------- website registry (M9)
+
+// data/website-registry.json is the portfolio the optimisation modules are scoped to (the first
+// implemented integration interface, int-portfolio) and data/website-connectors.json is the contract
+// for every connector a website can use. The private-inventory rules are structural: a committed
+// website must use a reserved domain, a credential-looking key is refused anywhere in either file,
+// and only a recorded read test can mark a connection connected.
+const WEBSITES_FILE = 'data/website-registry.json';
+const CONNECTORS_FILE = 'data/website-connectors.json';
+const WEBSITE_TOP_KEYS = ['schema', 'version', 'updated', 'name', 'purpose', 'note', 'persistence', 'interface', 'portfolios', 'websites'];
+const PERSISTENCE_KEYS = ['tier', 'backend', 'privateBackend', 'committedFile', 'browserKey', 'rules'];
+const PRIVATE_BACKEND_KEYS = ['available', 'provider', 'status', 'note'];
+const PORTFOLIO_KEYS = ['id', 'name', 'kind', 'description', 'note'];
+const CONNECTOR_TOP_KEYS = ['schema', 'version', 'updated', 'name', 'purpose', 'note', 'connectorInterface', 'connectors'];
+const CONNECTOR_KEYS = ['id', 'name', 'kind', 'interface', 'platforms', 'access', 'auth', 'data', 'notCovered', 'validation', 'errorHandling', 'testStatus', 'testedAt', 'testRef', 'testNotes', 'limitations'];
+const CONNECTOR_AUTH_KEYS = ['method', 'requirements', 'permissions', 'credentialStorage'];
+const CONNECTOR_VALIDATION_KEYS = ['check', 'success', 'failure'];
+const websiteStats = { portfolios: 0, websites: 0, synthetic: 0, connectors: 0, tested: 0, readVerified: 0, connected: 0 };
+
+// A key that looks like a credential value is refused anywhere in the two files: the registry
+// records a credential state, never a credential.
+function scanCredentialKeys(value, at) {
+  if (!value || typeof value !== 'object') return;
+  if (Array.isArray(value)) {
+    value.forEach((entry, index) => scanCredentialKeys(entry, at + '[' + index + ']'));
+    return;
+  }
+  Object.keys(value).forEach((key) => {
+    if (CREDENTIAL_KEY.test(key)) {
+      err(at + ': key "' + key + '" looks like a credential value; no credential may be stored in a data file');
+    }
+    scanCredentialKeys(value[key], at + '.' + key);
+  });
+}
+
+function validateConnectors(doc) {
+  const at = CONNECTORS_FILE + ': ';
+  const ids = new Map();
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) {
+    err(at + 'must be a JSON object');
+    return ids;
+  }
+  moduleKeys(doc, CONNECTOR_TOP_KEYS, CONNECTORS_FILE);
+  scanCredentialKeys(doc, CONNECTORS_FILE);
+  if (doc.schema !== CONNECTOR_SCHEMA) err(at + 'schema must be "' + CONNECTOR_SCHEMA + '"');
+  if (!isoDate(doc.updated)) err(at + 'updated must be YYYY-MM-DD');
+  ['name', 'purpose', 'note'].forEach((key) => { if (!text(doc[key])) err(at + key + ' is required'); });
+
+  if (!Array.isArray(doc.connectorInterface) || doc.connectorInterface.length === 0) {
+    err(at + 'connectorInterface must be a non-empty array of field definitions');
+  } else {
+    const declared = [];
+    doc.connectorInterface.forEach((field, index) => {
+      const fieldAt = at + 'connectorInterface[' + index + ']: ';
+      if (!field || typeof field !== 'object' || Array.isArray(field)) {
+        err(fieldAt + 'must be an object');
+        return;
+      }
+      moduleKeys(field, INTERFACE_FIELD_KEYS, at + 'connectorInterface[' + index + ']');
+      if (!text(field.key) || !FIELD_KEY.test(field.key)) err(fieldAt + 'key must be a camelCase field name');
+      else if (declared.includes(field.key)) err(fieldAt + 'duplicate key "' + field.key + '"');
+      else declared.push(field.key);
+      ['label', 'kind', 'note'].forEach((key) => { if (!text(field[key])) err(fieldAt + key + ' is required'); });
+      if (typeof field.required !== 'boolean') err(fieldAt + 'required must be true or false');
+    });
+    CONNECTOR_KEYS.forEach((key) => {
+      if (!declared.includes(key)) err(at + 'connectorInterface must declare the connector field "' + key + '"');
+    });
+  }
+
+  if (!Array.isArray(doc.connectors)) {
+    err(at + 'connectors must be an array');
+    return ids;
+  }
+  doc.connectors.forEach((connector, index) => {
+    const label = at + 'connectors[' + index + '] (' + ((connector && connector.id) || 'no id') + ')';
+    if (!connector || typeof connector !== 'object' || Array.isArray(connector)) {
+      err(label + ': must be an object');
+      return;
+    }
+    moduleKeys(connector, CONNECTOR_KEYS, label);
+    if (typeof connector.id !== 'string' || !CONNECTOR_ID.test(connector.id)) err(label + ': id must be conn-<slug>');
+    else if (ids.has(connector.id)) err(label + ': duplicate connector id');
+    else ids.set(connector.id, connector);
+    if (!text(connector.name)) err(label + ': name is required');
+    if (!CONNECTOR_KINDS.includes(connector.kind)) err(label + ': kind must be one of ' + CONNECTOR_KINDS.join(', '));
+    if (!moduleIntegrationIds.has(connector.interface)) {
+      err(label + ': interface "' + connector.interface + '" is not an integration interface in ' + MODULES_FILE);
+    }
+    if (!Array.isArray(connector.platforms)) {
+      err(label + ': platforms must be an array (empty means every website)');
+    } else {
+      connector.platforms.forEach((platform) => {
+        if (!CONNECTOR_PLATFORMS.includes(platform)) {
+          err(label + ': platform "' + platform + '" must be one of ' + CONNECTOR_PLATFORMS.join(', '));
+        }
+      });
+    }
+    if (!ACCESS_MODES.includes(connector.access)) err(label + ': access must be ' + ACCESS_MODES.join(', ') + ' (read-only today)');
+
+    const auth = connector.auth;
+    if (!auth || typeof auth !== 'object' || Array.isArray(auth)) {
+      err(label + ': auth must be an object');
+    } else {
+      moduleKeys(auth, CONNECTOR_AUTH_KEYS, label + ' auth');
+      ['method', 'credentialStorage'].forEach((key) => { if (!text(auth[key])) err(label + ': auth.' + key + ' is required'); });
+      stringList(label + ' auth', auth, 'requirements', { min: 1 });
+      stringList(label + ' auth', auth, 'permissions', { min: 1 });
+    }
+
+    stringList(label, connector, 'data', { min: 1 });
+    stringList(label, connector, 'notCovered', { min: 1 });
+    stringList(label, connector, 'errorHandling', { min: 1 });
+    stringList(label, connector, 'limitations', { min: 1 });
+
+    const validation = connector.validation;
+    if (!validation || typeof validation !== 'object' || Array.isArray(validation)) {
+      err(label + ': validation must be an object');
+    } else {
+      moduleKeys(validation, CONNECTOR_VALIDATION_KEYS, label + ' validation');
+      ['check', 'success', 'failure'].forEach((key) => {
+        if (!text(validation[key])) err(label + ': validation.' + key + ' is required');
+      });
+    }
+
+    if (!CONNECTOR_TEST_STATUS.includes(connector.testStatus)) {
+      err(label + ': testStatus must be one of ' + CONNECTOR_TEST_STATUS.join(', '));
+    } else {
+      websiteStats.connectors += 1;
+      if (connector.testStatus !== 'untested') websiteStats.tested += 1;
+      if (connector.testStatus === 'read-verified') {
+        websiteStats.readVerified += 1;
+        // A read-verified connector has to say when it read and what it read. Nothing in this
+        // repository is read-verified today, and there is no other way to earn the state.
+        if (!isoDate(connector.testedAt)) err(label + ': a read-verified connector needs testedAt (YYYY-MM-DD)');
+        if (!text(connector.testRef)) err(label + ': a read-verified connector needs testRef naming what was read');
+      } else {
+        if (connector.testedAt !== undefined) err(label + ': only a read-verified connector may carry testedAt');
+        if (connector.testRef !== undefined) err(label + ': only a read-verified connector may carry testRef');
+      }
+    }
+    if (!text(connector.testNotes)) err(label + ': testNotes is required (what was tested, and how far it went)');
+  });
+  return ids;
+}
+
+function validateWebsites(doc, connectorIds, connectorsDoc) {
+  const at = WEBSITES_FILE + ': ';
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) {
+    err(at + 'must be a JSON object');
+    return;
+  }
+  moduleKeys(doc, WEBSITE_TOP_KEYS, WEBSITES_FILE);
+  scanCredentialKeys(doc, WEBSITES_FILE);
+  if (doc.schema !== WEBSITE_SCHEMA) err(at + 'schema must be "' + WEBSITE_SCHEMA + '"');
+  if (!isoDate(doc.updated)) err(at + 'updated must be YYYY-MM-DD');
+  ['name', 'purpose', 'note'].forEach((key) => { if (!text(doc[key])) err(at + key + ' is required'); });
+
+  // The persistence contract: where the registry lives, and what a private backend would have to
+  // be before the tier could claim one.
+  const persistence = doc.persistence;
+  if (!persistence || typeof persistence !== 'object' || Array.isArray(persistence)) {
+    err(at + 'persistence must be an object: the registry has to say where it lives');
+  } else {
+    moduleKeys(persistence, PERSISTENCE_KEYS, at + 'persistence');
+    if (!PERSISTENCE_TIERS.includes(persistence.tier)) {
+      err(at + 'persistence.tier must be one of ' + PERSISTENCE_TIERS.join(', '));
+    }
+    if (persistence.committedFile !== WEBSITES_FILE) err(at + 'persistence.committedFile must be ' + WEBSITES_FILE);
+    if (!text(persistence.browserKey) || !/^smc\.[a-z0-9.]+$/.test(persistence.browserKey)) {
+      err(at + 'persistence.browserKey must be an smc.* storage key');
+    }
+    stringList(at + 'persistence', persistence, 'rules', { min: 1 });
+    const backend = persistence.privateBackend;
+    if (!backend || typeof backend !== 'object' || Array.isArray(backend)) {
+      err(at + 'persistence.privateBackend must be an object');
+    } else {
+      moduleKeys(backend, PRIVATE_BACKEND_KEYS, at + 'persistence.privateBackend');
+      if (typeof backend.available !== 'boolean') err(at + 'persistence.privateBackend.available must be true or false');
+      ['provider', 'status', 'note'].forEach((key) => {
+        if (!text(backend[key])) err(at + 'persistence.privateBackend.' + key + ' is required');
+      });
+      // A private backend cannot be claimed: this file is public. An available flag and a tier of
+      // private-backend have to agree with each other, and neither is true today.
+      if (backend.available === true && persistence.tier !== 'private-backend') {
+        err(at + 'persistence.privateBackend.available is true but the tier is "' + persistence.tier + '": name the tier or mark it unavailable');
+      }
+      if (backend.available === true && persistence.backend === 'none') {
+        err(at + 'persistence.backend cannot be "none" while a private backend is marked available');
+      }
+      if (persistence.tier === 'private-backend' && backend.available !== true) {
+        err(at + 'persistence.tier "private-backend" needs a private backend marked available');
+      }
+    }
+  }
+
+  // The website interface: the fields every record is declared against.
+  const interfaceKeys = [];
+  if (!Array.isArray(doc.interface) || doc.interface.length === 0) {
+    err(at + 'interface must be a non-empty array of field definitions');
+  } else {
+    doc.interface.forEach((field, index) => {
+      const fieldAt = at + 'interface[' + index + ']: ';
+      if (!field || typeof field !== 'object' || Array.isArray(field)) {
+        err(fieldAt + 'must be an object');
+        return;
+      }
+      moduleKeys(field, INTERFACE_FIELD_KEYS, at + 'interface[' + index + ']');
+      if (!text(field.key) || !FIELD_KEY.test(field.key)) err(fieldAt + 'key must be a camelCase field name');
+      else if (interfaceKeys.includes(field.key)) err(fieldAt + 'duplicate key "' + field.key + '"');
+      else interfaceKeys.push(field.key);
+      ['label', 'kind', 'note'].forEach((key) => { if (!text(field[key])) err(fieldAt + key + ' is required'); });
+      if (typeof field.required !== 'boolean') err(fieldAt + 'required must be true or false');
+    });
+    WEBSITE_IDENTITY_FIELDS.forEach((key) => {
+      if (!interfaceKeys.includes(key)) err(at + 'interface must declare the field "' + key + '"');
+    });
+  }
+
+  // Portfolios.
+  const portfolioIds = new Map();
+  if (!Array.isArray(doc.portfolios) || doc.portfolios.length === 0) {
+    err(at + 'portfolios must be a non-empty array');
+  } else {
+    doc.portfolios.forEach((portfolio, index) => {
+      const label = at + 'portfolios[' + index + '] (' + ((portfolio && portfolio.id) || 'no id') + ')';
+      if (!portfolio || typeof portfolio !== 'object' || Array.isArray(portfolio)) {
+        err(label + ': must be an object');
+        return;
+      }
+      moduleKeys(portfolio, PORTFOLIO_KEYS, label);
+      if (typeof portfolio.id !== 'string' || !PORTFOLIO_ID.test(portfolio.id)) err(label + ': id must be pf-<slug>');
+      else if (portfolioIds.has(portfolio.id)) err(label + ': duplicate portfolio id');
+      else portfolioIds.set(portfolio.id, portfolio);
+      if (!text(portfolio.name)) err(label + ': name is required');
+      if (!PORTFOLIO_KINDS.includes(portfolio.kind)) err(label + ': kind must be one of ' + PORTFOLIO_KINDS.join(', '));
+      if (!text(portfolio.description)) err(label + ': description is required');
+      if (portfolio.note !== undefined && !text(portfolio.note)) err(label + ': note must be a string when it is present');
+      websiteStats.portfolios += 1;
+    });
+  }
+
+  if (!Array.isArray(doc.websites)) {
+    err(at + 'websites must be an array');
+    return;
+  }
+  const allowedWebsiteKeys = [...WEBSITE_IDENTITY_FIELDS];
+  interfaceKeys.forEach((key) => { if (!allowedWebsiteKeys.includes(key)) allowedWebsiteKeys.push(key); });
+  const websiteIds = new Set();
+  const seenDomains = new Map();
+  doc.websites.forEach((website, index) => {
+    const label = at + 'websites[' + index + '] (' + ((website && website.id) || 'no id') + ')';
+    if (!website || typeof website !== 'object' || Array.isArray(website)) {
+      err(label + ': must be an object');
+      return;
+    }
+    moduleKeys(website, allowedWebsiteKeys, label);
+    if (typeof website.id !== 'string' || !WEBSITE_ID.test(website.id)) err(label + ': id must be web-<slug>');
+    else if (websiteIds.has(website.id)) err(label + ': duplicate website id');
+    else websiteIds.add(website.id);
+    if (!text(website.name)) err(label + ': name is required');
+
+    const domain = String(website.domain || '');
+    if (!DOMAIN.test(domain) || normaliseDomain(domain) !== domain) {
+      err(label + ': domain must be the bare host, lower case, no scheme and no www ("' + domain + '")');
+    } else {
+      if (seenDomains.has(domain)) err(label + ': domain "' + domain + '" is already registered as ' + seenDomains.get(domain));
+      else seenDomains.set(domain, website.id);
+      // The committed registry is public: a real website inventory may never be published here.
+      if (!isSyntheticDomain(domain)) {
+        err(label + ': a committed record must be synthetic — use a reserved domain (.example, .test or .invalid); the owner\'s real inventory stays in the browser store');
+      }
+    }
+    if (website.record !== 'synthetic') {
+      err(label + ': record must be "synthetic" in the committed registry; browser records live in localStorage, not here');
+    } else {
+      websiteStats.synthetic += 1;
+    }
+    if (!portfolioIds.has(website.portfolioId)) err(label + ': portfolioId "' + website.portfolioId + '" is not a registered portfolio');
+
+    const stack = website.stack;
+    if (!stack || typeof stack !== 'object' || Array.isArray(stack)) {
+      err(label + ': stack must be an object with cms and commerce');
+    } else {
+      moduleKeys(stack, ['cms', 'commerce'], label + ' stack');
+      if (!CMS_PLATFORMS.includes(stack.cms)) {
+        err(label + ': unsupported CMS platform "' + stack.cms + '" (one of ' + CMS_PLATFORMS.join(', ') + ')');
+      }
+      if (!COMMERCE_PLATFORMS.includes(stack.commerce)) {
+        err(label + ': unsupported e-commerce platform "' + stack.commerce + '" (one of ' + COMMERCE_PLATFORMS.join(', ') + ')');
+      }
+    }
+    if (!WEBSITE_TYPES.includes(website.type)) err(label + ': type must be one of ' + WEBSITE_TYPES.join(', '));
+    stringList(label, website, 'objectives', { min: 1 }).forEach((objective) => {
+      if (!OBJECTIVES.includes(objective)) err(label + ': objectives entry "' + objective + '" is not a business objective');
+    });
+    stringList(label, website, 'markets', { min: 1 });
+    stringList(label, website, 'languages', { min: 1 });
+    stringList(label, website, 'engines', { min: 1 }).forEach((engine) => {
+      if (!ENGINES.includes(engine)) err(label + ': engines entry "' + engine + '" is not one of the engine chains');
+    });
+    if (website.notes !== undefined && (!text(website.notes) || website.notes.length > 600)) {
+      err(label + ': notes must be a string of at most 600 characters when it is present');
+    }
+    if (!isoDate(website.addedAt)) err(label + ': addedAt must be YYYY-MM-DD');
+    if (!isoDate(website.lastReviewed)) err(label + ': lastReviewed must be YYYY-MM-DD');
+    // Connections: a connector that applies to this website, a measured state, and no credential.
+    const applicable = connectorsForWebsite(connectorsDoc, website).map((connector) => connector.id);
+    const seenConnectors = new Set();
+    if (!Array.isArray(website.connections)) {
+      err(label + ': connections must be an array');
+    } else {
+      website.connections.forEach((connection, position) => {
+        const connAt = label + ' connections[' + position + '] (' + ((connection && connection.connector) || 'no connector') + ')';
+        if (!connection || typeof connection !== 'object' || Array.isArray(connection)) {
+          err(connAt + ': must be an object');
+          return;
+        }
+        moduleKeys(connection, CONNECTION_KEYS, connAt);
+        if (!connectorIds.has(connection.connector)) {
+          err(connAt + ': "' + connection.connector + '" is not a registered connector in ' + CONNECTORS_FILE);
+        } else if (seenConnectors.has(connection.connector)) {
+          err(connAt + ': the connector is listed twice on this website');
+        } else {
+          seenConnectors.add(connection.connector);
+          if (!applicable.includes(connection.connector)) {
+            err(connAt + ': this connector does not serve this website\'s platform');
+          }
+        }
+        if (!CONNECTION_STATES.includes(connection.status)) {
+          err(connAt + ': status must be one of ' + CONNECTION_STATES.join(', '));
+          return;
+        }
+        if (!CREDENTIAL_STATES.includes(connection.credentialState)) {
+          err(connAt + ': credentialState must be one of ' + CREDENTIAL_STATES.join(', ') + ' (a state, never a value)');
+        }
+        if (connection.status === 'connected') {
+          websiteStats.connected += 1;
+          // A committed synthetic record can never claim a connected source, and even a real one
+          // would have to name the read test that proved it.
+          if (website.record === 'synthetic') {
+            err(connAt + ': a synthetic website cannot claim a connected source — no read test has been run');
+          }
+          if (!isoDate(connection.validatedAt)) err(connAt + ': a connected source needs validatedAt (YYYY-MM-DD)');
+          if (!text(connection.testRef)) err(connAt + ': a connected source needs testRef naming what was read');
+          if (!isoDate(connection.lastSuccessAt)) err(connAt + ': a connected source needs lastSuccessAt (YYYY-MM-DD)');
+        } else {
+          if (connection.lastSuccessAt) err(connAt + ': a connection that is not connected cannot carry lastSuccessAt');
+          if (connection.validatedAt) err(connAt + ': a connection that is not connected cannot carry validatedAt');
+          if (connection.testRef) err(connAt + ': a connection that is not connected cannot carry testRef');
+        }
+        if (FAILED_CONNECTION_STATES.includes(connection.status) && !text(connection.error) && !text(connection.requirement)) {
+          err(connAt + ': a failed connection needs the message that explains it in "error"');
+        }
+        if (connection.status === 'missing-credentials' && !text(connection.requirement)) {
+          err(connAt + ': a missing-credentials connection needs "requirement" naming what is missing');
+        }
+        if (connection.lastAttemptedAt !== null && connection.lastAttemptedAt !== undefined && !isoDate(connection.lastAttemptedAt)) {
+          err(connAt + ': lastAttemptedAt must be YYYY-MM-DD or null');
+        }
+        if (connection.failures !== undefined && (!Number.isInteger(connection.failures) || connection.failures < 1)) {
+          err(connAt + ': failures must be a positive integer when it is present');
+        }
+        if (connection.note !== undefined && !text(connection.note)) err(connAt + ': note must be a string when it is present');
+      });
+    }
+
+    // Audit and change history: references only, and none exist yet.
+    if (!Array.isArray(website.history)) {
+      err(label + ': history must be an array');
+    } else {
+      website.history.forEach((entry, position) => {
+        const histAt = label + ' history[' + position + ']';
+        if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+          err(histAt + ': must be an object');
+          return;
+        }
+        moduleKeys(entry, HISTORY_KEYS, histAt);
+        if (!isoDate(entry.at)) err(histAt + ': at must be YYYY-MM-DD');
+        if (!HISTORY_KINDS.includes(entry.kind)) err(histAt + ': kind must be one of ' + HISTORY_KINDS.join(', '));
+        if (!text(entry.ref)) err(histAt + ': ref must name where the record is kept');
+        if (!text(entry.note)) err(histAt + ': note is required');
+      });
+    }
+    websiteStats.websites += 1;
+  });
+}
+
+const connectorsDoc = readJson(CONNECTORS_FILE);
+const connectorIds = connectorsDoc ? validateConnectors(connectorsDoc) : new Map();
+const websitesDoc = readJson(WEBSITES_FILE);
+if (!websitesDoc) {
+  err(WEBSITES_FILE + ' is required: the Websites view reads it');
+} else {
+  validateWebsites(websitesDoc, connectorIds, connectorsDoc);
+}
+
 // -------------------------------------------------------------------- report
 
 const primaryChecked = [...evidence.values()].filter((record) => record.primaryChecked === true).length;
@@ -1652,6 +2083,12 @@ console.log(
     MODULE_MATURITY.map((key) => moduleStats.byMaturity[key] || 0).join(' / ') + ' live / local / paused / planned), ' +
     moduleStats.integrations + ' integration interface(s) (' + moduleStats.implemented + ' implemented, ' +
     moduleStats.placeholders + ' placeholder), ' + moduleStats.executable + ' executable'
+);
+console.log(
+  '  website registry: ' + websiteStats.portfolios + ' portfolio(s), ' + websiteStats.websites + ' website(s) (' +
+    websiteStats.synthetic + ' synthetic), ' + websiteStats.connectors + ' connector(s) (' +
+    websiteStats.tested + ' tested, ' + websiteStats.readVerified + ' read verified), ' +
+    websiteStats.connected + ' connected source(s)'
 );
 console.log('');
 

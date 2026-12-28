@@ -7,12 +7,32 @@ The **Search Marketing Engine** — public live proof of concept, landed on the 
 
 ## Current Milestone
 
-Milestone 8 — the optimisation-module framework and the Optimisation Modules dashboard (2026-12-28)
+Milestone 9 — the Website Registry and Connectivity Framework (2026-12-28)
 
-*Milestones 5, 6 and 7 and the local Knowledge Base (KB1) are complete; the research programme R1 is delivered.
+*Milestones 5, 6, 7 and 8 and the local Knowledge Base (KB1) are complete; the research programme R1 is delivered.
 Milestone 2 (evidence adjudication) remains paused.*
 
 ## Status
+
+Delivered (2026-12-28) — **M9 (the Website Registry and Connectivity Framework)** is code-complete, validated
+(`npm run validate` PASS, `npm run test:websites` → ALL CHECKS PASSED, 57 checks, `npm run test:modules` → ALL CHECKS
+PASSED, 32 checks) and browser-verified (`screenshots/tmp/cdp-m9.mjs` → ALL CHECKS PASSED, 73 checks, desktop 1440 and
+phone 390). The portal is a permanent website registry
+(`data/website-registry.json`, `smc.website-registry.v1`: 2 portfolios, 3 **synthetic** websites on reserved `.example`
+domains, a 16-field website interface and a persistence contract), a connector contract for all ten platforms and
+sources (`data/website-connectors.json`, `smc.website-connectors.v1`: WordPress, WooCommerce, Shopify, Magento, a
+generic crawl, Search Console, GA4, Google Ads, Supabase, n8n — every one `untested`), the pure rules once in
+`assets/js/website-rules.js`, the browser-local store `smc.websites.v1` (`assets/js/website-store.js`) and the new
+`#/websites` + `#/websites/<id>` view (`assets/js/websites.js`) — portfolio overview, registry, Add Website workflow,
+data availability matrix, module eligibility matrix, connector contracts, and a detail view with connections, the
+outstanding data requirements, audit readiness and history. The M8 registry was extended: **`int-portfolio` is now
+implemented** (`implementedBy: assets/js/websites.js`), **`int-crawl` is a new placeholder interface** added to the ten
+crawling modules, so the plan still reads `12 planned | 1 awaiting data | 11 waiting on a dependency | 0 executable`
+over `10 integration interfaces · 1 implemented`. **Nothing is connected**: 0 connected sources, 0 of 48 module-site
+pairs eligible for a future audit, and no connector is presented as tested. The architecture map's portfolio layer is
+now four built modules (`Website registry`, `Website connections`, `Private website storage`, `Module eligibility`) —
+47 modules across nine layers. Sidebar **24 destinations**; version chip "Milestone 9 · Website registry". No chain,
+node status, evidence record, register entry, task, paper or experiment was touched; Milestone 2 stays paused.
 
 Delivered (2026-12-28) — **M8 (the optimisation-module framework and the Optimisation Modules dashboard)** is
 code-complete, validated (`npm run validate` PASS, `npm run test:modules` → ALL CHECKS PASSED, 32 checks) and
@@ -70,6 +90,73 @@ Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, no
 register entry changed.
 
 ## Completed Work
+
+### Milestone 9 — Website Registry and Connectivity Framework (complete, 2026-12-28)
+
+- Trigger: the owner accepted M8 and asked for the operational infrastructure next — a permanent website registry
+  across multiple portfolios, a private persistence contract, the connectivity contracts for ten platforms and data
+  sources, the Websites dashboard, and the bridge from a registered website to the 12 optimisation modules. Astra
+  research and Milestone 2 were explicitly not to be resumed.
+- **`data/website-registry.json` (new)** — `smc.website-registry.v1`: `persistence` (tier `synthetic-committed`,
+  backend `none`, `privateBackend` `{ available: false, provider: supabase, status: not-configured }`, five rules),
+  `interface[]` (the **16** website fields), `portfolios[]` (`pf-ecommerce`, `pf-content`) and `websites[]` (**3
+  synthetic records** on reserved `.example` domains: Northwind Gear — WordPress + WooCommerce; Harbor Supply —
+  Shopify, with a blocked and a failed source recorded as fixtures; Field Notes — WordPress content site). Each
+  website carries id, name, domain, record, portfolio, stack, type, objectives, markets, languages, engines,
+  connections, history, notes, addedAt, lastReviewed.
+- **`data/website-connectors.json` (new)** — `smc.website-connectors.v1`: `connectorInterface[]` (16 fields) and
+  **10 connectors** — `conn-wordpress`, `conn-woocommerce`, `conn-shopify`, `conn-magento` (CMS / e-commerce →
+  `int-cms`), `conn-generic-crawl` (→ the new `int-crawl`), `conn-gsc`, `conn-ga4`, `conn-google-ads`,
+  `conn-supabase`, `conn-n8n` — each with the auth method, requirements, permissions, where the credential is kept
+  (never a value), what it can read, what it must not read (customer and order data excluded), the validation check,
+  the error handling and `testStatus: "untested"`.
+- **`assets/js/website-rules.js` (new)** — the rules once: id and domain patterns, `normaliseDomain`,
+  `isSyntheticDomain` (RFC 2606 reserved names), `nextWebsiteId`, `findDuplicateWebsite`, `CREDENTIAL_KEY`,
+  `validateWebsiteInput`, `applyConnectionChange` (`connected` cannot be set from the dashboard), `connectorsForWebsite`,
+  `dataAvailability`, `connectionCounts`, `moduleEngines` (from node-id prefixes), `moduleEligibility` (reuses
+  `planModules` / `integrationIndex` from `module-rules.js`), `outstandingRequirements`, `auditReadiness`,
+  `registrySummary`, plus the label and badge maps.
+- **`assets/js/website-store.js` (new)** — the browser-local registry (`smc.websites.v1`): add (same rules as the
+  validator), connection updates (non-operational states only), remove, export and import. Never writes the committed
+  file and never asks for a credential.
+- **`assets/js/websites.js` (new)** — `#/websites`: header digest, "Where the registry lives", portfolios, the registry
+  with `aria-pressed` portfolio filters, the **Add Website** form, the **data availability matrix**, the **module
+  eligibility matrix** and the **connector contracts** (collapsible); `#/websites/<website-id>`: the website head,
+  audit readiness and history, outstanding data requirements, connections with the contract each must satisfy and the
+  owner's connection controls (browser records only), and module eligibility module by module. Writes nothing to a
+  chain, an evidence record or the register.
+- **`data/optimisation-modules.json`** — `int-portfolio` is **implemented** (`implementedBy: "assets/js/websites.js"`,
+  the first real integration interface), `int-crawl` added as a placeholder and to the 10 modules that read the site,
+  the registry note updated. Plan unchanged: `12 planned | 1 awaiting data | 11 waiting on a dependency | 0 executable`;
+  integrations now `10 · 1 implemented`.
+- **`assets/js/app.js`, `assets/js/data.js`, `index.html`, `assets/css/app.css`, `package.json`** — the `WEBSITES_DEST`
+  route and its two shapes, the optional registry and connector loads, the nav link (**24 destinations**) and the
+  version chip "Milestone 9 · Website registry", the `.site-*` rules on the existing graphite surfaces, and
+  `npm run test:websites`.
+- **`assets/js/architecture.js`** — the portfolio layer rebuilt around the registry (4 modules, all backed by data),
+  47 modules in nine layers; the feedback layer still draws no flow.
+- **`scripts/validate-data.mjs`** — the M9 validators: persistence contract consistency, the website interface, the
+  portfolios, reserved domains only, **credential-looking keys refused anywhere** in either file, connection states and
+  their required evidence, a synthetic record cannot be `connected`, connector `interface` resolution against the M8
+  registry, `read-verified` needing `testedAt` + `testRef`; report line added.
+- **`scripts/test-website-rules.mjs` (new)** — 57 unit checks: registration, duplicate prevention, portfolio
+  assignment, unsupported platforms, missing credentials, connection failures, the `connected` refusal, data
+  availability, module eligibility (fixtures), audit readiness, and the honesty checks over the committed files.
+- **Private storage architecture** — there is **no Supabase or n8n infrastructure to reuse**: the only existing
+  contract is the M8 placeholder `int-supabase` / `int-n8n`. The persistence contract is therefore a tier
+  (`synthetic-committed` + `browser-local`) with the private backend recorded as unavailable; nothing private is
+  committed or served by the site.
+- **M6 intake persistence scope, verified (not expanded)** — the private intake still lives only in the browser
+  (`localStorage smc.intake.v1` + IndexedDB `smc-intake/files`) and the Knowledge Base ledger is machine-local
+  (`D:\SMC Knowledge Base\intake\submissions.json`, gitignored, `submissions: []` today, status file present). There is
+  no server-side intake store in this repository and none was added: M6 was not expanded.
+- **Definition of done** — `npm run validate` PASS (0 errors, 1 known warning), `npm run test:websites` 57 checks,
+  `npm run test:modules` 32 checks, `screenshots/tmp/cdp-m9.mjs` **73 checks** (desktop + phone; five screenshots
+  reviewed: `m9-websites-top.png`, `m9-websites-matrix.png`, `m9-websites-detail.png`, `m9-websites-mobile.png`,
+  `m9-websites-detail-mobile.png`).
+- **Not done, by design** — no connector is connected or tested (`0 tested`, `0 connected sources`); no audit, ranking
+  factor, performance figure or recommendation was invented; the private backend stays unavailable; nothing crawls,
+  connects or changes a website; no new account or paid service.
 
 ### Milestone 8 — the optimisation-module framework and the Optimisation Modules dashboard (complete, 2026-12-28)
 
@@ -660,6 +747,18 @@ register entry changed.
 
 ## Remaining Work
 
+- Milestone 9 (owner decision): **no connector is connected or tested.** All 10 connectors are `untested`, every
+  website connection is `not-configured` / `missing-credentials` / a recorded failure, and no website has an eligible
+  module (`0 of 48 module-site pairs`). The first `read-verified` connector needs an owner-held read-only credential
+  and the validation check its contract names; the dashboard cannot set `connected` (`docs/DECISIONS.md` D-028).
+- Milestone 9 (owner decision): **the private backend stays unavailable.** `persistence.privateBackend` is
+  `{ available: false, provider: supabase }`; enabling it needs a project, tables, row-level security, a restricted key
+  and a server-side writer (the browser cannot hold a service-role key). Until then the registry is synthetic-committed
+  plus the browser store `smc.websites.v1`.
+- Milestone 9 (optional): a human visual pass over `#/websites` and `#/websites/<id>` at desktop and phone widths
+  (verified headlessly: 73 local checks).
+- Milestone 9 (optional, data): `conn-generic-crawl` notes that a renderer would be needed for the render comparison a
+  module asks for; adding one is a new milestone sized change.
 - Milestone 8 (open, by design): every integration interface in `data/optimisation-modules.json` is a **placeholder**
   (9 of 9), so no module is executable (`0 executable`). An interface becomes `implemented` only when something in
   this repository actually reads or writes through it and `implementedBy` names that file; until then a module stays
@@ -678,9 +777,9 @@ register entry changed.
   owner's call (`docs/DECISIONS.md` D-025).
 - Milestone 7 (optional, only on direction): a human visual pass over the architecture map at desktop and phone
   widths — it has been verified headlessly (42 local checks, 25 live checks, 390×844 screenshots) but not by eye.
-- Milestone 4/5: none blocking. The sidebar version chip now reads "Milestone 8 · Optimisation modules" (before that
-  "Milestone 7 · Platform map", "Milestone 6 · Research intake", "Milestone 5.5 · Research monitoring", then
-  "Milestone 5 · Research automation", then "Milestone 4 · Research engine").
+- Milestone 4/5: none blocking. The sidebar version chip now reads "Milestone 9 · Website registry" (before that
+  "Milestone 8 · Optimisation modules", "Milestone 7 · Platform map", "Milestone 6 · Research intake",
+  "Milestone 5.5 · Research monitoring", then "Milestone 5 · Research automation", then "Milestone 4 · Research engine").
 - Milestone 5.5 (open, research): the sixteen packets are prepared and every category sits at **Packet ready** on
   `#/research-progress`; work follows the packet prompts in order (Content Quality first). Each finished artefact is
   imported with `imports.mjs` and the ledger re-derived, so the stage advances from the work, not from a typed
@@ -720,7 +819,14 @@ register entry changed.
 
 ## Current Files Being Modified
 
-None committed-and-dirty. The M8 work is: the new `assets/js/module-rules.js`, `assets/js/optimisation-modules.js`,
+None committed-and-dirty. The M9 work is: the new `assets/js/website-rules.js`, `assets/js/website-store.js`,
+`assets/js/websites.js`, `data/website-registry.json`, `data/website-connectors.json`,
+`scripts/test-website-rules.mjs`, and the `assets/js/app.js`, `assets/js/data.js`, `assets/js/architecture.js`,
+`assets/css/app.css`, `index.html`, `package.json`, `scripts/validate-data.mjs`, `data/optimisation-modules.json`
+changes, plus the project memory docs (`docs/CHANGELOG.md`, `docs/SESSION_NOTES.md`, `docs/CURRENT_STATE.md`,
+`docs/CURRENT_TASK.md`, `docs/ACTIVE_MILESTONE.md`, `docs/DECISIONS.md` D-028, `docs/NEXT_STEPS.md`,
+`docs/ARCHITECTURE.md`, `AGENTS.md`, `.clinerules/10` and `.clinerules/20`).
+The M8 work is: the new `assets/js/module-rules.js`, `assets/js/optimisation-modules.js`,
 `data/optimisation-modules.json`, `scripts/test-module-rules.mjs`, and the `assets/js/app.js`, `assets/js/data.js`,
 `assets/css/app.css`, `index.html`, `package.json`, `scripts/validate-data.mjs` changes, plus the project memory docs
 (`docs/CHANGELOG.md`, `docs/SESSION_NOTES.md`, `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`,
@@ -746,6 +852,10 @@ scripts, not shipped code, and `screenshots/tmp/` is gitignored.
 
 ## Blockers
 
+- **M9: no credential and no private backend (owner decision, not a defect).** Every connector is a declared contract
+  that has never been read against a live property, and `persistence.privateBackend.available` is `false`. Nothing in
+  M9 is blocked from being delivered; the next step (a `read-verified` connector, or a private website store) needs the
+  owner to authorise a credential of their own or a Supabase project. No account was created and no paid service used.
 - **The M5.1 workflow file is not on GitHub (owner action).** `.github/workflows/collect-sources.yml` is complete in
   the working tree (untracked), but GitHub rejects the push: `refusing to allow an OAuth App to create or update
   workflow ... without 'workflow' scope`. The `gh` token for `kevincreedycars-debug` carries only `gist`, `read:org`,
@@ -805,18 +915,29 @@ only) plus one data refresh here:
 
 ## Next Immediate Action
 
-**M8 is delivered, pushed (`cd846a2`) and live-verified (32 checks) — hand back to the research programme.** The
-next action is research, not code: **Astra works the Content Quality packet.** Open `D:\SMC Knowledge Base\out\google-seo-astra-gseo-quality.md` and
-`packets/google-seo/gseo-quality.packet.md`, run Prompt 1 → 2 → 3, then save the artefacts as
-`research/google-seo/gseo-quality/{analysis.md,review.md,adjudication.json}` and run
-`npm run progress -- derive --apply` in the KB: the stage on `#/research-progress` advances from the artefacts,
-never by hand (the derivation refuses an out-of-order artefact). The other fifteen packets are ready on the same
-index and can be worked in chain order. Owner items that stay independent and block nothing: the `workflow` scope
-for `.github/workflows/collect-sources.yml`; the patent throttle (wait hours before another
+**Milestone 9 is delivered and browser-verified; nothing is connected yet.** The next action is an **owner decision**,
+not more code: decide whether to authorise a private backend (a Supabase project) and/or owner-held read-only
+credentials for one website, so that a connector can move from `untested` to `read-verified`.
+Concretely, in order:
+
+1. **Add real websites in the browser** (`#/websites` → Add Website). They stay in `localStorage smc.websites.v1`;
+   nothing about them is committed or published. Export a copy from the same panel if you want to keep one.
+2. **For one connector on one site**, obtain the owner-held read-only credential the contract names (for a crawl no
+   credential is needed at all) and run the validation check the contract states. Only a recorded read test
+   (`validatedAt` + `testRef`) may mark a connection `connected`; the dashboard cannot.
+3. **Decide the private backend.** The persistence contract in `data/website-registry.json` names `supabase` as the
+   provider and `available: false`. Enabling it needs a project, tables, row-level security and a restricted key, plus
+   a server or edge function for any write — none of which exist. Until the owner authorises that, the registry stays
+   synthetic-committed plus browser-local.
+4. **Milestone 10 is not started.** Await the owner's direction; do not resume Astra research or Milestone 2 (evidence
+   adjudication) without an explicit instruction.
+
+Owner items carried, unchanged and blocking nothing: the `workflow` scope for `.github/workflows/collect-sources.yml`;
+the patent throttle (wait hours before another
 `node scripts/collect-sources.mjs --only=src-google-patents-document-pages`, raise `SMC_POLITE_DELAY_MS` if it still
-throttles); the SparkToro leak record (article 404, source stays manual); the first SMC paper (the owner commits it
-or imports it with `imports.mjs paper --apply`); a human visual pass over the two monitoring views. Milestone 2
-(evidence adjudication) stays paused: an adjudication proposal is kept and shown, never applied.
+throttles); the SparkToro leak record (article 404, source stays manual); the first SMC paper (the owner commits it or
+imports it with `imports.mjs paper --apply`); a human visual pass over `#/websites` and the two monitoring views.
+Milestone 2 (evidence adjudication) stays paused: an adjudication proposal is kept and shown, never applied.
 
 ## Last Updated
 

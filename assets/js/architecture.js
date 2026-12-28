@@ -19,6 +19,9 @@ import { esc } from './chain-view.js';
 import { SOURCE_TYPES, OUTCOMES, STATUSES, intakeCounts } from './intake-rules.js';
 import * as intakeStore from './intake-store.js';
 import { healthDigest, sourceHealth } from './research-health.js';
+import * as websiteStore from './website-store.js';
+import { registrySummary, CONNECTOR_TEST_LABELS, PERSISTENCE_TIER_LABELS } from './website-rules.js';
+import { planModules } from './module-rules.js';
 
 const MATURITY = {
   live: { label: 'Live', badge: 'badge-confirmed' },
@@ -388,34 +391,139 @@ function modulesStage() {
 }
 
 function portfolioStage() {
+  const doc = state.websites;
+  const connectors = state.connectors;
+  const modules = state.modules;
+  const list = websiteStore.allWebsites(doc);
+  const summary = registrySummary(list, connectors, modules);
+  const persistence = doc && doc.persistence ? doc.persistence : null;
+  const backend = persistence && persistence.privateBackend ? persistence.privateBackend : null;
+  const tier = persistence && persistence.tier ? persistence.tier : 'synthetic-committed';
+  const plan = modules ? planModules(modules) : null;
+  const modulesInPlan = modules && Array.isArray(modules.modules) ? modules.modules.length : 0;
+  const stageModules = [];
+
+  if (!doc) {
+    stageModules.push({
+      id: 'portfolio-registry',
+      name: 'Website registry',
+      maturity: 'paused',
+      summary: 'The website registry (data/website-registry.json) could not be loaded, so no website, portfolio or stack ' +
+        'can be named here.',
+      chips: [],
+      facts: ['Nothing is shown in its place: this map reads the registry and never invents a website.']
+    });
+  } else {
+    stageModules.push({
+      id: 'portfolio-registry',
+      name: 'Website registry',
+      maturity: 'live',
+      summary: 'Every registered website once: portfolio, domain, CMS and e-commerce platform, type, objectives, markets, ' +
+        'languages and the engines it is in scope for. The committed records are synthetic; the owner adds real websites ' +
+        'in this browser.',
+      chips: [
+        chip(doc.portfolios.length + ' ' + plural(doc.portfolios.length, 'portfolio')),
+        chip(summary.websites + ' ' + plural(summary.websites, 'website') + ' · ' + summary.synthetic + ' synthetic' +
+          (summary.local ? ' · ' + summary.local + ' in this browser' : '')),
+        chip(PERSISTENCE_TIER_LABELS[tier] || tier)
+      ],
+      facts: [
+        'A committed record must use a reserved domain (.example, .test or .invalid), so the public registry can never publish the owner\'s real inventory.',
+        'No credential is stored in the registry or in the browser: a connection records a credential state, never a value.'
+      ],
+      rows: list.map((site) => ({ main: site.name, meta: site.domain, href: '#/websites/' + site.id })),
+      links: [{ label: 'Open the website registry', href: '#/websites' }]
+    });
+  }
+
+  if (!connectors) {
+    stageModules.push({
+      id: 'portfolio-connections',
+      name: 'Website connections',
+      maturity: 'paused',
+      summary: 'The connector contracts (data/website-connectors.json) could not be loaded, so no connector can be named here.',
+      chips: [],
+      facts: ['Nothing is shown in its place: this map reads the contracts and never invents a connector.']
+    });
+  } else {
+    const connectorList = Array.isArray(connectors.connectors) ? connectors.connectors : [];
+    stageModules.push({
+      id: 'portfolio-connections',
+      name: 'Website connections',
+      maturity: 'local',
+      summary: 'The contracts for WordPress, WooCommerce, Shopify, Magento, a generic crawl, Search Console, GA4, Google ' +
+        'Ads, Supabase and n8n: what each needs to authenticate, what it may read, how a connection is validated and what ' +
+        'happens when it fails.',
+      chips: [
+        chip(connectorList.length + ' ' + plural(connectorList.length, 'connector') + ' declared · ' + summary.tested + ' tested'),
+        chip(summary.connected + ' connected ' + plural(summary.connected, 'source')),
+        chip(summary.readVerified + ' read verified')
+      ],
+      facts: [
+        'No credential exists in this repository and no request has been made to a live site or property.',
+        'Only a recorded read test can mark a connector connected: the dashboard cannot set that state.'
+      ],
+      rows: connectorList.map((connector) => ({
+        main: connector.name,
+        meta: (CONNECTOR_TEST_LABELS[connector.testStatus] || connector.testStatus) + ' · ' + connector.interface
+      })),
+      links: [{ label: 'Open the connector contracts', href: '#/websites' }]
+    });
+  }
+
+  stageModules.push({
+    id: 'portfolio-storage',
+    name: 'Private website storage',
+    maturity: 'local',
+    summary: 'The persistence contract: synthetic records in the repository and the owner\'s real websites in this ' +
+      'browser, with no private backend yet.',
+    chips: [
+      chip('browser store ' + (persistence && persistence.browserKey ? persistence.browserKey : 'smc.websites.v1')),
+      chip('private backend: ' + (backend && backend.available ? 'available' : 'not available'))
+    ],
+    facts: [
+      backend && backend.note ? backend.note : 'No Supabase project, key or table exists.',
+      'What this browser holds is never committed to the repository and never served by GitHub Pages.'
+    ]
+  });
+
+  if (!doc || !modules) {
+    stageModules.push({
+      id: 'portfolio-eligibility',
+      name: 'Module eligibility',
+      maturity: 'paused',
+      summary: 'The bridge needs both the website registry and the module registry, and one of them could not be loaded.',
+      chips: [],
+      facts: ['Nothing is shown in its place.']
+    });
+  } else {
+    stageModules.push({
+      id: 'portfolio-eligibility',
+      name: 'Module eligibility',
+      maturity: 'live',
+      summary: 'The bridge from a registered website to the ' + modulesInPlan + ' optimisation modules: which interfaces ' +
+        'it needs are covered, which connectors would cover the rest, and which dependency blocks it.',
+      chips: [
+        chip(summary.eligiblePairs + ' of ' + summary.relevantPairs + ' module-site pairs eligible'),
+        chip(modulesInPlan + ' ' + plural(modulesInPlan, 'module') + ' in the plan'),
+        chip((plan ? plan.counts.executable : 0) + ' executable')
+      ],
+      facts: [
+        'Eligible means the data a module needs is in place for this site: it never makes a planned module executable.',
+        'Registering a website connects nothing and proves nothing.'
+      ],
+      links: [{ label: 'Open the websites view', href: '#/websites' }]
+    });
+  }
+
   return {
     id: 'portfolio',
     label: 'Website portfolio',
-    note: 'What is still to build around the logic: the sites and pages the work applies to. Nothing in this layer exists ' +
-      'yet, and no part of this platform reads, crawls or changes a website.',
-    modules: [
-      {
-        id: 'portfolio-sites',
-        name: 'Portfolio register',
-        maturity: 'planned',
-        summary: 'The sites and pages the optimisation work applies to, each with an owner, a priority and its history. ' +
-          'Planned: no site data is loaded anywhere in this platform today.',
-        chips: [],
-        facts: [
-          'A planned module carries no counts and no moving connection, so the map cannot imply that it is running.',
-          'When it exists it will read an owner-maintained list; nothing will be crawled or changed automatically.'
-        ]
-      },
-      {
-        id: 'portfolio-plan',
-        name: 'Action plan per site',
-        maturity: 'planned',
-        summary: 'Which optimisation module applies to which page, in what order, and what changed there last time. ' +
-          'Planned, and it depends on the portfolio register above.',
-        chips: [],
-        facts: ['An action plan would be a proposal the owner approves, never an automated change.']
-      }
-    ]
+    note: 'The sites the work applies to: the website registry and its portfolios, the connector contracts for the ' +
+      'platforms and data sources, the persistence contract and the bridge that decides which optimisation module a ' +
+      'site is eligible for. ' + summary.connected + ' sources are connected and ' +
+      (plan ? plan.counts.executable : 0) + ' modules are executable: nothing here crawls, connects or changes a website.',
+    modules: stageModules
   };
 }
 

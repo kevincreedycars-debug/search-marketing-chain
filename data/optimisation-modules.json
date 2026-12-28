@@ -3,7 +3,7 @@
   "updated": "2026-12-28",
   "name": "Search Marketing Engine optimisation modules",
   "purpose": "One standard definition per optimisation module: what it rests on, what it needs, how it audits, what it recommends, how a change is implemented and verified, and how the outcome is measured.",
-  "note": "A module is a definition, not a runner. Nothing in this repository executes an audit, calls an interface, edits a live website or writes data. A module never changes a node status, adds an evidence record or edits research-register.json, and while every integration interface below is a placeholder no module is executable.",
+  "note": "A module is a definition, not a runner. Nothing in this repository executes an audit, calls an interface, edits a live website or writes data. A module never changes a node status, adds an evidence record or edits research-register.json. An interface is implemented only when something in this repository reads or writes through it: the website portfolio is (data/website-registry.json, read by assets/js/websites.js), every other interface is still a placeholder, and no module is executable while an interface it needs is a placeholder.",
   "interface": [
     { "key": "id", "label": "Module id", "kind": "id", "required": true, "note": "Permanent, mod-<slug>, never re-used." },
     { "key": "name", "label": "Module name", "kind": "string", "required": true, "note": "Plain-language name of the optimisation module." },
@@ -26,10 +26,11 @@
       "id": "int-portfolio",
       "name": "Website portfolio",
       "group": "planning",
-      "state": "placeholder",
+      "state": "implemented",
+      "implementedBy": "assets/js/websites.js",
       "mode": "manual",
       "purpose": "The list of sites a module is scoped to: domain, owner, stack and which engines matter for it.",
-      "note": "Nothing in this repository holds a portfolio list, so no module can be scoped to a real site yet."
+      "note": "Implemented by the website registry (M9): data/website-registry.json holds two portfolios and synthetic websites on reserved domains, the owner adds real websites in this browser (localStorage smc.websites.v1), and assets/js/websites.js reads both to scope each module to a site. No private inventory is committed and no credential is stored."
     },
     {
       "id": "int-cms",
@@ -39,6 +40,15 @@
       "mode": "assisted",
       "purpose": "Read the rendered output and apply the content, template or metadata change a recommendation names.",
       "note": "No CMS API, credential or publishing permission exists here. A recommendation is read by a person and applied by hand; nothing may modify a live website."
+    },
+    {
+      "id": "int-crawl",
+      "name": "Website crawl",
+      "group": "analytics",
+      "state": "placeholder",
+      "mode": "automated",
+      "purpose": "Read a registered website's own pages the way a crawler does: robots directives, status codes, server and rendered HTML, canonicals, sitemaps, structured data and internal links.",
+      "note": "No crawl has been run against a registered website. The connector contract conn-generic-crawl in data/website-connectors.json records the auth-free read, the validation check and the failure handling; nothing here fetches a page."
     },
     {
       "id": "int-gsc",
@@ -112,7 +122,7 @@
       "categoryId": "moc-technical-accessibility",
       "priority": 10,
       "dependsOn": [],
-      "dataRequirements": ["int-portfolio", "int-cms", "int-gsc", "int-n8n"],
+      "dataRequirements": ["int-portfolio", "int-crawl", "int-cms", "int-gsc", "int-n8n"],
       "nodeIds": ["moc-technical-accessibility-robots-audit", "gseo-crawl-robots-txt", "gseo-crawl-noindex-behaviour", "bseo-crawl-robots-txt", "bseo-index-noindex", "moc-technical-accessibility-render-parity", "gseo-render-js-pipeline", "gseo-render-rendered-html", "bseo-render-js", "bseo-render-static", "caeo-eligibility-paywall"],
       "auditLogic": [
         "Fetch robots.txt and the robots meta directives for every URL the portfolio names.",
@@ -150,7 +160,7 @@
       "categoryId": "moc-indexing-canonicalisation",
       "priority": 20,
       "dependsOn": ["mod-technical-accessibility"],
-      "dataRequirements": ["int-portfolio", "int-cms", "int-gsc"],
+      "dataRequirements": ["int-portfolio", "int-crawl", "int-cms", "int-gsc"],
       "nodeIds": ["moc-indexing-canonicalisation-canonical-audit", "gseo-canonical-rel", "gseo-canonical-https", "bseo-canonical-rel", "bseo-canonical-params", "moc-indexing-canonicalisation-sitemap-hygiene", "gseo-discovery-sitemaps", "gseo-discovery-sitemaps-lastmod", "bseo-discovery-sitemaps"],
       "auditLogic": [
         "List every indexable URL in the sitemaps and compare it with the canonical each page declares.",
@@ -188,7 +198,7 @@
       "categoryId": "moc-internal-linking",
       "priority": 30,
       "dependsOn": ["mod-indexing-canonicalisation"],
-      "dataRequirements": ["int-portfolio", "int-cms", "int-content-builder"],
+      "dataRequirements": ["int-portfolio", "int-crawl", "int-cms", "int-content-builder"],
       "nodeIds": ["moc-internal-linking-descriptive-anchors", "gseo-links-internal", "gseo-links-anchor-text", "bseo-links-anchor"],
       "auditLogic": [
         "Crawl the internal links and record each link's target, anchor text and whether it is crawlable without JavaScript.",
@@ -226,7 +236,7 @@
       "categoryId": "moc-content-relevance",
       "priority": 40,
       "dependsOn": ["mod-indexing-canonicalisation"],
-      "dataRequirements": ["int-portfolio", "int-cms", "int-content-builder"],
+      "dataRequirements": ["int-portfolio", "int-crawl", "int-cms", "int-content-builder"],
       "nodeIds": ["moc-content-relevance-answer-first", "gseo-relevance-text-match", "gseo-quality-helpful-core", "gaeo-extraction-passage", "claeo-extraction-passage", "caeo-source-discovery-passages", "moc-content-relevance-entity-naming", "gseo-relevance-entities", "bseo-relevance-entities", "gaeo-entity-resolution", "caeo-entity-recognition", "claeo-entity-resolution"],
       "auditLogic": [
         "Compare each page's main content with the query and topic it targets: headings, the answer in the opening section, entity coverage.",
@@ -263,7 +273,7 @@
       "categoryId": "moc-structured-data",
       "priority": 50,
       "dependsOn": ["mod-content-relevance"],
-      "dataRequirements": ["int-portfolio", "int-cms", "int-gsc"],
+      "dataRequirements": ["int-portfolio", "int-crawl", "int-cms", "int-gsc"],
       "nodeIds": ["moc-structured-data-schema-coverage", "gaeo-entity-structured-data", "bseo-presentation-snippets", "bseo-relevance-entities"],
       "auditLogic": [
         "Inventory the structured-data types the site publishes and compare them with the entity and snippet types the research names.",
@@ -301,7 +311,7 @@
       "categoryId": "moc-authority-entity",
       "priority": 60,
       "dependsOn": ["mod-content-relevance"],
-      "dataRequirements": ["int-portfolio", "int-cms", "int-backlink-builder"],
+      "dataRequirements": ["int-portfolio", "int-crawl", "int-cms", "int-backlink-builder"],
       "nodeIds": ["moc-authority-entity-ownership-signals", "gseo-authority-expertise", "gseo-authority-site", "bseo-authority-verification", "bseo-authority-site", "claeo-entity-attribution"],
       "auditLogic": [
         "Check that authorship, ownership and identity claims on the site are verifiable and consistent.",
@@ -339,7 +349,7 @@
       "categoryId": "moc-page-experience",
       "priority": 70,
       "dependsOn": ["mod-technical-accessibility"],
-      "dataRequirements": ["int-portfolio", "int-cms", "int-gsc", "int-ga4"],
+      "dataRequirements": ["int-portfolio", "int-crawl", "int-cms", "int-gsc", "int-ga4"],
       "nodeIds": ["moc-page-experience-core-web-vitals", "gseo-experience-cwv", "gseo-experience-mobile", "bseo-experience-cwv", "bseo-experience-mobile"],
       "auditLogic": [
         "Collect the Core Web Vitals field and lab data for the site's templates and group it by template.",
@@ -377,7 +387,7 @@
       "categoryId": "moc-freshness",
       "priority": 80,
       "dependsOn": ["mod-indexing-canonicalisation"],
-      "dataRequirements": ["int-portfolio", "int-cms", "int-gsc", "int-n8n"],
+      "dataRequirements": ["int-portfolio", "int-crawl", "int-cms", "int-gsc", "int-n8n"],
       "nodeIds": ["moc-freshness-update-policy", "gseo-freshness-recrawl", "gseo-freshness-deserves", "bseo-freshness-recrawl", "bseo-discovery-indexnow", "gaeo-source-discovery-freshness", "claeo-source-discovery-freshness"],
       "auditLogic": [
         "Compare each page's visible update date, its structured-data date and its sitemap lastmod.",
@@ -415,7 +425,7 @@
       "categoryId": "moc-ai-extractability",
       "priority": 90,
       "dependsOn": ["mod-content-relevance"],
-      "dataRequirements": ["int-portfolio", "int-cms", "int-content-builder"],
+      "dataRequirements": ["int-portfolio", "int-crawl", "int-cms", "int-content-builder"],
       "nodeIds": ["moc-ai-extractability-self-contained-passages", "gaeo-extraction-passage", "gaeo-extraction-structure", "caeo-extraction-page-text", "claeo-extraction-structure", "moc-ai-extractability-comparison-tables", "caeo-extraction-tables"],
       "auditLogic": [
         "Extract the main content of each target page the way an assistant would: main text, headings, tables and lists.",
@@ -453,7 +463,7 @@
       "categoryId": "moc-ai-citability",
       "priority": 100,
       "dependsOn": ["mod-ai-extractability", "mod-authority-entity"],
-      "dataRequirements": ["int-portfolio", "int-cms", "int-backlink-builder", "int-ga4"],
+      "dataRequirements": ["int-portfolio", "int-crawl", "int-cms", "int-backlink-builder", "int-ga4"],
       "nodeIds": ["moc-ai-citability-first-party-evidence", "gaeo-corroboration-primary", "gaeo-reliability-corroboration", "caeo-reliability-source-eval", "claeo-corroboration-multi-source", "claeo-citation-native"],
       "auditLogic": [
         "List the claims a target page makes and whether each one carries a named, first-party or primary source.",

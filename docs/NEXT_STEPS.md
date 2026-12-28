@@ -1,6 +1,6 @@
 # NEXT STEPS
 
-## Milestone 2 — Evidence adjudication (recommended next)
+## Milestone 2 — Evidence adjudication (paused, not the next action)
 
 1. **Adjudicate Google SEO chain against primary sources.** Work category by category, in order: URL discovery, crawl
    accessibility, rendering, indexing, canonicalisation, query interpretation, candidate retrieval, intent, relevance,
@@ -73,6 +73,34 @@ Optional follow-ups, only on direction:
   checks).
 - Module wording review: `auditLogic` / `recommendations` / `verification` / `performance` on the 12 modules are
   declared definitions for review, tightened against the nodes they name as a data edit with no new nodes.
+
+## Milestone 9 — the Website Registry and Connectivity Framework (complete, 2026-12-28)
+
+Delivered: the permanent website registry (`data/website-registry.json`, `smc.website-registry.v1`) with its
+persistence contract, 16-field website interface, 2 portfolios and 3 **synthetic** websites on reserved domains; the
+connector contracts (`data/website-connectors.json`) for WordPress, WooCommerce, Shopify, Magento, a generic crawl,
+Search Console, GA4, Google Ads, Supabase and n8n, every one `untested`; the rules once in
+`assets/js/website-rules.js`; the browser-local store `smc.websites.v1` (`assets/js/website-store.js`); the
+`#/websites` and `#/websites/<website-id>` views (`assets/js/websites.js`); the bridge to the 12 optimisation modules,
+with `int-portfolio` **implemented** and `int-crawl` added; the architecture map's portfolio layer rebuilt (47 modules,
+nine layers). Reading today: `3 websites (3 synthetic) | 10 connectors · 0 tested | 0 connected sources | 0 of 36
+module-site pairs eligible | 10 integration interfaces · 1 implemented`. Sidebar: 24 destinations; chip "Milestone 9 ·
+Website registry". See `docs/ACTIVE_MILESTONE.md` and `docs/DECISIONS.md` D-028.
+
+Optional follow-ups, only on direction:
+
+- **The first real connection.** One connector on one website needs an owner-held read-only credential and the
+  validation check its contract states (`wordpress`, `woocommerce`, `shopify`, `magento` → `int-cms`; a crawl needs no
+  credential at all). Only a recorded read test (`validatedAt` + `testRef`) may set `connected`, and a synthetic record
+  may never carry it.
+- **The private backend, if the owner authorises it.** A Supabase project with tables for audit results, change
+  history and measurement snapshots, row-level security and a restricted key; any write needs a server or edge
+  function, because a browser cannot hold a service-role key. Until then the registry is synthetic-committed plus
+  browser-local.
+- A **crawl renderer** if the render comparison a module asks for is ever wanted: `conn-generic-crawl` sees the server
+  HTML only.
+- A human visual pass over `#/websites` at desktop and phone widths (verified headlessly: 73 checks).
+- **Milestone 10 is not started**: the next direction is the owner's.
 
 ## Milestone 6 — Research intake and experiment management (complete, 2026-12-27)
 

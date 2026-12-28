@@ -604,3 +604,70 @@ shows what stands between each module and running.
 "implemented" keeps the registry honest — it cannot become a second evidence ledger, and it cannot describe a module
 as built while the interfaces it needs are placeholders. Milestone 2 (evidence adjudication) stays paused: no claim,
 node status, evidence record or register entry was touched.
+
+## D-028 — The website registry is a portfolio of scopes: synthetic in the repository, private in the browser (2026-12-28)
+
+**Context:** the owner asked for the operational layer under the optimisation modules: a permanent website registry
+across multiple portfolios (e-commerce and backlink/content sites), a private persistence contract, the connectivity
+contracts for WordPress, WooCommerce, Shopify, Magento, a generic crawl, Search Console, GA4, Google Ads, Supabase and
+n8n, a Websites dashboard, and the bridge from a registered website to the 12 optimisation modules — with the explicit
+rule that no private website inventory, credential, customer information or sensitive performance data may be exposed
+through public GitHub Pages. **No Supabase or n8n infrastructure existed to reuse**: the only place either name
+appeared was as the M8 placeholder interfaces `int-supabase` and `int-n8n`, and the local Knowledge Base has neither.
+
+**Decision:** the registry is a scope record, not a result, and the private material never enters the repository.
+
+- **`data/website-registry.json`** (`smc.website-registry.v1`) holds a `persistence` contract (tier, backend,
+  `privateBackend` availability, committed file, browser key and five rules), the **16-field** `interface[]`, the
+  portfolios and the websites. Committed records must be **synthetic**: every committed domain must be an RFC 2606
+  reserved name (`.example`, `.test`, `.invalid`, `.localhost`, `example.com|net|org`) and `record` must be `synthetic`,
+  so a real inventory cannot be published here by accident. The owner's real websites live in
+  `localStorage smc.websites.v1`, added through the Add Website form, and are never committed or served.
+- **A credential is never stored anywhere.** A connection records `credentialState` (`none` | `owner-held`), never a
+  value, and `scripts/validate-data.mjs` walks both M9 files and refuses any credential-looking key
+  (`password`, `secret`, `token`, `apiKey`, `private_key`, `credentialValue`, `access_key`, `bearer`, `session_id`).
+  The same refusal applies to the Add Website input and to the connection controls in the browser store.
+- **Only a recorded read test can mark a connection `connected`.** `connected` needs `validatedAt`, `testRef` (what
+  was read) and `lastSuccessAt`; a synthetic record may never carry it; the browser store refuses the state outright
+  (`applyConnectionChange`), so the dashboard cannot claim a source works. Allowed owner states are `not-configured`,
+  `missing-credentials`, `blocked`, `error` and `disconnected`; a failed state needs the message that explains it.
+- **`data/website-connectors.json`** (`smc.website-connectors.v1`) holds the 16-field `connectorInterface[]` and **10
+  connectors** (`conn-*`, permanent) mapped to the M8 integration interfaces: WordPress, WooCommerce, Shopify and
+  Magento → `int-cms`; a generic crawl → the **new** `int-crawl`; Search Console → `int-gsc`; GA4 → `int-ga4`; Google
+  Ads → `int-google-ads`; Supabase → `int-supabase`; n8n → `int-n8n`. Each declares the auth method, its requirements,
+  the permissions it asks for (read-only; customer and order endpoints excluded), what it may read, what it must not
+  read, the validation check, the error handling and `testStatus`. Every connector is **`untested`**: a `read-verified`
+  connector must carry `testedAt` and `testRef`, and no other connector may carry them, so the label cannot be typed in
+  as a claim.
+- **`data/optimisation-modules.json` extended, not rewritten.** `int-portfolio` — "the list of sites a module is scoped
+  to" — becomes **implemented** (`implementedBy: "assets/js/websites.js"`): the first real integration interface, which
+  M8's follow-up list asked for. `int-crawl` is added as a placeholder and to the 10 modules that read the site, so the
+  registry now reads `10 integration interfaces · 1 implemented`, the plan still `12 planned | 1 awaiting data | 11
+  waiting on a dependency | 0 executable`. Nothing becomes executable.
+- **The rules live once in `assets/js/website-rules.js`**: id patterns, `normaliseDomain`, `isSyntheticDomain`,
+  `nextWebsiteId`, `findDuplicateWebsite`, `validateWebsiteInput`, `applyConnectionChange`, `connectorsForWebsite`,
+  `dataAvailability`, `connectionCounts`, `moduleEngines`, `moduleEligibility`, `outstandingRequirements`,
+  `auditReadiness`, `registrySummary` and the label/badge maps. `scripts/validate-data.mjs`,
+  `scripts/test-website-rules.mjs` and `assets/js/websites.js` all import it; eligibility reuses `planModules` and
+  `integrationIndex` from `module-rules.js` rather than restating the plan.
+- **Eligibility is "the data is in place for this site", never "it runs".** A module is relevant to a website when the
+  engines its research nodes name (derived from the chain prefixes) meet the website's engines; it is eligible when
+  every interface it needs is covered for that site — implemented in the module registry or served by a connected
+  connector — and every dependency is eligible too. Eligibility never sets `executable`: a planned module stays
+  planned, and registering a website connects nothing.
+- **`#/websites` and `#/websites/<website-id>`** (`assets/js/websites.js`) derive everything at render time: digest,
+  persistence contract, portfolios, registry with `aria-pressed` portfolio filters, Add Website form, data availability
+  matrix, module eligibility matrix, connector contracts, and a detail view with audit readiness and history, the
+  outstanding data requirements, connections with their contract and the owner's controls (browser records only), and
+  module eligibility module by module. The view writes nothing to a chain, an evidence record or the register; the
+  architecture map's portfolio layer is rebuilt around it (four modules, 47 modules across nine layers).
+- **Milestone 6 was verified, not expanded.** The private intake still lives only in the browser and the Knowledge
+  Base ledger stays machine-local; no server-side intake store was added.
+
+**Why:** the website is the thing every optimisation module is scoped to, so the registry has to exist before any
+connector can be real — but a public repository is the wrong place for the owner's inventory. Making "synthetic only"
+and "no credential value" structural (a reserved-domain rule and a refused-key scan) means privacy does not depend on
+anyone remembering it, and making `connected` / `read-verified` reachable only through a recorded read test means the
+dashboard cannot flatter itself. Milestone 2 (evidence adjudication) stays paused: no claim, node status, evidence
+record or register entry was touched.
+

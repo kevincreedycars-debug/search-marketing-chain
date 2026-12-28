@@ -7,6 +7,9 @@ data/                     research content (source of truth, edited by agents/As
   chains/*.json           one file per engine chain
   master-optimisation.json optimisation actions + cross-engine links
   evidence.json           evidence records referenced by node.evidence
+  optimisation-modules.json the 15-field module interface, 10 integration interfaces and 12 modules (M8)
+  website-registry.json  the website registry: persistence contract, 16-field interface, portfolios, synthetic websites (M9)
+  website-connectors.json the connector contracts for 10 platforms and data sources (M9)
   research/               repository-backed validated research register
     research-register.json validated research entries (app-allocated RES-#### ids)
     sources.json          source registry: repositories[] + sources[] with measured connection status
@@ -14,8 +17,13 @@ data/                     research content (source of truth, edited by agents/As
 assets/
   css/app.css             design system
   js/app.js               router, shell, sidebar counters, drawer/sheet, toasts
-  js/architecture.js      architecture map (default route): nine layers, 45 modules, derived maturity,
+  js/architecture.js      architecture map (default route): nine layers, 47 modules, derived maturity,
                           per-layer rails and travelling-light flows, module expand/collapse
+  js/module-rules.js      optimisation-module interface rules: plan order, states, evidence reading, labels (M8)
+  js/optimisation-modules.js the Optimisation Modules view: digest, plan, integration interfaces, module interface (M8)
+  js/website-rules.js     website registry rules: domains, ids, duplicates, validation, connections, eligibility (M9)
+  js/website-store.js     browser-local website registry (localStorage smc.websites.v1), never the committed file (M9)
+  js/websites.js          the Websites view: portfolios, registry, Add Website, matrices, contracts, detail (M9)
   js/chain-view.js        chain stage rendering, connectors, search, filters, zoom, node selection
   js/evidence-panel.js    right-hand contextual evidence panel
   js/research-store.js    localStorage research store + export/import
@@ -329,6 +337,95 @@ Counting vocabulary, kept identical in the collector, the validator and the view
 - `added` / `revised` — new records and existing records whose reported details changed; `totals.records` — the record
   count across the repository files after the run (713 today).
 
+### Website registry and connector contracts (M9)
+
+Two committed files describe the sites the optimisation modules are scoped to; the owner's real inventory stays in the
+browser store `smc.websites.v1`.
+
+```jsonc
+// data/website-registry.json — smc.website-registry.v1
+{
+  "schema": "smc.website-registry.v1", "version": 1, "updated": "2026-12-28",
+  "name": "Website registry", "purpose": "…", "note": "…",
+  "persistence": {
+    "tier": "synthetic-committed",              // synthetic-committed | browser-local | private-backend
+    "backend": "none",
+    "privateBackend": { "available": false, "provider": "supabase", "status": "not-configured", "note": "…" },
+    "committedFile": "data/website-registry.json",
+    "browserKey": "smc.websites.v1",
+    "rules": ["The committed registry holds synthetic records only …", "…"]
+  },
+  "interface": [ { "key": "domain", "label": "Domain", "kind": "domain", "required": true, "note": "…" } ],
+  "portfolios": [ { "id": "pf-ecommerce", "name": "E-commerce portfolio", "kind": "ecommerce", "description": "…" } ],
+  "websites": [
+    {
+      "id": "web-northwind-gear",              // web-<slug>, permanent
+      "name": "Northwind Gear",
+      "domain": "northwind-gear.example",      // bare host; committed records must use a reserved name
+      "record": "synthetic",                   // synthetic in the file; browser-local in smc.websites.v1
+      "portfolioId": "pf-ecommerce",
+      "stack": { "cms": "wordpress", "commerce": "woocommerce" },
+      "type": "ecommerce-store",
+      "objectives": ["organic-revenue", "ai-citations"],
+      "markets": ["United Kingdom"], "languages": ["en-GB"],
+      "engines": ["google-seo", "bing-seo", "google-aeo"],
+      "connections": [
+        { "connector": "conn-gsc", "status": "missing-credentials", "credentialState": "none",
+          "requirement": "Read-only Search Console access to the property (webmasters.readonly).",
+          "error": "", "lastAttemptedAt": null, "lastSuccessAt": null, "validatedAt": null, "testRef": "", "note": "…" }
+      ],
+      "history": [],                           // audit / change references; empty until one is recorded
+      "notes": "…", "addedAt": "2026-12-28", "lastReviewed": "2026-12-28"
+    }
+  ]
+}
+```
+
+`status` is one of `connected`, `blocked`, `missing-credentials`, `not-configured`, `error`, `disconnected`,
+`manual`. `connected` needs `validatedAt`, `testRef` and `lastSuccessAt`, and a synthetic record may never carry it;
+the browser store refuses `connected` outright. A failed state needs the message that explains it. A
+credential-looking key is refused anywhere in either file — a connection records `credentialState`
+(`none` | `owner-held`), never a value.
+
+```jsonc
+// data/website-connectors.json — smc.website-connectors.v1
+{
+  "schema": "smc.website-connectors.v1", "version": 1, "updated": "2026-12-28",
+  "connectorInterface": [ { "key": "testStatus", "label": "Test status", "kind": "enum", "required": true, "note": "…" } ],
+  "connectors": [
+    {
+      "id": "conn-wordpress", "name": "WordPress", "kind": "cms",      // cms | commerce | crawl | search-console | analytics | ads | platform
+      "interface": "int-cms",                                           // the M8 integration interface it serves
+      "platforms": ["wordpress"],                                       // [] = applies to every website
+      "access": "read-only",
+      "auth": { "method": "…", "requirements": ["…"], "permissions": ["…"], "credentialStorage": "Owner-held only …" },
+      "data": ["…"], "notCovered": ["…"],
+      "validation": { "check": "…", "success": "…", "failure": "…" },
+      "errorHandling": ["…"],
+      "testStatus": "untested",                 // untested | fixture-tested | read-verified | failed
+      "testNotes": "…", "limitations": ["…"]
+    }
+  ]
+}
+```
+
+A `read-verified` connector must carry `testedAt` and `testRef`; no other connector may carry them. All ten connectors
+are `untested` today: nothing in this repository reads a live property.
+
+```jsonc
+// localStorage smc.websites.v1 — the owner's own websites (assets/js/website-store.js)
+{ "version": 1, "schema": "smc.website-registry.local.v1", "savedAt": "…", "websites": [ { "id": "web-…", "record": "browser-local", "…": "…" } ] }
+```
+
+The rules live once in `assets/js/website-rules.js` (`normaliseDomain`, `isSyntheticDomain`, `nextWebsiteId`,
+`findDuplicateWebsite`, `validateWebsiteInput`, `applyConnectionChange`, `connectorsForWebsite`, `dataAvailability`,
+`connectionCounts`, `moduleEngines`, `moduleEligibility`, `outstandingRequirements`, `auditReadiness`,
+`registrySummary`). `moduleEligibility` reuses `planModules` and `integrationIndex` from `assets/js/module-rules.js`, so
+the plan and the bridge cannot disagree: a module is eligible for a website when every integration interface it needs
+is covered for that site (implemented in the M8 registry, or served by a connected connector) and every dependency is
+eligible too. Eligible means "its data is in place for a future audit"; it never makes a planned module executable
+(`docs/DECISIONS.md` D-028).
+
 ## Rendering approach
 
 - **No build step.** Native ES modules, loaded from `index.html`. Works on GitHub Pages as-is.
@@ -346,6 +443,9 @@ Counting vocabulary, kept identical in the collector, the validator and the view
 ## Research persistence
 
 - `assets/js/research-store.js` owns `localStorage["smc.research.v1"]`.
+- `assets/js/website-store.js` owns `localStorage["smc.websites.v1"]` — the owner's own websites (M9). The committed
+  registry `data/website-registry.json` holds synthetic records only, and a credential is never stored in either place
+  (`docs/DECISIONS.md` D-028).
 - `assets/js/research-papers.js` owns `localStorage["smc.papers.draft.v1"]` (one in-progress paper draft). The pending
   import list is memory only, so a reload restores the draft but never re-queues an uncommitted import.
 - Records: `id`, `title`, `url`, `addedAt`, `engines[]`, `status` (`pending` | `under-review` | `ingested`), `notes`,

@@ -52,6 +52,8 @@ export const state = {
   researchProgress: null,
   experiments: null,
   modules: null,
+  websites: null,
+  connectors: null,
   repositories: new Map(),
   templates: new Map()
 };
@@ -162,6 +164,23 @@ export async function loadAll() {
   } catch (error) {
     state.modules = null;
     console.warn('Optimisation module registry unavailable:', error);
+  }
+
+  // The website registry and the connector contracts (M9) are committed data files that the owner
+  // writes. The committed registry holds synthetic records only; the owner's own websites live in
+  // localStorage smc.websites.v1 (assets/js/website-store.js). Both loads are optional: without them
+  // the websites view says the registry is missing rather than inventing a site or a connector.
+  try {
+    state.websites = await fetchJson('data/website-registry.json');
+  } catch (error) {
+    state.websites = null;
+    console.warn('Website registry unavailable:', error);
+  }
+  try {
+    state.connectors = await fetchJson('data/website-connectors.json');
+  } catch (error) {
+    state.connectors = null;
+    console.warn('Website connector contracts unavailable:', error);
   }
 
   await loadRepositories();

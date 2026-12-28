@@ -1383,6 +1383,79 @@ body.intake-open { overflow: hidden; }
   .conn-flow { animation: none; opacity: 0.45; }
 }
 
+/* ---------- Website registry (M9) ---------- */
+
+.site-view { display: flex; flex-direction: column; gap: 18px; max-width: 1180px; }
+.site-intro { position: relative; overflow: hidden; margin-top: 0; padding: 20px 20px 18px; }
+.site-eyebrow { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #6EE7B7; }
+.site-title { font-size: 22px; letter-spacing: -0.02em; margin: 4px 0 10px; }
+.site-lede { font-size: 13px; color: var(--text-2); max-width: 92ch; line-height: 1.55; }
+.site-lede-quiet { margin-top: 8px; color: var(--muted); }
+.site-digest { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.site-digest .chip { white-space: normal; }
+.site-rules { margin: 12px 0 0 16px; padding: 0; font-size: 12.5px; color: var(--text-2); line-height: 1.55; max-width: 92ch; }
+.site-rules li { margin-top: 4px; }
+.site-backend-note { margin-top: 12px; }
+.site-caveat { font-size: 11.5px; color: var(--muted); margin-top: 8px; max-width: 92ch; line-height: 1.5; }
+.site-import-label { position: relative; overflow: hidden; cursor: pointer; display: inline-flex; align-items: center; }
+.site-import-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.site-portfolios .record-head,
+.site-list .record-head { flex-wrap: wrap; gap: 6px 10px; }
+.site-description { font-size: 12.5px; color: var(--text-2); margin-top: 8px; max-width: 92ch; line-height: 1.55; }
+.site-members { margin-top: 8px; }
+.site-empty { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.site-filters { margin-bottom: 4px; }
+.site-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+.site-form .field { margin-bottom: 10px; }
+.site-error { margin: 6px 0 10px 16px; padding: 0; font-size: 12.5px; color: var(--suspected); line-height: 1.5; }
+.site-matrix-wrap { overflow-x: auto; margin-top: 12px; border: 1px solid var(--edge-soft); border-radius: 10px; }
+.site-matrix { border-collapse: collapse; width: 100%; font-size: 12px; color: var(--text-2); }
+.site-matrix th,
+.site-matrix td { padding: 8px 10px; border-bottom: 1px solid #161D24; text-align: left; vertical-align: top; }
+.site-matrix thead th {
+  font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap;
+}
+.site-matrix thead th a { color: var(--text-2); text-decoration: none; }
+.site-matrix tbody th { color: var(--text); font-weight: 600; min-width: 170px; }
+.site-matrix tbody tr:last-child th,
+.site-matrix tbody tr:last-child td { border-bottom: 0; }
+.site-matrix .badge { white-space: nowrap; }
+.site-matrix-id { display: block; font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 2px; }
+.site-na { color: var(--muted); }
+.site-conn-toggle { margin-top: 10px; }
+.site-conn-body { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #1E2831; }
+.site-connection .site-conn-controls { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.site-connection .site-conn-controls .field { margin-bottom: 0; min-width: 180px; flex: 1 1 180px; }
+.site-failure { font-size: 12px; color: var(--suspected); margin-top: 6px; max-width: 92ch; line-height: 1.5; }
+.site-history { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.site-history-item { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: baseline; font-size: 12.5px; color: var(--text-2); }
+.site-module-needs { margin-top: 8px; }
+.site-module-needs .chip,
+.site-req-connectors .chip { white-space: normal; max-width: 100%; word-break: break-word; }
+.site-reasons { margin-top: 10px; }
+.site-detail-head .site-back { color: #6EE7B7; text-decoration: none; font-size: 11.5px; letter-spacing: 0.12em; }
+.site-detail-lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.site-detail-badges { margin-top: 4px; }
+
+@media (max-width: 1080px) {
+  .site-view { gap: 14px; }
+  .site-intro { padding: 16px 16px 14px; }
+  .site-detail-lists { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .site-title { font-size: 19px; }
+  .site-lede { font-size: 12.5px; }
+  .site-form-grid { grid-template-columns: 1fr; }
+  .site-form .btn-primary { min-height: 44px; width: 100%; }
+  .site-conn-toggle { min-height: 40px; width: 100%; }
+  .site-filter { min-height: 40px; }
+  .site-card .record-controls .btn { min-height: 40px; }
+  .site-matrix { font-size: 11.5px; }
+  .site-matrix th,
+  .site-matrix td { padding: 7px 8px; }
+}
+
 
 
 

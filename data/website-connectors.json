@@ -1,0 +1,469 @@
+{
+  "schema": "smc.website-connectors.v1",
+  "version": 1,
+  "updated": "2026-12-28",
+  "name": "Website connector contracts",
+  "purpose": "What every connector a registered website can use needs to authenticate, what it may read, which permissions it requires, how a connection is validated and what happens when it fails.",
+  "note": "Every connector here is a declared contract, not a working integration. No credential exists in this repository, no request has been made to a live site or property, and every testStatus is untested. A connector becomes read-verified only when a recorded read test names what was read. Nothing in this file connects to anything, and no credential value is ever stored here: a connector names where a credential is kept, never what it is.",
+  "connectorInterface": [
+    { "key": "id", "label": "Connector id", "kind": "id", "required": true, "note": "Permanent, conn-<slug>, never re-used." },
+    { "key": "name", "label": "Connector name", "kind": "string", "required": true, "note": "Plain-language name of the platform or source." },
+    { "key": "kind", "label": "Kind", "kind": "enum", "required": true, "note": "cms, commerce, crawl, search-console, analytics, ads or platform." },
+    { "key": "interface", "label": "Integration interface", "kind": "integration", "required": true, "note": "The M8 integration interface in data/optimisation-modules.json this connector serves." },
+    { "key": "platforms", "label": "Platforms", "kind": "list", "required": true, "note": "The website platforms this connector serves. An empty list means it applies to every registered website." },
+    { "key": "access", "label": "Access", "kind": "enum", "required": true, "note": "read-only: every connector is read-only today, and none asks for a write permission." },
+    { "key": "auth", "label": "Authentication", "kind": "object", "required": true, "note": "method, requirements, permissions and credentialStorage. Never a credential value." },
+    { "key": "data", "label": "Available data", "kind": "list", "required": true, "note": "What the connector can read, in plain words." },
+    { "key": "notCovered", "label": "Not covered", "kind": "list", "required": true, "note": "What the connector must not read, customer information included." },
+    { "key": "validation", "label": "Connection validation", "kind": "object", "required": true, "note": "check, success and failure: how a connection is proved to work and what a failure produces." },
+    { "key": "errorHandling", "label": "Error handling", "kind": "list", "required": true, "note": "What each failure means and which connection state it produces." },
+    { "key": "testStatus", "label": "Test status", "kind": "enum", "required": true, "note": "untested, fixture-tested, read-verified or failed: what has actually been tested." },
+    { "key": "testedAt", "label": "Tested on", "kind": "date", "required": false, "note": "Only a read-verified connector carries the date it read, and no connector is read-verified today." },
+    { "key": "testRef", "label": "Test reference", "kind": "string", "required": false, "note": "Only a read-verified connector carries what it read: the property, the URL or the request, recorded when the test ran." },
+    { "key": "testNotes", "label": "Test notes", "kind": "string", "required": true, "note": "What was tested and how far it went." },
+    { "key": "limitations", "label": "Limitations", "kind": "list", "required": true, "note": "What the connector cannot do even when it is connected." }
+  ],
+  "connectors": [
+    {
+      "id": "conn-wordpress",
+      "name": "WordPress",
+      "kind": "cms",
+      "interface": "int-cms",
+      "platforms": ["wordpress"],
+      "access": "read-only",
+      "auth": {
+        "method": "A WordPress Application Password for a user that may only read (WordPress 5.6 and later), sent over HTTPS.",
+        "requirements": [
+          "The website URL, which is already the registered domain",
+          "A WordPress user whose role may read and nothing else",
+          "An application password created for that user, held by the owner"
+        ],
+        "permissions": ["Read posts, pages, media metadata, menus and site settings. No write, and no plugin, theme or user administration."],
+        "credentialStorage": "Owner-held only. Never in this repository and never in the browser store: the registry records a credential state, never a value."
+      },
+      "data": [
+        "Pages and posts: status, slug, dates and rendered content",
+        "Media metadata, not the image files",
+        "Menus and their items",
+        "Site settings: title, tagline and permalink structure"
+      ],
+      "notCovered": [
+        "Theme and plugin file contents",
+        "Server or access logs",
+        "Traffic and ranking data"
+      ],
+      "validation": {
+        "check": "One read-only request for a single page through the WordPress REST API.",
+        "success": "The request answers with a JSON object that names that page.",
+        "failure": "A refusal, a redirect to a login form or a network error is recorded on the connection as its message and the connection stays non-operational."
+      },
+      "errorHandling": [
+        "Refused (401 or 403): the application password is missing or the user lacks the read capability — missing-credentials or blocked, with the message recorded",
+        "Server error or timeout: recorded as error with its message; nothing is retried automatically",
+        "Application Passwords disabled by the host: recorded as blocked with that reason"
+      ],
+      "testStatus": "untested",
+      "testNotes": "No credential exists in this repository and no request was made to a live site.",
+      "limitations": [
+        "Some hosts disable Application Passwords or block the REST API.",
+        "A page builder may keep content outside the page record, so the rendered URL still has to be read by the crawl connector."
+      ]
+    },
+    {
+      "id": "conn-woocommerce",
+      "name": "WooCommerce",
+      "kind": "commerce",
+      "interface": "int-cms",
+      "platforms": ["woocommerce"],
+      "access": "read-only",
+      "auth": {
+        "method": "A WooCommerce REST API consumer key and secret with read permissions, sent over HTTPS.",
+        "requirements": [
+          "The website URL",
+          "A consumer key created with read permissions only",
+          "The matching consumer secret, held by the owner"
+        ],
+        "permissions": ["Read products, product categories, attributes and stock status. Order and customer endpoints are out of scope: no customer information is read."],
+        "credentialStorage": "Owner-held only. Never in this repository and never in the browser store: the registry records a credential state, never a value."
+      },
+      "data": [
+        "Products: name, slug, status, categories, attributes and stock status",
+        "Product categories and their descriptions",
+        "Store settings that describe the catalogue, such as currency and permalinks"
+      ],
+      "notCovered": [
+        "Orders, customers, addresses and any other personal data",
+        "Payments and revenue",
+        "Theme templates"
+      ],
+      "validation": {
+        "check": "One read-only request for a single product through the WooCommerce REST API.",
+        "success": "The request answers with a JSON object that names that product.",
+        "failure": "A refusal or a network error is recorded on the connection as its message and the connection stays non-operational."
+      },
+      "errorHandling": [
+        "Refused (401 or 403): the key is missing, revoked or lacks the read permission — missing-credentials or blocked, with the message recorded",
+        "Server error or timeout: recorded as error with its message; nothing is retried automatically",
+        "REST API disabled by a security plugin: recorded as blocked with that reason"
+      ],
+      "testStatus": "untested",
+      "testNotes": "No credential exists in this repository and no request was made to a live store.",
+      "limitations": [
+        "WooCommerce has no public read API for orders that excludes customer data, so order endpoints are deliberately never requested.",
+        "Products with variations may need one request per variation to describe the catalogue completely."
+      ]
+    },
+    {
+      "id": "conn-shopify",
+      "name": "Shopify",
+      "kind": "commerce",
+      "interface": "int-cms",
+      "platforms": ["shopify"],
+      "access": "read-only",
+      "auth": {
+        "method": "A custom app installed on the store, with a read-only Admin API access token and only the read scopes the catalogue and content need.",
+        "requirements": [
+          "The store's myshopify domain and its public domain",
+          "A custom app installed on that store",
+          "A read-only Admin API access token, held by the owner"
+        ],
+        "permissions": ["Read-only scopes for content and products (read_content, read_products). No write scope is requested, and no customer or order scope is requested."],
+        "credentialStorage": "Owner-held only. Never in this repository and never in the browser store: the registry records a credential state, never a value."
+      },
+      "data": [
+        "Online-store pages",
+        "Blogs and their articles",
+        "Products and collections: handle, title, status and URL",
+        "URL redirects"
+      ],
+      "notCovered": [
+        "Customers, orders, payments and any other personal data",
+        "Theme file contents",
+        "Metafields beyond the ones the requested resources return"
+      ],
+      "validation": {
+        "check": "One read-only request for a single page through the Admin API.",
+        "success": "The request answers with a JSON object that names that page.",
+        "failure": "A refusal or a network error is recorded on the connection as its message and the connection stays non-operational."
+      },
+      "errorHandling": [
+        "Refused (401 or 403): the token is missing, revoked or lacks the scope — missing-credentials or blocked, with the message recorded",
+        "Rate limited (429): recorded as error with the message; no retry loop",
+        "Server error or timeout: recorded as error with its message"
+      ],
+      "testStatus": "untested",
+      "testNotes": "No credential exists in this repository and no request was made to a live store.",
+      "limitations": [
+        "The Admin API is versioned and a version is retired on a published schedule, so the token has to be re-checked against the current version.",
+        "A store on a custom domain can serve URLs the API does not list; the crawl connector is what reads those."
+      ]
+    },
+    {
+      "id": "conn-magento",
+      "name": "Magento",
+      "kind": "commerce",
+      "interface": "int-cms",
+      "platforms": ["magento"],
+      "access": "read-only",
+      "auth": {
+        "method": "A Magento 2 integration access token from an integration whose role may only read, over the REST API.",
+        "requirements": [
+          "The store URL",
+          "An integration created in the admin with a read-only role",
+          "Its access token, held by the owner"
+        ],
+        "permissions": ["Read the catalogue and CMS content: products, categories, attributes, pages and blocks. No write role, and customer and order resources are not in the role."],
+        "credentialStorage": "Owner-held only. Never in this repository and never in the browser store: the registry records a credential state, never a value."
+      },
+      "data": [
+        "Products and categories with their URL keys and status",
+        "CMS pages and blocks",
+        "Store views and base URLs"
+      ],
+      "notCovered": [
+        "Customers, orders, quotes and carts",
+        "Sales and payment data",
+        "Admin configuration beyond the store views the role may read"
+      ],
+      "validation": {
+        "check": "One read-only request for a single product through the REST API.",
+        "success": "The request answers with a JSON object that names that product.",
+        "failure": "A refusal or a network error is recorded on the connection as its message and the connection stays non-operational."
+      },
+      "errorHandling": [
+        "Refused (401 or 403): the token is missing, expired or the role lacks the read resource — missing-credentials or blocked, with the message recorded",
+        "Server error or timeout: recorded as error with its message; nothing is retried automatically",
+        "A store with the REST API disabled: recorded as blocked with that reason"
+      ],
+      "testStatus": "untested",
+      "testNotes": "No credential exists in this repository and no request was made to a live store.",
+      "limitations": [
+        "Integration tokens expire, so a connection has to be re-validated rather than assumed.",
+        "Multi-store installations answer per store view, so one website can need several reads."
+      ]
+    },
+    {
+      "id": "conn-generic-crawl",
+      "name": "Generic website crawl",
+      "kind": "crawl",
+      "interface": "int-crawl",
+      "platforms": [],
+      "access": "read-only",
+      "auth": {
+        "method": "None: a public read with a declared crawler user agent that obeys robots.txt. No credential is used or accepted.",
+        "requirements": [
+          "The registered domain",
+          "A declared user agent",
+          "robots.txt permission for the paths to be read"
+        ],
+        "permissions": ["Public pages only. No login, no admin path, no form submission and no write request."],
+        "credentialStorage": "Not applicable: a crawl uses no credential, so there is nothing to store."
+      },
+      "data": [
+        "robots.txt and meta robots directives",
+        "Status codes and response headers",
+        "The server HTML and the rendered HTML of each audited URL",
+        "Canonical, hreflang and structured-data markup",
+        "XML sitemaps",
+        "Internal links and their anchor text"
+      ],
+      "notCovered": [
+        "Anything behind a login",
+        "Traffic, conversion or ranking data",
+        "JavaScript rendering unless a renderer is added later"
+      ],
+      "validation": {
+        "check": "Fetch robots.txt and one public URL with the declared user agent.",
+        "success": "robots.txt is read and the URL answers with a document body.",
+        "failure": "A robots disallow, a refusal or a network error is recorded on the connection and the crawl stops for that host."
+      },
+      "errorHandling": [
+        "robots.txt disallow: blocked, with the directive recorded",
+        "Refused (403) or rate limited (429): blocked with the status recorded; no retry loop",
+        "Server error or timeout: error with the message recorded"
+      ],
+      "testStatus": "untested",
+      "testNotes": "No crawl has been run against any registered website; nothing in this repository fetches a page.",
+      "limitations": [
+        "Without a renderer a crawl sees the server HTML only, and the render comparison a module needs would have to be added.",
+        "A crawl is a reading of public output: it proves nothing about ranking or deployment."
+      ]
+    },
+    {
+      "id": "conn-gsc",
+      "name": "Google Search Console",
+      "kind": "search-console",
+      "interface": "int-gsc",
+      "platforms": [],
+      "access": "read-only",
+      "auth": {
+        "method": "OAuth 2.0 for a Google account, or a service account added as a user of the property, with the read-only scope https://www.googleapis.com/auth/webmasters.readonly.",
+        "requirements": [
+          "A verified Search Console property for the website",
+          "A Google Cloud project with the Search Console API enabled",
+          "An OAuth client or a service account, held by the owner"
+        ],
+        "permissions": ["Read-only access to the property: search analytics, sitemaps, URL inspection and the property list."],
+        "credentialStorage": "Owner-held only. Never in this repository and never in the browser store: the registry records a credential state, never a value."
+      },
+      "data": [
+        "Query and page performance: clicks, impressions, CTR and position",
+        "Sitemap status and errors",
+        "URL inspection for a single URL, as the API reports it",
+        "The list of properties the credential can read"
+      ],
+      "notCovered": [
+        "Ranking factors or weighting: the API reports outcomes, not causes",
+        "Any change to the property: no sitemap submission and no indexing request"
+      ],
+      "validation": {
+        "check": "List the properties the credential can read.",
+        "success": "The registered domain is in the returned property list.",
+        "failure": "An authorisation error or a property that is not listed is recorded on the connection as its message and the connection stays non-operational."
+      },
+      "errorHandling": [
+        "Refused (401 or 403): the credential is absent, revoked or not a user of the property — missing-credentials or blocked, with the message recorded",
+        "Quota exceeded (429): recorded as error with the message; no retry loop",
+        "Server error or timeout: recorded as error with its message"
+      ],
+      "testStatus": "untested",
+      "testNotes": "No OAuth client, service account or API call exists in this repository.",
+      "limitations": [
+        "Search Console reports a sample of the data and withholds some queries for privacy, so a report is never the complete picture.",
+        "A property has to be verified for the exact URL form the site uses (domain or URL prefix)."
+      ]
+    },
+    {
+      "id": "conn-ga4",
+      "name": "Google Analytics 4",
+      "kind": "analytics",
+      "interface": "int-ga4",
+      "platforms": [],
+      "access": "read-only",
+      "auth": {
+        "method": "OAuth 2.0 or a service account with the read-only scope https://www.googleapis.com/auth/analytics.readonly on the GA4 property, read through the Data API.",
+        "requirements": [
+          "A GA4 property for the website",
+          "A Google Cloud project with the Analytics Data API enabled",
+          "Viewer access to the property for the account or service account, held by the owner"
+        ],
+        "permissions": ["Read-only reports: landing pages, sessions, engagement and conversions. No edit access to the property."],
+        "credentialStorage": "Owner-held only. Never in this repository and never in the browser store: the registry records a credential state, never a value."
+      },
+      "data": [
+        "Landing-page sessions and engagement",
+        "Channel grouping",
+        "Key events or conversions, where they are configured"
+      ],
+      "notCovered": [
+        "Individual user data: the reports are aggregates and no user-level export is requested",
+        "Any change to the property or its data"
+      ],
+      "validation": {
+        "check": "List the GA4 properties the credential can read.",
+        "success": "A property for the registered domain is in the returned list.",
+        "failure": "An authorisation error or a property that is not listed is recorded on the connection as its message and the connection stays non-operational."
+      },
+      "errorHandling": [
+        "Refused (401 or 403): the credential is absent, revoked or lacks access to the property — missing-credentials or blocked, with the message recorded",
+        "Quota exceeded (429): recorded as error with the message; no retry loop",
+        "Server error or timeout: recorded as error with its message"
+      ],
+      "testStatus": "untested",
+      "testNotes": "No GA4 property, service account or API call is configured in this repository.",
+      "limitations": [
+        "GA4 data is sampled or thresholded in some reports, so a metric can be absent for a small property.",
+        "Conversion reporting depends on key events the owner has defined; a missing event is reported as missing, never estimated."
+      ]
+    },
+    {
+      "id": "conn-google-ads",
+      "name": "Google Ads",
+      "kind": "ads",
+      "interface": "int-google-ads",
+      "platforms": [],
+      "access": "read-only",
+      "auth": {
+        "method": "OAuth 2.0 with the scope https://www.googleapis.com/auth/adwords, plus a developer token approved by Google for the account.",
+        "requirements": [
+          "A Google Ads account with access to the customer to be read",
+          "An approved developer token",
+          "An OAuth client and a refresh token, held by the owner"
+        ],
+        "permissions": ["Read-only reports: campaign, ad group, keyword and search-term performance, aggregated at reporting level."],
+        "credentialStorage": "Owner-held only. Never in this repository and never in the browser store: the registry records a credential state, never a value."
+      },
+      "data": [
+        "Campaign and ad-group aggregate metrics",
+        "Keyword and search-term performance",
+        "Final URLs and landing pages"
+      ],
+      "notCovered": [
+        "Billing details and payment information",
+        "Any change to a campaign, budget, bid or ad"
+      ],
+      "validation": {
+        "check": "A basic read of the customer the credential can reach.",
+        "success": "The customer is returned and the developer token is accepted.",
+        "failure": "An authorisation or developer-token error is recorded on the connection as its message and the connection stays non-operational."
+      },
+      "errorHandling": [
+        "Refused (401 or 403): the credential or the developer token is missing or not approved — missing-credentials or blocked, with the message recorded",
+        "Quota exceeded (429): recorded as error with the message; no retry loop",
+        "Server error or timeout: recorded as error with its message"
+      ],
+      "testStatus": "untested",
+      "testNotes": "No Ads account, developer token or API call is configured in this repository.",
+      "limitations": [
+        "A developer token has to be approved by Google before any read succeeds, which is an owner action.",
+        "Ads reports describe paid demand: they are read beside organic data, never as a substitute for it."
+      ]
+    },
+    {
+      "id": "conn-supabase",
+      "name": "Supabase",
+      "kind": "platform",
+      "interface": "int-supabase",
+      "platforms": [],
+      "access": "read-only",
+      "auth": {
+        "method": "A Supabase project URL and a restricted key: row-level security decides what a request may read. A service-role key is never used in a browser and never stored here.",
+        "requirements": [
+          "A Supabase project, which does not exist yet",
+          "Tables for audit results, change history and dated measurement snapshots",
+          "Row-level security rules and a restricted key, held by the owner"
+        ],
+        "permissions": ["Read, and for a store write, only the tables the persistence contract names. The service-role key is never used from a browser."],
+        "credentialStorage": "Owner-held only. Never in this repository and never in the browser store: the registry records a credential state, never a value."
+      },
+      "data": [
+        "Audit results, one row per audit and website",
+        "Change history: what changed, on which page, on which date",
+        "Dated measurement snapshots"
+      ],
+      "notCovered": [
+        "Website traffic or ranking data of its own",
+        "Anything written today: no project, key or table exists",
+        "Customer or personal data of any kind"
+      ],
+      "validation": {
+        "check": "One read against a table the persistence contract names, under row-level security.",
+        "success": "The request answers with rows, or an empty list when the table exists and is empty.",
+        "failure": "A refusal, a missing table or a network error is recorded on the connection as its message and the connection stays non-operational."
+      },
+      "errorHandling": [
+        "Refused (401 or 403): the key is missing or row-level security denies the read — missing-credentials or blocked, with the message recorded",
+        "Missing (404): the table the contract names does not exist — blocked with that reason",
+        "Server error or timeout: recorded as error with its message"
+      ],
+      "testStatus": "untested",
+      "testNotes": "No Supabase project, key or table exists; this connector is the private-backend contract only.",
+      "limitations": [
+        "The private website registry this connector would hold is not available: the registry stays synthetic-committed plus browser-local.",
+        "A browser cannot hold a service-role key safely, so any write would need a server or an edge function that this platform does not have."
+      ]
+    },
+    {
+      "id": "conn-n8n",
+      "name": "n8n orchestration",
+      "kind": "platform",
+      "interface": "int-n8n",
+      "platforms": [],
+      "access": "read-only",
+      "auth": {
+        "method": "The n8n REST API with an API key for reading workflow and execution state; a workflow that calls back carries its own webhook path and token.",
+        "requirements": [
+          "An n8n instance, which does not exist yet",
+          "An API key, held by the owner",
+          "Workflows that would schedule a module, written before anything is scheduled"
+        ],
+        "permissions": ["Read workflow definitions and execution status. The dashboard never triggers an execution."],
+        "credentialStorage": "Owner-held only. Never in this repository and never in the browser store: the registry records a credential state, never a value."
+      },
+      "data": [
+        "Workflow definitions: names, triggers and schedules",
+        "Execution history: start, end and status"
+      ],
+      "notCovered": [
+        "The optimisation logic itself: the orchestration plan is a reading of the module registry",
+        "Any execution: nothing in this repository schedules or runs a workflow"
+      ],
+      "validation": {
+        "check": "List the workflows the API key can read.",
+        "success": "The API answers with a workflow list.",
+        "failure": "A refusal or a network error is recorded on the connection as its message and the connection stays non-operational."
+      },
+      "errorHandling": [
+        "Refused (401 or 403): the API key is missing or revoked — missing-credentials or blocked, with the message recorded",
+        "Server error or timeout: recorded as error with its message",
+        "No instance to reach: not-configured until the owner sets one up"
+      ],
+      "testStatus": "untested",
+      "testNotes": "No n8n instance, workflow or webhook exists; the orchestration plan is built at render time from the module registry.",
+      "limitations": [
+        "Scheduling an optimisation module needs implemented integration interfaces first; while they are placeholders there is nothing to schedule.",
+        "A workflow run would be a log, like a collection run: it could never change a node status or add an evidence record."
+      ]
+    }
+  ]
+}

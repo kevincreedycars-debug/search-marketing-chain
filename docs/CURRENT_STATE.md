@@ -12,6 +12,53 @@ Last updated: 2026-12-28
 - **Brand since M7: the Search Marketing Engine** (the repository, the Pages URL and the storage-key prefix `smc`
   keep their names; the *Search Marketing Chain* is the optimisation chain inside the Engine).
 
+## Milestone 9 — Website Registry and Connectivity Framework (2026-12-28)
+
+- **The website registry is data** — `data/website-registry.json` (`smc.website-registry.v1`, `updated` 2026-12-28):
+  `persistence` (tier `synthetic-committed`, backend `none`, `privateBackend {available: false, provider: supabase,
+  status: not-configured}`, five rules), `interface[]` (the **16** website fields), `portfolios[]` (**2**:
+  `pf-ecommerce`, `pf-content`) and `websites[]` (**3 synthetic** records on reserved `.example` domains). Each website
+  carries id (`web-<slug>`), name, domain, record, portfolio, stack (`cms`, `commerce`), type, objectives, markets,
+  languages, engines, connections, history, notes, `addedAt`, `lastReviewed`.
+- **The connector contracts are data** — `data/website-connectors.json` (`smc.website-connectors.v1`): a 16-field
+  `connectorInterface[]` and **10 connectors**: `conn-wordpress`, `conn-woocommerce`, `conn-shopify`, `conn-magento`
+  (→ `int-cms`), `conn-generic-crawl` (→ the new `int-crawl`), `conn-gsc`, `conn-ga4`, `conn-google-ads`,
+  `conn-supabase`, `conn-n8n`. Each carries the auth method, its requirements, the read-only permissions, where the
+  credential is kept (never a value), the data it can read, what it must not read, the validation check, the error
+  handling and `testStatus` — **every one `untested`**.
+- **The rules live once** in `assets/js/website-rules.js` (the id/domain patterns, `normaliseDomain`,
+  `isSyntheticDomain` over RFC 2606 reserved names, `nextWebsiteId`, `findDuplicateWebsite`, `CREDENTIAL_KEY`,
+  `validateWebsiteInput`, `applyConnectionChange`, `connectorsForWebsite`, `dataAvailability`, `connectionCounts`,
+  `moduleEngines`, `moduleEligibility`, `outstandingRequirements`, `auditReadiness`, `registrySummary`, label/badge
+  maps). The browser store is `assets/js/website-store.js` (`localStorage smc.websites.v1`); the view is
+  `assets/js/websites.js` (`#/websites`, `#/websites/<website-id>`).
+- **Private by construction**: committed records must be synthetic (reserved domain enforced by rules and validator),
+  a credential-looking key is refused anywhere in either file, `connected` needs `validatedAt` + `testRef` +
+  `lastSuccessAt`, a synthetic record may never be connected, and the browser store refuses `connected` outright.
+- **The bridge**: `int-portfolio` in `data/optimisation-modules.json` is now **implemented**
+  (`implementedBy: "assets/js/websites.js"`) and `int-crawl` is a new placeholder added to the 10 modules that read a
+  site — so the M8 reading is now `12 modules in the plan | 12 planned | 1 awaiting data | 11 waiting on a dependency |
+  0 executable | 10 integration interfaces · 1 implemented`.
+- **The reading today**: 2 portfolios · 3 websites (3 synthetic) · storage: synthetic committed registry · 10
+  connectors · 0 tested · 0 connected sources · **0 of 36 module-site pairs eligible** (48 once a browser-local website
+  is added) · 10 integration interfaces · 1 implemented. Every website reads **Not ready to audit**; no audit, ranking
+  factor, performance figure or recommendation is invented anywhere.
+- **`#/websites`** renders the digest, "Where the registry lives", the portfolios, the registry with `aria-pressed`
+  portfolio filters, the **Add Website** form (browser-local only, same rules as the validator), the **data
+  availability matrix**, the **module eligibility matrix** and the collapsible **connector contracts**; a detail route
+  renders the website head, audit readiness and history, the outstanding data requirements, the connections (with the
+  contract each must satisfy and the owner's controls for a browser record) and module eligibility module by module.
+- **Architecture map**: the portfolio layer is four built modules (`Website registry` live, `Website connections`
+  local, `Private website storage` local, `Module eligibility` live) — **47 modules across nine layers**.
+- Sidebar **24 destinations**; version chip "Milestone 9 · Website registry"; `npm run test:websites` (57 checks);
+  `npm run validate` PASS (website registry line: `2 portfolio(s), 3 website(s) (3 synthetic), 10 connector(s) (0
+  tested, 0 read verified), 0 connected source(s)`); `screenshots/tmp/cdp-m9.mjs` 73 checks.
+- **No Supabase or n8n infrastructure exists** beyond the M8 placeholder interfaces: the private backend stays
+  `available: false` and the registry stays synthetic-committed plus browser-local.
+- **Milestone 6 intake persistence, verified and not expanded**: submissions live in the browser only
+  (`smc.intake.v1` + IndexedDB `smc-intake/files`); the Knowledge Base ledger is machine-local and gitignored
+  (`D:\SMC Knowledge Base\intake\submissions.json`, `submissions: []`).
+
 ## Milestone 8 — the optimisation-module framework and the Optimisation Modules dashboard (2026-12-28)
 
 - **One standard module interface, declared as data.** `data/optimisation-modules.json`

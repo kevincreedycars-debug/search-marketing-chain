@@ -1,5 +1,66 @@
 # CHANGELOG
 
+## 2026-12-28 — Milestone 9: the Website Registry and Connectivity Framework
+
+### Added
+
+- **`data/website-registry.json` — the website registry** (`smc.website-registry.v1`): a `persistence` contract (tier
+  `synthetic-committed`, backend `none`, `privateBackend {available: false, provider: supabase, status:
+  not-configured}`, five rules), the **16-field** `interface[]` (`id`, `name`, `domain`, `record`, `portfolioId`,
+  `stack`, `type`, `objectives`, `markets`, `languages`, `engines`, `connections`, `history`, `notes`, `addedAt`,
+  `lastReviewed`), **2 portfolios** (`pf-ecommerce`, `pf-content`) and **3 synthetic websites** on reserved
+  `.example` domains (Northwind Gear, Harbor Supply with a blocked and a failed source recorded as fixtures, Field
+  Notes).
+- **`data/website-connectors.json` — the connector contracts** (`smc.website-connectors.v1`): a 16-field
+  `connectorInterface[]` and **10 connectors** — `conn-wordpress`, `conn-woocommerce`, `conn-shopify`, `conn-magento`,
+  `conn-generic-crawl`, `conn-gsc`, `conn-ga4`, `conn-google-ads`, `conn-supabase`, `conn-n8n` — each with auth method,
+  requirements, read-only permissions, where the credential is kept (never a value), available data, what it must not
+  read, the validation check, the error handling and `testStatus` (**all `untested`**).
+- **`assets/js/website-rules.js` — the registry rules, in one place**: id and domain patterns, `normaliseDomain`,
+  `isSyntheticDomain` (RFC 2606 reserved names), `websiteSlug`, `nextWebsiteId`, `findDuplicateWebsite`,
+  `portfolioIndex`, `connectorIndex`, `connectionOf`, `connectionStatusOf`, `connectorsForWebsite`,
+  `applicableConnectorIds`, `validateWebsiteInput`, `applyConnectionChange`, `dataAvailability`, `connectionCounts`,
+  `moduleEngines`, `moduleEligibility`, `outstandingRequirements`, `auditReadiness`, `registrySummary`, `CREDENTIAL_KEY`
+  and the label/badge maps. The validator, the unit checks, the browser store and the view all import it.
+- **`assets/js/website-store.js` — the browser-local registry** (`localStorage smc.websites.v1`): `addWebsite` (same
+  rules as the validator), `updateConnection` (non-operational states only — `connected` is refused), `removeWebsite`,
+  `exportLocal` / `importLocal`, `allWebsites`, `counts`.
+- **`assets/js/websites.js` — `#/websites` and `#/websites/<website-id>`** (new destination, sidebar **24
+  destinations**, version chip "Milestone 9 · Website registry"): the derived digest, "Where the registry lives", the
+  portfolios, the website registry with `aria-pressed` portfolio filters, the **Add Website** workflow, the **data
+  availability matrix**, the **module eligibility matrix**, the collapsible **connector contracts**, and a detail view
+  with audit readiness and history, the outstanding data requirements, connections with their contract and the owner's
+  controls, and module eligibility module by module. Nothing on the view writes a chain, an evidence record or the
+  register.
+- **`scripts/test-website-rules.mjs`** — 57 unit checks (`npm run test:websites`): registration, duplicate prevention,
+  portfolio assignment, unsupported platforms, missing credentials, connection failures, the `connected` refusal, data
+  availability, module eligibility (fixtures), audit readiness and the honesty checks over the committed files.
+
+### Changed
+
+- **`data/optimisation-modules.json`** — `int-portfolio` is now **implemented** (`implementedBy:
+  "assets/js/websites.js"`): the first real integration interface. `int-crawl` (Website crawl) is added as a
+  placeholder and to the 10 modules that read the site. The registry reads `10 integration interfaces · 1 implemented`
+  and the plan still reads `12 planned | 1 awaiting data | 11 waiting on a dependency | 0 executable`.
+- **`assets/js/architecture.js`** — the website portfolio layer is rebuilt as four built modules (`Website registry`
+  live, `Website connections` local, `Private website storage` local, `Module eligibility` live); **47 modules** across
+  nine layers; the feedback layer still draws no flow.
+- **`assets/js/app.js`, `assets/js/data.js`, `index.html`, `assets/css/app.css`, `package.json`** — the `websites`
+  route (overview and detail), the optional registry and connector loads, the nav link and version chip, the `.site-*`
+  styles on the graphite surfaces, and `npm run test:websites`.
+- **`scripts/validate-data.mjs`** — the M9 validators: persistence contract consistency, the website interface, the
+  portfolios, **reserved domains only**, a **credential-looking key refused anywhere** in either file, connection
+  states and their evidence, a synthetic record may never be `connected`, connector `interface` resolution against the
+  M8 registry, `read-verified` needing `testedAt` + `testRef`, plus the report line.
+
+### Notes
+
+- No connector is connected or tested: `0 tested`, `0 connected sources`, `0 of 36` module-site pairs eligible.
+- No Supabase or n8n infrastructure exists; the private backend stays unavailable and the registry stays
+  synthetic-committed plus browser-local. No account or paid service was created.
+- Milestone 6 intake persistence was verified and not expanded; Milestone 2 stays paused; no chain, node status,
+  evidence record, register entry, task, paper or experiment was touched. See `docs/DECISIONS.md` D-028.
+
 ## 2026-12-28 — Milestone 8: the optimisation-module framework and the Optimisation Modules dashboard
 
 ### Added

@@ -1,0 +1,206 @@
+{
+  "schema": "smc.website-registry.v1",
+  "version": 1,
+  "updated": "2026-12-28",
+  "name": "Website registry",
+  "purpose": "The websites an optimisation module is scoped to: each one with its portfolio, its stack, its type and objectives, the markets and engines it serves, the data sources connected to it, the modules it is eligible for and what it still owes them.",
+  "note": "The committed registry holds synthetic records only. The owner's real websites are added in this browser and stay in localStorage smc.websites.v1: nothing in the browser store is committed or served. No credential is stored here or in the browser, no connector is connected, and nothing in this repository crawls, audits or changes a website.",
+  "persistence": {
+    "tier": "synthetic-committed",
+    "backend": "none",
+    "privateBackend": {
+      "available": false,
+      "provider": "supabase",
+      "status": "not-configured",
+      "note": "No Supabase project, key or table exists. The connector contract conn-supabase in data/website-connectors.json records what a private backend would need; nothing in this repository connects to it."
+    },
+    "committedFile": "data/website-registry.json",
+    "browserKey": "smc.websites.v1",
+    "rules": [
+      "The committed registry holds synthetic records only: every committed domain ends in a reserved name (.example, .test or .invalid), so no real website inventory can be published here by accident.",
+      "The owner's real websites are added in this browser and stay in localStorage smc.websites.v1. Nothing there is committed, exported to the repository or served by GitHub Pages.",
+      "No credential is ever stored, here or in the browser: a connection records a credential state (none or owner-held), never a value, and the validator refuses a credential-looking key anywhere in the file.",
+      "A connection becomes connected only through a recorded read test (a date and what was read). The dashboard cannot set that state and a synthetic record can never carry it.",
+      "When a private backend is authorised this block names it and the tier changes; until then the tier is synthetic-committed plus browser-local, and the dashboard says so on every screen that reads the registry."
+    ]
+  },
+  "interface": [
+    { "key": "id", "label": "Website id", "kind": "id", "required": true, "note": "Permanent, web-<slug>, never re-used." },
+    { "key": "name", "label": "Website name", "kind": "string", "required": true, "note": "Plain-language name of the website." },
+    { "key": "domain", "label": "Domain", "kind": "domain", "required": true, "note": "The bare host, lower case, no scheme and no www. A committed record must use a reserved domain." },
+    { "key": "record", "label": "Record type", "kind": "enum", "required": true, "note": "synthetic (committed, reserved domain) or browser-local (this browser only)." },
+    { "key": "portfolioId", "label": "Portfolio", "kind": "portfolio", "required": true, "note": "The pf-* portfolio the website belongs to." },
+    { "key": "stack", "label": "CMS and e-commerce platform", "kind": "object", "required": true, "note": "cms and commerce, each one of the supported platforms. 'none' and 'unknown' are allowed and are never guessed." },
+    { "key": "type", "label": "Website type", "kind": "enum", "required": true, "note": "ecommerce-store, content-site, lead-generation, affiliate-site, local-business or other." },
+    { "key": "objectives", "label": "Business objectives", "kind": "list", "required": true, "note": "One or more of organic-revenue, qualified-leads, ai-citations, brand-authority, content-reach." },
+    { "key": "markets", "label": "Target markets", "kind": "list", "required": true, "note": "The countries or regions the website sells or publishes for." },
+    { "key": "languages", "label": "Languages", "kind": "list", "required": true, "note": "The languages or locales the website serves, for example en-GB." },
+    { "key": "engines", "label": "Engines in scope", "kind": "list", "required": true, "note": "The engine chains whose research applies to this website." },
+    { "key": "connections", "label": "Data sources", "kind": "list", "required": true, "note": "One entry per connector that has something to record; a connector not listed reads not-configured. A credential is never stored." },
+    { "key": "history", "label": "Audit and change history", "kind": "list", "required": true, "note": "References to recorded audits and changes. Empty until an audit is recorded." },
+    { "key": "notes", "label": "Notes", "kind": "string", "required": false, "note": "What the owner wants remembered about the website. Never a credential." },
+    { "key": "addedAt", "label": "Added", "kind": "date", "required": true, "note": "The date the website was registered." },
+    { "key": "lastReviewed", "label": "Last reviewed", "kind": "date", "required": true, "note": "The date the record was last reviewed." }
+  ],
+  "portfolios": [
+    {
+      "id": "pf-ecommerce",
+      "name": "E-commerce portfolio",
+      "kind": "ecommerce",
+      "description": "Online stores whose product and category pages carry the search demand and where a change is measured in revenue.",
+      "note": "Synthetic example portfolio: no real store is named here."
+    },
+    {
+      "id": "pf-content",
+      "name": "Backlink and content portfolio",
+      "kind": "content",
+      "description": "Content and link-earning sites whose pages earn citations, links and answers in AI surfaces.",
+      "note": "Synthetic example portfolio: no real site is named here."
+    }
+  ],
+  "websites": [
+    {
+      "id": "web-northwind-gear",
+      "name": "Northwind Gear",
+      "domain": "northwind-gear.example",
+      "record": "synthetic",
+      "portfolioId": "pf-ecommerce",
+      "stack": { "cms": "wordpress", "commerce": "woocommerce" },
+      "type": "ecommerce-store",
+      "objectives": ["organic-revenue", "ai-citations"],
+      "markets": ["United Kingdom"],
+      "languages": ["en-GB"],
+      "engines": ["google-seo", "bing-seo", "google-aeo"],
+      "connections": [
+        {
+          "connector": "conn-woocommerce",
+          "status": "missing-credentials",
+          "credentialState": "none",
+          "requirement": "A WooCommerce REST consumer key with read permissions, held by the owner.",
+          "error": "",
+          "lastAttemptedAt": null,
+          "lastSuccessAt": null,
+          "validatedAt": null,
+          "testRef": "",
+          "note": "Synthetic example: no key exists for this site."
+        },
+        {
+          "connector": "conn-gsc",
+          "status": "missing-credentials",
+          "credentialState": "none",
+          "requirement": "Read-only Search Console access to the property (webmasters.readonly).",
+          "error": "",
+          "lastAttemptedAt": null,
+          "lastSuccessAt": null,
+          "validatedAt": null,
+          "testRef": "",
+          "note": "Synthetic example: no property access has been granted."
+        },
+        {
+          "connector": "conn-generic-crawl",
+          "status": "not-configured",
+          "credentialState": "none",
+          "requirement": "",
+          "error": "",
+          "lastAttemptedAt": null,
+          "lastSuccessAt": null,
+          "validatedAt": null,
+          "testRef": "",
+          "note": "Synthetic example: no crawl has been run."
+        }
+      ],
+      "history": [],
+      "notes": "Synthetic example record: no real store is named here. It shows a WooCommerce store on WordPress whose sources are not connected yet.",
+      "addedAt": "2026-12-28",
+      "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "web-harbor-supply",
+      "name": "Harbor Supply",
+      "domain": "harbor-supply.example",
+      "record": "synthetic",
+      "portfolioId": "pf-ecommerce",
+      "stack": { "cms": "shopify", "commerce": "shopify" },
+      "type": "ecommerce-store",
+      "objectives": ["organic-revenue"],
+      "markets": ["United Kingdom", "Ireland"],
+      "languages": ["en-GB", "en-IE"],
+      "engines": ["google-seo", "google-aeo"],
+      "connections": [
+        {
+          "connector": "conn-shopify",
+          "status": "missing-credentials",
+          "credentialState": "none",
+          "requirement": "A read-only Admin API access token for a custom app (read_content, read_products).",
+          "error": "",
+          "lastAttemptedAt": null,
+          "lastSuccessAt": null,
+          "validatedAt": null,
+          "testRef": "",
+          "note": "Synthetic example: no app is installed on this store."
+        },
+        {
+          "connector": "conn-gsc",
+          "status": "blocked",
+          "credentialState": "none",
+          "requirement": "Read-only Search Console access to the property.",
+          "error": "Synthetic fixture record: the owner has not granted access to the property.",
+          "lastAttemptedAt": null,
+          "lastSuccessAt": null,
+          "validatedAt": null,
+          "testRef": "",
+          "failures": 1,
+          "note": "Recorded to show how a blocked connection reads on the view."
+        },
+        {
+          "connector": "conn-generic-crawl",
+          "status": "error",
+          "credentialState": "none",
+          "requirement": "",
+          "error": "Synthetic fixture record: the crawl request timed out. No request was made to any site.",
+          "lastAttemptedAt": "2026-12-27",
+          "lastSuccessAt": null,
+          "validatedAt": null,
+          "testRef": "",
+          "failures": 2,
+          "note": "Recorded to show how a failed connection reads on the view."
+        }
+      ],
+      "history": [],
+      "notes": "Synthetic example record: no real store is named here. It carries a blocked source and a failed source so the view can show both.",
+      "addedAt": "2026-12-28",
+      "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "web-field-notes",
+      "name": "Field Notes",
+      "domain": "field-notes.example",
+      "record": "synthetic",
+      "portfolioId": "pf-content",
+      "stack": { "cms": "wordpress", "commerce": "none" },
+      "type": "content-site",
+      "objectives": ["ai-citations", "brand-authority", "content-reach"],
+      "markets": ["United States"],
+      "languages": ["en-US"],
+      "engines": ["google-seo", "google-aeo", "chatgpt-aeo", "claude-aeo"],
+      "connections": [
+        {
+          "connector": "conn-wordpress",
+          "status": "missing-credentials",
+          "credentialState": "none",
+          "requirement": "An application password for a WordPress user whose role may only read.",
+          "error": "",
+          "lastAttemptedAt": null,
+          "lastSuccessAt": null,
+          "validatedAt": null,
+          "testRef": "",
+          "note": "Synthetic example: no application password exists for this site."
+        }
+      ],
+      "history": [],
+      "notes": "Synthetic example record: no real site is named here. A content site with no commerce platform, in scope for the two answer-engine chains.",
+      "addedAt": "2026-12-28",
+      "lastReviewed": "2026-12-28"
+    }
+  ]
+}
