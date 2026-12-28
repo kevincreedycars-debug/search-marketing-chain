@@ -53,6 +53,13 @@
   states and their evidence, a synthetic record may never be `connected`, connector `interface` resolution against the
   M8 registry, `read-verified` needing `testedAt` + `testRef`, plus the report line.
 
+### Verified
+
+- `npm run validate` PASS (0 errors, 1 known warning); `npm run test:websites` 57 checks; `npm run test:modules` 32
+  checks; `screenshots/tmp/cdp-m9.mjs` 73 checks (desktop 1440 and phone 390); committed and pushed as `04e0069` and
+  **live-verified** with `screenshots/tmp/live-m9.mjs` → ALL CHECKS PASSED (43 checks) against the deployed GitHub
+  Pages URL.
+
 ### Notes
 
 - No connector is connected or tested: `0 tested`, `0 connected sources`, `0 of 36` module-site pairs eligible.

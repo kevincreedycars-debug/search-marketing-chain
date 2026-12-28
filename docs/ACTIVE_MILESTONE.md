@@ -16,8 +16,11 @@ Milestone 2 (evidence adjudication) remains paused.*
 
 Delivered (2026-12-28) — **M9 (the Website Registry and Connectivity Framework)** is code-complete, validated
 (`npm run validate` PASS, `npm run test:websites` → ALL CHECKS PASSED, 57 checks, `npm run test:modules` → ALL CHECKS
-PASSED, 32 checks) and browser-verified (`screenshots/tmp/cdp-m9.mjs` → ALL CHECKS PASSED, 73 checks, desktop 1440 and
-phone 390). The portal is a permanent website registry
+PASSED, 32 checks), browser-verified (`screenshots/tmp/cdp-m9.mjs` → ALL CHECKS PASSED, 73 checks, desktop 1440 and
+phone 390), committed and pushed as **`04e0069`**, and **live-verified** against the deployed Pages URL
+(`screenshots/tmp/live-m9.mjs` → ALL CHECKS PASSED, 43 checks: 12 M9 files byte-identical, 24 nav links, 47 modules,
+the digest, 3 synthetic cards, the matrices, the untested contracts, a browser-local add and a duplicate refusal, the
+detail view, 0px overflow at 390px, no console errors). The portal is a permanent website registry
 (`data/website-registry.json`, `smc.website-registry.v1`: 2 portfolios, 3 **synthetic** websites on reserved `.example`
 domains, a 16-field website interface and a persistence contract), a connector contract for all ten platforms and
 sources (`data/website-connectors.json`, `smc.website-connectors.v1`: WordPress, WooCommerce, Shopify, Magento, a
@@ -154,6 +157,20 @@ register entry changed.
   `npm run test:modules` 32 checks, `screenshots/tmp/cdp-m9.mjs` **73 checks** (desktop + phone; five screenshots
   reviewed: `m9-websites-top.png`, `m9-websites-matrix.png`, `m9-websites-detail.png`, `m9-websites-mobile.png`,
   `m9-websites-detail-mobile.png`).
+- **Live verification (commit `04e0069`, 2026-12-28)** — `screenshots/tmp/live-m9.mjs` drove the deployed site at
+  https://kevincreedycars-debug.github.io/search-marketing-chain/ over CDP: **ALL CHECKS PASSED (43 checks)**. The
+  live `index.html` serves "Milestone 9 · Website registry"; all 12 M9 files (the four new modules, the two data files
+  and the six edited ones) are byte-identical to the commit; the landing route is still `#/architecture` with 9 layers,
+  47 modules and the legend `34 Live | 9 Local only | 1 Paused | 3 Planned`; 24 nav links; `#/websites` active with the
+  digest `2 portfolios | 3 websites · 3 synthetic | Storage: Synthetic committed registry | 10 connectors · 0 tested |
+  0 connected sources | 0 of 36 module-site pairs eligible | 10 integration interfaces · 1 implemented`; three synthetic
+  cards (readiness "Not ready to audit"), portfolio filter to 1 and back; a 10-row availability matrix with 0 connected
+  cells and a 12-row eligibility matrix with 0 eligible pairs; 10 untested connector contracts that start collapsed and
+  open on click; a website added on the live site becomes `1 in this browser` (localStorage only) and a duplicate
+  domain is refused; the `web-northwind-gear` detail view lists 8 connections, 12 modules, 9 outstanding requirements,
+  no controls (synthetic read-only) and "No audit or change has been recorded"; 0px overflow at 390px with a 44px Add
+  button; no console errors. Screenshots: `live-m9-websites.png`, `live-m9-websites-detail.png`,
+  `live-m9-websites-mobile.png`. Report: `screenshots/tmp/live-m9-run.txt`.
 - **Not done, by design** — no connector is connected or tested (`0 tested`, `0 connected sources`); no audit, ranking
   factor, performance figure or recommendation was invented; the private backend stays unavailable; nothing crawls,
   connects or changes a website; no new account or paid service.
@@ -915,7 +932,8 @@ only) plus one data refresh here:
 
 ## Next Immediate Action
 
-**Milestone 9 is delivered and browser-verified; nothing is connected yet.** The next action is an **owner decision**,
+**Milestone 9 is delivered, pushed (`04e0069`) and live-verified (43 checks); nothing is connected yet.** The next
+action is an **owner decision**,
 not more code: decide whether to authorise a private backend (a Supabase project) and/or owner-held read-only
 credentials for one website, so that a connector can move from `untested` to `read-verified`.
 Concretely, in order:

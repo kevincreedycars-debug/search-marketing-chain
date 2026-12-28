@@ -43,7 +43,10 @@ resumed; no live website was to be modified; no account or paid service was to b
 - `npm run validate` PASS (0 errors, 1 known warning); `npm run test:websites` → ALL CHECKS PASSED (57 checks);
   `npm run test:modules` → ALL CHECKS PASSED (32 checks); `screenshots/tmp/cdp-m9.mjs` → **ALL CHECKS PASSED (73
   checks)** at desktop 1440 and phone 390, five screenshots reviewed.
-- Committed and pushed; live verification against the deployed GitHub Pages URL recorded in `docs/ACTIVE_MILESTONE.md`.
+- Committed and pushed as **`04e0069`**; live-verified against the deployed GitHub Pages URL
+  (`screenshots/tmp/live-m9.mjs` → ALL CHECKS PASSED, 43 checks: 12 M9 files byte-identical, 24 nav links, 47 modules,
+  the digest, the matrices, the untested contracts, a browser-local add and a duplicate refusal, the detail view, 0px
+  overflow at 390px, no console errors).
 - `docs/CHANGELOG.md`, `docs/SESSION_NOTES.md`, `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`,
   `docs/ACTIVE_MILESTONE.md`, `docs/DECISIONS.md` (D-028), `docs/NEXT_STEPS.md`, `docs/ARCHITECTURE.md`, `AGENTS.md`
   and the two `.clinerules` files updated.

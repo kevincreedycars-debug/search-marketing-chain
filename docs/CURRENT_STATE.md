@@ -58,6 +58,12 @@ Last updated: 2026-12-28
 - **Milestone 6 intake persistence, verified and not expanded**: submissions live in the browser only
   (`smc.intake.v1` + IndexedDB `smc-intake/files`); the Knowledge Base ledger is machine-local and gitignored
   (`D:\SMC Knowledge Base\intake\submissions.json`, `submissions: []`).
+- **Live-verified** at commit `04e0069`: `screenshots/tmp/live-m9.mjs` → ALL CHECKS PASSED (43 checks) against
+  https://kevincreedycars-debug.github.io/search-marketing-chain/ — the 12 M9 files byte-identical to the commit,
+  "Milestone 9 · Website registry" served, 24 nav links, 47 modules over 9 layers, the Websites digest, three synthetic
+  cards, the matrices, the untested contracts, a browser-local add, a duplicate refusal, the detail view, 0px overflow
+  at 390px and no console errors; screenshots `live-m9-websites.png`, `live-m9-websites-detail.png`,
+  `live-m9-websites-mobile.png`.
 
 ## Milestone 8 — the optimisation-module framework and the Optimisation Modules dashboard (2026-12-28)
 

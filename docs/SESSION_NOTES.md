@@ -51,6 +51,15 @@ Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.
   console errors. Screenshots: `m9-websites-top.png`, `m9-websites-matrix.png`, `m9-websites-detail.png`,
   `m9-websites-mobile.png`, `m9-websites-detail-mobile.png`.
 - No msedge process left behind.
+- **Live verification** (`screenshots/tmp/live-m9.mjs`, commit `04e0069`) → ALL CHECKS PASSED (43 checks) against
+  https://kevincreedycars-debug.github.io/search-marketing-chain/: 12 M9 files byte-identical (LF-normalised), the chip
+  "Milestone 9 · Website registry" served, 24 nav links, the landing map at 9 layers / 47 modules with the legend
+  `34 Live | 9 Local only | 1 Paused | 3 Planned`, the Websites digest, three synthetic cards, portfolio filter to 1
+  and back, the 10-row availability matrix (0 connected) and the 12-row eligibility matrix (0 eligible), 10 untested
+  contracts collapsing/opening, a live browser-local add (`1 in this browser`) with the duplicate refused, the
+  `web-northwind-gear` detail (8 connections, 12 modules, 9 outstanding requirements, no controls), 0px overflow at
+  390px and a 44px Add button, no console errors. Report `live-m9-run.txt`; screenshots `live-m9-websites.png`,
+  `live-m9-websites-detail.png`, `live-m9-websites-mobile.png`.
 
 ### Findings worth keeping
 
