@@ -3,6 +3,75 @@
 Temporary handoff memory — the newest session entry comes first and earlier entries are kept below it as history.
 Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.md`.
 
+## 2026-12-28 — Milestone 10: the Operational Website Audit Engine and Task Generation
+
+### Recovered position
+
+`main` at `f3790b7` (M9 live-verified), clean tree apart from the deliberately untracked
+`.github/workflows/collect-sources.yml`. Task: Milestone 10 as directed — genuine operational functionality, no
+framework-only milestone.
+
+### Done
+
+- **`assets/js/audit-rules.js` (new)** — 30 checks across all 12 modules (19 implemented, 11 blocked with the
+  capability named), `evaluateChecks`, `findingSummary`, `checkCoverage`, `priorityOf`, `buildTasks` / `orderTasks` /
+  `taskSummary`, labels and badges. A blocked check never passes or fails; a throwing check returns insufficient data.
+- **`scripts/crawl.mjs` (new)** — the local read-only crawler: robots.txt parse + match, sitemaps (index one level),
+  HTML observation reader, `crawlSite` with `maxPages` / `maxDepth` / `pathPrefix` / delay / redirect chains /
+  response timing / `renderStatus: "not-rendered"`.
+- **`scripts/fixture-site.mjs` + `scripts/fixtures/test-site/` (new)** — the controlled test site (18 pages) with a
+  README mapping every seeded fault to the check that finds it.
+- **`scripts/audit-store.mjs` (new)** — private `node:sqlite` store under gitignored `audit/`, `STORE_INTERFACE`,
+  `snapshotFor`, `auditDoc`.
+- **`scripts/audit.mjs` (new)** — CLI: `add`, `websites`, `crawl`, `audit`, `run`, `import-sf`, `tasks`, `report`,
+  `demo [--write-demo]`, `serve`.
+- **`scripts/sf-import.mjs` (new)** — Screaming Frog CSV import (Internal: All + optional All Inlinks), with a notes
+  list of what it cannot read.
+- **`scripts/audit-server.mjs` (new)** — loopback read-only bridge on 127.0.0.1:8789 (GET only, 405 on write, 403 for
+  a non-localhost origin without the token).
+- **`data/website-audit-demo.json` (new)** — the synthetic demonstration record from `npm run audit:demo -- --write-demo`:
+  22 URLs, 42 links, 30 findings (16 failed, 3 passed, 11 blocked), 16 open tasks.
+- **`assets/js/website-audits.js` (new)** — `#/website-audits` and `#/website-audits/<website-id>`; a localhost-only
+  bridge probe that switches the page to the private store.
+- **`scripts/validate-audit-demo.mjs` (new)** — validator rules for the demonstration record (synthetic website,
+  loopback URLs only, known ids, blocked checks never pass, priority recomputed, one task per failed finding, no
+  credential-looking key; `passed` is allowed by name because the shared credential pattern matches `pass`).
+- **`scripts/test-audit-rules.mjs` (43 checks) and `scripts/test-crawl-engine.mjs` (71 checks) (new)** —
+  `npm run test:audit`, `npm run test:crawl`.
+- **Data**: `int-crawl` implemented (`scripts/crawl.mjs`) → `2 implemented, 8 placeholder, 0 executable`;
+  `conn-generic-crawl` `read-verified` (`testedAt` 2026-12-28, `testRef` names `https://example.com/` and the fixture
+  crawl); a fourth synthetic website `web-smc-test-site` carrying the demonstration audit in its history.
+- **Views**: the Websites detail audit panel (`websites.js`), the module-card audit-check chip and body field
+  (`optimisation-modules.js`), the tenth architecture layer — Website audits, six modules
+  (`architecture.js`, 53 modules over ten layers), the nav link (25 destinations), the version chip
+  "Milestone 10 · Website audit engine", the `.audit-*` CSS on the existing graphite surfaces.
+- **Verification**: `npm run validate` PASS (158 nodes, 0 errors, 1 known warning); `test:audit` 43; `test:crawl` 71;
+  `test:modules` 32; `test:websites` 58; `screenshots/tmp/cdp-m10.mjs` → **ALL CHECKS PASSED (50 checks)** at 1440 and
+  390 (screenshots `m10-audits-top.png`, `m10-audits-tasks.png`, `m10-architecture.png`, `m10-audits-mobile.png`);
+  `screenshots/tmp/cdp-m10-bridge.mjs` → the page switches to `Local audit store on this machine` over a store filled
+  by the CLI (`m10-audits-local-bridge.png`). The crawl connector's read test: `https://example.com/` answered 200
+  (no robots.txt, no sitemap, title read).
+- Committed, pushed and live-verified (see `docs/ACTIVE_MILESTONE.md`).
+
+### Notes for the next session
+
+- **Two kinds of state, never mixed**: the committed `data/website-audit-demo.json` is the only audit record in the
+  repository and it is a synthetic demonstration; real results live in `audit/smc-audit.sqlite` (gitignored) and reach
+  the page only through `scripts/audit-server.mjs`. Do not add a private audit to `data/`.
+- **The validator recomputes the priority** (`priorityOf`): editing a finding's severity or affected URLs without
+  regenerating the file fails `npm run validate`. Regenerate with `npm run audit:demo -- --write-demo` (its timestamps
+  change each run — commit only when the engine changed).
+- **The credential pattern matches `pass`**: the demonstration record's `passed` key is allowed by name in
+  `scripts/validate-audit-demo.mjs`. Do not rename it to something else without re-checking the validator.
+- **The bridge probes only on `localhost`/`127.0.0.1` over http.** On GitHub Pages the page shows the demonstration
+  record and says why; do not weaken that guard (an https page calling loopback is mixed content anyway).
+- PowerShell rewrites with `Set-Content` mangle UTF-8 (em dash, middle dot). Use the editor tool, or repair the
+  mojibake (`â€"` → `—`, `Â·` → `·`) before running a harness.
+- Owner decisions outstanding: the first real website to audit; then, optionally, a renderer, Search Console, GA4, a
+  schema validator, an extraction step or the private backend, each unblocking checks through the same registry.
+
+
+
 ## 2026-12-28 — Milestone 9: the Website Registry and Connectivity Framework
 
 ### Done

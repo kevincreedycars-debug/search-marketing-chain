@@ -19,6 +19,7 @@ import { renderArchitectureView, destroyArchitectureView } from './architecture.
 import { renderOptimisationModulesView, destroyOptimisationModulesView } from './optimisation-modules.js';
 import { renderWebsitesView, destroyWebsitesView } from './websites.js';
 import * as websiteStore from './website-store.js';
+import { renderAuditsView, destroyAuditsView } from './website-audits.js';
 
 // M7: the architecture overview is the landing map of the Search Marketing Engine — what exists,
 // what runs only in this browser, what is paused and what is still planned. It is a destination of
@@ -35,6 +36,12 @@ const MODULES_DEST = 'optimisation-modules';
 // is the portfolio overview and `#/websites/<website-id>` is one registered website. The committed
 // registry holds synthetic records only; what the owner adds stays in this browser.
 const WEBSITES_DEST = 'websites';
+
+// M10: `#/website-audits` is the read-only home of the audit engine's output — findings, blocked
+// checks, module coverage and the prioritised optimisation task queue — and
+// `#/website-audits/<website-id>` is one audited website. The public page shows the committed
+// synthetic demonstration record; the owner's own audits arrive only through the loopback bridge.
+const AUDITS_DEST = 'website-audits';
 const RESEARCH_DESTS = {
   'research-inbox': { mode: 'inbox', title: 'Research Inbox', sub: 'Capture and triage sources in this browser' },
   'research-ingested': { mode: 'ingested', title: 'Research Ingested', sub: 'Browser records marked ingested, plus the repository register' }
@@ -101,6 +108,11 @@ function updateCounts() {
   const sites = websiteStore.counts(state.websites);
   setCount('websites', sites.total, sites.total + ' registered website' + (sites.total === 1 ? '' : 's') + ' · ' +
     sites.synthetic + ' synthetic, ' + sites.local + ' in this browser');
+  const auditSnapshots = state.auditDemo && state.auditDemo.websites ? Object.values(state.auditDemo.websites) : [];
+  const auditOpen = auditSnapshots.reduce((total, snapshot) =>
+    total + (Array.isArray(snapshot.tasks) ? snapshot.tasks.filter((task) => task.status === 'open').length : 0), 0);
+  setCount('website-audits', auditOpen, auditOpen + ' open optimisation task' + (auditOpen === 1 ? '' : 's') +
+    ' in the committed demonstration audit');
   (state.registry.repositories || []).forEach((repo) => {
     const doc = state.repositories.get(repo.id);
     if (!doc) return;
@@ -214,6 +226,7 @@ function renderRoute() {
   destroyArchitectureView();
   destroyOptimisationModulesView();
   destroyWebsitesView();
+  destroyAuditsView();
 
   if (dest === ARCH_DEST) {
     markActiveNav(dest);
@@ -250,6 +263,23 @@ function renderRoute() {
     renderEvidenceEmpty(els.evidenceBody);
     renderWebsitesView(els.view, { websiteId: nodeId, onToast: toast, onChange: updateCounts });
     activeCleanup = () => destroyWebsitesView();
+    window.scrollTo(0, 0);
+    return;
+  }
+
+  if (dest === AUDITS_DEST) {
+    markActiveNav(dest);
+    setHead(
+      'Website Audits',
+      nodeId
+        ? 'One audited website: its findings, the blocked checks and its optimisation tasks'
+        : 'The audit engine\'s output: findings, coverage, blocked checks and the optimisation task queue',
+      nodeId ? 'Website audit' : 'Website Audits'
+    );
+    els.view.innerHTML = '';
+    renderEvidenceEmpty(els.evidenceBody);
+    renderAuditsView(els.view, { websiteId: nodeId });
+    activeCleanup = () => destroyAuditsView();
     window.scrollTo(0, 0);
     return;
   }

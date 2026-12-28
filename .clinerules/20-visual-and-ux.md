@@ -92,6 +92,18 @@ The dashboard must read as search intelligence software, not a generic statistic
   `.source-row` cards (`.opt-integration`, `.opt-interface`). A planned module never prints a confirmed badge; every
   state and maturity badge reuses the existing `.badge-*` classes so nothing is conveyed by colour alone.
 
+- The Website Audits view (M10, `#/website-audits` and `#/website-audits/<website-id>`) keeps the same graphite
+  language and adds no palette: a `.audit-*` block whose header carries the source badge (`Synthetic demonstration
+  record` / `Local audit store on this machine`) and the derived digest chips, "Where the audit data lives" as a
+  `.panel` with the `.audit-bridge` status line (`is-on` when the local store is connected) and the documented local
+  commands, then one website block with its audit overview, crawl history, data coverage, module execution table (a
+  `.site-matrix`), the prioritised task queue (`.audit-task` disclosures in priority order, band + status badges, the
+  score and the arithmetic in words), the findings by module (`.audit-finding` disclosures: status and severity
+  badges, observed data as a `.audit-observed` list, affected URLs, the proposed action, the limitation and the
+  footing), the blocked checks and missing data, and the pages the crawl collected. Blocked, insufficient and
+  not-applicable states are spelled out in words beside a `.badge-*`; a page is described as "Indexable as served",
+  never as indexed. The `.audit-node` chips deep-link to the research nodes a finding rests on.
+
 ## Accessibility and responsiveness
 
 - All interactive elements are real buttons/links with visible focus outlines and keyboard support.

@@ -1,5 +1,29 @@
 # NEXT STEPS
 
+## Milestone 10 — the operational website audit engine (complete, 2026-12-28)
+
+Delivered: the local read-only crawler (`scripts/crawl.mjs`, the `int-crawl` implementation), the check registry
+(`assets/js/audit-rules.js`: 30 checks across 12 modules, **19 implemented, 11 blocked**), the private SQLite store
+(`scripts/audit-store.mjs` in gitignored `audit/`), the CLI (`scripts/audit.mjs`: `add`, `crawl`, `audit`, `run`,
+`import-sf`, `tasks`, `report`, `demo`, `serve`), the task engine (stable ids, dedupe, history, resolution, the
+documented priority formula), the Screaming Frog import (`scripts/sf-import.mjs`), the loopback read-only bridge
+(`scripts/audit-server.mjs`, 127.0.0.1:8789), the `#/website-audits` view (`assets/js/website-audits.js`) and the
+committed synthetic demonstration record (`data/website-audit-demo.json`: 22 URLs, 42 links, 30 findings — 16 failed
+— and 16 open tasks). The controlled test site lives in `scripts/fixtures/test-site/` with a README of seeded faults.
+Sidebar: 25 destinations; chip "Milestone 10 · Website audit engine". See `docs/ACTIVE_MILESTONE.md` and
+`docs/DECISIONS.md` D-029.
+
+Next, on owner direction:
+
+- **Audit the first real website** (`npm run audit -- add …`, then `run`, then `report`; `npm run audit:serve` and
+  `http://localhost:4173` to read it on `#/website-audits`). A crawl needs no credential; the owner's approval of the
+  target is the only gate. Nothing about the target is committed or published.
+- **Unblock checks one capability at a time**: a renderer (render parity, mobile parity), Search Console (index
+  coverage), GA4 (Core Web Vitals and outcomes), a schema validator, an extraction step, the private backend.
+- **Screaming Frog exports** can be audited today with `import-sf`; only the Internal: All and All Inlinks layouts are
+  tested.
+- **Milestone 11 is not started**: the next direction is the owner's.
+
 ## Milestone 2 — Evidence adjudication (paused, not the next action)
 
 1. **Adjudicate Google SEO chain against primary sources.** Work category by category, in order: URL discovery, crawl

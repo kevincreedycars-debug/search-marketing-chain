@@ -29,7 +29,7 @@ questions, recommendations, related nodes and (for optimisation actions) the eng
 
 | Destination | What it holds |
 | --- | --- |
-| Architecture | The platform map (landing route): nine layers, 47 modules, their maturity and what each holds. |
+| Architecture | The platform map (landing route): ten layers, 53 modules, their maturity and what each holds. |
 | Google SEO | Organic ranking and visibility in Google Search. |
 | Bing SEO | Organic ranking and visibility in Bing and Copilot. |
 | Google AEO | Visibility in Google AI Overviews and AI Mode. |
@@ -38,6 +38,7 @@ questions, recommendations, related nodes and (for optimisation actions) the eng
 | Master Optimisation | Cross-engine optimisation actions linked to the engine nodes that supply the reasoning. |
 | Optimisation Modules | The optimisation-module registry: 12 modules declared against one standard interface, the orchestration plan and the integration interfaces they wait on. |
 | Websites | The website registry: portfolios, the synthetic committed websites, the Add Website workflow (browser-local), the data availability and module eligibility matrices and the connector contracts. |
+| Website Audits | The audit engine's output: the audit overview, crawl history, data coverage, module check coverage, findings by module, blocked checks and the prioritised optimisation task queue — the synthetic demonstration record on Pages, the private local store through the bridge on localhost. |
 | Research Inbox | Browser-local capture, dedupe, triage and note-taking for sources. |
 | Algorithm Updates | Google Search status incidents — core, spam and ranking disruptions as announced. |
 | Google Documentation | Google Search Central documentation and blog changes from Google's own feeds. |
@@ -57,7 +58,14 @@ records are written by the owner: the workbench emits record JSON and never writ
 **The website registry holds synthetic records only.** `data/website-registry.json` names example websites on
 reserved `.example` domains; the owner's real websites are added in the browser and stay in `localStorage
 smc.websites.v1`. No credential is stored anywhere, no connector is connected, and no page crawls, audits or changes
-a website.
+a website from the public site.
+
+**The audit engine runs on your machine.** `npm run audit -- add …` and `npm run audit -- run --website <id>` crawl a
+website you are allowed to crawl, run the audit checks and write the findings and optimisation tasks to a private
+SQLite store (`audit/smc-audit.sqlite`, gitignored). Nothing about that audit is committed or served. The public
+Website Audits view shows one committed synthetic demonstration record (`data/website-audit-demo.json`), produced by
+the same engine against the bundled fixture site; `npm run audit:serve` plus the dashboard on
+`http://localhost:4173` shows your own audits instead.
 
 ## Run locally
 
@@ -67,6 +75,12 @@ npm run validate   # offline data integrity check (node scripts/validate-data.mj
 npm run collect    # re-fetch the registered sources into data/research/*.json (network)
 npm run test:modules  # unit checks for the optimisation-module rules
 npm run test:websites # unit checks for the website registry rules, the browser store and module eligibility
+npm run test:audit    # unit checks for the audit checks, the finding vocabulary and the task engine
+npm run test:crawl    # the crawler, the private store and the loopback bridge against the fixture site
+
+npm run audit -- help     # the audit engine: add, crawl, audit, run, import-sf, tasks, report, demo, serve
+npm run audit:demo        # run the demonstration audit against the bundled fixture site
+npm run audit:serve       # read-only loopback bridge (127.0.0.1:8789) for the private audit store
 ```
 
 Serve the folder over HTTP. Opening `index.html` from disk does not work, because the app loads ES modules and

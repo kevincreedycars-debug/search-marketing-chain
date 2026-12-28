@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixtures Test Site — a controlled crawl target</title>
+<meta name="description" content="A local test website that carries deliberately seeded technical SEO issues, served on loopback for the SMC audit engine.">
+<link rel="canonical" href="{{origin}}/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Fixtures Test Site","url":"{{origin}}/"}</script>
+</head>
+<body>
+<main>
+<h1>Fixtures Test Site</h1>
+<p>This site exists only on 127.0.0.1. Every fault below is seeded on purpose so the audit engine has something real to find.</p>
+<ul>
+<li><a href="/products/">All products</a></li>
+<li><a href="/products/widget/">The widget</a></li>
+<li><a href="/blog/">Blog</a></li>
+<li><a href="/blog/post-a/">How a widget is made</a></li>
+<li><a href="/old-category/">Legacy category page</a></li>
+<li><a href="/gone-category/">Retired category page</a></li>
+<li><a href="/missing-page/">Page that does not exist</a></li>
+<li><a href="/robots-blocked/">Internal review notes</a></li>
+<li><a href="/bad-anchor/">Linking examples</a></li>
+<li><a href="/invalid-jsonld/">Malformed structured data example</a></li>
+<li><a href="/noindex-page/">Thank-you page</a></li>
+<li><a href="/x-robots-page/">Header directive example</a></li>
+<li><a href="/deep/">Deep section</a></li>
+<li><a href="https://example.com/">Example Domain (an external link the crawl must not follow)</a></li>
+</ul>
+</main>
+</body>
+</html>

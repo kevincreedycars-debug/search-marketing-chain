@@ -14,6 +14,7 @@
 import { state } from './data.js';
 import { esc } from './chain-view.js';
 import * as rules from './module-rules.js';
+import { checkCoverage, COVERAGE_STATE_LABELS, COVERAGE_STATE_BADGES } from './audit-rules.js';
 
 let controller = null;
 const openModules = new Set();
@@ -146,6 +147,14 @@ function moduleMarkup(module, entry, index, position) {
   if (module.categoryId) meta.push(chip('Category ' + categoryName(module.categoryId)));
   if (module.lastReviewed) meta.push(chip('Reviewed ' + module.lastReviewed));
   meta.push(readingChip);
+  // M10: how many of the audit checks declared for this module actually run in this build. A
+  // running check never makes the module operational: the maturity and the plan state are M8's.
+  const coverage = checkCoverage(registry());
+  const coverageRow = coverage.rows.find((row) => row.moduleId === entry.id) || null;
+  if (coverageRow) {
+    meta.push(chip('Audit checks: ' + coverageRow.implemented + ' of ' + coverageRow.checks + ' implemented' +
+      (coverageRow.blocked ? ' · ' + coverageRow.blocked + ' blocked' : '')));
+  }
 
   // What the module still waits for, named rather than counted: an interface by name and state, a
   // dependency by name and its own state, a broken definition by its reason.
@@ -180,6 +189,22 @@ function moduleMarkup(module, entry, index, position) {
       (Array.isArray(performance.metrics) && performance.metrics.length ? listMarkup(performance.metrics, false) : '') +
       paragraph(performance.baseline) +
       (performance.cadence ? '<p>Cadence: ' + esc(String(performance.cadence)) + '</p>' : '')),
+    coverageRow
+      ? field('Audit checks in this build (M10)',
+        '<p>' + badge(COVERAGE_STATE_LABELS[coverageRow.state] || coverageRow.state,
+          COVERAGE_STATE_BADGES[coverageRow.state] || 'badge-evidence') + '</p>' +
+        (coverageRow.implementedCheckIds.length
+          ? '<p class="opt-derivation">Implemented and run by the audit engine: ' +
+            coverageRow.implementedCheckIds.map((id) => '<code>' + esc(id) + '</code>').join(', ') + '.</p>'
+          : '') +
+        (coverageRow.blockedCheckIds.length
+          ? '<p class="opt-derivation">Declared and blocked: ' +
+            coverageRow.blockedCheckIds.map((id) => '<code>' + esc(id) + '</code>').join(', ') +
+            '. Each blocked check states what it would observe and what is missing.</p>'
+          : '') +
+        '<p class="opt-derivation">A check that runs is not a running module: this reading never changes the maturity ' +
+          'above or the plan state. The findings and the tasks are on the Website Audits view.</p>')
+      : '',
     field('Research nodes it rests on',
       (module.nodeIds || []).length
         ? '<div class="opt-nodes">' + nodeChips(module.nodeIds) + '</div>' +
@@ -236,6 +261,10 @@ function headerMarkup(doc, plan, integrations) {
   if (plan.counts.broken) chips.push(chip(plan.counts.broken + ' with a broken definition'));
   chips.push(chip(plan.counts.executable + ' executable'));
   chips.push(chip(integrations.length + ' integration ' + plural(integrations.length, 'interface') + ' · ' + implemented + ' implemented'));
+  // M10: how many of the audit checks declared across the registry run in this build.
+  const coverage = checkCoverage(doc);
+  chips.push(chip(coverage.counts.implemented + ' of ' + coverage.counts.checks + ' audit checks implemented · ' +
+    coverage.counts.partial + ' ' + plural(coverage.counts.partial, 'module') + ' partly covered'));
 
   return (
     '<section class="panel opt-intro">' +

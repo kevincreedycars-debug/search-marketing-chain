@@ -7,12 +7,33 @@ The **Search Marketing Engine** — public live proof of concept, landed on the 
 
 ## Current Milestone
 
-Milestone 9 — the Website Registry and Connectivity Framework (2026-12-28)
+Milestone 10 — the Operational Website Audit Engine and Task Generation (2026-12-28)
 
-*Milestones 5, 6, 7 and 8 and the local Knowledge Base (KB1) are complete; the research programme R1 is delivered.
+*Milestones 5, 6, 7, 8 and 9 and the local Knowledge Base (KB1) are complete; the research programme R1 is delivered.
 Milestone 2 (evidence adjudication) remains paused.*
 
 ## Status
+
+Delivered (2026-12-28) — **M10 (the Operational Website Audit Engine and Task Generation)** is code-complete,
+validated (`npm run validate` PASS; `npm run test:audit` → ALL CHECKS PASSED, 43 checks; `npm run test:crawl` → ALL
+CHECKS PASSED, 71 checks; `npm run test:modules` → ALL CHECKS PASSED, 32 checks; `npm run test:websites` → ALL CHECKS
+PASSED, 58 checks), browser-verified (`screenshots/tmp/cdp-m10.mjs` → **ALL CHECKS PASSED, 50 checks**, desktop 1440
+and phone 390), and proved on the private path in a real browser (`screenshots/tmp/cdp-m10-bridge.mjs`: with the
+loopback bridge running, `#/website-audits` switches to the local audit store and shows the private website). The
+engine is operational: `scripts/crawl.mjs` crawls a host's server HTML and obeys robots.txt, `assets/js/audit-rules.js`
+declares 30 checks across all 12 modules (**19 implemented, 11 blocked with their reason**), `scripts/audit-store.mjs`
+keeps websites, crawl snapshots, runs, findings and tasks in a private SQLite database under the gitignored `audit/`
+directory, and the task engine turns each failed finding into one persistent task (`task-<website-id>-<check-id>`)
+with a documented, recomputable priority. The controlled test site (`scripts/fixtures/test-site`, 18 pages, served on
+loopback by `scripts/fixture-site.mjs`) exercises the whole path: **22 URLs crawled, 42 links, 30 findings (16 failed,
+3 passed, 11 blocked), 16 open optimisation tasks** — and the public dashboard shows that run as the synthetic
+demonstration record (`data/website-audit-demo.json`), while the owner's own audits stay local and reach the page only
+through the read-only loopback bridge (`scripts/audit-server.mjs`, 127.0.0.1:8789). `int-crawl` is now implemented
+(`implementedBy: scripts/crawl.mjs`) and `conn-generic-crawl` is `read-verified` after a real read of
+`https://example.com/` and the fixture site; every other connector stays `untested`, no connection is `connected` and
+no module is executable. The architecture map gained a tenth layer (Website audits, six modules → 53 modules across ten
+layers); sidebar **25 destinations**; version chip "Milestone 10 · Website audit engine". No chain, node status,
+evidence record, register entry, task, paper or experiment was touched; Milestone 2 stays paused.
 
 Delivered (2026-12-28) — **M9 (the Website Registry and Connectivity Framework)** is code-complete, validated
 (`npm run validate` PASS, `npm run test:websites` → ALL CHECKS PASSED, 57 checks, `npm run test:modules` → ALL CHECKS
@@ -93,6 +114,60 @@ Evidence adjudication (Milestone 2) is still paused, not cancelled: no claim, no
 register entry changed.
 
 ## Completed Work
+
+### Milestone 10 — Operational Website Audit Engine and Task Generation (complete, 2026-12-28)
+
+- Trigger: the owner accepted M9 and asked for genuine operational functionality — "do not deliver another milestone
+  consisting exclusively of interfaces, placeholders and synthetic demonstrations" — and set the acceptance
+  criterion: a functioning website audit and task-generation pipeline.
+- **The crawler.** `scripts/crawl.mjs` (`CRAWL_VERSION smc-crawler/1.0`, the `int-crawl` implementation): one host,
+  a declared user agent, robots.txt parsed and matched (longest rule wins, allow on a tie, `*` and `$` honoured),
+  sitemaps from robots.txt or `/sitemap.xml` (an index is read one level), a delay between requests, `maxPages`,
+  `maxDepth`, `pathPrefix`, manual redirect following with the full chain recorded, network failures recorded per URL,
+  and an HTML observation reader for title, description, meta robots, X-Robots-Tag, canonical, hreflang, headings,
+  images and alt text, anchors (including image-only links), JSON-LD (validity and types), microdata count, language
+  and word count. Every page row carries `renderStatus: "not-rendered"`: no JavaScript rendering is claimed.
+- **The check registry.** `assets/js/audit-rules.js`: 30 checks, all 12 modules covered, **19 implemented** (5 technical
+  accessibility, 5 indexing/canonicalisation, 4 internal linking, 2 structured data, 3 page metadata and headings) and
+  **11 blocked** with the capability named (render parity, structured-data validation, content relevance, authority
+  signals, Core Web Vitals, mobile parity, date consistency, answer extraction, citation corroboration, index
+  coverage, change record). Each check returns its id, version, module, research nodes, observed data, affected URLs,
+  severity, explanation, limitation, action and footing; statuses are `passed`, `failed`, `not-applicable`,
+  `insufficient-data`, `blocked` and `not-implemented`. No check states a weight, a threshold, a predicted outcome or
+  an index state.
+- **The private store.** `scripts/audit-store.mjs`: `node:sqlite` at `audit/smc-audit.sqlite` (gitignored) with
+  websites, crawls, crawl_pages, crawl_links, crawl_errors, audit_runs, findings, tasks and task_runs; a crawl
+  snapshot round-trips (so a stored crawl can be re-audited without fetching), `snapshotFor` and `auditDoc` produce
+  the `smc.website-audits.v1` document the page reads, and `STORE_INTERFACE` records the contract a Supabase backend
+  would satisfy.
+- **The engine and the task engine.** `scripts/audit.mjs` (`add`, `websites`, `crawl`, `audit`, `run`, `import-sf`,
+  `tasks`, `report`, `demo`, `serve`). Tasks: id `task-<website-id>-<check-id>`, module + research nodes, issue,
+  action, affected URLs, dependencies (the module's declared dependencies), verification, history, and priority
+  `severityWeight × 1000 + scopeBucket × 100 + (120 − modulePriority)` banded P1–P4 with the arithmetic printed. A
+  recurring finding updates the same task; a check that passes on a re-crawl resolves it; insufficient data and
+  blocked checks change nothing.
+- **The controlled test website.** `scripts/fixtures/test-site/` (18 pages) + `scripts/fixture-site.mjs`: a robots
+  disallow, an X-Robots-Tag header, a two-hop redirect chain, a redirect ending in a 404, a broken link, a noindex page
+  in the sitemap, a canonical pointing at a noindex page, missing and duplicate titles and descriptions, an image
+  without alt text, an unparseable JSON-LD block, an orphan page, a four-click chain, generic and empty anchors, an
+  entry without `lastmod`, a sitemap URL that 404s and an external link the crawl must not follow. The README maps
+  every seeded fault to the check that finds it.
+- **The demonstration.** `data/website-audit-demo.json` from `npm run audit:demo -- --write-demo`: 22 URLs (21
+  fetched, 1 disallowed), 42 links, 30 findings (16 failed, 3 passed, 11 blocked) and 16 open tasks (1 P1, 4 P2,
+  5 P3, 6 P4). The validator (`scripts/validate-audit-demo.mjs`) enforces synthetic website, loopback URLs, known
+  ids, blocked checks that never pass, the recomputed priority, a task per failed finding and no credential key.
+- **The dashboard.** `assets/js/website-audits.js`: `#/website-audits` and `#/website-audits/<website-id>` with the
+  source badge, "where the audit data lives" and the local commands, overview, crawl history, data coverage, module
+  execution table, the task queue, findings by module, blocked checks and the pages collected; a localhost-only probe
+  of the bridge. `websites.js` gained a per-website audit panel, `optimisation-modules.js` a derived check-coverage
+  chip per module, `architecture.js` the tenth layer (six modules).
+- **Connector + interface states.** `int-crawl` implemented (`implementedBy: scripts/crawl.mjs`) → `2 implemented,
+  8 placeholder, 0 executable`; `conn-generic-crawl` `read-verified` (`testedAt` 2026-12-28, `testRef` naming
+  `https://example.com/` and the fixture crawl) → `1 tested, 1 read verified`, every other connector `untested`,
+  `0 connected sources`.
+- **Checks run**: `npm run validate` PASS (158 nodes, 0 errors, 1 known warning); `test:audit` 43; `test:crawl` 71;
+  `test:modules` 32; `test:websites` 58; `screenshots/tmp/cdp-m10.mjs` 50 (1440 + 390); bridge path proved with
+  `screenshots/tmp/cdp-m10-bridge.mjs`.
 
 ### Milestone 9 — Website Registry and Connectivity Framework (complete, 2026-12-28)
 
@@ -764,6 +839,18 @@ register entry changed.
 
 ## Remaining Work
 
+- Milestone 10 (owner decision): **no real website has been audited.** The engine has only read the bundled fixture
+  site and `https://example.com/`. The first real audit needs the owner to name a site they are allowed to crawl and
+  run `npm run audit -- add` / `run` on their machine; a crawl needs no credential.
+- Milestone 10 (blocked checks, each needing a capability the build does not have): **11 of 30 checks are blocked** —
+  render parity, mobile parity, Core Web Vitals, index coverage, structured-data validation, content relevance,
+  authority signals, date consistency, answer extraction, citation corroboration and the change record. Each states
+  what it would observe; a renderer, Search Console, GA4, a schema validator, an extraction step or the private
+  backend would each unblock one or more through the same registry.
+- Milestone 10 (optional): the Screaming Frog import is tested on two representative fixtures (Internal: All, All
+  Inlinks) only; another export layout is reported by its unrecognised headers rather than parsed.
+- Milestone 10 (optional): a human visual pass over `#/website-audits` and the website detail audit panel (verified
+  headlessly: 50 checks, 390×844 screenshot).
 - Milestone 9 (owner decision): **no connector is connected or tested.** All 10 connectors are `untested`, every
   website connection is `not-configured` / `missing-credentials` / a recorded failure, and no website has an eligible
   module (`0 of 48 module-site pairs`). The first `read-verified` connector needs an owner-held read-only credential
@@ -836,7 +923,17 @@ register entry changed.
 
 ## Current Files Being Modified
 
-None committed-and-dirty. The M9 work is: the new `assets/js/website-rules.js`, `assets/js/website-store.js`,
+None committed-and-dirty. The M10 work is: the new `assets/js/audit-rules.js`, `assets/js/website-audits.js`,
+`scripts/crawl.mjs`, `scripts/fixture-site.mjs`, `scripts/fixtures/test-site/` (18 pages + README),
+`scripts/audit-store.mjs`, `scripts/audit.mjs`, `scripts/sf-import.mjs`, `scripts/audit-server.mjs`,
+`scripts/validate-audit-demo.mjs`, `scripts/test-audit-rules.mjs`, `scripts/test-crawl-engine.mjs`,
+`data/website-audit-demo.json`, and the `assets/js/app.js`, `assets/js/data.js`, `assets/js/websites.js`,
+`assets/js/optimisation-modules.js`, `assets/js/architecture.js`, `assets/css/app.css`, `index.html`, `package.json`,
+`.gitignore`, `scripts/validate-data.mjs`, `scripts/test-website-rules.mjs`, `data/optimisation-modules.json`,
+`data/website-registry.json`, `data/website-connectors.json` changes, plus the project memory docs
+(`docs/CHANGELOG.md`, `docs/SESSION_NOTES.md`, `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`,
+`docs/ACTIVE_MILESTONE.md`, `docs/DECISIONS.md` D-029, `docs/NEXT_STEPS.md`, `docs/ARCHITECTURE.md`, `AGENTS.md`,
+`.clinerules/10` and `.clinerules/20`). The M9 work is: the new `assets/js/website-rules.js`, `assets/js/website-store.js`,
 `assets/js/websites.js`, `data/website-registry.json`, `data/website-connectors.json`,
 `scripts/test-website-rules.mjs`, and the `assets/js/app.js`, `assets/js/data.js`, `assets/js/architecture.js`,
 `assets/css/app.css`, `index.html`, `package.json`, `scripts/validate-data.mjs`, `data/optimisation-modules.json`
@@ -932,30 +1029,33 @@ only) plus one data refresh here:
 
 ## Next Immediate Action
 
-**Milestone 9 is delivered, pushed (`04e0069`) and live-verified (43 checks); nothing is connected yet.** The next
-action is an **owner decision**,
-not more code: decide whether to authorise a private backend (a Supabase project) and/or owner-held read-only
-credentials for one website, so that a connector can move from `untested` to `read-verified`.
-Concretely, in order:
+**Milestone 10 is delivered, pushed and live-verified; the audit engine runs on this machine.** The next action is an
+**owner decision**, not more code: name the first real website the owner is allowed to crawl, so the engine can audit
+it for real. Concretely, in order:
 
-1. **Add real websites in the browser** (`#/websites` → Add Website). They stay in `localStorage smc.websites.v1`;
-   nothing about them is committed or published. Export a copy from the same panel if you want to keep one.
-2. **For one connector on one site**, obtain the owner-held read-only credential the contract names (for a crawl no
-   credential is needed at all) and run the validation check the contract states. Only a recorded read test
-   (`validatedAt` + `testRef`) may mark a connection `connected`; the dashboard cannot.
-3. **Decide the private backend.** The persistence contract in `data/website-registry.json` names `supabase` as the
-   provider and `available: false`. Enabling it needs a project, tables, row-level security and a restricted key, plus
-   a server or edge function for any write — none of which exist. Until the owner authorises that, the registry stays
-   synthetic-committed plus browser-local.
-4. **Milestone 10 is not started.** Await the owner's direction; do not resume Astra research or Milestone 2 (evidence
+1. **Audit the first real website.** On the owner's machine:
+   `npm run audit -- add --id web-name --name "Name" --domain example.co.uk --base https://example.co.uk/` then
+   `npm run audit -- run --website web-name` and `npm run audit -- report --website web-name`. The result stays in the
+   private local store; `npm run audit:serve` with the dashboard on `http://localhost:4173` shows it on
+   `#/website-audits`. A crawl needs no credential — the owner's explicit approval of the target is the only gate.
+2. **Optional, each unblocking more checks through the same registry, none required to start:**
+   - a **JavaScript renderer** step for the crawl → unblocks render parity and mobile parity;
+   - **Search Console** (read-only, owner-held) → unblocks index coverage; **GA4** → Core Web Vitals and outcome data;
+   - a **structured-data validator** and a **passage-extraction step** → unblock those two checks;
+   - the **private backend** (Supabase project, tables, row-level security, restricted key, and a server or edge
+     function for any write) → the store interface already exists (`STORE_INTERFACE`), so nothing in the engine changes.
+3. **Screaming Frog exports** can be audited now: `npm run audit -- import-sf --website <id> --internal
+   internal-all.csv [--links all-inlinks.csv]`. Only the Internal: All and All Inlinks layouts are tested.
+4. **Milestone 11 is not started.** Await the owner's direction; do not resume Astra research or Milestone 2 (evidence
    adjudication) without an explicit instruction.
 
 Owner items carried, unchanged and blocking nothing: the `workflow` scope for `.github/workflows/collect-sources.yml`;
 the patent throttle (wait hours before another
 `node scripts/collect-sources.mjs --only=src-google-patents-document-pages`, raise `SMC_POLITE_DELAY_MS` if it still
 throttles); the SparkToro leak record (article 404, source stays manual); the first SMC paper (the owner commits it or
-imports it with `imports.mjs paper --apply`); a human visual pass over `#/websites` and the two monitoring views.
-Milestone 2 (evidence adjudication) stays paused: an adjudication proposal is kept and shown, never applied.
+imports it with `imports.mjs paper --apply`); a human visual pass over `#/websites`, `#/website-audits` and the two
+monitoring views. Milestone 2 (evidence adjudication) stays paused: an adjudication proposal is kept and shown, never
+applied.
 
 ## Last Updated
 

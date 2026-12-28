@@ -395,6 +395,42 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
 - **Milestone 6 was verified, not expanded**: the private intake still lives only in the browser and the Knowledge
   Base ledger is machine-local. Milestone 2 stays paused; Milestone 10 is not started.
 
+## Current website audit mandate (M10, 2026-12-28)
+
+- **The audit engine is real and local.** `scripts/crawl.mjs` is the `int-crawl` implementation: one host, a declared
+  user agent, robots.txt obeyed (longest match, allow on a tie), sitemaps read, a delay, `maxPages`, `maxDepth`, a
+  path prefix, manual redirect chains, response timing and `renderStatus: "not-rendered"`. It reads the server HTML
+  only: a JavaScript-only link, canonical or directive is invisible to it, and nothing claims otherwise.
+- **The rules live once in `assets/js/audit-rules.js`.** 30 checks across all 12 modules: **19 implemented, 11 blocked**
+  with the capability they lack. The validator, `npm run test:audit`, the runner and the view all import it, so they
+  cannot disagree. A blocked check never returns a pass or a fail; a check that throws returns `insufficient-data`,
+  never a pass. `checkCoverage` reports coverage (`19 of 30 implemented · 12 of 12 modules covered`) and never raises a
+  module maturity or a plan state.
+- **Operational severity is not evidence confidence and not a ranking weight.** No check states a weight, a threshold,
+  a predicted traffic figure or an index state; indexation is never inferred from a robots directive, and the check
+  that would read index status is blocked on Search Console.
+- **The store is private by construction.** `scripts/audit-store.mjs` is one `node:sqlite` database in gitignored
+  `audit/`; the dashboard reads it only through the read-only loopback bridge `scripts/audit-server.mjs`
+  (127.0.0.1:8789, GET only, 405 on a write, 403 for a non-localhost origin without the token). A real audit never
+  enters `data/`, and the only audit file committed is `data/website-audit-demo.json`, produced by the engine against
+  the bundled fixture site and labelled a synthetic demonstration.
+- **`scripts/validate-audit-demo.mjs`** holds that file to the engine's own rules: a synthetic website, loopback URLs
+  only, known check and module ids, blocked checks that never pass, the task priority recomputed from the formula, one
+  task per failed finding, and no credential-looking key (the word `passed` is allowed by name because the shared
+  credential pattern matches `pass`).
+- **Tasks are the engine's output, not its action.** `task-<website-id>-<check-id>`, a documented priority
+  (`severityWeight × 1000 + scopeBucket × 100 + (120 − modulePriority)`, banded P1–P4 with the arithmetic printed), a
+  recurring finding updates its own task, a passing re-crawl resolves it, and nothing in the engine changes a website.
+- **The controlled test site** is `scripts/fixtures/test-site/` (18 pages), served on loopback by
+  `scripts/fixture-site.mjs`; its README maps every seeded fault to the check that finds it. No real website may be
+  crawled without the owner naming it.
+- **Connector states earned, not claimed**: `conn-generic-crawl` is `read-verified` (a real read of
+  `https://example.com/` and the fixture site); every other connector is `untested`, no website connection is
+  `connected` and no module is executable (`2 implemented · 8 placeholder · 0 executable`).
+- Sidebar: **25 destinations**; version chip "Milestone 10 · Website audit engine"; the architecture map has ten
+  layers and 53 modules (`+ Website audits`: crawler, checks, store, task engine, Screaming Frog import local; the
+  Website Audits view live). Milestone 2 stays paused; Milestone 11 is not started.
+
 ## Core architecture rules
 
 1. **Data is separate from presentation.** Chains live in `data/chains/*.json`, evidence in `data/evidence.json`,

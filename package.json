@@ -7,6 +7,11 @@
     "validate": "node scripts/validate-data.mjs",
     "test:modules": "node scripts/test-module-rules.mjs",
     "test:websites": "node scripts/test-website-rules.mjs",
+    "test:audit": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-audit-rules.mjs",
+    "test:crawl": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-crawl-engine.mjs",
+    "audit": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/audit.mjs",
+    "audit:serve": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/audit-server.mjs",
+    "audit:demo": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/audit.mjs demo",
     "collect": "node scripts/collect-sources.mjs",
     "serve": "npx --yes serve -l 4173 ."
   }

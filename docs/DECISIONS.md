@@ -671,3 +671,57 @@ anyone remembering it, and making `connected` / `read-verified` reachable only t
 dashboard cannot flatter itself. Milestone 2 (evidence adjudication) stays paused: no claim, node status, evidence
 record or register entry was touched.
 
+
+## D-029 — Milestone 10: a real local audit engine, a private store and a task engine (2026-12-28)
+
+**Decision:** Milestone 10 is the first operational milestone, and its honesty rules are structural:
+
+- **The crawler is real and local.** `scripts/crawl.mjs` (the `int-crawl` implementation) fetches the server HTML of
+  one host with a declared user agent, obeys robots.txt (`parseRobotsTxt` / `robotsAllows`, longest-match, allow on
+  a tie), honours a delay, a page limit, a depth limit and an optional path prefix, follows redirects manually to
+  record the whole chain, and reads the sitemaps its robots.txt names (or `/sitemap.xml`). It parses HTML with
+  pattern matching rather than a DOM, so a JavaScript-only link, canonical or `noindex` is invisible to it: every
+  page record carries `renderStatus: "not-rendered"` and each finding says what it cannot tell you.
+- **The rules live once in `assets/js/audit-rules.js`.** 30 checks across all 12 modules are declared with their
+  module, the research nodes they rest on, an operational severity, a limitation and a proposed action. **19 are
+  implemented** from crawl data and **11 are blocked**, each with the capability it lacks (a renderer, field data,
+  Search Console, a schema validator, an extraction test, a human review, the private backend). The validator, the
+  unit checks, the runner and the view all import the same file. A blocked check never returns a pass or a fail, and
+  a check whose evaluation throws returns `insufficient-data`, never a pass.
+- **Operational severity is not evidence confidence and not a ranking weight.** Severity says what a defect does to
+  access and structure. No check states a weight, a threshold, a predicted traffic figure or an index state:
+  indexation is never inferred from a robots directive, and the check that would read index status is blocked on
+  Search Console.
+- **The store is private by construction.** `scripts/audit-store.mjs` is one SQLite database (`node:sqlite`) in the
+  gitignored `audit/` directory: websites, crawl snapshots, runs, findings and tasks. It is the interface a private
+  Supabase backend would implement later (D-028), so the crawl, the checks and the task engine do not change when a
+  backend arrives. The dashboard reads it only through a loopback, read-only bridge (`scripts/audit-server.mjs`,
+  127.0.0.1:8789): GET only, no write path, a token for any origin that is not localhost.
+- **Only the demonstration is public.** `data/website-audit-demo.json` is produced by the real engine against the
+  bundled fixture site (`scripts/fixtures/test-site`, served on 127.0.0.1 by `scripts/fixture-site.mjs`) and is
+  labelled synthetic in its own text. The validator holds it to the engine's own rules: a synthetic website only, a
+  loopback target only, check and module ids that exist, a priority the documented formula reproduces, and no
+  credential-looking key anywhere (the word `passed` is allowed by name because the shared credential pattern
+  matches `pass`).
+- **Tasks are deterministic and persistent.** A task id is `task-<website-id>-<check-id>`, so a recurring finding
+  updates its own task (`timesSeen`, `runIds`, history) rather than creating a second one; a check that passes on a
+  re-crawl resolves it; insufficient data and a blocked capability leave it untouched. Priority is
+  `severityWeight × 1000 + scopeBucket × 100 + (120 − modulePriority)`, banded P1–P4, with the arithmetic printed on
+  the task. The engine never performs a change.
+- **Partial capability is reported as partial.** A module is not promoted because a check runs: `maturity` and the
+  plan state stay with the M8 registry (`0 executable`), and the audits view, the module cards and the architecture
+  map report "5 of 6 checks implemented" beside the unchanged maturity.
+- **One read test earned one connector state.** `conn-generic-crawl` is `read-verified` (with `testedAt` and a
+  `testRef` naming what was read: `https://example.com/` and the fixture site). No other connector is tested, no
+  website connection is `connected`, and no module became executable.
+
+**Why:** the owner asked for genuine operational functionality rather than another framework. The way to deliver it
+without weakening the evidence discipline is to make the audit a *reading of what a site served* — findings, not
+claims — and to keep every capability the build does not have declared, blocked and visible. A crawler that obeys
+robots.txt, a store that cannot be committed, a bridge that cannot write and a validator that recomputes the task
+priority are what make the output trustworthy.
+
+**Consequence:** the next real audit needs only an owner action: run `npm run audit -- add` and `run` against a site
+the owner is allowed to crawl. A renderer, Search Console, GA4 or a private backend would each unblock more checks
+through the same registry, with no change to the engine.
+

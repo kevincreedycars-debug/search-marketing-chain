@@ -52,6 +52,21 @@ import {
   isSyntheticDomain,
   connectorsForWebsite
 } from '../assets/js/website-rules.js';
+import { validateAuditDemo, auditDemoStats } from './validate-audit-demo.mjs';
+import {
+  AUDIT_DEMO_SCHEMA,
+  ENGINE_VERSION,
+  CHECKS,
+  FINDING_STATUSES,
+  TASK_STATUSES,
+  SEVERITIES,
+  TASK_ID,
+  checkCoverage,
+  checkIndex,
+  findingSummary,
+  priorityOf,
+  taskSummary
+} from '../assets/js/audit-rules.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -2028,6 +2043,18 @@ if (!websitesDoc) {
   validateWebsites(websitesDoc, connectorIds, connectorsDoc);
 }
 
+// ------------------------------------------------------ website audit demo (M10)
+
+// data/website-audit-demo.json is the one committed audit record the public dashboard shows: a
+// synthetic demonstration produced by the real engine against the bundled fixture site. Its rules
+// live in scripts/validate-audit-demo.mjs so this file stays a list of sections.
+const auditDemoDoc = readJson('data/website-audit-demo.json');
+if (!auditDemoDoc) {
+  err('data/website-audit-demo.json is required: the Website Audits view reads it');
+} else {
+  validateAuditDemo(auditDemoDoc, { err, registryDoc: websitesDoc, modulesDoc });
+}
+
 // -------------------------------------------------------------------- report
 
 const primaryChecked = [...evidence.values()].filter((record) => record.primaryChecked === true).length;
@@ -2089,6 +2116,11 @@ console.log(
     websiteStats.synthetic + ' synthetic), ' + websiteStats.connectors + ' connector(s) (' +
     websiteStats.tested + ' tested, ' + websiteStats.readVerified + ' read verified), ' +
     websiteStats.connected + ' connected source(s)'
+);
+console.log(
+  '  website audit demo: ' + auditDemoStats.websites + ' synthetic demonstration website, ' +
+    auditDemoStats.findings + ' finding(s) (' + auditDemoStats.failed + ' failed), ' +
+    auditDemoStats.tasks + ' task(s) (' + auditDemoStats.openTasks + ' open)'
 );
 console.log('');
 

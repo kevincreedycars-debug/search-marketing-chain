@@ -223,9 +223,17 @@ function keysLikeCredentials(value, found) {
 }
 ok('no committed website uses a real domain',
   registry.websites.every((site) => rules.isSyntheticDomain(site.domain) && site.record === 'synthetic'));
-ok('no committed connector is presented as tested',
-  connectors.connectors.every((connector) => connector.testStatus === 'untested'),
+ok('only a connector with a recorded read test is presented as tested',
+  connectors.connectors.every((connector) => connector.testStatus === 'untested' ||
+    (Boolean(connector.testedAt) && Boolean(connector.testRef))),
   connectors.connectors.map((connector) => connector.testStatus).join(','));
+ok('the crawl connector is the one read-verified connector and it names what it read',
+  connectors.connectors.filter((connector) => connector.testStatus === 'read-verified')
+    .map((connector) => connector.id).join(',') === 'conn-generic-crawl' &&
+    /example\.com|127\.0\.0\.1/.test(connectors.connectors.find((connector) => connector.id === 'conn-generic-crawl').testRef) &&
+  connectors.connectors.filter((connector) => connector.kind !== 'crawl')
+    .every((connector) => connector.testStatus === 'untested'),
+  connectors.connectors.filter((connector) => connector.testStatus === 'read-verified').map((connector) => connector.id).join(','));
 ok('no committed website claims a connected source',
   registry.websites.every((site) => (site.connections || []).every((connection) => connection.status !== 'connected')));
 ok('no credential-looking key exists in the registry or the connectors',

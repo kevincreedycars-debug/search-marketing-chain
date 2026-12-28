@@ -17,6 +17,7 @@ import { esc } from './chain-view.js';
 import * as rules from './website-rules.js';
 import { MODULE_MATURITY_LABELS } from './module-rules.js';
 import * as store from './website-store.js';
+import { findingSummary, taskSummary } from './audit-rules.js';
 
 let controller = null;
 let portalFilter = 'all';
@@ -727,6 +728,53 @@ function siteEligibilityMarkup(website) {
 
 // ---- views -------------------------------------------------------------------------------------
 
+// ---- audits recorded for this website (M10) -----------------------------------------------------
+
+// The committed demonstration record is the only audit this page can read; the owner's own audits
+// live in the private local store and are shown on `#/website-audits` through the loopback bridge.
+function auditSnapshotFor(websiteId) {
+  const doc = state.auditDemo;
+  const snapshots = doc && doc.websites ? doc.websites : null;
+  return snapshots ? snapshots[websiteId] || null : null;
+}
+
+function auditMarkup(website) {
+  const snapshot = auditSnapshotFor(website.id);
+  if (!snapshot) {
+    return (
+      '<section class="panel"><h2>Audits</h2>' +
+        '<p class="panel-note">No audit is recorded for this website. The audit engine runs on your machine: ' +
+          '<code>npm run audit -- run --website ' + esc(website.id) + '</code> crawls it, runs the checks and writes the ' +
+          'findings and tasks to the private local store (<code>audit/smc-audit.sqlite</code>), which this page reads ' +
+          'only through the local bridge. <a class="site-back" href="#/website-audits">Website Audits</a> shows the ' +
+          'committed synthetic demonstration record.</p>' +
+      '</section>'
+    );
+  }
+  const summary = findingSummary(snapshot.findings || []);
+  const tasks = taskSummary(snapshot.tasks || []);
+  const crawl = snapshot.crawl || {};
+  const run = snapshot.run || {};
+  return (
+    '<section class="panel" data-site-audit="' + esc(website.id) + '">' +
+      '<h2>Audits</h2>' +
+      '<p class="panel-note">The synthetic demonstration audit recorded in <code>data/website-audit-demo.json</code>: the ' +
+        'output of the real crawl, checks and task engine run against the bundled fixture site. It is not an audit of a ' +
+        'real website.</p>' +
+      '<div class="record-meta">' +
+        chip('run ' + (run.id || 'none')) +
+        chip(summary.total + ' ' + plural(summary.total, 'check') + ' · ' + summary.failed + ' failed') +
+        chip(summary.blocked + ' blocked') +
+        chip(tasks.open + ' open ' + plural(tasks.open, 'task')) +
+        chip(crawl.crawlId ? 'crawl ' + crawl.crawlId : 'no crawl') +
+      '</div>' +
+      '<p class="site-caveat"><a class="site-back" href="#/website-audits/' + esc(website.id) + '">Open the audit: ' +
+        'findings, blocked checks and the task queue</a></p>' +
+    '</section>'
+  );
+}
+
+
 function websiteDetailMarkup(website, doc) {
   return (
     '<div class="site-view site-detail">' +
@@ -735,6 +783,7 @@ function websiteDetailMarkup(website, doc) {
       outstandingMarkup(website) +
       connectionsMarkup(website) +
       siteEligibilityMarkup(website) +
+      auditMarkup(website) +
     '</div>'
   );
 }

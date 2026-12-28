@@ -10,6 +10,8 @@ data/                     research content (source of truth, edited by agents/As
   optimisation-modules.json the 15-field module interface, 10 integration interfaces and 12 modules (M8)
   website-registry.json  the website registry: persistence contract, 16-field interface, portfolios, synthetic websites (M9)
   website-connectors.json the connector contracts for 10 platforms and data sources (M9)
+  website-audit-demo.json the one committed audit record: a synthetic demonstration produced by the real engine
+                         against the bundled fixture site (M10)
   research/               repository-backed validated research register
     research-register.json validated research entries (app-allocated RES-#### ids)
     sources.json          source registry: repositories[] + sources[] with measured connection status
@@ -17,13 +19,17 @@ data/                     research content (source of truth, edited by agents/As
 assets/
   css/app.css             design system
   js/app.js               router, shell, sidebar counters, drawer/sheet, toasts
-  js/architecture.js      architecture map (default route): nine layers, 47 modules, derived maturity,
+  js/architecture.js      architecture map (default route): ten layers, 53 modules, derived maturity,
                           per-layer rails and travelling-light flows, module expand/collapse
   js/module-rules.js      optimisation-module interface rules: plan order, states, evidence reading, labels (M8)
   js/optimisation-modules.js the Optimisation Modules view: digest, plan, integration interfaces, module interface (M8)
   js/website-rules.js     website registry rules: domains, ids, duplicates, validation, connections, eligibility (M9)
   js/website-store.js     browser-local website registry (localStorage smc.websites.v1), never the committed file (M9)
   js/websites.js          the Websites view: portfolios, registry, Add Website, matrices, contracts, detail (M9)
+  js/audit-rules.js       the audit checks (30, 19 implemented / 11 blocked), evaluateChecks, checkCoverage,
+                          the priority formula and the task engine — one rules file for runner, validator, tests, view (M10)
+  js/website-audits.js    the Website Audits view: overview, crawl history, coverage, module status, task queue,
+                          findings by module, blocked checks, pages collected; localhost-only bridge probe (M10)
   js/chain-view.js        chain stage rendering, connectors, search, filters, zoom, node selection
   js/evidence-panel.js    right-hand contextual evidence panel
   js/research-store.js    localStorage research store + export/import
@@ -35,9 +41,41 @@ assets/
   js/data.js              data loading + derived progress counters
 index.html                single page shell (hash routing)
 scripts/validate-data.mjs offline data integrity validator (npm run validate)
+scripts/validate-audit-demo.mjs the rules for the committed demonstration audit record (M10)
 scripts/collect-sources.mjs source collector: fetches, writes records files, connection status + collection run log
+scripts/crawl.mjs         the local read-only crawler: robots.txt, sitemaps, HTML observations (the int-crawl reader) (M10)
+scripts/audit.mjs         the audit engine CLI: add / crawl / audit / run / import-sf / tasks / report / demo / serve (M10)
+scripts/audit-store.mjs   the private SQLite audit store (gitignored audit/), STORE_INTERFACE, snapshots (M10)
+scripts/sf-import.mjs     Screaming Frog CSV import into the same observation shape (M10)
+scripts/audit-server.mjs  loopback read-only bridge (127.0.0.1:8789) for the private store (M10)
+scripts/fixture-site.mjs  serves scripts/fixtures/test-site on loopback: the controlled crawl target (M10)
+scripts/test-audit-rules.mjs / scripts/test-crawl-engine.mjs  npm run test:audit / test:crawl (M10)
+audit/                    the private audit store (gitignored): smc-audit.sqlite — never committed or served (M10)
 .github/workflows/collect-sources.yml  daily collector run (05:17 UTC) + manual dispatch, commits, then rebuilds Pages
 ```
+
+## The audit engine (M10)
+
+```text
+registered website (the private store's websites table; for the demonstration, the synthetic registry record)
+  ↓  npm run audit -- add --id web-name --domain … --base https://…
+scripts/crawl.mjs        one host, declared user agent, robots.txt obeyed, delay, maxPages / maxDepth / pathPrefix
+  ↓  observation: config, robots, sitemap, pages[] (status, redirect chain, timing, HTML observations), links[], errors[]
+scripts/audit-store.mjs  saves the crawl snapshot (SQLite, gitignored audit/) and reads it back for a re-audit
+  ↓
+assets/js/audit-rules.js 30 checks → 19 findings states (passed / failed / not applicable / insufficient data /
+  ↓                      blocked / not implemented) → 1 task per failed check (stable id, priority formula, history)
+scripts/audit-store.mjs  saves the run, its findings and the tasks
+  ↓  snapshotFor / auditDoc  (smc.website-audits.v1)
+scripts/audit-server.mjs loopback read-only bridge  →  assets/js/website-audits.js  (#/website-audits)
+                         or, for the public page only: data/website-audit-demo.json (a synthetic demonstration)
+```
+
+- **Two sources, one shape.** The committed demonstration record and the private store export the same snapshot, so
+  one renderer serves both and the page always names the source it is showing.
+- **Never mixed.** A real audit never enters `data/`; the demonstration never claims to be a real website.
+- **Nothing writes a website.** The engine reads public output, stores findings, proposes tasks; a person (or a
+  later, assisted module) makes the change.
 
 ## Data model
 

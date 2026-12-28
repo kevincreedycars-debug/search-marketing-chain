@@ -3,7 +3,7 @@
   "updated": "2026-12-28",
   "name": "Search Marketing Engine optimisation modules",
   "purpose": "One standard definition per optimisation module: what it rests on, what it needs, how it audits, what it recommends, how a change is implemented and verified, and how the outcome is measured.",
-  "note": "A module is a definition, not a runner. Nothing in this repository executes an audit, calls an interface, edits a live website or writes data. A module never changes a node status, adds an evidence record or edits research-register.json. An interface is implemented only when something in this repository reads or writes through it: the website portfolio is (data/website-registry.json, read by assets/js/websites.js), every other interface is still a placeholder, and no module is executable while an interface it needs is a placeholder.",
+  "note": "A module is a definition, not a runner. Nothing in this repository edits a live website. A module never changes a node status, adds an evidence record or edits research-register.json. An interface is implemented only when something in this repository reads or writes through it: the website portfolio is (data/website-registry.json, read by assets/js/websites.js) and the website crawl now is (scripts/crawl.mjs, M10). The other eight interfaces are still placeholders, so no module is executable, and only part of the technical-accessibility, indexing-canonicalisation, internal-linking, structured-data and content-relevance work has a check behind it (assets/js/audit-rules.js is the authority on how many).",
   "interface": [
     { "key": "id", "label": "Module id", "kind": "id", "required": true, "note": "Permanent, mod-<slug>, never re-used." },
     { "key": "name", "label": "Module name", "kind": "string", "required": true, "note": "Plain-language name of the optimisation module." },
@@ -45,10 +45,11 @@
       "id": "int-crawl",
       "name": "Website crawl",
       "group": "analytics",
-      "state": "placeholder",
+      "state": "implemented",
+      "implementedBy": "scripts/crawl.mjs",
       "mode": "automated",
       "purpose": "Read a registered website's own pages the way a crawler does: robots directives, status codes, server and rendered HTML, canonicals, sitemaps, structured data and internal links.",
-      "note": "No crawl has been run against a registered website. The connector contract conn-generic-crawl in data/website-connectors.json records the auth-free read, the validation check and the failure handling; nothing here fetches a page."
+      "note": "Implemented by the local crawler (M10, scripts/crawl.mjs): it reads the server HTML only, so the crawler covers robots.txt, status codes, redirect chains, canonicals, sitemaps, headings, metadata, JSON-LD and internal links, and does not cover a rendered DOM. One crawl has been read-verified on the bundled fixture site and on example.com; no real website has been crawled."
     },
     {
       "id": "int-gsc",

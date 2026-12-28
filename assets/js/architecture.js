@@ -22,6 +22,7 @@ import { healthDigest, sourceHealth } from './research-health.js';
 import * as websiteStore from './website-store.js';
 import { registrySummary, CONNECTOR_TEST_LABELS, PERSISTENCE_TIER_LABELS } from './website-rules.js';
 import { planModules } from './module-rules.js';
+import { checkCoverage, findingSummary, taskSummary } from './audit-rules.js';
 
 const MATURITY = {
   live: { label: 'Live', badge: 'badge-confirmed' },
@@ -602,6 +603,148 @@ function feedbackStage() {
   };
 }
 
+function auditEngineModules(snapshots, coverage, summary) {
+  const crawl = (snapshots[0] && snapshots[0].crawl) || {};
+  const crawlSummary = crawl.summary || {};
+  return [
+    {
+      id: 'audit-crawl',
+      name: 'Site crawler',
+      maturity: 'local',
+      summary: 'A local, read-only crawler (scripts/crawl.mjs): one host, robots.txt obeyed, a page and depth limit, a ' +
+        'delay between requests. It reads the server HTML only and records statuses, redirect chains, directives, ' +
+        'canonicals, headings, metadata, JSON-LD, links, depth and response timing.',
+      chips: [
+        chip(crawlSummary.pages + ' ' + plural(crawlSummary.pages, 'URL') + ' in the demonstration crawl'),
+        chip(crawlSummary.links + ' internal ' + plural(crawlSummary.links, 'link')),
+        chip('server HTML only')
+      ],
+      facts: [
+        'Nothing behind a login, no form submission, no write request and no credential.',
+        'A crawl is a reading of public output: it proves nothing about ranking or deployment.'
+      ]
+    },
+    {
+      id: 'audit-checks',
+      name: 'Audit checks',
+      maturity: 'local',
+      summary: 'The operational checks (assets/js/audit-rules.js), each naming its module, its research nodes, its ' +
+        'severity and what it cannot tell you. A missing capability is declared and blocked; missing data reports ' +
+        'insufficient data.',
+      chips: [
+        chip(coverage.counts.implemented + ' of ' + coverage.counts.checks + ' checks implemented'),
+        chip(coverage.counts.blocked + ' blocked'),
+        chip(summary.failed + ' failed on the demonstration crawl')
+      ],
+      facts: [
+        'Severity is not evidence confidence and not a ranking weight: no check predicts traffic or position.',
+        'Indexation is never inferred from a robots directive: the check that would read index status is blocked.'
+      ],
+      rows: coverage.rows.map((row) => ({ main: row.name, meta: row.implemented + ' of ' + row.checks + ' checks implemented' }))
+    },
+    {
+      id: 'audit-store',
+      name: 'Private audit store',
+      maturity: 'local',
+      summary: 'One SQLite database in the gitignored audit/ directory (scripts/audit-store.mjs): websites, crawl ' +
+        'snapshots, audit runs, findings and tasks. The dashboard reads it only through the loopback bridge.',
+      chips: [
+        chip('audit/smc-audit.sqlite · gitignored'),
+        chip('bridge 127.0.0.1:8789')
+      ],
+      facts: [
+        'Nothing in the store is committed or served: the only committed audit record is the synthetic demonstration.',
+        'The store is the interface a private Supabase backend would implement later; no project exists today.'
+      ]
+    }
+  ];
+}
+
+function auditOutputModules(snapshots, summary, taskCounts) {
+  return [
+    {
+      id: 'audit-tasks',
+      name: 'Optimisation task engine',
+      maturity: 'local',
+      summary: 'One persistent task per failed check: a stable id, the module and node it belongs to, the URLs affected, ' +
+        'the corrective action, a documented priority and the verification it needs.',
+      chips: [
+        chip(taskCounts.open + ' open ' + plural(taskCounts.open, 'task')),
+        chip(taskCounts.byBand.P1 + ' P1 · ' + taskCounts.byBand.P2 + ' P2 · ' + taskCounts.byBand.P3 + ' P3'),
+        chip(taskCounts.openUrls + ' affected ' + plural(taskCounts.openUrls, 'URL'))
+      ],
+      facts: [
+        'A recurring finding updates its own task; a check that passes on a re-crawl resolves it.',
+        'The engine never makes a change: it proposes work, a person decides.'
+      ]
+    },
+    {
+      id: 'audit-screaming-frog',
+      name: 'Screaming Frog import',
+      maturity: 'local',
+      summary: 'A documented CSV import (scripts/sf-import.mjs) mapping an Internal: All export, with an optional All ' +
+        'Inlinks export, into the same observation the crawler produces.',
+      chips: [chip('Internal: All · All Inlinks'), chip('one observation shape')],
+      facts: ['An import carries no robots.txt and no sitemap: the checks that need them report insufficient data.']
+    },
+    {
+      id: 'audit-dashboard',
+      name: 'Website Audits view',
+      maturity: 'live',
+      summary: 'The read-only home of the audit output: overview, crawl history, data coverage, module check coverage, ' +
+        'findings by module, blocked checks and the prioritised task queue.',
+      chips: [
+        chip(summary.total + ' ' + plural(summary.total, 'finding') + ' · ' + summary.failed + ' failed'),
+        chip(summary.blocked + ' blocked'),
+        chip('synthetic demonstration record')
+      ],
+      facts: [
+        'Public GitHub Pages shows the committed demonstration record only: a real audit stays in the private store.',
+        'The view writes nothing: it never changes a task, a website, a chain, an evidence record or the register.'
+      ],
+      rows: snapshots.map((snapshot) => ({
+        main: (snapshot.website && snapshot.website.name) || snapshot.websiteId,
+        meta: (snapshot.website && snapshot.website.domain) || '',
+        href: '#/website-audits/' + snapshot.websiteId
+      })),
+      links: [{ label: 'Open the Website Audits view', href: '#/website-audits' }]
+    }
+  ];
+}
+
+// M10: the audit engine. The crawler, the checks, the private store, the task engine and the
+// Screaming Frog import run on the owner's machine; the Website Audits view is the one part the
+// public site serves, and it serves the synthetic demonstration record only.
+function auditStage() {
+  const demo = state.auditDemo && state.auditDemo.websites ? state.auditDemo : null;
+  const snapshots = demo ? Object.values(demo.websites) : [];
+  const coverage = checkCoverage(state.modules);
+  const findings = snapshots.flatMap((snapshot) => snapshot.findings || []);
+  const tasks = snapshots.flatMap((snapshot) => snapshot.tasks || []);
+  const summary = findingSummary(findings);
+  const taskCounts = taskSummary(tasks);
+  const modules = snapshots.length
+    ? [...auditEngineModules(snapshots, coverage, summary), ...auditOutputModules(snapshots, summary, taskCounts)]
+    : [{
+      id: 'audit-checks',
+      name: 'Website audit engine',
+      maturity: 'paused',
+      summary: 'The checks are declared in assets/js/audit-rules.js, but the demonstration record ' +
+        '(data/website-audit-demo.json) could not be loaded, so nothing is counted here.',
+      chips: [],
+      facts: ['Nothing is shown in its place: the map reads the record and never invents a finding.']
+    }];
+  return {
+    id: 'audit',
+    label: 'Website audits',
+    note: 'The operational audit engine: crawl a registered website from your own machine, run the checks that exist, ' +
+      'store the findings privately and generate the optimisation tasks — ' + coverage.counts.implemented + ' of ' +
+      coverage.counts.checks + ' declared checks run and ' + coverage.counts.blocked + ' are blocked. The public ' +
+      'dashboard shows the synthetic demonstration record only.',
+    modules
+  };
+}
+
 function buildStages(now) {
   return [
     inputsStage(now),
@@ -611,6 +754,7 @@ function buildStages(now) {
     chainStage(),
     modulesStage(),
     portfolioStage(),
+    auditStage(),
     experimentsStage(),
     feedbackStage()
   ];

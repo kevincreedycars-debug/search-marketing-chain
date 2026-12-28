@@ -54,6 +54,7 @@ export const state = {
   modules: null,
   websites: null,
   connectors: null,
+  auditDemo: null,
   repositories: new Map(),
   templates: new Map()
 };
@@ -181,6 +182,17 @@ export async function loadAll() {
   } catch (error) {
     state.connectors = null;
     console.warn('Website connector contracts unavailable:', error);
+  }
+
+  // The synthetic demonstration audit (M10) is the one committed audit record: the output of the
+  // real engine run against the bundled fixture site. The owner's own audits never come from a
+  // file: they live in the private local store and reach this page only through the loopback
+  // bridge (assets/js/website-audits.js). The load is optional — without it the view says so.
+  try {
+    state.auditDemo = await fetchJson('data/website-audit-demo.json');
+  } catch (error) {
+    state.auditDemo = null;
+    console.warn('Website audit demonstration record unavailable:', error);
   }
 
   await loadRepositories();

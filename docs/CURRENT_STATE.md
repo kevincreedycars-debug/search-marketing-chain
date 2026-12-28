@@ -12,6 +12,65 @@ Last updated: 2026-12-28
 - **Brand since M7: the Search Marketing Engine** (the repository, the Pages URL and the storage-key prefix `smc`
   keep their names; the *Search Marketing Chain* is the optimisation chain inside the Engine).
 
+## Milestone 10 — Operational Website Audit Engine and Task Generation (2026-12-28)
+
+- **A real local crawler.** `scripts/crawl.mjs` (`smc-crawler/1.0`) is the `int-crawl` implementation: it fetches one
+  host's server HTML with a declared user agent, obeys robots.txt (longest match, allow on a tie), waits between
+  requests, honours `maxPages` / `maxDepth` / `pathPrefix`, follows redirects manually to record the whole chain,
+  reads the sitemaps its robots.txt names (index one level) and records status, content type, response time, depth,
+  discovery source, X-Robots-Tag, canonical, hreflang, headings, image alt text, anchors, JSON-LD, word count and
+  `renderStatus: "not-rendered"`. It never fetches an asset, never leaves the host for a link, never submits a form
+  and holds no credential.
+- **The rules once.** `assets/js/audit-rules.js` declares **30 checks** across all 12 modules: **19 implemented**
+  (robots disallow, noindex on submitted pages, crawl errors, redirect chains, broken internal links, canonical
+  missing/repeated, canonical not absolute, canonical target, sitemap consistency, sitemap lastmod, redirecting
+  internal links, anchor quality, orphan pages, crawl depth, invalid JSON-LD, missing structured data, missing or
+  duplicate title, missing or duplicate meta description, heading structure) and **11 blocked** with their reason
+  (render parity, structured-data validation, content relevance, authority signals, Core Web Vitals, mobile parity,
+  date consistency, answer extraction, citation corroboration, index coverage, change record). `evaluateChecks` never
+  lets a blocked check pass or fail and turns a throwing check into insufficient data. `checkCoverage` reads
+  `19 implemented · 11 blocked · 12 modules covered · 3 partly covered`.
+- **The private store.** `scripts/audit-store.mjs` — one `node:sqlite` database at `audit/smc-audit.sqlite`
+  (gitignored): websites, crawls, crawl_pages, crawl_links, crawl_errors, audit_runs, findings, tasks, task_runs. It
+  is the interface a Supabase backend would implement (`STORE_INTERFACE`). `scripts/audit-server.mjs` is the
+  loopback read-only bridge on `127.0.0.1:8789` (`/ping`, `/audits`, `/website?id=`; GET only; 405 on a write; 403
+  for a non-localhost origin without its token).
+- **The engine as one command.** `scripts/audit.mjs`: `add`, `websites`, `crawl`, `audit`, `run`, `import-sf`,
+  `tasks`, `report`, `demo [--write-demo]`, `serve` (`npm run audit`, `audit:serve`, `audit:demo`).
+- **The task engine.** One persistent task per failed check with id `task-<website-id>-<check-id>`, the module and
+  research nodes, affected URLs, issue, action, dependencies, verification, and a priority that is a formula:
+  `severityWeight × 1000 + scopeBucket × 100 + (120 − modulePriority)`, banded P1–P4 and printed on the task. A
+  recurring finding updates the same task (`timesSeen`, `runIds`, history); a check that passes on a re-crawl resolves
+  it; insufficient data or a blocked capability leaves it untouched. Nothing performs a change.
+- **The controlled test site.** `scripts/fixtures/test-site/` (18 pages) served on loopback by
+  `scripts/fixture-site.mjs` (three redirects, an X-Robots-Tag header, a robots.txt disallow, a sitemap with a noindex
+  URL, a 404 and a missing lastmod, an orphan page, a four-click chain, duplicate metadata, an unparseable JSON-LD
+  block and an external link), with a README mapping every seeded fault to the check that finds it.
+- **The demonstration record.** `data/website-audit-demo.json` (`smc.website-audit-demo.v1`, `demo: true`): the real
+  engine's output against the fixture — 22 URLs, 42 links, **30 findings (16 failed, 3 passed, 11 blocked)** and
+  **16 open optimisation tasks** (1 P1 · 4 P2 · 5 P3 · 6 P4). `scripts/validate-audit-demo.mjs` holds it to a
+  synthetic website, loopback URLs only, known check and module ids, blocked checks that never pass, the priority
+  recomputed from the formula, one task per failed finding and no credential-looking key.
+- **The dashboard.** `assets/js/website-audits.js` renders `#/website-audits` and `#/website-audits/<website-id>`:
+  source badge, where the data lives and the local commands, audit overview, crawl history, data coverage, module
+  execution status, the prioritised task queue, findings by module (each with observed data, affected URLs, action,
+  limitation, footing and node deep links), blocked checks and missing data, and the pages the crawl collected. It
+  probes the loopback bridge only when served from localhost over http; on GitHub Pages it shows the committed
+  demonstration record and says why.
+- **Bridge proved in a browser.** With `scripts/audit-server.mjs` running over a store filled by the CLI, the page
+  switches to `Local audit store on this machine` and shows the private website (`screenshots/tmp/cdp-m10-bridge.mjs`).
+- **States after M10**: `4 websites (4 synthetic) · 10 connectors (1 tested, 1 read verified: conn-generic-crawl) ·
+  0 connected sources · 10 integration interfaces · 2 implemented (int-portfolio, int-crawl) · 12 modules · 0
+  executable · 53 modules across 10 architecture layers · sidebar 25 destinations · chip "Milestone 10 · Website audit
+  engine"`.
+- **Verification**: `npm run validate` PASS (0 errors, 1 known warning); `test:audit` 43 checks; `test:crawl` 71
+  checks; `test:modules` 32 checks; `test:websites` 58 checks; `screenshots/tmp/cdp-m10.mjs` → 50 checks PASS at 1440
+  and 390.
+- **Not done, by design**: no real website crawled; no renderer, no Core Web Vitals, no Search Console or GA4, no
+  schema validator (those checks are blocked); no credential, no Supabase project, no paid service; no chain, node
+  status, evidence record, register entry, task, paper or experiment touched; Milestone 2 paused; Milestone 11 not
+  started.
+
 ## Milestone 9 — Website Registry and Connectivity Framework (2026-12-28)
 
 - **The website registry is data** — `data/website-registry.json` (`smc.website-registry.v1`, `updated` 2026-12-28):

@@ -233,6 +233,36 @@ and a note in `docs/DECISIONS.md`. Run `npm run validate` after any data edit.
   `waiting-on-dependency` → `awaiting-data` → `ready`, cycles refused and reported. Nothing on
   `#/optimisation-modules` creates, schedules or launches anything.
 
+## Website audits and the task engine (M10)
+
+- **The audit engine reads public output and never writes a website.** `scripts/crawl.mjs` obeys robots.txt, waits
+  between requests, stays inside one host and stops at `maxPages` / `maxDepth`. It reads the server HTML only: every
+  page record carries `renderStatus: "not-rendered"` and no check claims a rendered DOM, a Core Web Vital or an index
+  state.
+- **The checks live once in `assets/js/audit-rules.js`.** 30 checks across all 12 modules: **19 implemented, 11 blocked**
+  with the capability they lack. A blocked check never returns a pass or a fail; a check that throws returns
+  `insufficient-data`. Findings carry `passed`, `failed`, `not-applicable`, `insufficient-data`, `blocked` or
+  `not-implemented`; operational severity (`critical`, `high`, `medium`, `low`) is not evidence confidence and not a
+  ranking weight, and no check states a weight, a threshold, a predicted gain or an index state.
+- **Data files**: `data/website-audit-demo.json` (`smc.website-audit-demo.v1`, `demo: true`, `source:
+  "synthetic-demo"`) is the ONE committed audit record, produced by `npm run audit:demo -- --write-demo` against the
+  bundled fixture site. It belongs to a synthetic website only, may carry loopback URLs only, and is validated by
+  `scripts/validate-audit-demo.mjs` (check ids, module ids, blocked checks that never pass, the task priority
+  recomputed from the formula, one task per failed finding, no credential-looking key — `passed` is allowed by name
+  because `CREDENTIAL_KEY` matches `pass`).
+- **Private by construction**: the store is `audit/smc-audit.sqlite` in the gitignored `audit/` directory
+  (`scripts/audit-store.mjs`). A real audit never enters `data/`. The dashboard reads the store only through the
+  read-only loopback bridge (`scripts/audit-server.mjs`, 127.0.0.1:8789; GET only; 405 on a write; 403 for a
+  non-localhost origin without its token), and only when the page is served on localhost over http.
+- **Task ids are permanent**: `task-<website-id>-<check-id>`; a recurring finding updates its own task (`timesSeen`,
+  `runIds`, history), a check that passes on a re-crawl resolves it, insufficient data and blocked checks change
+  nothing. A task carries no `promoted`, `evidenceId`, `evidenceIds` or `reviewStatus`. Priority is the formula
+  `severityWeight × 1000 + scopeBucket × 100 + (120 − modulePriority)`, banded P1–P4, and the validator recomputes it.
+- **A finding is an observation, not a claim about an engine**: a node's `status`, `data/evidence.json` and
+  `research-register.json` are untouched by any audit, crawl, finding or task. Milestone 2 stays paused.
+- **Connector status is earned by a read**: `conn-generic-crawl` is `read-verified` with `testedAt` and a `testRef`
+  naming what was read; no other connector is tested and no website connection is `connected`.
+
 ## Website registry and connectivity (M9)
 
 - `data/website-registry.json` (`smc.website-registry.v1`) is the portfolio the optimisation modules are scoped to:

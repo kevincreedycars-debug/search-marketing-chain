@@ -201,6 +201,31 @@
       "notes": "Synthetic example record: no real site is named here. A content site with no commerce platform, in scope for the two answer-engine chains.",
       "addedAt": "2026-12-28",
       "lastReviewed": "2026-12-28"
+    },
+    {
+      "id": "web-smc-test-site",
+      "name": "Fixtures Test Site",
+      "domain": "smc-test-site.example",
+      "record": "synthetic",
+      "portfolioId": "pf-content",
+      "stack": { "cms": "custom", "commerce": "none" },
+      "type": "content-site",
+      "objectives": ["content-reach"],
+      "markets": ["United Kingdom"],
+      "languages": ["en-GB"],
+      "engines": ["google-seo"],
+      "connections": [],
+      "history": [
+        {
+          "at": "2026-12-28",
+          "kind": "audit",
+          "ref": "data/website-audit-demo.json",
+          "note": "Synthetic demonstration audit, not an audit of a real website: the local engine crawled the bundled fixture site (scripts/fixtures/test-site, served on loopback by scripts/fixture-site.mjs), ran the implemented checks and generated the tasks recorded in the demonstration file."
+        }
+      ],
+      "notes": "Synthetic demonstration record: this is the bundled fixture site, a deliberately faulty local website used to prove the audit engine end to end. No real site is named here. No connector is connected: the crawl needs no credential and its read test is recorded on the conn-generic-crawl contract, not on this record.",
+      "addedAt": "2026-12-28",
+      "lastReviewed": "2026-12-28"
     }
   ]
 }

@@ -242,8 +242,10 @@
         "Refused (403) or rate limited (429): blocked with the status recorded; no retry loop",
         "Server error or timeout: error with the message recorded"
       ],
-      "testStatus": "untested",
-      "testNotes": "No crawl has been run against any registered website; nothing in this repository fetches a page.",
+      "testStatus": "read-verified",
+      "testedAt": "2026-12-28",
+      "testRef": "https://example.com/ (RFC 2606 documentation domain: one URL read, 200, no robots.txt and no sitemap served, title \"Example Domain\") and the bundled fixture site on 127.0.0.1:8099 (22 URLs, robots.txt, sitemap.xml, redirect chains, X-Robots-Tag) — read by scripts/crawl.mjs on 2026-12-28.",
+      "testNotes": "Read-verified as a reader, not as a full audit of a real site: scripts/crawl.mjs fetched https://example.com/ (HTTP 200, robots.txt 404, sitemap 404, title read) and crawled the bundled fixture site over loopback. The validation check this contract names (robots.txt plus one public URL) passed on both. No real registered website has been crawled, no form was submitted and no credential was used.",
       "limitations": [
         "Without a renderer a crawl sees the server HTML only, and the render comparison a module needs would have to be added.",
         "A crawl is a reading of public output: it proves nothing about ranking or deployment."
