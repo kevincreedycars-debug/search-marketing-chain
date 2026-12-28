@@ -77,6 +77,33 @@ scripts/audit-server.mjs loopback read-only bridge  →  assets/js/website-audit
 - **Nothing writes a website.** The engine reads public output, stores findings, proposes tasks; a person (or a
   later, assisted module) makes the change.
 
+## The change engine (M11)
+
+```text
+audit task (failed or observed) + the owner's declared intent (website.intent)
+  ↓  npm run change -- propose --website <id>
+assets/js/change-rules.js   planProposals → a proposal (exact element rewrite) or a manual implementation task
+  ↓                         approvalGate: approval at the exact version, risk, adapter, permission, backup,
+scripts/change-engine.mjs                        verification, rollback, dependency, staleness, duplicate run
+  ↓  npm run change -- approve --proposal <id>   → approval record (version + state hashes)
+scripts/exec-adapters.mjs   adp-static-files: read → validate → dry run → capture → apply → read back
+  ↓  (data/execution-adapters.json is the registry; WordPress / WooCommerce / Shopify / Magento are planned)
+scripts/audit.mjs           re-crawl the site (includeUrls) and re-run every check
+  ↓  assets/js/change-rules.js verificationResult: verified | failed | incomplete
+scripts/audit-store.mjs     proposals, versions, approvals, executions, snapshots, observations,
+  ↓                         verifications, rollbacks, events  (SQLite, gitignored audit/)
+scripts/change-server.mjs   loopback control bridge (127.0.0.1:8790, POST /action with confirm: true)
+  ↓                         → assets/js/website-audits.js: the changes panel and its controls
+scripts/change-server.mjs   rollback: restore the captured file, re-crawl, verify the finding is back
+```
+
+- **The write is the narrow part.** One adapter, four low-risk kinds, one exact element rewrite per change, a
+  uniqueness check, a snapshot before the write, and a gate that refuses anything not explicitly approved.
+- **The audit bridge stays read-only.** Approving and executing use a second loopback server; a page that is not
+  served from this machine is refused, and GitHub Pages never calls it.
+- **Verified means the technical issue is resolved** on a fresh crawl and a fresh audit, with no unintended change and
+  no new failed check. It never means a ranking, traffic or revenue outcome.
+
 ## Data model
 
 ```jsonc

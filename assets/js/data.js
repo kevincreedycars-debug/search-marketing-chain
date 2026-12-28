@@ -54,6 +54,7 @@ export const state = {
   modules: null,
   websites: null,
   connectors: null,
+  adapters: null,
   auditDemo: null,
   repositories: new Map(),
   templates: new Map()
@@ -182,6 +183,15 @@ export async function loadAll() {
   } catch (error) {
     state.connectors = null;
     console.warn('Website connector contracts unavailable:', error);
+  }
+  // The execution adapter registry (M11) is committed data: which adapter may change a website and
+  // what it cannot do. The change workflow reads it on the server; the dashboard reads it to say
+  // which adapter a proposal would run through and what is missing. Optional.
+  try {
+    state.adapters = await fetchJson('data/execution-adapters.json');
+  } catch (error) {
+    state.adapters = null;
+    console.warn('Execution adapter registry unavailable:', error);
   }
 
   // The synthetic demonstration audit (M10) is the one committed audit record: the output of the

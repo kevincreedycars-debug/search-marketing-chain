@@ -18,7 +18,9 @@
 //   - one user agent, one host, no cookies, no sessions, no sitemap recursion past one level;
 //   - response time is a single request's wall time, not a Core Web Vitals measurement.
 
-export const CRAWL_VERSION = 'smc-crawler/1.0';
+import { createHash } from 'node:crypto';
+
+export const CRAWL_VERSION = 'smc-crawler/1.1';
 
 export const DEFAULT_CONFIG = {
   userAgent: 'SMC-Audit-Bot/1.0 (read-only website audit; obeys robots.txt)',
@@ -32,8 +34,18 @@ export const DEFAULT_CONFIG = {
   maxBodyBytes: 2000000,
   respectRobots: true,
   sameHostOnly: true,
-  pathPrefix: ''
+  pathPrefix: '',
+  // URLs to read even when nothing links to them (M11: a verification crawl must always read the
+  // resources a change touched). Still one host, still inside the scope, still robots-obeyed.
+  includeUrls: []
 };
+
+// A short, stable fingerprint of a response body. It is what a change proposal compares against
+// to decide whether the page it was written for is still the page that was observed.
+export function hashBody(body) {
+  if (!body) return '';
+  return createHash('sha256').update(String(body), 'utf8').digest('hex').slice(0, 24);
+}
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms > 0 ? ms : 0));
 
@@ -508,6 +520,10 @@ export async function crawlSite(options) {
     const loc = normaliseUrl(entry.loc);
     if (loc && inScope(loc)) addPending(loc, null, 'sitemap');
   });
+  (Array.isArray(config.includeUrls) ? config.includeUrls : []).forEach((value) => {
+    const loc = normaliseUrl(value, startUrl);
+    if (loc && inScope(loc)) addPending(loc, null, 'include');
+  });
 
   while (pendingOrder.length) {
     const url = pendingOrder.shift();
@@ -531,6 +547,10 @@ export async function crawlSite(options) {
           xRobotsTag: [],
           robotsDisallowed: true,
           renderStatus: 'not-rendered',
+          fetchedAt: '',
+          bodyHash: '',
+          etag: '',
+          lastModified: '',
           html: null,
           error: ''
         };
@@ -594,6 +614,10 @@ export async function crawlSite(options) {
         xRobotsTag: [],
         robotsDisallowed: false,
         renderStatus: 'not-rendered',
+        fetchedAt: '',
+        bodyHash: '',
+        etag: '',
+        lastModified: '',
         html: null,
         error: failure || 'request failed'
       };
@@ -624,6 +648,10 @@ export async function crawlSite(options) {
       xRobotsTag,
       robotsDisallowed: false,
       renderStatus: 'not-rendered',
+      fetchedAt: new Date().toISOString(),
+      bodyHash: hashBody(response.body),
+      etag: String(response.headers.get('etag') || ''),
+      lastModified: String(response.headers.get('last-modified') || ''),
       html,
       error: ''
     };

@@ -19,14 +19,20 @@ import { DatabaseSync } from 'node:sqlite';
 import { fileURLToPath } from 'node:url';
 import { AUDIT_SCHEMA, ENGINE_VERSION, pageIsIndexable } from '../assets/js/audit-rules.js';
 
-export const STORE_SCHEMA = 'smc.audit-store.v1';
+export const STORE_SCHEMA = 'smc.audit-store.v2';
 
 export const STORE_INTERFACE = [
   'openStore(file) / close()',
   'upsertWebsite(website), listWebsites(), getWebsite(id)',
   'saveCrawl(crawlId, websiteId, observation), getCrawl(crawlId), latestCrawl(websiteId)',
   'saveRun(run, findings, tasks), latestRun(websiteId), findingsForRun(runId)',
-  'tasksFor(websiteId), history(websiteId), snapshot(websiteId), stats()'
+  'tasksFor(websiteId), history(websiteId), snapshot(websiteId), stats()',
+  'saveProposal(proposal), getProposal(id), listProposals(websiteId) — M11',
+  'addApproval(record), approvalsFor(proposalId)',
+  'beginExecution(record), finishExecution(id, patch), executionsFor(proposalId)',
+  'addSnapshot(record), latestSnapshot(proposalId), addObservation(record), observationsFor(proposalId)',
+  'addVerification(record), verificationsFor(proposalId), addRollback(record), rollbacksFor(proposalId)',
+  'addEvent(event), eventsFor(websiteId)'
 ];
 
 const SCHEMA_SQL = `
@@ -70,6 +76,41 @@ CREATE INDEX IF NOT EXISTS idx_crawl_pages_crawl ON crawl_pages (crawl_id);
 CREATE INDEX IF NOT EXISTS idx_crawl_links_crawl ON crawl_links (crawl_id);
 CREATE INDEX IF NOT EXISTS idx_findings_run ON findings (run_id);
 CREATE INDEX IF NOT EXISTS idx_tasks_website ON tasks (website_id);
+CREATE TABLE IF NOT EXISTS proposals (
+  id TEXT PRIMARY KEY, website_id TEXT, task_id TEXT, check_id TEXT, module_id TEXT, kind TEXT,
+  risk TEXT, status TEXT, version INTEGER, created_at TEXT, updated_at TEXT, payload TEXT
+);
+CREATE TABLE IF NOT EXISTS proposal_versions (
+  proposal_id TEXT, version INTEGER, created_at TEXT, payload TEXT,
+  PRIMARY KEY (proposal_id, version)
+);
+CREATE TABLE IF NOT EXISTS approvals (
+  id TEXT PRIMARY KEY, proposal_id TEXT, version INTEGER, decision TEXT, actor TEXT, note TEXT,
+  decided_at TEXT, payload TEXT
+);
+CREATE TABLE IF NOT EXISTS executions (
+  id TEXT PRIMARY KEY, proposal_id TEXT, version INTEGER, attempt INTEGER, adapter_id TEXT,
+  status TEXT, started_at TEXT, finished_at TEXT, payload TEXT
+);
+CREATE TABLE IF NOT EXISTS snapshots (
+  id TEXT PRIMARY KEY, proposal_id TEXT, execution_id TEXT, captured_at TEXT, payload TEXT
+);
+CREATE TABLE IF NOT EXISTS observations (
+  id TEXT PRIMARY KEY, proposal_id TEXT, execution_id TEXT, kind TEXT, captured_at TEXT,
+  crawl_id TEXT, run_id TEXT, payload TEXT
+);
+CREATE TABLE IF NOT EXISTS verifications (
+  id TEXT PRIMARY KEY, proposal_id TEXT, execution_id TEXT, outcome TEXT, verified_at TEXT, payload TEXT
+);
+CREATE TABLE IF NOT EXISTS rollbacks (
+  id TEXT PRIMARY KEY, proposal_id TEXT, execution_id TEXT, status TEXT, started_at TEXT, finished_at TEXT, payload TEXT
+);
+CREATE TABLE IF NOT EXISTS change_events (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT, website_id TEXT, proposal_id TEXT, at TEXT, type TEXT, note TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_proposals_website ON proposals (website_id);
+CREATE INDEX IF NOT EXISTS idx_executions_proposal ON executions (proposal_id);
+CREATE INDEX IF NOT EXISTS idx_events_website ON change_events (website_id);
 `;
 
 function parse(value, fallback) {
@@ -343,6 +384,22 @@ class AuditStore {
       .filter(Boolean);
   }
 
+  getRun(runId) {
+    const row = this.db.prepare('SELECT * FROM audit_runs WHERE id = ?').get(runId);
+    if (!row) return null;
+    return {
+      id: row.id,
+      websiteId: row.website_id,
+      crawlId: row.crawl_id,
+      startedAt: row.started_at,
+      finishedAt: row.finished_at,
+      engineVersion: row.engine_version,
+      source: row.source,
+      summary: parse(row.summary, {}),
+      coverage: parse(row.coverage, {})
+    };
+  }
+
   latestRun(websiteId) {
     const row = this.db.prepare(
       'SELECT * FROM audit_runs WHERE website_id = ? ORDER BY started_at DESC, rowid DESC LIMIT 1'
@@ -385,6 +442,172 @@ class AuditStore {
     const row = this.db.prepare('SELECT payload FROM tasks WHERE id = ?').get(taskId);
     return row ? parse(row.payload, null) : null;
   }
+
+  // ---- change proposals, approvals, executions, verification (M11) --------------------------------
+
+  // A proposal is stored as its payload plus its current status/version, so the dashboard can list
+  // it cheaply; every version is kept in proposal_versions, so an approval recorded against an
+  // earlier version is still on record when the proposal is revised.
+  saveProposal(proposal) {
+    const now = new Date().toISOString();
+    const prior = this.getProposal(proposal.id);
+    const createdAt = (prior && prior.createdAt) || proposal.createdAt || now;
+    const updatedAt = proposal.updatedAt || now;
+    const record = { ...proposal, createdAt, updatedAt };
+    this.db.prepare(
+      'INSERT INTO proposals (id, website_id, task_id, check_id, module_id, kind, risk, status, version, created_at, updated_at, payload) ' +
+      'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET ' +
+      'status = excluded.status, version = excluded.version, risk = excluded.risk, updated_at = excluded.updated_at, payload = excluded.payload'
+    ).run(
+      record.id, record.websiteId || '', record.taskId || '', record.checkId || '', record.moduleId || '',
+      record.kind || '', record.risk || '', record.status || 'draft', Number(record.version) || 1,
+      createdAt, updatedAt, JSON.stringify(record)
+    );
+    this.db.prepare(
+      'INSERT INTO proposal_versions (proposal_id, version, created_at, payload) VALUES (?, ?, ?, ?) ' +
+      'ON CONFLICT(proposal_id, version) DO UPDATE SET payload = excluded.payload'
+    ).run(record.id, Number(record.version) || 1, updatedAt, JSON.stringify(record));
+    return record;
+  }
+
+  getProposal(id) {
+    const row = this.db.prepare('SELECT payload FROM proposals WHERE id = ?').get(id);
+    return row ? parse(row.payload, null) : null;
+  }
+
+  listProposals(websiteId) {
+    const rows = websiteId
+      ? this.db.prepare('SELECT payload FROM proposals WHERE website_id = ? ORDER BY id').all(websiteId)
+      : this.db.prepare('SELECT payload FROM proposals ORDER BY website_id, id').all();
+    return rows.map((row) => parse(row.payload, null)).filter(Boolean);
+  }
+
+  proposalVersions(proposalId) {
+    return this.db.prepare('SELECT version, created_at, payload FROM proposal_versions WHERE proposal_id = ? ORDER BY version').all(proposalId)
+      .map((row) => ({ version: row.version, at: row.created_at, proposal: parse(row.payload, null) }));
+  }
+
+  addApproval(record) {
+    const id = record.id || ('apr-' + record.proposalId + '-v' + record.version + '-' + Date.now().toString(36));
+    const row = { ...record, id };
+    this.db.prepare(
+      'INSERT INTO approvals (id, proposal_id, version, decision, actor, note, decided_at, payload) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+    ).run(row.id, row.proposalId, Number(row.version) || 1, row.status || row.decision || '', row.actor || '',
+      row.note || '', row.decidedAt || new Date().toISOString(), JSON.stringify(row));
+    return row;
+  }
+
+  approvalsFor(proposalId) {
+    return this.db.prepare('SELECT payload FROM approvals WHERE proposal_id = ? ORDER BY decided_at, rowid').all(proposalId)
+      .map((row) => parse(row.payload, null)).filter(Boolean);
+  }
+
+  beginExecution(record) {
+    const prior = this.db.prepare('SELECT COUNT(*) AS n FROM executions WHERE proposal_id = ?').get(record.proposalId);
+    const attempt = Number(prior && prior.n ? prior.n : 0) + 1;
+    const id = record.id || ('exe-' + record.proposalId + '-' + String(attempt).padStart(2, '0'));
+    const row = {
+      ...record,
+      id,
+      attempt,
+      startedAt: record.startedAt || new Date().toISOString(),
+      finishedAt: record.finishedAt || '',
+      status: record.status || 'executing'
+    };
+    this.db.prepare(
+      'INSERT INTO executions (id, proposal_id, version, attempt, adapter_id, status, started_at, finished_at, payload) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    ).run(row.id, row.proposalId, Number(row.version) || 1, attempt, row.adapterId || '', row.status, row.startedAt, row.finishedAt, JSON.stringify(row));
+    return row;
+  }
+
+  finishExecution(id, patch) {
+    const row = this.db.prepare('SELECT payload FROM executions WHERE id = ?').get(id);
+    if (!row) return null;
+    const prior = parse(row.payload, {});
+    const next = { ...prior, ...(patch || {}), finishedAt: (patch && patch.finishedAt) || new Date().toISOString() };
+    this.db.prepare('UPDATE executions SET status = ?, finished_at = ?, payload = ? WHERE id = ?')
+      .run(next.status || prior.status || 'executing', next.finishedAt, JSON.stringify(next), id);
+    return next;
+  }
+
+  executionsFor(proposalId) {
+    return this.db.prepare('SELECT payload FROM executions WHERE proposal_id = ? ORDER BY rowid').all(proposalId)
+      .map((row) => parse(row.payload, null)).filter(Boolean);
+  }
+
+  addSnapshot(record) {
+    const id = record.id || ('snap-' + record.proposalId + '-' + Date.now().toString(36));
+    const row = { ...record, id };
+    this.db.prepare('INSERT INTO snapshots (id, proposal_id, execution_id, captured_at, payload) VALUES (?, ?, ?, ?, ?)')
+      .run(row.id, row.proposalId, row.executionId || '', row.capturedAt || new Date().toISOString(), JSON.stringify(row));
+    return row;
+  }
+
+  snapshotsFor(proposalId) {
+    return this.db.prepare('SELECT payload FROM snapshots WHERE proposal_id = ? ORDER BY rowid').all(proposalId)
+      .map((row) => parse(row.payload, null)).filter(Boolean);
+  }
+
+  latestSnapshot(proposalId) {
+    const list = this.snapshotsFor(proposalId);
+    return list.length ? list[list.length - 1] : null;
+  }
+
+  addObservation(record) {
+    const id = record.id || ('obs-' + record.proposalId + '-' + Date.now().toString(36));
+    const row = { ...record, id, capturedAt: record.capturedAt || new Date().toISOString() };
+    this.db.prepare(
+      'INSERT INTO observations (id, proposal_id, execution_id, kind, captured_at, crawl_id, run_id, payload) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+    ).run(row.id, row.proposalId, row.executionId || '', row.kind || 'post-change', row.capturedAt, row.crawlId || '', row.runId || '', JSON.stringify(row));
+    return row;
+  }
+
+  observationsFor(proposalId) {
+    return this.db.prepare('SELECT payload FROM observations WHERE proposal_id = ? ORDER BY rowid').all(proposalId)
+      .map((row) => parse(row.payload, null)).filter(Boolean);
+  }
+
+  addVerification(record) {
+    const id = record.id || ('ver-' + record.proposalId + '-' + Date.now().toString(36));
+    const row = { ...record, id, verifiedAt: record.verifiedAt || new Date().toISOString() };
+    this.db.prepare('INSERT INTO verifications (id, proposal_id, execution_id, outcome, verified_at, payload) VALUES (?, ?, ?, ?, ?, ?)')
+      .run(row.id, row.proposalId, row.executionId || '', row.outcome || '', row.verifiedAt, JSON.stringify(row));
+    return row;
+  }
+
+  verificationsFor(proposalId) {
+    return this.db.prepare('SELECT payload FROM verifications WHERE proposal_id = ? ORDER BY rowid').all(proposalId)
+      .map((row) => parse(row.payload, null)).filter(Boolean);
+  }
+
+  addRollback(record) {
+    const id = record.id || ('rbk-' + record.proposalId + '-' + Date.now().toString(36));
+    const row = {
+      ...record,
+      id,
+      startedAt: record.startedAt || new Date().toISOString(),
+      finishedAt: record.finishedAt || new Date().toISOString()
+    };
+    this.db.prepare('INSERT INTO rollbacks (id, proposal_id, execution_id, status, started_at, finished_at, payload) VALUES (?, ?, ?, ?, ?, ?, ?)')
+      .run(row.id, row.proposalId, row.executionId || '', row.status || '', row.startedAt, row.finishedAt, JSON.stringify(row));
+    return row;
+  }
+
+  rollbacksFor(proposalId) {
+    return this.db.prepare('SELECT payload FROM rollbacks WHERE proposal_id = ? ORDER BY rowid').all(proposalId)
+      .map((row) => parse(row.payload, null)).filter(Boolean);
+  }
+
+  addEvent(event) {
+    this.db.prepare('INSERT INTO change_events (website_id, proposal_id, at, type, note) VALUES (?, ?, ?, ?, ?)')
+      .run(event.websiteId || '', event.proposalId || '', event.at || new Date().toISOString(), event.type || '', event.note || '');
+    return event;
+  }
+
+  eventsFor(websiteId) {
+    return this.db.prepare('SELECT seq, website_id, proposal_id, at, type, note FROM change_events WHERE website_id = ? ORDER BY seq').all(websiteId)
+      .map((row) => ({ seq: row.seq, websiteId: row.website_id, proposalId: row.proposal_id, at: row.at, type: row.type, note: row.note }));
+  }
 }
 
 // ---- opening the store, and the snapshot the dashboard reads ----------------------------------------
@@ -406,6 +629,8 @@ function pageRow(page) {
     depth: page.depth === undefined ? null : page.depth,
     responseTimeMs: page.responseTimeMs === undefined ? null : page.responseTimeMs,
     sizeBytes: Number(page.sizeBytes) || 0,
+    fetchedAt: page.fetchedAt || '',
+    bodyHash: page.bodyHash || '',
     discoveredFrom: page.discoveredFrom || '',
     redirects: Array.isArray(page.redirectChain) ? page.redirectChain.length : 0,
     robotsDisallowed: page.robotsDisallowed === true,
@@ -420,6 +645,33 @@ function pageRow(page) {
     images: html && html.images ? { total: html.images.total, missingAlt: html.images.missingAlt } : null,
     wordCount: html ? Number(html.wordCount) || 0 : null,
     indexable: pageIsIndexable(page)
+  };
+}
+
+// A proposal as the dashboard reads it: the proposal itself plus its execution, verification and
+// rollback history. A captured snapshot is shown by file and hash only — its content stays in the
+// private store and is never sent to a page.
+export function proposalView(store, proposal) {
+  if (!proposal) return null;
+  return {
+    ...proposal,
+    executions: store.executionsFor(proposal.id),
+    verifications: store.verificationsFor(proposal.id),
+    rollbacks: store.rollbacksFor(proposal.id),
+    snapshots: store.snapshotsFor(proposal.id).map((snapshot) => ({
+      id: snapshot.id,
+      capturedAt: snapshot.capturedAt,
+      files: (Array.isArray(snapshot.files) ? snapshot.files : []).map((file) => ({ file: file.file, url: file.url, sha256: file.sha256 }))
+    })),
+    observations: store.observationsFor(proposal.id).map((observation) => ({
+      id: observation.id,
+      kind: observation.kind,
+      capturedAt: observation.capturedAt,
+      crawlId: observation.crawlId,
+      runId: observation.runId,
+      complete: observation.complete !== false,
+      check: observation.check || null
+    }))
   };
 }
 
@@ -442,7 +694,9 @@ export function snapshotFor(store, websiteId) {
       name: website.name || website.id,
       domain: website.domain || '',
       record: website.record || 'private-local',
-      baseUrl: website.baseUrl || ''
+      baseUrl: website.baseUrl || '',
+      // The adapter id only: the directory an adapter writes is a local path and stays in the store.
+      execution: website.execution && website.execution.adapterId ? { adapterId: website.execution.adapterId } : null
     } : null,
     generatedAt: new Date().toISOString(),
     engineVersion: (run && run.engineVersion) || ENGINE_VERSION,
@@ -491,7 +745,12 @@ export function snapshotFor(store, websiteId) {
       finishedAt: entry.finishedAt,
       pages: Number(entry.summary && entry.summary.pages) || 0,
       errors: Number(entry.summary && entry.summary.errors) || 0
-    }))
+    })),
+    changes: {
+      proposals: store.listProposals(websiteId).map((proposal) => proposalView(store, proposal)),
+      events: store.eventsFor(websiteId)
+    },
+    intent: (website && website.intent) || null
   };
 }
 
@@ -515,10 +774,13 @@ export function auditDoc(store, source) {
 export function storeStats(store) {
   const websites = store.listWebsites();
   const tasks = websites.flatMap((website) => store.tasksFor(website.id));
+  const proposals = store.listProposals();
   return {
     websites: websites.length,
     tasks: tasks.length,
-    openTasks: tasks.filter((task) => task.status === 'open' || task.status === 'in-progress').length
+    openTasks: tasks.filter((task) => task.status === 'open' || task.status === 'in-progress').length,
+    proposals: proposals.length,
+    verifiedProposals: proposals.filter((proposal) => proposal.status === 'verified').length
   };
 }
 

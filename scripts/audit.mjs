@@ -108,7 +108,11 @@ export function auditObservation(store, websiteId, observation, source, options)
   const modulesDoc = loadModulesDoc();
   const cid = observation.crawlId || observation.storedCrawlId || crawlId();
   const startedAt = new Date().toISOString();
-  const result = evaluateChecks(observation);
+  // M11: the website's declared intent (which restrictions are deliberate) is part of what the
+  // checks compare the site against. It is read from the private store, never from a committed file.
+  const website = store.getWebsite(websiteId);
+  const withIntent = { ...observation, intent: (website && website.intent) || null };
+  const result = evaluateChecks(withIntent);
   const rid = opts.runId || runId();
   const findings = result.findings.map((finding) => ({
     ...finding,
@@ -159,7 +163,8 @@ export async function crawlWebsite(store, website, options) {
     delayMs: opts.delayMs === undefined ? undefined : Number(opts.delayMs),
     respectRobots: opts.respectRobots === undefined ? true : opts.respectRobots !== false && opts.respectRobots !== 'false',
     pathPrefix: opts.pathPrefix || '',
-    userAgent: opts.userAgent || undefined
+    userAgent: opts.userAgent || undefined,
+    includeUrls: Array.isArray(opts.includeUrls) ? opts.includeUrls : undefined
   });
   const id = opts.crawlId || crawlId();
   store.saveCrawl(id, website.id, observation, 'crawl');
@@ -192,6 +197,13 @@ function cmdAdd(store, args) {
   const domain = String(args.domain || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '').toLowerCase();
   if (!domain) throw new Error('add needs --domain');
   const baseUrl = args.base || ('https://' + domain + '/');
+  const existing = store.getWebsite(id) || {};
+  // M11: a website may name the execution target it is allowed to change (an adapter id and the
+  // directory that adapter writes) and the intent the owner declared for it. Both stay private.
+  const execution = args.adapter
+    ? { adapterId: String(args.adapter), root: args.root ? path.resolve(String(args.root)) : '', baseUrl }
+    : (existing.execution || null);
+  const intent = args.intent ? JSON.parse(fs.readFileSync(path.resolve(String(args.intent)), 'utf8')) : (existing.intent || null);
   const website = store.upsertWebsite({
     id,
     name: args.name || domain,
@@ -199,9 +211,18 @@ function cmdAdd(store, args) {
     record: args.record || 'private-local',
     portfolioId: args.portfolio || 'pf-content',
     baseUrl,
+    execution,
+    intent,
     note: args.note || 'Registered in the private local audit store. Nothing here is committed.'
   });
   console.log('Registered ' + website.id + ' (' + website.domain + ') in ' + store.file);
+  if (website.execution) {
+    console.log('  execution target: ' + website.execution.adapterId + ' · ' + (website.execution.root || '(no directory declared)'));
+  }
+  if (website.intent) {
+    const intentKeys = Object.keys(website.intent || {});
+    console.log('  declared intent: ' + (intentKeys.length ? intentKeys.join(', ') : 'empty'));
+  }
   console.log('It is private: nothing in the local store is committed or served.');
 }
 
@@ -323,6 +344,9 @@ export async function runDemo(options) {
       record: 'synthetic',
       portfolioId: 'pf-content',
       baseUrl: site.url,
+      // The adapter the demonstration change lifecycle runs through. The directory is deliberately
+      // absent: a committed record names no path on this machine.
+      execution: { adapterId: 'adp-static-files' },
       note: 'Synthetic demonstration website: the bundled fixture site served on loopback by scripts/fixture-site.mjs.'
     });
     const crawl = await crawlWebsite(store, website, {
@@ -342,6 +366,22 @@ export async function runDemo(options) {
       '127.0.0.1 by scripts/fixture-site.mjs). Every finding and task below was produced by that run; nothing ' +
       'here is hand-written, and no real website was crawled. The owner\'s real audits stay in the private local ' +
       'store (audit/smc-audit.sqlite, gitignored) and reach the dashboard only through the loopback bridge.';
+    // The demonstration store holds no proposals of its own: the change lifecycle is carried at the top
+    // of the record (doc.changes) so the snapshot keeps exactly the audit the crawl produced.
+    Object.keys(doc.websites || {}).forEach((id) => {
+      const entry = doc.websites[id];
+      if (entry && entry.changes && (!entry.changes.proposals || !entry.changes.proposals.length)) delete entry.changes;
+    });
+    // M11: the demonstration also carries a compact change lifecycle (one verified change, one rejected
+    // proposal, one failed verification rolled back), produced by the same engine against a throwaway
+    // working copy of the fixture site. It is synthetic and labelled as such.
+    try {
+      const { syntheticChangeDemo } = await import('./change-engine.mjs');
+      doc.changes = await syntheticChangeDemo({ websiteId: website.id });
+    } catch (error) {
+      doc.changes = null;
+      console.warn('The synthetic change demonstration could not be produced: ' + (error && error.message ? error.message : error));
+    }
     if (opts.writeDemo) {
       fs.writeFileSync(DEMO_FILE, JSON.stringify(doc, null, 2) + '\n', 'utf8');
     }

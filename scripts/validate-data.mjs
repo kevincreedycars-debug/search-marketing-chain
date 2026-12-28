@@ -22,6 +22,11 @@ import {
   dependencyProblems,
   planModules
 } from '../assets/js/module-rules.js';
+// M11: the change vocabulary lives once in assets/js/change-rules.js; the adapter registry is held to it.
+import {
+  CHANGE_KINDS as IMPLEMENTATION_KINDS,
+  RISK_LEVELS as IMPLEMENTATION_RISKS
+} from '../assets/js/change-rules.js';
 import {
   WEBSITE_SCHEMA,
   CONNECTOR_SCHEMA,
@@ -2055,6 +2060,105 @@ if (!auditDemoDoc) {
   validateAuditDemo(auditDemoDoc, { err, registryDoc: websitesDoc, modulesDoc });
 }
 
+
+// ------------------------------------------------------ execution adapters (M11)
+
+// data/execution-adapters.json is the write side of the platform, declared as data: which adapter may
+// change a website, which kinds of change it may make, what it needs and what it cannot do. One
+// adapter is implemented (a controlled local static site); the platform adapters are boundaries and
+// must say what they lack. No adapter file may carry a credential, and an implemented adapter has to
+// name the file that implements it.
+const ADAPTERS_FILE = 'data/execution-adapters.json';
+const ADAPTER_SCHEMA = 'smc.execution-adapters.v1';
+const ADAPTER_TOP_KEYS = ['schema', 'version', 'updated', 'name', 'purpose', 'note', 'adapterInterface', 'permissions', 'capabilities', 'adapters'];
+const ADAPTER_KEYS = ['id', 'name', 'platforms', 'state', 'implementedBy', 'capabilityMissing', 'kinds', 'riskCeiling', 'permissions', 'capabilities', 'scope', 'testStatus', 'testedAt', 'testRef', 'limitations', 'note'];
+const ADAPTER_ID = /^adp-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const ADAPTER_STATES = ['implemented', 'planned'];
+const adapterStats = { adapters: 0, implemented: 0, planned: 0 };
+
+function validateAdapters(doc) {
+  const at = ADAPTERS_FILE + ': ';
+  if (!doc || typeof doc !== 'object' || Array.isArray(doc)) {
+    err(at + 'must be a JSON object');
+    return;
+  }
+  moduleKeys(doc, ADAPTER_TOP_KEYS, ADAPTERS_FILE);
+  scanCredentialKeys(doc, ADAPTERS_FILE);
+  if (doc.schema !== ADAPTER_SCHEMA) err(at + 'schema must be "' + ADAPTER_SCHEMA + '"');
+  if (!isoDate(doc.updated)) err(at + 'updated must be YYYY-MM-DD');
+  ['name', 'purpose', 'note'].forEach((key) => { if (!text(doc[key])) err(at + key + ' is required'); });
+  if (!Array.isArray(doc.adapterInterface) || doc.adapterInterface.length < 8 ||
+    !doc.adapterInterface.every((entry) => text(entry))) {
+    err(at + 'adapterInterface must list the adapter contract methods');
+  }
+  const permissions = Array.isArray(doc.permissions) ? doc.permissions : [];
+  const capabilities = Array.isArray(doc.capabilities) ? doc.capabilities : [];
+  if (!permissions.length || !capabilities.length) err(at + 'permissions and capabilities must be declared');
+  if (!Array.isArray(doc.adapters) || !doc.adapters.length) {
+    err(at + 'adapters must be a non-empty array');
+    return;
+  }
+  const ids = new Set();
+  doc.adapters.forEach((adapter, index) => {
+    const label = at + 'adapters[' + index + '] (' + ((adapter && adapter.id) || 'no id') + ')';
+    if (!adapter || typeof adapter !== 'object' || Array.isArray(adapter)) {
+      err(label + ': must be an object');
+      return;
+    }
+    moduleKeys(adapter, ADAPTER_KEYS, label);
+    if (typeof adapter.id !== 'string' || !ADAPTER_ID.test(adapter.id)) err(label + ': id must be adp-<slug>');
+    else if (ids.has(adapter.id)) err(label + ': duplicate adapter id');
+    else ids.add(adapter.id);
+    ['name', 'scope', 'note'].forEach((key) => { if (!text(adapter[key])) err(label + ': ' + key + ' is required'); });
+    if (!Array.isArray(adapter.platforms) || !adapter.platforms.length) err(label + ': platforms must be a non-empty array');
+    if (!Array.isArray(adapter.limitations) || !adapter.limitations.length) err(label + ': limitations must say what it cannot do');
+    if (!ADAPTER_STATES.includes(adapter.state)) {
+      err(label + ': state must be one of ' + ADAPTER_STATES.join(', '));
+      return;
+    }
+    adapterStats.adapters += 1;
+    if (adapter.state === 'planned') {
+      adapterStats.planned += 1;
+      if (!text(adapter.capabilityMissing)) err(label + ': a planned adapter must say what is missing');
+      if (adapter.implementedBy !== undefined) err(label + ': a planned adapter cannot name an implementation');
+      if (adapter.testStatus !== 'untested') err(label + ': a planned adapter has never been tested');
+      ['kinds', 'permissions', 'capabilities'].forEach((key) => {
+        if (Array.isArray(adapter[key]) && adapter[key].length) err(label + ': a planned adapter declares no ' + key);
+      });
+      return;
+    }
+    adapterStats.implemented += 1;
+    if (!text(adapter.implementedBy) || !fs.existsSync(path.join(ROOT, adapter.implementedBy))) {
+      err(label + ': an implemented adapter must name the file that implements it in "implementedBy"');
+    }
+    if (adapter.capabilityMissing !== undefined) err(label + ': an implemented adapter carries no capabilityMissing');
+    if (!Array.isArray(adapter.kinds) || !adapter.kinds.length) err(label + ': an implemented adapter must declare the kinds it can change');
+    else adapter.kinds.forEach((kind) => {
+      if (!IMPLEMENTATION_KINDS.includes(kind)) err(label + ': kind "' + kind + '" is not a declared change kind');
+    });
+    if (!IMPLEMENTATION_RISKS.includes(adapter.riskCeiling)) err(label + ': riskCeiling must be one of ' + IMPLEMENTATION_RISKS.join(', '));
+    (Array.isArray(adapter.permissions) ? adapter.permissions : []).forEach((permission) => {
+      if (!permissions.includes(permission)) err(label + ': permission "' + permission + '" is not in the declared permission set');
+    });
+    (Array.isArray(adapter.capabilities) ? adapter.capabilities : []).forEach((capability) => {
+      if (!capabilities.includes(capability)) err(label + ': capability "' + capability + '" is not in the declared capability set');
+    });
+    if (adapter.testStatus === 'tested') {
+      if (!isoDate(adapter.testedAt)) err(label + ': a tested adapter needs testedAt (YYYY-MM-DD)');
+      if (!text(adapter.testRef)) err(label + ': a tested adapter needs testRef naming what was read and written');
+    } else if (adapter.testStatus !== 'untested') {
+      err(label + ': testStatus must be tested or untested');
+    }
+  });
+}
+
+const adaptersDoc = readJson(ADAPTERS_FILE);
+if (!adaptersDoc) {
+  err(ADAPTERS_FILE + ' is required: the change workflow reads the adapter registry');
+} else {
+  validateAdapters(adaptersDoc);
+}
+
 // -------------------------------------------------------------------- report
 
 const primaryChecked = [...evidence.values()].filter((record) => record.primaryChecked === true).length;
@@ -2119,8 +2223,13 @@ console.log(
 );
 console.log(
   '  website audit demo: ' + auditDemoStats.websites + ' synthetic demonstration website, ' +
-    auditDemoStats.findings + ' finding(s) (' + auditDemoStats.failed + ' failed), ' +
-    auditDemoStats.tasks + ' task(s) (' + auditDemoStats.openTasks + ' open)'
+    auditDemoStats.findings + ' finding(s) (' + auditDemoStats.failed + ' failed, ' + auditDemoStats.observed + ' observed), ' +
+    auditDemoStats.tasks + ' task(s) (' + auditDemoStats.openTasks + ' open), ' +
+    auditDemoStats.proposals + ' change proposal(s) (' + auditDemoStats.verified + ' verified)'
+);
+console.log(
+  '  execution adapters: ' + adapterStats.adapters + ' adapter(s) (' + adapterStats.implemented + ' implemented, ' +
+    adapterStats.planned + ' planned boundary)'
 );
 console.log('');
 

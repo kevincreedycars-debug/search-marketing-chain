@@ -1,21 +1,33 @@
-// audit-rules.js — M10: the operational audit checks, the finding vocabulary and the task rules.
+// audit-rules.js — M10/M11: the operational audit checks, the finding vocabulary and the task rules.
 //
-// This file holds the rules once, so the crawler and the audit runner (scripts/audit.mjs), the
-// unit checks (scripts/test-audit-rules.mjs), the validator (scripts/validate-data.mjs) and the
+// This file holds the rules once, so the crawler and the audit runner (scripts/audit.mjs), the unit
+// checks (scripts/test-audit-rules.mjs), the validator (scripts/validate-data.mjs) and the
 // dashboard (assets/js/website-audits.js) cannot disagree about what a check observes, when a
 // finding is a failure and how an optimisation task is prioritised.
 //
-// Three things are deliberately separate here and never conflated:
-//   - the finding status (passed, failed, not applicable, insufficient data, blocked, not
-//     implemented) describes what the audit observed, not how important it is;
+// Four things are deliberately separate here and never conflated:
+//   - the finding status (passed, failed, observed, not applicable, insufficient data, blocked, not
+//     implemented) describes what the audit saw, not how important it is;
+//   - the finding judgement (defect, observation, recommendation) says what KIND of thing the check
+//     detects. Only a `defect` is a confirmed issue: the site contradicts itself or breaks access.
+//     An `observation` is a condition that a person has to judge (missing structured data is not
+//     universally an SEO defect; a missing sitemap lastmod is not a ranking problem; a title, a
+//     description or a heading structure needs a human decision). A `recommendation` is advisory.
+//     A failed observation or recommendation is reported as `observed`, never as `failed`;
 //   - the operational severity (critical, high, medium, low) describes how a defect affects access
 //     to or the structure of the site; it is NOT evidence confidence and NOT a ranking weight;
 //   - the evidence discipline of the research chain (confirmed / suspected) is untouched: a check
 //     names the research nodes its module rests on and never promotes one of them.
 //
+// Two coverage rules keep an incomplete reading from becoming a finding of record:
+//   - a restriction the website has DECLARED intentional (obs.intent.restrictions) is counted as
+//     intended and never reported as a defect;
+//   - on a truncated crawl a `passed` result becomes `insufficient-data`, because a pass over a
+//     partial crawl cannot clear a site, and it never resolves an existing task.
+//
 // Nothing in this file fetches a page, writes a store, changes a node status, adds an evidence
 // record or edits research-register.json. The checks read an observation (a crawl snapshot) and
-// return findings; the task rules turn a failed finding into a persistent task.
+// return findings; the task rules turn a failed or observed finding into a persistent task.
 
 // The orchestration plan (M8) is read for two things and nothing else: the declared priority of a
 // module and the dependencies it declares. A task never changes a plan state or a module maturity.
@@ -23,17 +35,30 @@ import { planModules } from './module-rules.js';
 
 export const AUDIT_SCHEMA = 'smc.website-audits.v1';
 export const AUDIT_DEMO_SCHEMA = 'smc.website-audit-demo.v1';
-export const ENGINE_VERSION = 'smc-audit/1.0';
+export const ENGINE_VERSION = 'smc-audit/1.1';
 
-// A finding says what the audit saw. `failed` is a defect in the data collected; `passed` is a
-// clean observation on the same data; `not-applicable` means the data cannot carry the check at
-// all; `insufficient-data` means the crawl did not collect what the check needs; `blocked` means
-// the capability does not exist in this build; `not-implemented` means no check code is written.
-export const FINDING_STATUSES = ['passed', 'failed', 'not-applicable', 'insufficient-data', 'blocked', 'not-implemented'];
+// A finding says what the audit saw. `failed` is a confirmed defect: the site contradicts itself
+// or breaks access. `observed` is a condition that needs a human judgement before anything is
+// changed (an observation or a recommendation, never a defect). `passed` is a clean observation on
+// the same data; `not-applicable` means the data cannot carry the check at all;
+// `insufficient-data` means the crawl did not collect what the check needs — or that the crawl was
+// incomplete, in which case a pass is not a pass; `blocked` means the capability does not exist in
+// this build; `not-implemented` means no check code is written.
+export const FINDING_STATUSES = ['passed', 'failed', 'observed', 'not-applicable', 'insufficient-data', 'blocked', 'not-implemented'];
+
+// What a check detects. `defect` is a mechanical contradiction or breakage the site inflicts on
+// itself; `observation` is a condition a person has to weigh; `recommendation` is advisory
+// practice. Only a defect can ever be reported as `failed`.
+export const FINDING_JUDGEMENTS = ['defect', 'observation', 'recommendation'];
 
 // What a check is in this build. A blocked check is declared, never faked: it carries the reason
 // it cannot run, and it never returns a pass or a fail.
 export const CHECK_CAPABILITIES = ['implemented', 'blocked', 'not-implemented'];
+
+// What a check's pass covers. A `crawl` check reads the crawl's whole page and link set, so a
+// truncated crawl cannot carry its pass. A `source` check reads one source document (robots.txt,
+// a sitemap) that the crawl read in full before any page limit applied.
+export const CHECK_SCOPES = ['crawl', 'source'];
 
 // Operational severity: what a defect does to access and structure. It is not evidence confidence
 // and not a ranking-factor weight, and nothing in this file predicts traffic or position.
@@ -58,20 +83,34 @@ export const AUDIT_SOURCES = ['synthetic-demo', 'local-audit-store'];
 export const FINDING_STATUS_LABELS = {
   passed: 'Passed',
   failed: 'Failed',
+  observed: 'Observed — needs judgement',
   'not-applicable': 'Not applicable',
   'insufficient-data': 'Insufficient data',
   blocked: 'Blocked',
   'not-implemented': 'Not implemented'
 };
-// A badge pairs colour with the word: green only for a clean observation, amber for a defect or a
-// capability that is missing, grey for everything in between.
+// A badge pairs colour with the word: green only for a clean observation, amber for a confirmed
+// defect or a capability that is missing, grey for everything in between — including an observed
+// condition, which is neither a pass nor a defect.
 export const FINDING_STATUS_BADGES = {
   passed: 'badge-confirmed',
   failed: 'badge-suspected',
+  observed: 'badge-evidence',
   'not-applicable': 'badge-evidence',
   'insufficient-data': 'badge-evidence',
   blocked: 'badge-suspected',
   'not-implemented': 'badge-evidence'
+};
+
+export const JUDGEMENT_LABELS = {
+  defect: 'Confirmed defect',
+  observation: 'Observed condition',
+  recommendation: 'Recommendation'
+};
+export const JUDGEMENT_BADGES = {
+  defect: 'badge-suspected',
+  observation: 'badge-evidence',
+  recommendation: 'badge-evidence'
 };
 
 export const CAPABILITY_LABELS = {
@@ -249,6 +288,70 @@ export function crawlNotTruncated(obs) {
   return !summary.truncated;
 }
 
+// ---- the website's declared intent for a restriction ---------------------------------------------
+//
+// A site can restrict a URL on purpose. The owner records that intent in the private audit store
+// (website.intent.restrictions: [{ path, kind: 'noindex' | 'robots', reason }]) and the audit
+// runner attaches it to the observation. A restriction the site declared intentional is counted as
+// intended and never reported as a defect — the check compares the site against its own stated
+// intent instead of against an assumption about what every site should want.
+
+export function pagePath(value) {
+  try {
+    const url = new URL(String(value));
+    return url.pathname + url.search;
+  } catch (error) {
+    return String(value || '');
+  }
+}
+
+export function siteIntent(obs) {
+  const intent = obs && obs.intent;
+  if (!intent || typeof intent !== 'object') return null;
+  return intent;
+}
+
+export function intendedRestrictions(obs, kind) {
+  const intent = siteIntent(obs);
+  const list = intent && Array.isArray(intent.restrictions) ? intent.restrictions : [];
+  return list.filter((entry) => entry && entry.kind === kind && str(entry.path));
+}
+
+// The restriction record that declares `url` intentional, or null. A path matches exactly, or as a
+// prefix when it ends with `/` (the way robots.txt rules are usually written).
+export function intentRestriction(obs, url, kind) {
+  const path = pagePath(url);
+  return intendedRestrictions(obs, kind).find((entry) => {
+    const target = str(entry.path);
+    if (target === path) return true;
+    return target.endsWith('/') && path.startsWith(target);
+  }) || null;
+}
+
+export function intentAllows(obs, url, kind) {
+  return Boolean(intentRestriction(obs, url, kind));
+}
+
+// The intended value the owner declared for a page's title, description or first-level heading,
+// keyed by path. A change proposal uses it as the proposed state; without it no reliable
+// replacement can be derived and the work becomes a manual implementation task.
+export function intendedValue(obs, field, url) {
+  const intent = siteIntent(obs);
+  const map = intent && intent[field] && typeof intent[field] === 'object' ? intent[field] : null;
+  if (!map) return '';
+  const path = pagePath(url);
+  const direct = map[path] !== undefined ? map[path] : map[path.replace(/\/$/, '')];
+  return typeof direct === 'string' ? direct.trim() : '';
+}
+
+export function intendedLinkTarget(obs, targetUrl) {
+  const intent = siteIntent(obs);
+  const map = intent && intent.linkTargets && typeof intent.linkTargets === 'object' ? intent.linkTargets : null;
+  if (!map) return '';
+  const path = pagePath(targetUrl);
+  return typeof map[path] === 'string' ? map[path].trim() : '';
+}
+
 export const GENERIC_ANCHORS = [
   'click here', 'here', 'read more', 'more', 'learn more', 'this', 'this page', 'link', 'go',
   'see more', 'find out more', 'more info', 'details'
@@ -279,16 +382,18 @@ export const CHECKS = [
   // ---- mod-technical-accessibility ------------------------------------------------------------
   {
     id: 'chk-robots-disallowed',
-    version: 1,
+    version: 2,
     moduleId: 'mod-technical-accessibility',
     nodeIds: ['gseo-crawl-robots-txt', 'bseo-crawl-robots-txt'],
     name: 'URLs blocked by robots.txt',
     severity: 'high',
     capability: 'implemented',
+    judgement: 'defect',
+    scope: 'crawl',
     requires: ['robots.txt', 'crawl results'],
-    explanation: 'A URL the site links to, or lists in a sitemap, is disallowed for crawling by robots.txt, so a crawler that obeys the file cannot fetch it.',
+    explanation: 'A URL the site links to, or lists in a sitemap, is disallowed for crawling by robots.txt, so a crawler that obeys the file cannot fetch it, while the site still points at it. A disallow the site has declared intentional is counted as intended, not as a defect.',
     limitation: 'The check reads the robots.txt file served during this crawl for the declared user agent. It says nothing about other user agents, and it never says whether a URL is indexed.',
-    action: 'Remove the disallow rule for the URL, or stop linking to it and remove it from the sitemap if it is not meant to be crawled.',
+    action: 'Decide what the URL is for: remove the disallow rule, or stop linking to it and remove it from the sitemap and record the restriction as intended.',
     evidenceNote: 'Rests on the module\'s robots nodes (Google and Bing robots.txt documentation). It records what the file said on this crawl.',
     evaluate(obs) {
       const robots = obs && obs.robots;
@@ -296,11 +401,14 @@ export const CHECKS = [
         return { status: 'insufficient-data', observed: { robotsFetched: false }, affectedUrls: [], explanation: 'No robots.txt was fetched in this crawl.' };
       }
       const blocked = pagesOf(obs).filter((page) => page.robotsDisallowed === true || page.status === 'disallowed-by-robots');
+      const intended = blocked.filter((page) => intentAllows(obs, page.url, 'robots'));
+      const real = blocked.filter((page) => !intentAllows(obs, page.url, 'robots'));
       const observed = {
         robotsStatus: robots.status,
         robotsFound: robots.found !== false,
         disallowRules: Number(robots.disallowCount || 0),
-        blockedUrls: blocked.length
+        blockedUrls: blocked.length,
+        intendedBlocks: intended.length
       };
       if (robots.found === false && robots.status !== 200) {
         if (robots.status === 404) {
@@ -308,29 +416,39 @@ export const CHECKS = [
         }
         return { status: 'insufficient-data', observed, affectedUrls: [], explanation: 'robots.txt answered ' + robots.status + ', so its rules could not be read.' };
       }
-      if (!blocked.length) {
-        return { status: 'passed', observed, affectedUrls: [], explanation: 'Every URL in the crawl scope was allowed by robots.txt.' };
+      if (!real.length) {
+        return {
+          status: 'passed',
+          observed,
+          affectedUrls: [],
+          explanation: blocked.length
+            ? 'Every URL in scope that robots.txt disallows is declared intentional for this website (' + intended.length + ' URL(s)).'
+            : 'Every URL in the crawl scope was allowed by robots.txt.'
+        };
       }
       return {
         status: 'failed',
         observed,
-        affectedUrls: unique(blocked.map((page) => page.url)),
-        explanation: blocked.length + ' URL(s) in scope are disallowed by robots.txt for the crawler user agent used for this crawl.'
+        affectedUrls: unique(real.map((page) => page.url)),
+        explanation: real.length + ' URL(s) in scope are disallowed by robots.txt for the crawler user agent used for this crawl' +
+          (intended.length ? ' (' + intended.length + ' more are declared intentional and are not reported)' : '') + '.'
       };
     }
   },
   {
     id: 'chk-noindex-on-linked-pages',
-    version: 1,
+    version: 2,
     moduleId: 'mod-technical-accessibility',
     nodeIds: ['gseo-crawl-noindex-behaviour', 'bseo-index-noindex'],
     name: 'Noindex directive on a page the site still submits',
     severity: 'medium',
     capability: 'implemented',
+    judgement: 'defect',
+    scope: 'crawl',
     requires: ['crawl results'],
-    explanation: 'A page answers 200 with a noindex directive in the HTML head or in the X-Robots-Tag header while the site still links to it or lists it in a sitemap. The signals disagree about whether the page should be available to search.',
+    explanation: 'A page answers 200 with a noindex directive in the HTML head or in the X-Robots-Tag header while the site still links to it or lists it in a sitemap. The signals disagree about whether the page should be available to search — unless the site has declared that restriction intentional for that URL.',
     limitation: 'The directive is what the server HTML and response headers declare. Whether an engine has indexed the URL is not observed here and is never inferred from the directive.',
-    action: 'Decide the intended state for each URL: remove the noindex directive, or remove the URL from the sitemap and stop linking to it as a destination.',
+    action: 'Decide the intended state for each URL: remove the noindex directive, or remove the URL from the sitemap and stop linking to it, and record the restriction as intended.',
     evidenceNote: 'Rests on the module\'s noindex nodes. It reports a contradiction between two directives the site itself publishes.',
     evaluate(obs) {
       const pages = htmlPages(obs);
@@ -338,19 +456,31 @@ export const CHECKS = [
       const sitemap = new Set(sitemapEntries(obs).map((entry) => entry.loc));
       const linked = new Set(linksOf(obs).filter((link) => link.internal !== false).map((link) => link.to));
       const flagged = pages.filter((page) => pageIsNoindex(page) && (sitemap.has(page.url) || linked.has(page.url)));
+      const intended = flagged.filter((page) => intentAllows(obs, page.url, 'noindex'));
+      const real = flagged.filter((page) => !intentAllows(obs, page.url, 'noindex'));
       const observed = {
         htmlPages: pages.length,
         noindexPages: pages.filter((page) => pageIsNoindex(page)).length,
-        submittedOrLinked: flagged.length
+        submittedOrLinked: flagged.length,
+        intendedNoindex: intended.length
       };
-      if (!flagged.length) {
-        return { status: 'passed', observed, affectedUrls: [], explanation: 'No 200 HTML page combines a noindex directive with a sitemap entry or an internal link.' };
+      if (!real.length) {
+        return {
+          status: 'passed',
+          observed,
+          affectedUrls: [],
+          explanation: flagged.length
+            ? 'Every noindex page the site still submits or links to is declared intentional for this website (' + intended.length + ' URL(s)).'
+            : 'No 200 HTML page combines a noindex directive with a sitemap entry or an internal link.'
+        };
       }
       return {
         status: 'failed',
-        observed: { ...observed, directives: flagged.map((page) => ({ url: page.url, directives: pageRobotsDirectives(page) })) },
-        affectedUrls: unique(flagged.map((page) => page.url)),
-        explanation: flagged.length + ' page(s) declare noindex while the site still links to them or lists them in a sitemap. This is what the directives say, not a statement about indexation.'
+        observed: { ...observed, directives: real.map((page) => ({ url: page.url, directives: pageRobotsDirectives(page) })) },
+        affectedUrls: unique(real.map((page) => page.url)),
+        explanation: real.length + ' page(s) declare noindex while the site still links to them or lists them in a sitemap' +
+          (intended.length ? ' (' + intended.length + ' more are declared intentional and are not reported)' : '') +
+          '. This is what the directives say, not a statement about indexation.'
       };
     }
   },
@@ -362,6 +492,8 @@ export const CHECKS = [
     name: 'Entry URL or crawl request failed',
     severity: 'critical',
     capability: 'implemented',
+    judgement: 'defect',
+    scope: 'crawl',
     requires: ['crawl results'],
     explanation: 'The URL the crawl started from answered an error status, or a request in the crawl failed with a network or timeout error.',
     limitation: 'A single failed request can be a transient server or network fault; the finding records what happened on this crawl and nothing is retried automatically.',
@@ -403,6 +535,8 @@ export const CHECKS = [
     name: 'Redirect chain or redirect loop',
     severity: 'medium',
     capability: 'implemented',
+    judgement: 'defect',
+    scope: 'crawl',
     requires: ['crawl results'],
     explanation: 'A crawled URL redirected through more than one hop, or a redirect ended in an error status. Every extra hop is another request for a crawler and another place a signal can be lost.',
     limitation: 'Redirects are read from the responses the crawl followed. Caching, cookies and user-agent specific redirects are not modelled.',
@@ -442,6 +576,8 @@ export const CHECKS = [
     name: 'Broken internal links',
     severity: 'critical',
     capability: 'implemented',
+    judgement: 'defect',
+    scope: 'crawl',
     requires: ['crawl results', 'internal links'],
     explanation: 'An internal link points at a URL that answered 4xx or 5xx during this crawl. A crawler that follows the link spends a request on an error and a visitor sees one.',
     limitation: 'Only links present in the server HTML of crawled pages are read; a link rendered by JavaScript is invisible to this crawl. A target outside the crawl scope has no observed status and is not reported.',
@@ -477,6 +613,8 @@ export const CHECKS = [
     name: 'Server HTML against rendered DOM',
     severity: 'medium',
     capability: 'blocked',
+    judgement: 'observation',
+    scope: 'crawl',
     blockedReason: 'No JavaScript renderer is implemented in this build. The crawl reads the server HTML only, so the rendered DOM cannot be compared with it and nothing is claimed about it.',
     requires: ['renderer'],
     explanation: 'Whether primary content is present in the server HTML or only after JavaScript runs.',
@@ -494,6 +632,8 @@ export const CHECKS = [
     name: 'Missing or repeated canonical declaration',
     severity: 'medium',
     capability: 'implemented',
+    judgement: 'defect',
+    scope: 'crawl',
     requires: ['crawl results'],
     explanation: 'An indexable HTML page declares no canonical link element, or declares more than one. A missing declaration leaves the preferred URL unsaid; two declarations contradict each other.',
     limitation: 'Uniqueness and preference are not verified: no variant URL is requested with tracking parameters, so a duplicate that declares the same canonical is not detected here.',
@@ -522,6 +662,8 @@ export const CHECKS = [
     name: 'Canonical URL is not absolute',
     severity: 'medium',
     capability: 'implemented',
+    judgement: 'defect',
+    scope: 'crawl',
     requires: ['crawl results'],
     explanation: 'A canonical link element carries a relative URL or a different host from the page that declares it. A relative declaration says less than it needs to, and a canonical on another host claims that host is preferred.',
     limitation: 'The check reads the declared value as printed in the HTML. It does not model what an engine would do with it.',
@@ -558,6 +700,8 @@ export const CHECKS = [
     name: 'Canonical target is broken, redirecting or contradicting',
     severity: 'high',
     capability: 'implemented',
+    judgement: 'defect',
+    scope: 'crawl',
     requires: ['crawl results'],
     explanation: 'A declared canonical points at a URL that answered an error status, redirected, is itself marked noindex, or declares a different canonical of its own.',
     limitation: 'Only targets the crawl has a row for are judged; a target outside the crawl scope is counted as unverified and is not reported as a failure.',
@@ -616,6 +760,8 @@ export const CHECKS = [
     name: 'Sitemap lists a URL that cannot be submitted as canonical',
     severity: 'high',
     capability: 'implemented',
+    judgement: 'defect',
+    scope: 'crawl',
     requires: ['xml sitemap', 'crawl results'],
     explanation: 'A URL in the sitemap answered an error status, redirected, is marked noindex, or declares a canonical pointing at another URL. A sitemap is a statement about which URLs the site wants crawled and indexed, so each entry has to be a live, indexable, self-canonical URL.',
     limitation: 'Only the sitemaps the crawl discovered (robots.txt Sitemap lines, or /sitemap.xml when none is declared) and only entries inside the crawl scope were checked. Sitemap index files are read one level deep.',
@@ -668,16 +814,18 @@ export const CHECKS = [
   },
   {
     id: 'chk-sitemap-lastmod',
-    version: 1,
+    version: 2,
     moduleId: 'mod-indexing-canonicalisation',
     nodeIds: ['gseo-discovery-sitemaps-lastmod'],
     name: 'Sitemap entry without a lastmod value',
     severity: 'low',
     capability: 'implemented',
+    judgement: 'observation',
+    scope: 'source',
     requires: ['xml sitemap'],
-    explanation: 'A URL in the sitemap carries no lastmod element, so the sitemap says nothing about when the URL last changed.',
-    limitation: 'Only the presence of lastmod is checked. Whether a stated date is truthful cannot be read from the sitemap alone.',
-    action: 'Add a truthful lastmod value for each entry, or leave it out deliberately: a missing date is safer than a wrong one.',
+    explanation: 'A URL in the sitemap carries no lastmod element. lastmod is optional: its absence is a fact about the sitemap, not a defect and not a ranking problem. It is reported so the owner can decide whether a truthful date is worth stating.',
+    limitation: 'Only the presence of lastmod is checked. Whether a stated date is truthful cannot be read from the sitemap alone, and no engine behaviour is inferred from a missing or present date.',
+    action: 'Leave the date out, or add a truthful lastmod for each entry: a missing date is safer than a wrong one.',
     evidenceNote: 'Rests on the module\'s lastmod node (gseo-discovery-sitemaps-lastmod).',
     evaluate(obs) {
       const entries = sitemapEntries(obs);
@@ -703,6 +851,8 @@ export const CHECKS = [
     name: 'Internal links that point at a redirect',
     severity: 'low',
     capability: 'implemented',
+    judgement: 'defect',
+    scope: 'crawl',
     requires: ['internal links', 'crawl results'],
     explanation: 'An internal link points at a URL that answered a redirect instead of the final URL, so every follow costs a crawler another request.',
     limitation: 'Only links present in the server HTML of crawled pages are read. A JavaScript-only link is invisible to this crawl.',
@@ -729,16 +879,18 @@ export const CHECKS = [
   },
   {
     id: 'chk-anchor-quality',
-    version: 1,
+    version: 2,
     moduleId: 'mod-internal-linking',
     nodeIds: ['moc-internal-linking-descriptive-anchors', 'gseo-links-anchor-text', 'bseo-links-anchor'],
     name: 'Internal links with empty or generic anchor text',
     severity: 'low',
     capability: 'implemented',
+    judgement: 'recommendation',
+    scope: 'crawl',
     requires: ['internal links'],
-    explanation: 'An internal link carries no anchor text, a generic phrase such as "click here", or the URL itself. The link states nothing about the page it points to.',
+    explanation: 'An internal link carries no anchor text, a generic phrase such as "click here", or the URL itself, so the link says little about the page it points to. This is advisory: anchor wording is a judgement about the reader, not a mechanical defect, and no ranking effect is claimed here.',
     limitation: 'Anchor text is read from the server HTML as plain text: an image-only link is reported as empty even when its image carries descriptive alt text.',
-    action: 'Rewrite each anchor so it names the topic of the target page in the words a reader would use.',
+    action: 'Review each anchor and, where it reads poorly for a person, name the topic of the target page in the words a reader would use.',
     evidenceNote: 'Rests on the module\'s anchor nodes (Google and Bing anchor text documentation). It reports the recorded anchor, not a ranking effect.',
     evaluate(obs) {
       const links = linksOf(obs).filter((link) => link.internal !== false);
@@ -761,27 +913,43 @@ export const CHECKS = [
   },
   {
     id: 'chk-orphan-pages',
-    version: 1,
+    version: 2,
     moduleId: 'mod-internal-linking',
     nodeIds: ['gseo-links-internal', 'moc-internal-linking-descriptive-anchors'],
     name: 'Indexable page with no internal link pointing at it',
     severity: 'medium',
     capability: 'implemented',
+    judgement: 'observation',
+    scope: 'crawl',
     requires: ['internal links', 'crawl results'],
-    explanation: 'An indexable page that the site submits in a sitemap, or that the crawl reached, has no internal link from any other crawled page. Nothing on the site points at it.',
-    limitation: 'Only links in the server HTML of the pages this crawl fetched are counted. The start URL is excluded because nothing can link to it, and a link from a page outside the crawl scope is not visible here.',
-    action: 'Link to the page from relevant content, or remove it from the sitemap if it is not meant to be found.',
-    evidenceNote: 'Rests on the module\'s internal link nodes. The count is of links this crawl observed.',
+    explanation: 'An indexable page that the crawl reached, or that the site submits in a sitemap, has no internal link from any other crawled page. Whether that is right is a judgement: a page can be deliberately unlinked.',
+    limitation: 'Only links in the server HTML of the pages this crawl fetched are counted. A link from a page outside the crawl scope, or from a page the crawl never reached, is invisible here — so this is reported only when the crawl was complete. The start URL is excluded because nothing links to it.',
+    action: 'Decide what the page is for: link to it from relevant content, or remove it from the sitemap and record that it is not meant to be found.',
+    evidenceNote: 'Rests on the module\'s internal link nodes. The count is of links this crawl observed, over a complete crawl only.',
     evaluate(obs) {
       const pages = indexablePages(obs);
       if (!pages.length) return { status: 'insufficient-data', observed: {}, affectedUrls: [], explanation: MISSING_PAGE_DATA };
       if (!linksOf(obs).length) return { status: 'insufficient-data', observed: {}, affectedUrls: [], explanation: 'The observation carries no internal links, so inlinks cannot be counted.' };
+      const summary = obs && obs.summary ? obs.summary : {};
+      if (summary.truncated === true) {
+        return {
+          status: 'insufficient-data',
+          observed: { truncated: true, stopReason: summary.stopReason || '', maxPages: summary.maxPages || null },
+          affectedUrls: [],
+          explanation: 'The crawl stopped before it finished (' + (summary.stopReason || 'limit') + '), so a page with no link found here may simply have been outside the crawl: no orphan is reported.'
+        };
+      }
       const counts = inlinkCounts(obs);
       const sitemap = new Set(sitemapEntries(obs).map((entry) => entry.loc));
       const entryUrl = (pagesOf(obs)[0] || {}).url;
       const orphans = pages.filter((page) => page.url !== entryUrl && (counts.get(page.url) || 0) === 0);
       const inSitemap = orphans.filter((page) => sitemap.has(page.url));
-      const observed = { indexablePages: pages.length, orphanPages: orphans.length, orphansInSitemap: inSitemap.length };
+      const observed = {
+        indexablePages: pages.length,
+        linksCounted: linksOf(obs).length,
+        orphanPages: orphans.length,
+        orphansInSitemap: inSitemap.length
+      };
       if (!orphans.length) return { status: 'passed', observed, affectedUrls: [], explanation: 'Every indexable page except the start URL has at least one internal link pointing at it.' };
       return {
         status: 'failed',
@@ -793,16 +961,18 @@ export const CHECKS = [
   },
   {
     id: 'chk-crawl-depth',
-    version: 1,
+    version: 2,
     moduleId: 'mod-internal-linking',
     nodeIds: ['gseo-links-internal'],
     name: 'Indexable page buried deep in the link graph',
     severity: 'low',
     capability: 'implemented',
+    judgement: 'recommendation',
+    scope: 'crawl',
     requires: ['crawl results', 'internal links'],
-    explanation: 'An indexable page is first reached at four or more clicks from the start URL, so every path to it runs through other pages.',
-    limitation: 'Depth is the shortest path this crawl found inside its own boundaries. A link the crawl did not follow (outside the scope, or past the page limit) could shorten it.',
-    action: 'Add a shorter internal path to the page: link to it from a hub or category page closer to the home page.',
+    explanation: 'An indexable page is first reached at four or more clicks from the start URL, so every path to it runs through other pages. This is advisory: how deep a page should sit is a judgement about the site, not a defect, and no crawl-budget or ranking effect is claimed here.',
+    limitation: 'Depth is the shortest path this crawl found inside its own boundaries. A link the crawl did not follow (outside the scope, or past the page limit) could shorten it, so the check reports insufficient data on a truncated crawl.',
+    action: 'Consider a shorter internal path to the page — a link from a hub or category page closer to the home page — if the page matters.',
     evidenceNote: 'Rests on the module\'s internal link nodes. The depth recorded is this crawl\'s own discovery depth.',
     evaluate(obs) {
       const pages = indexablePages(obs);
@@ -832,6 +1002,8 @@ export const CHECKS = [
     name: 'Structured data block that does not parse',
     severity: 'high',
     capability: 'implemented',
+    judgement: 'defect',
+    scope: 'crawl',
     requires: ['crawl results'],
     explanation: 'A JSON-LD block in the page does not parse as JSON, so the markup cannot be read by anything that consumes it.',
     limitation: 'Only JSON-LD blocks are parsed. Microdata and RDFa are not read, and a block that parses is not validated against a schema.',
@@ -861,16 +1033,18 @@ export const CHECKS = [
   },
   {
     id: 'chk-structured-data-missing',
-    version: 1,
+    version: 2,
     moduleId: 'mod-structured-data',
     nodeIds: ['gaeo-entity-structured-data', 'bseo-presentation-snippets'],
     name: 'Indexable page with no structured data at all',
     severity: 'medium',
     capability: 'implemented',
+    judgement: 'observation',
+    scope: 'crawl',
     requires: ['crawl results'],
-    explanation: 'An indexable page carries no JSON-LD, microdata or RDFa markup, so the page states nothing in a machine-readable form.',
-    limitation: 'The check reports presence only. It says nothing about whether a type is appropriate for the page, whether its values match the visible content, or whether an enhanced presentation follows.',
-    action: 'Add the structured-data type that describes what the page actually shows, with facts identical to the visible text.',
+    explanation: 'An indexable page carries no JSON-LD, microdata or RDFa markup. Missing structured data is not universally an SEO defect: plenty of pages need none, so this is an observation to weigh, not a finding of failure.',
+    limitation: 'The check reports presence only. It says nothing about whether a type is appropriate for the page, whether its values match the visible content, or whether an enhanced presentation follows — the check that would validate a schema is blocked.',
+    action: 'Decide whether this page needs structured data. If it does, add the type that describes what the page actually shows, with facts identical to the visible text; if not, record that it does not.',
     evidenceNote: 'Rests on the module\'s entity and snippet nodes. It is an inventory observation, not a claim about rich results.',
     evaluate(obs) {
       const pages = indexablePages(obs);
@@ -898,6 +1072,8 @@ export const CHECKS = [
     name: 'Structured data required properties and visible agreement',
     severity: 'medium',
     capability: 'blocked',
+    judgement: 'observation',
+    scope: 'crawl',
     blockedReason: 'No structured-data validator is implemented: required properties per type, values matching the visible content and one name per entity are not checked in this build.',
     requires: ['schema validator'],
     explanation: 'Whether each structured-data block carries the properties its type requires and whether its values match what the page shows.',
@@ -911,16 +1087,18 @@ export const CHECKS = [
   // judge relevance: there is no target query and no relevance review behind them.
   {
     id: 'chk-title-missing-or-duplicate',
-    version: 1,
+    version: 2,
     moduleId: 'mod-content-relevance',
     nodeIds: ['gseo-relevance-text-match', 'bseo-relevance-entities'],
     name: 'Missing or duplicate page title',
     severity: 'medium',
     capability: 'implemented',
+    judgement: 'observation',
+    scope: 'crawl',
     requires: ['crawl results'],
-    explanation: 'An indexable page has no title element, or two indexable pages carry the same title. The title is the page\'s own statement of its topic, and two pages claiming one topic say nothing about how they differ.',
+    explanation: 'An indexable page has no title element, or two indexable pages carry the same title. The title is the page\'s own statement of its topic. This is an observation that needs a person: the wording is the site owner\'s to decide, and two pages sharing a title can be deliberate.',
     limitation: 'The check reads the title text only: length, wording, keyword placement and whether it matches a query are not judged here, and no title length limit is asserted.',
-    action: 'Write one title per page that names what that page covers, distinct from every other page on the site.',
+    action: 'Decide the intended title for each page and write it — distinct from every other page on the site. The audit never generates replacement wording.',
     evidenceNote: 'Rests on the module\'s text-match and entity nodes. A presence and duplication observation, not a relevance verdict.',
     evaluate(obs) {
       const pages = indexablePages(obs);
@@ -955,16 +1133,18 @@ export const CHECKS = [
   },
   {
     id: 'chk-meta-description-missing-or-duplicate',
-    version: 1,
+    version: 2,
     moduleId: 'mod-content-relevance',
     nodeIds: ['gseo-relevance-text-match', 'gseo-quality-helpful-core'],
     name: 'Missing or duplicate meta description',
     severity: 'low',
     capability: 'implemented',
+    judgement: 'observation',
+    scope: 'crawl',
     requires: ['crawl results'],
-    explanation: 'An indexable page carries no meta description, or several pages share the same one, so the site offers no distinct summary of each page.',
+    explanation: 'An indexable page carries no meta description, or several pages share the same one. A description is optional: its absence is a fact about the head, and whether a change is worth making is a judgement for the site owner.',
     limitation: 'Presence and duplication only. Whether an engine uses the description it was given is not observed here, and no length limit is asserted.',
-    action: 'Write a meta description for each indexable page that summarises that page, and keep the descriptions distinct.',
+    action: 'Decide the intended description for each page and write it, keeping the descriptions distinct. The audit never generates replacement wording.',
     evidenceNote: 'Rests on the module\'s text-match node. It reports what the head declares.',
     evaluate(obs) {
       const pages = indexablePages(obs);
@@ -995,16 +1175,18 @@ export const CHECKS = [
 
   {
     id: 'chk-heading-structure',
-    version: 1,
+    version: 2,
     moduleId: 'mod-content-relevance',
     nodeIds: ['moc-content-relevance-answer-first', 'gseo-quality-helpful-core'],
     name: 'Missing or repeated first-level heading',
     severity: 'low',
     capability: 'implemented',
+    judgement: 'observation',
+    scope: 'crawl',
     requires: ['crawl results'],
-    explanation: 'An indexable page carries no h1 element, or more than one h1, so the page does not state one main topic in its heading structure.',
+    explanation: 'An indexable page carries no h1 element, or more than one h1, so the page does not state one main topic in its heading structure. Heading use is a presentation judgement: a missing h1 is not by itself a defect.',
     limitation: 'The check reads the h1 count from the server HTML only. Heading wording, heading order and the content under each heading are not judged.',
-    action: 'Give each page one h1 that names its topic, and use h2 and below for the sections under it.',
+    action: 'Decide the heading structure for each page: one h1 that names its topic, with h2 and below for the sections under it. The audit never writes the wording.',
     evidenceNote: 'Rests on the module\'s answer-first node. A structure observation, not a relevance verdict.',
     evaluate(obs) {
       const pages = indexablePages(obs);
@@ -1034,6 +1216,8 @@ export const CHECKS = [
     name: 'Index coverage and URL inspection per engine',
     severity: 'high',
     capability: 'blocked',
+    judgement: 'observation',
+    scope: 'crawl',
     blockedReason: 'Search Console is a placeholder interface (int-gsc): no index status has been read. Indexation is never inferred from a robots directive or from a crawl.',
     requires: ['Search Console'],
     explanation: 'Whether an engine has indexed a URL, which canonical it selected and what its crawl reported.',
@@ -1049,6 +1233,8 @@ export const CHECKS = [
     name: 'Core Web Vitals by template',
     severity: 'medium',
     capability: 'blocked',
+    judgement: 'observation',
+    scope: 'crawl',
     blockedReason: 'No field or lab data is available: Search Console and GA4 are placeholder interfaces and the crawl measures response time only, not LCP, INP or CLS.',
     requires: ['field data', 'lab data', 'renderer'],
     explanation: 'Whether LCP, INP or CLS fails on a template and which resource is responsible.',
@@ -1064,6 +1250,8 @@ export const CHECKS = [
     name: 'Mobile and desktop templates carry the same content',
     severity: 'medium',
     capability: 'blocked',
+    judgement: 'observation',
+    scope: 'crawl',
     blockedReason: 'No mobile render is implemented: the crawl reads one server response with one user agent and compares nothing across devices.',
     requires: ['renderer', 'device emulation'],
     explanation: 'Whether the mobile template shows the same primary content as the desktop one.',
@@ -1079,6 +1267,8 @@ export const CHECKS = [
     name: 'Page content against the query it targets',
     severity: 'medium',
     capability: 'blocked',
+    judgement: 'observation',
+    scope: 'crawl',
     blockedReason: 'Needs a target query and a relevance judgement: the engine compares no content with a query and judges no passage, and word count alone is not a finding.',
     requires: ['target queries', 'relevance review'],
     explanation: 'Whether the page answers the query it targets in its opening section, with the entities the topic needs.',
@@ -1094,6 +1284,8 @@ export const CHECKS = [
     name: 'Answer passage extraction',
     severity: 'medium',
     capability: 'blocked',
+    judgement: 'observation',
+    scope: 'crawl',
     blockedReason: 'No extraction test is implemented: the engine does not extract a passage, test it in isolation or compare it with a question.',
     requires: ['extraction step'],
     explanation: 'Whether an answer sits in one self-contained passage under a heading that states the question.',
@@ -1109,6 +1301,8 @@ export const CHECKS = [
     name: 'Authorship, ownership and identity signals',
     severity: 'medium',
     capability: 'blocked',
+    judgement: 'observation',
+    scope: 'crawl',
     blockedReason: 'Needs a human review: whether an authorship or ownership claim is verifiable and consistent across the site and the engine surfaces is not decided by a crawl.',
     requires: ['human review', 'entity comparison'],
     explanation: 'Whether authorship, ownership and identity claims are verifiable, consistent and linked from the pages that carry them.',
@@ -1124,6 +1318,8 @@ export const CHECKS = [
     name: 'Visible date, structured-data date and sitemap lastmod agree',
     severity: 'low',
     capability: 'blocked',
+    judgement: 'observation',
+    scope: 'crawl',
     blockedReason: 'The crawl records sitemap lastmod only: a visible update date and a structured-data date are not extracted, so the three cannot be compared.',
     requires: ['date extraction', 'structured-data dates'],
     explanation: 'Whether the date a page shows, the date its structured data states and its sitemap lastmod are the same date.',
@@ -1139,6 +1335,8 @@ export const CHECKS = [
     name: 'Claims with a named first-party source',
     severity: 'medium',
     capability: 'blocked',
+    judgement: 'observation',
+    scope: 'crawl',
     blockedReason: 'Needs an external corroboration search and a claim inventory: this build runs neither, and no citation is assumed from the presence of a page.',
     requires: ['claim inventory', 'corroboration search'],
     explanation: 'Which claims a page makes, whether each carries a named source, and how other sources state the same claim.',
@@ -1154,6 +1352,8 @@ export const CHECKS = [
     name: 'Change record with a before and after measurement',
     severity: 'low',
     capability: 'blocked',
+    judgement: 'observation',
+    scope: 'crawl',
     blockedReason: 'A change record needs the private backend (int-supabase) and a change that was made: this run makes no change and stores no measurement snapshot.',
     requires: ['private backend', 'a recorded change'],
     explanation: 'Which change was made, on which page, on which date, and the measurement that followed it.',
@@ -1179,6 +1379,8 @@ export function checkMeta(check) {
     name: check.name,
     severity: check.severity,
     capability: check.capability,
+    judgement: judgementOf(check),
+    scope: check.scope || 'crawl',
     requires: [...check.requires],
     explanation: check.explanation,
     limitation: check.limitation,
@@ -1188,19 +1390,37 @@ export function checkMeta(check) {
   };
 }
 
+export function judgementOf(check) {
+  return check && FINDING_JUDGEMENTS.includes(check.judgement) ? check.judgement : 'observation';
+}
+
 // Evaluate every declared check against one observation. A blocked check returns `blocked` with
 // its reason and observes nothing; an implemented check that throws returns `insufficient-data`,
 // never a pass: a check that could not read the data cannot clear a site.
+//
+// Two M11 rules are applied here, once, for every check:
+//   - a `failed` result from an observation or a recommendation is reported as `observed`: only a
+//     declared defect can be reported as a failure;
+//   - on a truncated crawl a `passed` result is reported as `insufficient-data`: a pass over a
+//     partial crawl is not a pass and it resolves no task. A source-scoped check (robots.txt, a
+//     sitemap) is read in full before any page limit applies, so it is unaffected.
 export function evaluateChecks(obs, options) {
   const opts = options || {};
   const observation = obs || {};
+  const complete = crawlNotTruncated(observation);
+  const truncated = observation && observation.summary ? observation.summary : {};
   const findings = CHECKS.map((check) => {
+    const judgement = judgementOf(check);
+    const scope = CHECK_SCOPES.includes(check.scope) ? check.scope : 'crawl';
     const base = {
       checkId: check.id,
       checkVersion: check.version,
       moduleId: check.moduleId,
       nodeIds: [...check.nodeIds],
       capability: check.capability,
+      judgement,
+      scope,
+      complete,
       severity: check.severity,
       title: check.name,
       action: check.action,
@@ -1229,16 +1449,23 @@ export function evaluateChecks(obs, options) {
         explanation: 'The check could not read the observation (' + String(error && error.message ? error.message : error) + ').'
       };
     }
-    const status = result && FINDING_STATUSES.includes(result.status) ? result.status : 'insufficient-data';
+    let status = result && FINDING_STATUSES.includes(result.status) ? result.status : 'insufficient-data';
+    let explanation = (result && result.explanation) || check.explanation;
+    if (status === 'failed' && judgement !== 'defect') status = 'observed';
+    if (status === 'passed' && !complete && scope === 'crawl') {
+      status = 'insufficient-data';
+      explanation = explanation + ' The crawl was incomplete (' + (truncated.stopReason || 'limit') +
+        '), so this reading is not a pass and it resolves no task.';
+    }
     return {
       ...base,
       status,
       observed: (result && result.observed) || {},
       affectedUrls: (result && Array.isArray(result.affectedUrls)) ? result.affectedUrls : [],
-      explanation: (result && result.explanation) || check.explanation
+      explanation
     };
   });
-  return { findings, summary: findingSummary(findings), engineVersion: opts.engineVersion || ENGINE_VERSION };
+  return { findings, summary: findingSummary(findings), engineVersion: opts.engineVersion || ENGINE_VERSION, complete };
 }
 
 export function findingSummary(findings) {
@@ -1246,20 +1473,27 @@ export function findingSummary(findings) {
   const byStatus = {};
   FINDING_STATUSES.forEach((status) => { byStatus[status] = 0; });
   const bySeverity = { critical: 0, high: 0, medium: 0, low: 0 };
+  const byJudgement = {};
+  FINDING_JUDGEMENTS.forEach((judgement) => { byJudgement[judgement] = 0; });
   const affected = new Set();
   list.forEach((finding) => {
     if (byStatus[finding.status] === undefined) byStatus[finding.status] = 0;
     byStatus[finding.status] += 1;
+    if (finding.judgement && byJudgement[finding.judgement] !== undefined) byJudgement[finding.judgement] += 1;
+    if (finding.status === 'failed' || finding.status === 'observed') {
+      (finding.affectedUrls || []).forEach((url) => affected.add(url));
+    }
     if (finding.status === 'failed') {
       bySeverity[finding.severity] = (bySeverity[finding.severity] || 0) + 1;
-      (finding.affectedUrls || []).forEach((url) => affected.add(url));
     }
   });
   return {
     total: list.length,
     byStatus,
     bySeverity,
+    byJudgement,
     failed: byStatus.failed || 0,
+    observed: byStatus.observed || 0,
     passed: byStatus.passed || 0,
     blocked: (byStatus.blocked || 0) + (byStatus['not-implemented'] || 0),
     insufficientData: byStatus['insufficient-data'] || 0,
@@ -1423,8 +1657,13 @@ export function buildTasks(findings, context) {
   (Array.isArray(findings) ? findings : []).forEach((finding) => {
     const id = taskIdFor(websiteId, finding.checkId);
     const prior = tasks.get(id);
+    const judgement = finding.judgement === 'defect' ? 'defect' : (finding.judgement || 'observation');
+    // A confirmed defect and an observed condition both create a task, because both are work for a
+    // person. They are not the same thing: only a defect is a failure, and an observed condition
+    // carries the judgement flag so nothing downstream treats it as one.
+    const actionable = finding.status === 'failed' || finding.status === 'observed';
 
-    if (finding.status === 'failed') {
+    if (actionable) {
       const priority = priorityOf(finding, modules.priorities.get(finding.moduleId));
       const dependencyIds = modules.dependencies.get(finding.moduleId) || [];
       const dependencies = dependencyIds.map((moduleId) => ({
@@ -1434,6 +1673,7 @@ export function buildTasks(findings, context) {
         reason: 'Declared dependency of this module: it runs first in the orchestration plan.'
       }));
       const verification = verificationFor(finding.checkId, finding.affectedUrls);
+      const judgementFlag = judgement !== 'defect';
 
       if (!prior) {
         const task = {
@@ -1447,6 +1687,9 @@ export function buildTasks(findings, context) {
           issue: finding.explanation,
           action: finding.action,
           severity: finding.severity,
+          judgement,
+          judgementRequired: judgementFlag,
+          findingStatus: finding.status,
           priority,
           affectedUrls: [...(finding.affectedUrls || [])],
           status: 'open',
@@ -1476,10 +1719,10 @@ export function buildTasks(findings, context) {
       if (prior.status === 'resolved') {
         status = 'open';
         event = 'reopened';
-        note = 'The defect was observed again after the task was resolved: ' + finding.explanation;
+        note = (judgementFlag ? 'The condition was observed again after the task was resolved: ' : 'The defect was observed again after the task was resolved: ') + finding.explanation;
       } else if (prior.status === 'dismissed') {
         event = 'recurred-after-dismissal';
-        note = 'The defect was observed again after the task was dismissed: ' + finding.explanation;
+        note = (judgementFlag ? 'The condition was observed again after the task was dismissed: ' : 'The defect was observed again after the task was dismissed: ') + finding.explanation;
       }
       const history = Array.isArray(prior.history) ? [...prior.history] : [];
       if (fresh || status !== prior.status) history.push({ at, runId, event, note });
@@ -1491,6 +1734,9 @@ export function buildTasks(findings, context) {
         issue: finding.explanation,
         action: finding.action,
         severity: finding.severity,
+        judgement,
+        judgementRequired: judgementFlag,
+        findingStatus: finding.status,
         priority,
         affectedUrls: [...(finding.affectedUrls || [])],
         status,
@@ -1509,9 +1755,10 @@ export function buildTasks(findings, context) {
       return;
     }
 
-    // A check that passed on this run resolves a task that was still open. Nothing else closes a
-    // task: insufficient data and a blocked capability leave it exactly as it was.
-    if (finding.status === 'passed' && prior && (prior.status === 'open' || prior.status === 'in-progress')) {
+    // A check that passed on this run resolves a task that was still open — but only when the run
+    // actually covered the site. Nothing else closes a task: insufficient data, an incomplete crawl
+    // and a blocked capability leave it exactly as it was.
+    if (finding.status === 'passed' && finding.complete !== false && prior && (prior.status === 'open' || prior.status === 'in-progress')) {
       const runIds = Array.isArray(prior.runIds) ? [...prior.runIds] : [];
       if (runId && !runIds.includes(runId)) runIds.push(runId);
       const history = Array.isArray(prior.history) ? [...prior.history] : [];

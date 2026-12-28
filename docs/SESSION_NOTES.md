@@ -1,5 +1,48 @@
 # SESSION NOTES
 
+## 2026-12-28 — Milestone 11: the controlled implementation, approval and verification engine
+
+### What was done
+
+- Read the M10 rules again before adding any write path, and changed them (D-031): every check now declares a
+  `judgement` and a `scope`, a failed observation or recommendation is reported as `observed`, an intent-declared
+  noindex or robots disallow is counted as intended, and an incomplete crawl can neither pass nor resolve a task.
+  `ENGINE_VERSION smc-audit/1.1`; ten checks bumped to `version: 2`; the demo record was regenerated.
+- Built the change lifecycle: `assets/js/change-rules.js` (rules), `scripts/exec-adapters.mjs` +
+  `data/execution-adapters.json` (one implemented adapter, four planned boundaries), `scripts/change-engine.mjs`
+  (orchestration), `scripts/change.mjs` (CLI), `scripts/change-server.mjs` (loopback control bridge, 127.0.0.1:8790),
+  the `smc.audit-store.v2` tables in `scripts/audit-store.mjs`, and the changes panel in `assets/js/website-audits.js`.
+- Proved the whole path on a writable copy of the fixture site: `npm run test:lifecycle` (47 checks) — approve, real
+  file edit, re-crawl, verify, task resolved; unapproved, rejected, stale and duplicate executions refused; a change
+  that does not resolve its issue recorded as `verification-failed` and rolled back with the rollback verified; an
+  incomplete verification crawl recorded as incomplete and never a success.
+- Proved the local dashboard path in a real browser: `cdp-m11-control.mjs` (13 checks) — approve and execute from the
+  page through the control bridge, the task resolving, a rejected proposal losing its execute button.
+- The committed demonstration record now carries a five-proposal synthetic change lifecycle; the architecture map has
+  an eleventh layer (58 modules across 11 layers); the version chip reads "Milestone 11 · Controlled change engine".
+
+### Gotchas found and fixed
+
+- `stateAtCreation` was first written with the whole hash map, which made every proposal stale after any change to any
+  page. It now holds only the resource and the affected URL.
+- "Unintended change" detection compared against the crawl the proposal was written from; it now compares against the
+  newest crawl before the change, so an earlier verified change is not blamed on the next one.
+- A "pass" is not a "resolution" for a link: a link moved from one broken target to another is a failed verification.
+  `resolves.how` (`page` or `link`) decides which evidence the comparison reads.
+- The demo snapshot carried an empty `changes` block from the private-store shape, which shadowed the synthetic
+  lifecycle; `withChanges` now prefers `auditDoc.changes` for the demonstration and the demo doc drops the empty block.
+- A key called `checkPassed` tripped the shared credential-key guard (`pass`): renamed to `checkResolved`.
+
+### Open owner items
+
+- The first real target domain for an audit (a crawl needs no credential; the owner's approval is the only gate).
+- Certifying a credential/read test for a CMS connector, or authorising a WordPress/Shopify adapter implementation,
+  before any adapter other than the local static site can exist.
+- Accepting or rejecting the demonstration proposals on Pages is not possible by design: the public page is read-only.
+- `.github/workflows/collect-sources.yml` is still untracked (needs the `workflow` scope).
+
+
+
 Temporary handoff memory — the newest session entry comes first and earlier entries are kept below it as history.
 Authoritative state lives in `docs/CURRENT_STATE.md` and `docs/ACTIVE_MILESTONE.md`.
 

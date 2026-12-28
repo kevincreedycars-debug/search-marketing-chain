@@ -205,7 +205,8 @@ ok('a crawl snapshot round-trips through SQLite with its pages, links and observ
   stored.robots.status === 200 && stored.config.respectRobots === true);
 const run1 = auditObservation(store, website.id, { ...full, crawlId: 'crawl-test-0001' }, 'crawl', { runId: 'run-test-0001' });
 ok('a stored crawl is audited into findings and tasks',
-  run1.findings.length === 30 && run1.summary.failed === 16 && run1.created.length === 16 && run1.tasks.length === 16);
+  run1.findings.length === 30 && run1.summary.failed === 8 && run1.summary.observed === 8 &&
+  run1.created.length === 16 && run1.tasks.length === 16);
 ok('every failed finding in the run has an open task',
   run1.findings.filter((finding) => finding.status === 'failed')
     .every((finding) => run1.tasks.some((task) => task.checkId === finding.checkId && task.status === 'open')));

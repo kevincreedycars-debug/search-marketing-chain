@@ -725,3 +725,81 @@ priority are what make the output trustworthy.
 the owner is allowed to crawl. A renderer, Search Console, GA4 or a private backend would each unblock more checks
 through the same registry, with no change to the engine.
 
+## D-030 — Milestone 11: a controlled change engine with approval, verification and rollback (2026-12-28)
+
+**Decision:** extend the M10 audit engine into the write side — proposals, approval, execution, verification and
+rollback — under four constraints: nothing changes a website without an explicit approval of the exact proposal
+version; one adapter is implemented and it writes only a controlled local working copy; every change is verified by a
+fresh crawl and a fresh audit; and every step is recorded in the same private SQLite store.
+
+- **Proposals are derived, never invented.** `assets/js/change-rules.js` builds a proposal only where the exact
+  modification can be derived from the crawl observation plus the *intent the owner declared* (a title, a description,
+  an h1, a link target) or from a redirect chain the crawl followed. No wording is generated. Where that fails the
+  engine emits a **manual implementation task** instead. A proposal carries the eighteen fields the brief names plus a
+  `resolves` block that says what "the issue is resolved" means for it.
+- **Risk is a property of the change kind, not of the finding.** `page-title`, `meta-description`, `h1-heading` and
+  `internal-link` are low risk; `canonical`, `robots`, `noindex` and `redirect` are high risk and `manualOnly` — they
+  never become an executable proposal until a dedicated capability exists and has been validated.
+- **One gate for every write** (`approvalGate`): approved status, approval recorded against the exact `version`,
+  executable risk, an implemented adapter that declares the kind, the permission and a capture/rollback capability, a
+  verification requirement, a rollback method, no open blocking dependency, `stateAtCreation` hashes that still match
+  the newest crawl (staleness), and no earlier successful execution of the same version (duplicate prevention). The
+  CLI, the control bridge and the dashboard all call it.
+- **One adapter, declared as data.** `data/execution-adapters.json` lists five adapters; `adp-static-files` is
+  implemented (`scripts/exec-adapters.mjs`) and edits HTML files in a directory that must be a working copy — the
+  committed fixture site is refused as a root. WordPress, WooCommerce, Shopify and Magento are `planned` boundaries
+  with `capabilityMissing` and no code. `int-change-adapter` is a new implemented integration interface; no
+  optimisation module becomes executable (`0 executable`).
+- **Verification is a re-crawl and a re-audit.** After the write the site is crawled again and every check runs again:
+  the outcome is `verified` only when the specific issue is resolved for the URL the proposal names, no other URL
+  changed and no new check failed; `failed` when it did not; `incomplete` when the crawl was truncated or the check
+  could not run (recorded as `verification-pending`, never as a success). A rollback restores the captured file and is
+  verified by the finding coming back on its own re-crawl.
+- **The control bridge is not the audit bridge.** The M10 audit bridge stays read-only. Approving and executing live on
+  a second loopback server (`scripts/change-server.mjs`, 127.0.0.1:8790): GET reads, POST `/action` with
+  `confirm: true`, an origin that is not this machine refused outright. GitHub Pages never calls it.
+
+**Why:** the owner asked for the operational lifecycle — propose, approve, implement, verify, reverse — with real
+modifications to a controlled local website. The honest way to do that is to make the write the narrowest part of the
+system: one adapter, four low-risk kinds, exact element rewrites with uniqueness checks, a snapshot before every write
+and a verification that can fail. Everything else (CMS platforms, high-risk kinds, ranking measurement) stays
+explicitly out of scope rather than pretended.
+
+**Consequence:** a second adapter (WordPress, Shopify) is a registry entry plus a file implementing the nine-method
+contract, and it would still be gated by risk, permission and verification. High-risk kinds need their own capability
+and their own validation before they can leave `manualOnly`. Measured outcome (ranking, traffic, revenue) is
+Milestone 12 and is never asserted by a verified change.
+
+## D-031 — The M10 audit review: observed conditions, declared intent and incomplete crawls (2026-12-28)
+
+**Decision:** before adding writes, re-read the audit rules for false positives and unsupported assumptions, and
+change the vocabulary rather than the tone.
+
+- **A third footing.** Every check declares a `judgement` (`defect`, `observation`, `recommendation`) and a `scope`
+  (`crawl`, `source`). `evaluateChecks` maps a `failed` result from an observation or a recommendation to the new
+  finding status `observed` ("Observed — needs judgement"): only a declared defect can be reported as failed. Missing
+  structured data, a missing sitemap `lastmod`, a missing or duplicated title, description or heading and an orphan
+  page are observations; anchor wording and crawl depth are recommendations; the mechanical contradictions (4xx links,
+  robots/noindex vs sitemap contradictions, canonical conflicts, unparseable JSON-LD, a link to a redirect) stay
+  defects.
+- **Intent is data.** `website.intent.restrictions[]` (`path`, `kind: noindex|robots`, `reason`) declares a restriction
+  intentional; the robots and noindex checks compare the site with that intent and count declared URLs as intended
+  instead of reporting them. `intent.titles/descriptions/headings/linkTargets` are the only source of a proposed new
+  value.
+- **An incomplete crawl cannot pass or resolve.** On a truncated crawl a crawl-scoped `passed` becomes
+  `insufficient-data`; `orphan-pages` refuses to report on a truncated crawl; every finding carries `complete` and
+  `buildTasks` resolves a task only on a `passed` finding that is complete. The crawler gained `includeUrls` (a
+  verification crawl always reads the affected URLs), a per-page `bodyHash`, `fetchedAt`, `etag` and `lastModified` so
+  a proposal can tell whether the page it was written for is still the page that was observed.
+- **An observed condition still creates a task** (with `judgementRequired: true`), so nothing is lost and the work
+  still appears in the queue; it just cannot turn into a change without an owner-declared intended state and an
+  explicit approval.
+
+**Why:** the M10 rules were honest about what a crawl sees, but they treated several judgement calls as failures and
+had no way to say "this restriction is deliberate" or "this crawl was partial". Adding writes on top of that would
+have let the engine propose changes to a judgement call or against an intentional noindex.
+
+**Consequence:** `ENGINE_VERSION` is `smc-audit/1.1`; ten checks changed behaviour and bumped their `version`;
+`data/website-audit-demo.json` was regenerated (30 findings: 8 failed, 8 observed, 3 passed, 11 blocked; 16 tasks) and
+now also carries the synthetic change lifecycle. The M10 unit and crawl suites were updated to the new counts.
+

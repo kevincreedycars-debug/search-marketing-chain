@@ -302,3 +302,36 @@ and a note in `docs/DECISIONS.md`. Run `npm run validate` after any data edit.
 - M6 intake persistence was verified, not expanded: submissions stay in the browser and the Knowledge Base ledger stays
   machine-local.
 
+## Controlled change engine (M11)
+
+- **A proposal is derived, never invented.** `assets/js/change-rules.js` holds the change vocabulary once: 12 proposal
+  statuses, 4 risk levels (only `low` and `medium` are executable), 8 kinds, the 33-field proposal contract,
+  `planProposals`, `approvalGate`, `verificationResult`, `proposalSummary`. A proposal's new value comes only from a
+  redirect chain the crawl followed or from the owner's declared intent (`website.intent.titles/descriptions/headings/
+  linkTargets`). Never generate wording; where no reliable modification exists the engine emits a **manual
+  implementation task**.
+- **High-risk kinds stay manual.** `canonical`, `robots`, `noindex` and `redirect` are `manualOnly` until a dedicated
+  capability exists and has been validated. Nothing may mark one executable to make a demo look complete.
+- **One gate, every write.** `approvalGate` must pass: approved status, approval recorded against the exact `version`,
+  executable risk, an implemented adapter that declares the kind, the permission and a capture/rollback capability, a
+  verification requirement, a rollback method, no open blocking dependency, `stateAtCreation` hashes that match the
+  newest crawl, and no earlier execution of that version. Never bypass it in a script, a bridge or a view.
+- **One adapter is implemented**: `adp-static-files` (`scripts/exec-adapters.mjs`) writing a controlled local working
+  copy only; the committed fixture site is refused as a root. WordPress, WooCommerce, Shopify and Magento are `planned`
+  boundaries with `capabilityMissing` and no code. `data/execution-adapters.json` is validated: an implemented adapter
+  names `implementedBy`, a planned one names what it lacks and no credential key exists anywhere.
+- **Verified is a technical statement.** `verificationResult` is `verified` only when the specific issue is resolved on
+  a complete re-crawl, no other URL changed and no new check failed; `incomplete` (truncated crawl, insufficient data)
+  is recorded as `verification-pending` and is never a success. A rollback restores the captured snapshot and is
+  verified by the finding coming back. Never claim a ranking, traffic or revenue outcome — that is Milestone 12.
+- **The store is the trace** (`smc.audit-store.v2`, gitignored `audit/`): proposals, versions, approvals, executions,
+  snapshots, observations, verifications, rollbacks and events. A snapshot is exposed by file and hash only, never by
+  content. Nothing in the store is committed; nothing enters `data/`; no credential is stored.
+- **The audit bridge stays read-only (GET only).** Approving and executing live on `scripts/change-server.mjs`
+  (127.0.0.1:8790): GET reads, POST `/action` with `confirm: true`, and a non-local origin is refused outright. GitHub
+  Pages never calls it and shows the synthetic demonstration only (`data/website-audit-demo.json` `changes`).
+- **Audit footings (D-031).** Every check declares a `judgement` (`defect`, `observation`, `recommendation`) and a
+  `scope`; a failed observation or recommendation is reported as `observed`, never `failed`. A restriction declared in
+  `website.intent.restrictions` is intended, not a defect. On a truncated crawl a pass becomes `insufficient-data` and
+  no task resolves. An observed condition still creates a task (`judgementRequired: true`).
+

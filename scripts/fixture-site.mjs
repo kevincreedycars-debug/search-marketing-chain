@@ -9,12 +9,23 @@
 // Nothing here is a real website and nothing leaves the machine: the server binds 127.0.0.1 only.
 
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const FIXTURE_ROOT = path.join(HERE, 'fixtures', 'test-site');
+
+// Copy the committed fixture site into a writable working directory (M11). The destination has to
+// be outside the committed fixture tree: the committed files are never the target of a change.
+export async function copyFixtureSite(destination) {
+  const target = path.resolve(destination);
+  if (target === FIXTURE_ROOT || target.startsWith(FIXTURE_ROOT + path.sep)) {
+    throw new Error('copyFixtureSite refuses to copy the fixture site onto itself');
+  }
+  await cp(FIXTURE_ROOT, target, { recursive: true, force: true });
+  return target;
+}
 
 // Every HTML page the fixture serves, keyed by the path a browser would request.
 export const FIXTURE_PAGES = [
@@ -84,6 +95,10 @@ export async function startFixtureSite(options) {
   const opts = options || {};
   const host = opts.host || '127.0.0.1';
   const requestedPort = Number.isInteger(opts.port) ? opts.port : 0;
+  // M11: the controlled change demonstration serves a WRITABLE working copy of the fixture site
+  // (a copy under the gitignored audit/ directory), so a change can really be applied and rolled
+  // back. The committed fixture files are never modified.
+  const root = opts.root ? path.resolve(opts.root) : FIXTURE_ROOT;
   const requests = [];
 
   const server = createServer(async (req, res) => {
@@ -117,7 +132,7 @@ export async function startFixtureSite(options) {
       return;
     }
     try {
-      let html = await readFile(path.join(FIXTURE_ROOT, page.file), 'utf8');
+      let html = await readFile(path.join(root, page.file), 'utf8');
       html = html.replaceAll('{{origin}}', origin);
       if (page.delayMs) await sleep(page.delayMs);
       send(200, { 'content-type': 'text/html; charset=utf-8', ...(page.headers || {}) }, html);

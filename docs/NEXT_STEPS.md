@@ -1,5 +1,30 @@
 # NEXT STEPS
 
+## Milestone 11 — controlled optimisation implementation, approval and verification (complete, 2026-12-28)
+
+Delivered: the M10 audit review (observed conditions, declared intent, incomplete-crawl rules — D-031), the change
+rules (`assets/js/change-rules.js`), the lifecycle engine (`scripts/change-engine.mjs`), the execution adapter contract
+and the one implemented adapter (`scripts/exec-adapters.mjs`, `data/execution-adapters.json`), the change CLI
+(`scripts/change.mjs`), the loopback control bridge (`scripts/change-server.mjs`, 127.0.0.1:8790), the extended
+private store (`smc.audit-store.v2`), the dashboard changes panel, the eleventh architecture layer and the five-proposal
+synthetic change lifecycle in the demonstration record. Suites: `test:changes` 73, `test:lifecycle` 47,
+`test:bridge` 12. See `docs/ACTIVE_MILESTONE.md` and `docs/DECISIONS.md` D-030 / D-031.
+
+Next, on owner direction:
+
+- **Point it at the first real website.** Register it privately with an execution target and the intent you declare
+  (`npm run audit -- add … --adapter adp-static-files --root <working copy> --intent intent.json`, or record intent
+  later with `npm run change -- intent --website <id> --file intent.json`), then `npm run audit -- run`,
+  `npm run change -- propose`, `npm run change -- approve`, `npm run change -- execute`. The adapter only ever writes a
+  local working copy on this machine; a live website needs a real adapter first.
+- **A second execution adapter** (WordPress, WooCommerce, Shopify or Magento) is a registry entry in
+  `data/execution-adapters.json` plus a file implementing the nine-method contract; it would still be gated by risk,
+  permission, backup and verification, and it would need an owner-held credential and a recorded read test.
+- **High-risk kinds** (canonical, robots, noindex, redirect) stay `manualOnly` until a dedicated capability exists and
+  has been validated on a controlled site.
+- **Milestone 12 (measurement)** is not started: a verified change resolves a technical issue and never claims a
+  ranking, traffic or revenue outcome.
+
 ## Milestone 10 — the operational website audit engine (complete, 2026-12-28)
 
 Delivered: the local read-only crawler (`scripts/crawl.mjs`, the `int-crawl` implementation), the check registry

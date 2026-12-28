@@ -1,8 +1,8 @@
 {
   "schema": "smc.website-audit-demo.v1",
   "source": "synthetic-demo",
-  "generatedAt": "2026-12-28T13:50:23.698Z",
-  "engineVersion": "smc-audit/1.0",
+  "generatedAt": "2026-12-28T18:51:02.665Z",
+  "engineVersion": "smc-audit/1.1",
   "websites": {
     "web-smc-test-site": {
       "websiteId": "web-smc-test-site",
@@ -11,14 +11,17 @@
         "name": "Fixtures Test Site",
         "domain": "smc-test-site.example",
         "record": "synthetic",
-        "baseUrl": "http://127.0.0.1:8099/"
+        "baseUrl": "http://127.0.0.1:8099/",
+        "execution": {
+          "adapterId": "adp-static-files"
+        }
       },
-      "generatedAt": "2026-12-28T13:50:23.698Z",
-      "engineVersion": "smc-audit/1.0",
+      "generatedAt": "2026-12-28T18:51:02.663Z",
+      "engineVersion": "smc-audit/1.1",
       "crawl": {
         "crawlId": "crawl-smc-test-site-0001",
-        "startedAt": "2026-12-28T13:50:23.554Z",
-        "finishedAt": "2026-12-28T13:50:23.672Z",
+        "startedAt": "2026-12-28T18:51:02.411Z",
+        "finishedAt": "2026-12-28T18:51:02.624Z",
         "config": {
           "maxPages": 60,
           "maxDepth": 6,
@@ -47,7 +50,7 @@
           "stopReason": "",
           "maxPages": 60,
           "maxDepth": 6,
-          "durationMs": 118
+          "durationMs": 213
         },
         "robots": {
           "url": "http://127.0.0.1:8099/robots.txt",
@@ -79,8 +82,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 0,
-          "responseTimeMs": 3,
+          "responseTimeMs": 24,
           "sizeBytes": 1640,
+          "fetchedAt": "2026-12-28T18:51:02.494Z",
+          "bodyHash": "8575b043066d0e7132378553",
           "discoveredFrom": "start",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -107,8 +112,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 1,
-          "responseTimeMs": 2,
+          "responseTimeMs": 5,
           "sizeBytes": 785,
+          "fetchedAt": "2026-12-28T18:51:02.502Z",
+          "bodyHash": "df785b8576e36f29fc5d4f49",
           "discoveredFrom": "sitemap",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -135,8 +142,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 1,
-          "responseTimeMs": 55,
+          "responseTimeMs": 62,
           "sizeBytes": 598,
+          "fetchedAt": "2026-12-28T18:51:02.565Z",
+          "bodyHash": "2b9e5e1cba6d7692c4d1e11b",
           "discoveredFrom": "sitemap",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -161,8 +170,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 2,
-          "responseTimeMs": 2,
+          "responseTimeMs": 3,
           "sizeBytes": 824,
+          "fetchedAt": "2026-12-28T18:51:02.569Z",
+          "bodyHash": "755e752a6608f3b8317b8906",
           "discoveredFrom": "sitemap",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -189,8 +200,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 1,
-          "responseTimeMs": 1,
+          "responseTimeMs": 3,
           "sizeBytes": 759,
+          "fetchedAt": "2026-12-28T18:51:02.573Z",
+          "bodyHash": "b0ae41187ec2e5ef13ff3707",
           "discoveredFrom": "sitemap",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -217,8 +230,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 1,
-          "responseTimeMs": 1,
+          "responseTimeMs": 2,
           "sizeBytes": 593,
+          "fetchedAt": "2026-12-28T18:51:02.576Z",
+          "bodyHash": "23b7b7e0c7026524eb71d563",
           "discoveredFrom": "sitemap",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -243,8 +258,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 2,
-          "responseTimeMs": 2,
+          "responseTimeMs": 4,
           "sizeBytes": 590,
+          "fetchedAt": "2026-12-28T18:51:02.581Z",
+          "bodyHash": "fae583f19e5ac4dd039b321c",
           "discoveredFrom": "sitemap",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -269,8 +286,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 2,
-          "responseTimeMs": 1,
+          "responseTimeMs": 3,
           "sizeBytes": 759,
+          "fetchedAt": "2026-12-28T18:51:02.585Z",
+          "bodyHash": "2819f61220730b11105a6b44",
           "discoveredFrom": "sitemap",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -297,8 +316,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 1,
-          "responseTimeMs": 1,
+          "responseTimeMs": 3,
           "sizeBytes": 769,
+          "fetchedAt": "2026-12-28T18:51:02.588Z",
+          "bodyHash": "b00b7df9707ff1c96563d471",
           "discoveredFrom": "sitemap",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -325,8 +346,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 1,
-          "responseTimeMs": 1,
+          "responseTimeMs": 2,
           "sizeBytes": 840,
+          "fetchedAt": "2026-12-28T18:51:02.591Z",
+          "bodyHash": "aaad72abf789529fc4f12118",
           "discoveredFrom": "sitemap",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -353,8 +376,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": null,
-          "responseTimeMs": 2,
+          "responseTimeMs": 6,
           "sizeBytes": 709,
+          "fetchedAt": "2026-12-28T18:51:02.598Z",
+          "bodyHash": "85601333a69a8bdaffe68378",
           "discoveredFrom": "sitemap",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -381,8 +406,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 1,
-          "responseTimeMs": 0,
+          "responseTimeMs": 3,
           "sizeBytes": 692,
+          "fetchedAt": "2026-12-28T18:51:02.601Z",
+          "bodyHash": "73326bfcd179887b62ed7b1d",
           "discoveredFrom": "sitemap",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -407,8 +434,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 1,
-          "responseTimeMs": 0,
+          "responseTimeMs": 2,
           "sizeBytes": 788,
+          "fetchedAt": "2026-12-28T18:51:02.604Z",
+          "bodyHash": "928a9c5e1f8e8a0f130a849c",
           "discoveredFrom": "sitemap",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -433,8 +462,10 @@
           "status": 404,
           "contentType": "text/html",
           "depth": null,
-          "responseTimeMs": 0,
+          "responseTimeMs": 1,
           "sizeBytes": 0,
+          "fetchedAt": "2026-12-28T18:51:02.605Z",
+          "bodyHash": "",
           "discoveredFrom": "sitemap",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -454,8 +485,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 1,
-          "responseTimeMs": 1,
+          "responseTimeMs": 2,
           "sizeBytes": 824,
+          "fetchedAt": "2026-12-28T18:51:02.610Z",
+          "bodyHash": "755e752a6608f3b8317b8906",
           "discoveredFrom": "link",
           "redirects": 2,
           "robotsDisallowed": false,
@@ -482,8 +515,10 @@
           "status": 404,
           "contentType": "text/html",
           "depth": 1,
-          "responseTimeMs": 1,
+          "responseTimeMs": 0,
           "sizeBytes": 0,
+          "fetchedAt": "2026-12-28T18:51:02.612Z",
+          "bodyHash": "",
           "discoveredFrom": "link",
           "redirects": 1,
           "robotsDisallowed": false,
@@ -503,8 +538,10 @@
           "status": 404,
           "contentType": "text/html",
           "depth": 1,
-          "responseTimeMs": 0,
+          "responseTimeMs": 2,
           "sizeBytes": 0,
+          "fetchedAt": "2026-12-28T18:51:02.614Z",
+          "bodyHash": "",
           "discoveredFrom": "link",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -526,6 +563,8 @@
           "depth": 1,
           "responseTimeMs": null,
           "sizeBytes": 0,
+          "fetchedAt": "",
+          "bodyHash": "",
           "discoveredFrom": "link",
           "redirects": 0,
           "robotsDisallowed": true,
@@ -545,8 +584,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 1,
-          "responseTimeMs": 1,
+          "responseTimeMs": 2,
           "sizeBytes": 748,
+          "fetchedAt": "2026-12-28T18:51:02.616Z",
+          "bodyHash": "c5e3691d2ed31d824e424e8d",
           "discoveredFrom": "link",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -573,8 +614,10 @@
           "status": 200,
           "contentType": "text/html",
           "depth": 2,
-          "responseTimeMs": 1,
+          "responseTimeMs": 2,
           "sizeBytes": 675,
+          "fetchedAt": "2026-12-28T18:51:02.619Z",
+          "bodyHash": "da1f4e411629f86815c028fb",
           "discoveredFrom": "link",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -603,6 +646,8 @@
           "depth": 3,
           "responseTimeMs": 1,
           "sizeBytes": 690,
+          "fetchedAt": "2026-12-28T18:51:02.621Z",
+          "bodyHash": "77aeb856900c7ca9a3f6f3ba",
           "discoveredFrom": "link",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -631,6 +676,8 @@
           "depth": 4,
           "responseTimeMs": 1,
           "sizeBytes": 448,
+          "fetchedAt": "2026-12-28T18:51:02.624Z",
+          "bodyHash": "9d0b318d76df5f61971a58a2",
           "discoveredFrom": "link",
           "redirects": 0,
           "robotsDisallowed": false,
@@ -653,14 +700,15 @@
       "run": {
         "id": "run-smc-test-site-0001",
         "crawlId": "crawl-smc-test-site-0001",
-        "startedAt": "2026-12-28T13:50:23.674Z",
-        "finishedAt": "2026-12-28T13:50:23.695Z",
-        "engineVersion": "smc-audit/1.0",
+        "startedAt": "2026-12-28T18:51:02.626Z",
+        "finishedAt": "2026-12-28T18:51:02.658Z",
+        "engineVersion": "smc-audit/1.1",
         "summary": {
           "total": 30,
           "byStatus": {
             "passed": 3,
-            "failed": 16,
+            "failed": 8,
+            "observed": 8,
             "not-applicable": 0,
             "insufficient-data": 0,
             "blocked": 11,
@@ -669,10 +717,16 @@
           "bySeverity": {
             "critical": 1,
             "high": 4,
-            "medium": 5,
-            "low": 6
+            "medium": 2,
+            "low": 1
           },
-          "failed": 16,
+          "byJudgement": {
+            "defect": 11,
+            "observation": 17,
+            "recommendation": 2
+          },
+          "failed": 8,
+          "observed": 8,
           "passed": 3,
           "blocked": 11,
           "insufficientData": 0,
@@ -699,16 +753,19 @@
       "findings": [
         {
           "checkId": "chk-robots-disallowed",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-technical-accessibility",
           "nodeIds": [
             "gseo-crawl-robots-txt",
             "bseo-crawl-robots-txt"
           ],
           "capability": "implemented",
+          "judgement": "defect",
+          "scope": "crawl",
+          "complete": true,
           "severity": "high",
           "title": "URLs blocked by robots.txt",
-          "action": "Remove the disallow rule for the URL, or stop linking to it and remove it from the sitemap if it is not meant to be crawled.",
+          "action": "Decide what the URL is for: remove the disallow rule, or stop linking to it and remove it from the sitemap and record the restriction as intended.",
           "evidenceNote": "Rests on the module's robots nodes (Google and Bing robots.txt documentation). It records what the file said on this crawl.",
           "requires": [
             "robots.txt",
@@ -720,7 +777,8 @@
             "robotsStatus": 200,
             "robotsFound": true,
             "disallowRules": 1,
-            "blockedUrls": 1
+            "blockedUrls": 1,
+            "intendedBlocks": 0
           },
           "affectedUrls": [
             "http://127.0.0.1:8099/robots-blocked/"
@@ -732,16 +790,19 @@
         },
         {
           "checkId": "chk-noindex-on-linked-pages",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-technical-accessibility",
           "nodeIds": [
             "gseo-crawl-noindex-behaviour",
             "bseo-index-noindex"
           ],
           "capability": "implemented",
+          "judgement": "defect",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Noindex directive on a page the site still submits",
-          "action": "Decide the intended state for each URL: remove the noindex directive, or remove the URL from the sitemap and stop linking to it as a destination.",
+          "action": "Decide the intended state for each URL: remove the noindex directive, or remove the URL from the sitemap and stop linking to it, and record the restriction as intended.",
           "evidenceNote": "Rests on the module's noindex nodes. It reports a contradiction between two directives the site itself publishes.",
           "requires": [
             "crawl results"
@@ -752,6 +813,7 @@
             "htmlPages": 18,
             "noindexPages": 2,
             "submittedOrLinked": 2,
+            "intendedNoindex": 0,
             "directives": [
               {
                 "url": "http://127.0.0.1:8099/noindex-page/",
@@ -785,6 +847,9 @@
             "moc-technical-accessibility-robots-audit"
           ],
           "capability": "implemented",
+          "judgement": "defect",
+          "scope": "crawl",
+          "complete": true,
           "severity": "critical",
           "title": "Entry URL or crawl request failed",
           "action": "Make the entry URL answer 200 and check the server log for the failed requests; re-run the crawl once the fault is fixed.",
@@ -813,6 +878,9 @@
             "moc-technical-accessibility-robots-audit"
           ],
           "capability": "implemented",
+          "judgement": "defect",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Redirect chain or redirect loop",
           "action": "Point the original URL directly at the final destination with one 301, and fix or remove whatever still redirects to a URL that errors.",
@@ -877,6 +945,9 @@
             "moc-technical-accessibility-robots-audit"
           ],
           "capability": "implemented",
+          "judgement": "defect",
+          "scope": "crawl",
+          "complete": true,
           "severity": "critical",
           "title": "Broken internal links",
           "action": "Fix the link to point at the live URL, or add a 301 redirect from the dead URL to the page that replaced it.",
@@ -927,6 +998,9 @@
             "bseo-render-static"
           ],
           "capability": "blocked",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Server HTML against rendered DOM",
           "action": "Add a renderer to the crawl (a headless browser step) before this check can run.",
@@ -954,6 +1028,9 @@
             "bseo-canonical-rel"
           ],
           "capability": "implemented",
+          "judgement": "defect",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Missing or repeated canonical declaration",
           "action": "Add one canonical link element to every indexable page, pointing at the absolute URL of the preferred version.",
@@ -984,6 +1061,9 @@
             "bseo-canonical-rel"
           ],
           "capability": "implemented",
+          "judgement": "defect",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Canonical URL is not absolute",
           "action": "Write the canonical as the full absolute URL of the preferred page on the host the site wants indexed.",
@@ -1013,6 +1093,9 @@
             "bseo-canonical-params"
           ],
           "capability": "implemented",
+          "judgement": "defect",
+          "scope": "crawl",
+          "complete": true,
           "severity": "high",
           "title": "Canonical target is broken, redirecting or contradicting",
           "action": "Point the canonical at a live 200 URL that is indexable, self-canonical, and reachable without a redirect.",
@@ -1052,6 +1135,9 @@
             "bseo-discovery-sitemaps"
           ],
           "capability": "implemented",
+          "judgement": "defect",
+          "scope": "crawl",
+          "complete": true,
           "severity": "high",
           "title": "Sitemap lists a URL that cannot be submitted as canonical",
           "action": "Remove the URL from the sitemap, or make the URL itself answer 200 without a redirect, without noindex and with a self-referencing canonical.",
@@ -1098,21 +1184,24 @@
         },
         {
           "checkId": "chk-sitemap-lastmod",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-indexing-canonicalisation",
           "nodeIds": [
             "gseo-discovery-sitemaps-lastmod"
           ],
           "capability": "implemented",
+          "judgement": "observation",
+          "scope": "source",
+          "complete": true,
           "severity": "low",
           "title": "Sitemap entry without a lastmod value",
-          "action": "Add a truthful lastmod value for each entry, or leave it out deliberately: a missing date is safer than a wrong one.",
+          "action": "Leave the date out, or add a truthful lastmod for each entry: a missing date is safer than a wrong one.",
           "evidenceNote": "Rests on the module's lastmod node (gseo-discovery-sitemaps-lastmod).",
           "requires": [
             "xml sitemap"
           ],
-          "limitation": "Only the presence of lastmod is checked. Whether a stated date is truthful cannot be read from the sitemap alone.",
-          "status": "failed",
+          "limitation": "Only the presence of lastmod is checked. Whether a stated date is truthful cannot be read from the sitemap alone, and no engine behaviour is inferred from a missing or present date.",
+          "status": "observed",
           "observed": {
             "sitemapEntries": 14,
             "withoutLastmod": 1
@@ -1134,6 +1223,9 @@
             "moc-internal-linking-descriptive-anchors"
           ],
           "capability": "implemented",
+          "judgement": "defect",
+          "scope": "crawl",
+          "complete": true,
           "severity": "low",
           "title": "Internal links that point at a redirect",
           "action": "Change the link to point at the final URL the redirect leads to, and keep the redirect in place for external links.",
@@ -1188,7 +1280,7 @@
         },
         {
           "checkId": "chk-anchor-quality",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-internal-linking",
           "nodeIds": [
             "moc-internal-linking-descriptive-anchors",
@@ -1196,15 +1288,18 @@
             "bseo-links-anchor"
           ],
           "capability": "implemented",
+          "judgement": "recommendation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "low",
           "title": "Internal links with empty or generic anchor text",
-          "action": "Rewrite each anchor so it names the topic of the target page in the words a reader would use.",
+          "action": "Review each anchor and, where it reads poorly for a person, name the topic of the target page in the words a reader would use.",
           "evidenceNote": "Rests on the module's anchor nodes (Google and Bing anchor text documentation). It reports the recorded anchor, not a ranking effect.",
           "requires": [
             "internal links"
           ],
           "limitation": "Anchor text is read from the server HTML as plain text: an image-only link is reported as empty even when its image carries descriptive alt text.",
-          "status": "failed",
+          "status": "observed",
           "observed": {
             "internalLinks": 41,
             "weakAnchors": 2,
@@ -1233,25 +1328,29 @@
         },
         {
           "checkId": "chk-orphan-pages",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-internal-linking",
           "nodeIds": [
             "gseo-links-internal",
             "moc-internal-linking-descriptive-anchors"
           ],
           "capability": "implemented",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Indexable page with no internal link pointing at it",
-          "action": "Link to the page from relevant content, or remove it from the sitemap if it is not meant to be found.",
-          "evidenceNote": "Rests on the module's internal link nodes. The count is of links this crawl observed.",
+          "action": "Decide what the page is for: link to it from relevant content, or remove it from the sitemap and record that it is not meant to be found.",
+          "evidenceNote": "Rests on the module's internal link nodes. The count is of links this crawl observed, over a complete crawl only.",
           "requires": [
             "internal links",
             "crawl results"
           ],
-          "limitation": "Only links in the server HTML of the pages this crawl fetched are counted. The start URL is excluded because nothing can link to it, and a link from a page outside the crawl scope is not visible here.",
-          "status": "failed",
+          "limitation": "Only links in the server HTML of the pages this crawl fetched are counted. A link from a page outside the crawl scope, or from a page the crawl never reached, is invisible here — so this is reported only when the crawl was complete. The start URL is excluded because nothing links to it.",
+          "status": "observed",
           "observed": {
             "indexablePages": 16,
+            "linksCounted": 42,
             "orphanPages": 1,
             "orphansInSitemap": 1
           },
@@ -1265,22 +1364,25 @@
         },
         {
           "checkId": "chk-crawl-depth",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-internal-linking",
           "nodeIds": [
             "gseo-links-internal"
           ],
           "capability": "implemented",
+          "judgement": "recommendation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "low",
           "title": "Indexable page buried deep in the link graph",
-          "action": "Add a shorter internal path to the page: link to it from a hub or category page closer to the home page.",
+          "action": "Consider a shorter internal path to the page — a link from a hub or category page closer to the home page — if the page matters.",
           "evidenceNote": "Rests on the module's internal link nodes. The depth recorded is this crawl's own discovery depth.",
           "requires": [
             "crawl results",
             "internal links"
           ],
-          "limitation": "Depth is the shortest path this crawl found inside its own boundaries. A link the crawl did not follow (outside the scope, or past the page limit) could shorten it.",
-          "status": "failed",
+          "limitation": "Depth is the shortest path this crawl found inside its own boundaries. A link the crawl did not follow (outside the scope, or past the page limit) could shorten it, so the check reports insufficient data on a truncated crawl.",
+          "status": "observed",
           "observed": {
             "indexablePages": 16,
             "pagesAtDepthFourOrMore": 1,
@@ -1308,6 +1410,9 @@
             "gaeo-entity-structured-data"
           ],
           "capability": "implemented",
+          "judgement": "defect",
+          "scope": "crawl",
+          "complete": true,
           "severity": "high",
           "title": "Structured data block that does not parse",
           "action": "Correct the JSON-LD so it parses, then validate the block before publishing it.",
@@ -1337,22 +1442,25 @@
         },
         {
           "checkId": "chk-structured-data-missing",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-structured-data",
           "nodeIds": [
             "gaeo-entity-structured-data",
             "bseo-presentation-snippets"
           ],
           "capability": "implemented",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Indexable page with no structured data at all",
-          "action": "Add the structured-data type that describes what the page actually shows, with facts identical to the visible text.",
+          "action": "Decide whether this page needs structured data. If it does, add the type that describes what the page actually shows, with facts identical to the visible text; if not, record that it does not.",
           "evidenceNote": "Rests on the module's entity and snippet nodes. It is an inventory observation, not a claim about rich results.",
           "requires": [
             "crawl results"
           ],
-          "limitation": "The check reports presence only. It says nothing about whether a type is appropriate for the page, whether its values match the visible content, or whether an enhanced presentation follows.",
-          "status": "failed",
+          "limitation": "The check reports presence only. It says nothing about whether a type is appropriate for the page, whether its values match the visible content, or whether an enhanced presentation follows — the check that would validate a schema is blocked.",
+          "status": "observed",
           "observed": {
             "indexablePages": 16,
             "withoutStructuredData": 5
@@ -1378,6 +1486,9 @@
             "bseo-relevance-entities"
           ],
           "capability": "blocked",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Structured data required properties and visible agreement",
           "action": "Add a schema validator step to the audit before this check can run.",
@@ -1397,22 +1508,25 @@
         },
         {
           "checkId": "chk-title-missing-or-duplicate",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-content-relevance",
           "nodeIds": [
             "gseo-relevance-text-match",
             "bseo-relevance-entities"
           ],
           "capability": "implemented",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Missing or duplicate page title",
-          "action": "Write one title per page that names what that page covers, distinct from every other page on the site.",
+          "action": "Decide the intended title for each page and write it — distinct from every other page on the site. The audit never generates replacement wording.",
           "evidenceNote": "Rests on the module's text-match and entity nodes. A presence and duplication observation, not a relevance verdict.",
           "requires": [
             "crawl results"
           ],
           "limitation": "The check reads the title text only: length, wording, keyword placement and whether it matches a query are not judged here, and no title length limit is asserted.",
-          "status": "failed",
+          "status": "observed",
           "observed": {
             "indexablePages": 16,
             "missingTitle": 1,
@@ -1452,22 +1566,25 @@
         },
         {
           "checkId": "chk-meta-description-missing-or-duplicate",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-content-relevance",
           "nodeIds": [
             "gseo-relevance-text-match",
             "gseo-quality-helpful-core"
           ],
           "capability": "implemented",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "low",
           "title": "Missing or duplicate meta description",
-          "action": "Write a meta description for each indexable page that summarises that page, and keep the descriptions distinct.",
+          "action": "Decide the intended description for each page and write it, keeping the descriptions distinct. The audit never generates replacement wording.",
           "evidenceNote": "Rests on the module's text-match node. It reports what the head declares.",
           "requires": [
             "crawl results"
           ],
           "limitation": "Presence and duplication only. Whether an engine uses the description it was given is not observed here, and no length limit is asserted.",
-          "status": "failed",
+          "status": "observed",
           "observed": {
             "indexablePages": 16,
             "missingDescription": 3,
@@ -1510,22 +1627,25 @@
         },
         {
           "checkId": "chk-heading-structure",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-content-relevance",
           "nodeIds": [
             "moc-content-relevance-answer-first",
             "gseo-quality-helpful-core"
           ],
           "capability": "implemented",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "low",
           "title": "Missing or repeated first-level heading",
-          "action": "Give each page one h1 that names its topic, and use h2 and below for the sections under it.",
+          "action": "Decide the heading structure for each page: one h1 that names its topic, with h2 and below for the sections under it. The audit never writes the wording.",
           "evidenceNote": "Rests on the module's answer-first node. A structure observation, not a relevance verdict.",
           "requires": [
             "crawl results"
           ],
           "limitation": "The check reads the h1 count from the server HTML only. Heading wording, heading order and the content under each heading are not judged.",
-          "status": "failed",
+          "status": "observed",
           "observed": {
             "indexablePages": 16,
             "withoutH1": 1,
@@ -1554,6 +1674,9 @@
             "bseo-index-url-inspection"
           ],
           "capability": "blocked",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "high",
           "title": "Index coverage and URL inspection per engine",
           "action": "Connect Search Console read-only and record a read test before this check can run.",
@@ -1581,6 +1704,9 @@
             "bseo-experience-cwv"
           ],
           "capability": "blocked",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Core Web Vitals by template",
           "action": "Connect Search Console or GA4 read-only, or add a lab measurement step, before this check can run.",
@@ -1609,6 +1735,9 @@
             "bseo-experience-mobile"
           ],
           "capability": "blocked",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Mobile and desktop templates carry the same content",
           "action": "Add a mobile user-agent and a rendered comparison to the crawl before this check can run.",
@@ -1636,6 +1765,9 @@
             "gseo-relevance-text-match"
           ],
           "capability": "blocked",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Page content against the query it targets",
           "action": "Bring a target query per URL and a human or model review step before this check can run.",
@@ -1663,6 +1795,9 @@
             "gaeo-extraction-passage"
           ],
           "capability": "blocked",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Answer passage extraction",
           "action": "Add a passage extraction step to the audit before this check can run.",
@@ -1690,6 +1825,9 @@
             "bseo-authority-verification"
           ],
           "capability": "blocked",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Authorship, ownership and identity signals",
           "action": "Review the authority pages by hand against a recorded checklist before automating any of it.",
@@ -1718,6 +1856,9 @@
             "bseo-freshness-recrawl"
           ],
           "capability": "blocked",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "low",
           "title": "Visible date, structured-data date and sitemap lastmod agree",
           "action": "Add visible-date and datePublished/dateModified extraction before this check can run.",
@@ -1745,6 +1886,9 @@
             "gaeo-corroboration-primary"
           ],
           "capability": "blocked",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "medium",
           "title": "Claims with a named first-party source",
           "action": "Add a claim inventory step and a corroboration read before this check can run.",
@@ -1772,6 +1916,9 @@
             "gseo-retrieval-systems"
           ],
           "capability": "blocked",
+          "judgement": "observation",
+          "scope": "crawl",
+          "complete": true,
           "severity": "low",
           "title": "Change record with a before and after measurement",
           "action": "Authorise the private store and a change log before this check can run.",
@@ -1805,6 +1952,9 @@
           "issue": "2 linked URL(s) answered 4xx or 5xx, reached by 2 internal link(s).",
           "action": "Fix the link to point at the live URL, or add a 301 redirect from the dead URL to the page that replaced it.",
           "severity": "critical",
+          "judgement": "defect",
+          "judgementRequired": false,
+          "findingStatus": "failed",
           "priority": {
             "score": 4210,
             "band": "P1",
@@ -1827,8 +1977,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-broken-internal-links",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [],
           "verification": {
             "checkId": "chk-broken-internal-links",
@@ -1842,7 +1992,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "2 linked URL(s) answered 4xx or 5xx, reached by 2 internal link(s)."
@@ -1864,6 +2014,9 @@
           "issue": "4 sitemap entries cannot be submitted as canonical: declares a canonical to http://127.0.0.1:8099/noindex-page/; is marked noindex; answered 404.",
           "action": "Remove the URL from the sitemap, or make the URL itself answer 200 without a redirect, without noindex and with a self-referencing canonical.",
           "severity": "high",
+          "judgement": "defect",
+          "judgementRequired": false,
+          "findingStatus": "failed",
           "priority": {
             "score": 3300,
             "band": "P2",
@@ -1888,8 +2041,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-sitemap-consistency",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [
             {
               "moduleId": "mod-technical-accessibility",
@@ -1912,7 +2065,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "4 sitemap entries cannot be submitted as canonical: declares a canonical to http://127.0.0.1:8099/noindex-page/; is marked noindex; answered 404."
@@ -1923,7 +2076,7 @@
           "id": "task-web-smc-test-site-chk-robots-disallowed",
           "websiteId": "web-smc-test-site",
           "checkId": "chk-robots-disallowed",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-technical-accessibility",
           "nodeIds": [
             "gseo-crawl-robots-txt",
@@ -1931,8 +2084,11 @@
           ],
           "title": "URLs blocked by robots.txt",
           "issue": "1 URL(s) in scope are disallowed by robots.txt for the crawler user agent used for this crawl.",
-          "action": "Remove the disallow rule for the URL, or stop linking to it and remove it from the sitemap if it is not meant to be crawled.",
+          "action": "Decide what the URL is for: remove the disallow rule, or stop linking to it and remove it from the sitemap and record the restriction as intended.",
           "severity": "high",
+          "judgement": "defect",
+          "judgementRequired": false,
+          "findingStatus": "failed",
           "priority": {
             "score": 3210,
             "band": "P2",
@@ -1954,8 +2110,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-robots-disallowed",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [],
           "verification": {
             "checkId": "chk-robots-disallowed",
@@ -1968,7 +2124,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "1 URL(s) in scope are disallowed by robots.txt for the crawler user agent used for this crawl."
@@ -1989,6 +2145,9 @@
           "issue": "1 page(s) declare a canonical that cannot be honoured: the canonical target is marked noindex.",
           "action": "Point the canonical at a live 200 URL that is indexable, self-canonical, and reachable without a redirect.",
           "severity": "high",
+          "judgement": "defect",
+          "judgementRequired": false,
+          "findingStatus": "failed",
           "priority": {
             "score": 3200,
             "band": "P2",
@@ -2010,8 +2169,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-canonical-target",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [
             {
               "moduleId": "mod-technical-accessibility",
@@ -2031,7 +2190,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "1 page(s) declare a canonical that cannot be honoured: the canonical target is marked noindex."
@@ -2052,6 +2211,9 @@
           "issue": "1 JSON-LD block(s) do not parse as JSON.",
           "action": "Correct the JSON-LD so it parses, then validate the block before publishing it.",
           "severity": "high",
+          "judgement": "defect",
+          "judgementRequired": false,
+          "findingStatus": "failed",
           "priority": {
             "score": 3170,
             "band": "P2",
@@ -2073,8 +2235,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-structured-data-invalid",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [
             {
               "moduleId": "mod-content-relevance",
@@ -2094,7 +2256,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "1 JSON-LD block(s) do not parse as JSON."
@@ -2105,7 +2267,7 @@
           "id": "task-web-smc-test-site-chk-title-missing-or-duplicate",
           "websiteId": "web-smc-test-site",
           "checkId": "chk-title-missing-or-duplicate",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-content-relevance",
           "nodeIds": [
             "gseo-relevance-text-match",
@@ -2113,8 +2275,11 @@
           ],
           "title": "Missing or duplicate page title",
           "issue": "1 indexable page(s) carry no title and 2 title(s) are shared by more than one page.",
-          "action": "Write one title per page that names what that page covers, distinct from every other page on the site.",
+          "action": "Decide the intended title for each page and write it — distinct from every other page on the site. The audit never generates replacement wording.",
           "severity": "medium",
+          "judgement": "observation",
+          "judgementRequired": true,
+          "findingStatus": "observed",
           "priority": {
             "score": 2280,
             "band": "P3",
@@ -2140,8 +2305,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-title-missing-or-duplicate",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [
             {
               "moduleId": "mod-indexing-canonicalisation",
@@ -2165,7 +2330,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "1 indexable page(s) carry no title and 2 title(s) are shared by more than one page."
@@ -2176,7 +2341,7 @@
           "id": "task-web-smc-test-site-chk-structured-data-missing",
           "websiteId": "web-smc-test-site",
           "checkId": "chk-structured-data-missing",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-structured-data",
           "nodeIds": [
             "gaeo-entity-structured-data",
@@ -2184,8 +2349,11 @@
           ],
           "title": "Indexable page with no structured data at all",
           "issue": "5 of 16 indexable page(s) carry no structured data at all.",
-          "action": "Add the structured-data type that describes what the page actually shows, with facts identical to the visible text.",
+          "action": "Decide whether this page needs structured data. If it does, add the type that describes what the page actually shows, with facts identical to the visible text; if not, record that it does not.",
           "severity": "medium",
+          "judgement": "observation",
+          "judgementRequired": true,
+          "findingStatus": "observed",
           "priority": {
             "score": 2270,
             "band": "P3",
@@ -2211,8 +2379,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-structured-data-missing",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [
             {
               "moduleId": "mod-content-relevance",
@@ -2236,7 +2404,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "5 of 16 indexable page(s) carry no structured data at all."
@@ -2247,7 +2415,7 @@
           "id": "task-web-smc-test-site-chk-noindex-on-linked-pages",
           "websiteId": "web-smc-test-site",
           "checkId": "chk-noindex-on-linked-pages",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-technical-accessibility",
           "nodeIds": [
             "gseo-crawl-noindex-behaviour",
@@ -2255,8 +2423,11 @@
           ],
           "title": "Noindex directive on a page the site still submits",
           "issue": "2 page(s) declare noindex while the site still links to them or lists them in a sitemap. This is what the directives say, not a statement about indexation.",
-          "action": "Decide the intended state for each URL: remove the noindex directive, or remove the URL from the sitemap and stop linking to it as a destination.",
+          "action": "Decide the intended state for each URL: remove the noindex directive, or remove the URL from the sitemap and stop linking to it, and record the restriction as intended.",
           "severity": "medium",
+          "judgement": "defect",
+          "judgementRequired": false,
+          "findingStatus": "failed",
           "priority": {
             "score": 2210,
             "band": "P3",
@@ -2279,8 +2450,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-noindex-on-linked-pages",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [],
           "verification": {
             "checkId": "chk-noindex-on-linked-pages",
@@ -2294,7 +2465,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "2 page(s) declare noindex while the site still links to them or lists them in a sitemap. This is what the directives say, not a statement about indexation."
@@ -2314,6 +2485,9 @@
           "issue": "1 URL(s) redirect through two or more hops and 1 redirect(s) end in an error status.",
           "action": "Point the original URL directly at the final destination with one 301, and fix or remove whatever still redirects to a URL that errors.",
           "severity": "medium",
+          "judgement": "defect",
+          "judgementRequired": false,
+          "findingStatus": "failed",
           "priority": {
             "score": 2210,
             "band": "P3",
@@ -2336,8 +2510,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-redirect-chains",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [],
           "verification": {
             "checkId": "chk-redirect-chains",
@@ -2351,7 +2525,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "1 URL(s) redirect through two or more hops and 1 redirect(s) end in an error status."
@@ -2362,7 +2536,7 @@
           "id": "task-web-smc-test-site-chk-orphan-pages",
           "websiteId": "web-smc-test-site",
           "checkId": "chk-orphan-pages",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-internal-linking",
           "nodeIds": [
             "gseo-links-internal",
@@ -2370,8 +2544,11 @@
           ],
           "title": "Indexable page with no internal link pointing at it",
           "issue": "1 indexable page(s) have no internal link pointing at them, 1 of them listed in the sitemap.",
-          "action": "Link to the page from relevant content, or remove it from the sitemap if it is not meant to be found.",
+          "action": "Decide what the page is for: link to it from relevant content, or remove it from the sitemap and record that it is not meant to be found.",
           "severity": "medium",
+          "judgement": "observation",
+          "judgementRequired": true,
+          "findingStatus": "observed",
           "priority": {
             "score": 2190,
             "band": "P3",
@@ -2393,8 +2570,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-orphan-pages",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [
             {
               "moduleId": "mod-indexing-canonicalisation",
@@ -2414,7 +2591,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "1 indexable page(s) have no internal link pointing at them, 1 of them listed in the sitemap."
@@ -2425,7 +2602,7 @@
           "id": "task-web-smc-test-site-chk-meta-description-missing-or-duplicate",
           "websiteId": "web-smc-test-site",
           "checkId": "chk-meta-description-missing-or-duplicate",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-content-relevance",
           "nodeIds": [
             "gseo-relevance-text-match",
@@ -2433,8 +2610,11 @@
           ],
           "title": "Missing or duplicate meta description",
           "issue": "3 indexable page(s) carry no meta description and 2 description(s) are shared by more than one page.",
-          "action": "Write a meta description for each indexable page that summarises that page, and keep the descriptions distinct.",
+          "action": "Decide the intended description for each page and write it, keeping the descriptions distinct. The audit never generates replacement wording.",
           "severity": "low",
+          "judgement": "observation",
+          "judgementRequired": true,
+          "findingStatus": "observed",
           "priority": {
             "score": 1280,
             "band": "P4",
@@ -2462,8 +2642,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-meta-description-missing-or-duplicate",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [
             {
               "moduleId": "mod-indexing-canonicalisation",
@@ -2489,7 +2669,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "3 indexable page(s) carry no meta description and 2 description(s) are shared by more than one page."
@@ -2500,15 +2680,18 @@
           "id": "task-web-smc-test-site-chk-sitemap-lastmod",
           "websiteId": "web-smc-test-site",
           "checkId": "chk-sitemap-lastmod",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-indexing-canonicalisation",
           "nodeIds": [
             "gseo-discovery-sitemaps-lastmod"
           ],
           "title": "Sitemap entry without a lastmod value",
           "issue": "1 of 14 sitemap entries carry no lastmod value.",
-          "action": "Add a truthful lastmod value for each entry, or leave it out deliberately: a missing date is safer than a wrong one.",
+          "action": "Leave the date out, or add a truthful lastmod for each entry: a missing date is safer than a wrong one.",
           "severity": "low",
+          "judgement": "observation",
+          "judgementRequired": true,
+          "findingStatus": "observed",
           "priority": {
             "score": 1200,
             "band": "P4",
@@ -2530,8 +2713,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-sitemap-lastmod",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [
             {
               "moduleId": "mod-technical-accessibility",
@@ -2551,7 +2734,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "1 of 14 sitemap entries carry no lastmod value."
@@ -2562,7 +2745,7 @@
           "id": "task-web-smc-test-site-chk-anchor-quality",
           "websiteId": "web-smc-test-site",
           "checkId": "chk-anchor-quality",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-internal-linking",
           "nodeIds": [
             "moc-internal-linking-descriptive-anchors",
@@ -2571,8 +2754,11 @@
           ],
           "title": "Internal links with empty or generic anchor text",
           "issue": "2 internal link(s) carry empty, generic or URL anchor text.",
-          "action": "Rewrite each anchor so it names the topic of the target page in the words a reader would use.",
+          "action": "Review each anchor and, where it reads poorly for a person, name the topic of the target page in the words a reader would use.",
           "severity": "low",
+          "judgement": "recommendation",
+          "judgementRequired": true,
+          "findingStatus": "observed",
           "priority": {
             "score": 1190,
             "band": "P4",
@@ -2594,8 +2780,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-anchor-quality",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [
             {
               "moduleId": "mod-indexing-canonicalisation",
@@ -2615,7 +2801,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "2 internal link(s) carry empty, generic or URL anchor text."
@@ -2626,15 +2812,18 @@
           "id": "task-web-smc-test-site-chk-crawl-depth",
           "websiteId": "web-smc-test-site",
           "checkId": "chk-crawl-depth",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-internal-linking",
           "nodeIds": [
             "gseo-links-internal"
           ],
           "title": "Indexable page buried deep in the link graph",
           "issue": "1 indexable page(s) were first reached at four or more clicks from the start URL.",
-          "action": "Add a shorter internal path to the page: link to it from a hub or category page closer to the home page.",
+          "action": "Consider a shorter internal path to the page — a link from a hub or category page closer to the home page — if the page matters.",
           "severity": "low",
+          "judgement": "recommendation",
+          "judgementRequired": true,
+          "findingStatus": "observed",
           "priority": {
             "score": 1190,
             "band": "P4",
@@ -2656,8 +2845,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-crawl-depth",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [
             {
               "moduleId": "mod-indexing-canonicalisation",
@@ -2677,7 +2866,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "1 indexable page(s) were first reached at four or more clicks from the start URL."
@@ -2698,6 +2887,9 @@
           "issue": "3 internal link(s) point at 2 URL(s) that redirect.",
           "action": "Change the link to point at the final URL the redirect leads to, and keep the redirect in place for external links.",
           "severity": "low",
+          "judgement": "defect",
+          "judgementRequired": false,
+          "findingStatus": "failed",
           "priority": {
             "score": 1190,
             "band": "P4",
@@ -2720,8 +2912,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-redirecting-internal-links",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [
             {
               "moduleId": "mod-indexing-canonicalisation",
@@ -2742,7 +2934,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "3 internal link(s) point at 2 URL(s) that redirect."
@@ -2753,7 +2945,7 @@
           "id": "task-web-smc-test-site-chk-heading-structure",
           "websiteId": "web-smc-test-site",
           "checkId": "chk-heading-structure",
-          "checkVersion": 1,
+          "checkVersion": 2,
           "moduleId": "mod-content-relevance",
           "nodeIds": [
             "moc-content-relevance-answer-first",
@@ -2761,8 +2953,11 @@
           ],
           "title": "Missing or repeated first-level heading",
           "issue": "1 indexable page(s) carry no h1 and 0 carry more than one.",
-          "action": "Give each page one h1 that names its topic, and use h2 and below for the sections under it.",
+          "action": "Decide the heading structure for each page: one h1 that names its topic, with h2 and below for the sections under it. The audit never writes the wording.",
           "severity": "low",
+          "judgement": "observation",
+          "judgementRequired": true,
+          "findingStatus": "observed",
           "priority": {
             "score": 1180,
             "band": "P4",
@@ -2784,8 +2979,8 @@
           ],
           "timesSeen": 1,
           "findingId": "find-run-smc-test-site-0001-chk-heading-structure",
-          "createdAt": "2026-12-28T13:50:23.674Z",
-          "updatedAt": "2026-12-28T13:50:23.674Z",
+          "createdAt": "2026-12-28T18:51:02.626Z",
+          "updatedAt": "2026-12-28T18:51:02.626Z",
           "dependencies": [
             {
               "moduleId": "mod-indexing-canonicalisation",
@@ -2805,7 +3000,7 @@
           "resolution": null,
           "history": [
             {
-              "at": "2026-12-28T13:50:23.674Z",
+              "at": "2026-12-28T18:51:02.626Z",
               "runId": "run-smc-test-site-0001",
               "event": "created",
               "note": "1 indexable page(s) carry no h1 and 0 carry more than one."
@@ -2817,24 +3012,1106 @@
         {
           "runId": "run-smc-test-site-0001",
           "crawlId": "crawl-smc-test-site-0001",
-          "at": "2026-12-28T13:50:23.695Z",
+          "at": "2026-12-28T18:51:02.658Z",
           "pages": 22,
-          "failed": 16,
+          "failed": 8,
           "affectedUrls": 16
         }
       ],
       "crawls": [
         {
           "crawlId": "crawl-smc-test-site-0001",
-          "startedAt": "2026-12-28T13:50:23.554Z",
-          "finishedAt": "2026-12-28T13:50:23.672Z",
+          "startedAt": "2026-12-28T18:51:02.411Z",
+          "finishedAt": "2026-12-28T18:51:02.624Z",
           "pages": 22,
           "errors": 0
         }
-      ]
+      ],
+      "intent": null
     }
   },
   "demo": true,
   "generatedBy": "node scripts/audit.mjs demo --write-demo",
-  "note": "Synthetic demonstration record, not an audit of a real website. It is the output of the real crawl, audit checks and task engine run against the bundled fixture site (scripts/fixtures/test-site, served on 127.0.0.1 by scripts/fixture-site.mjs). Every finding and task below was produced by that run; nothing here is hand-written, and no real website was crawled. The owner's real audits stay in the private local store (audit/smc-audit.sqlite, gitignored) and reach the dashboard only through the loopback bridge."
+  "note": "Synthetic demonstration record, not an audit of a real website. It is the output of the real crawl, audit checks and task engine run against the bundled fixture site (scripts/fixtures/test-site, served on 127.0.0.1 by scripts/fixture-site.mjs). Every finding and task below was produced by that run; nothing here is hand-written, and no real website was crawled. The owner's real audits stay in the private local store (audit/smc-audit.sqlite, gitignored) and reach the dashboard only through the loopback bridge.",
+  "changes": {
+    "schema": "smc.change-demo.v1",
+    "source": "synthetic-demo",
+    "demo": true,
+    "websiteId": "web-smc-test-site",
+    "generatedAt": "2026-12-28T18:51:03.674Z",
+    "note": "Synthetic demonstration of the controlled change lifecycle, produced by the real engine against a throwaway working copy of the bundled fixture site: one heading change approved, applied, re-crawled and verified, one description proposal rejected, and one broken-link change that failed verification and was rolled back. No real website was changed.",
+    "proposals": [
+      {
+        "id": "chg-web-smc-test-site-0001",
+        "version": 1,
+        "websiteId": "web-smc-test-site",
+        "taskId": "task-web-smc-test-site-chk-broken-internal-links",
+        "checkId": "chk-broken-internal-links",
+        "moduleId": "mod-technical-accessibility",
+        "nodeIds": [
+          "moc-technical-accessibility-robots-audit"
+        ],
+        "categoryId": "moc-technical-accessibility",
+        "kind": "internal-link",
+        "title": "Broken internal links — internal link target",
+        "risk": "low",
+        "riskReason": "A reversible text edit to one page that the audit re-reads on the next crawl. Point the internal link at the live URL it should reach (the redirect's final URL, or the target the owner declared).",
+        "affectedUrls": [
+          "http://127.0.0.1:3620/missing-page/"
+        ],
+        "resources": [
+          {
+            "url": "http://127.0.0.1:3620/",
+            "role": "source page"
+          }
+        ],
+        "resolves": {
+          "checkId": "chk-broken-internal-links",
+          "urls": [
+            "http://127.0.0.1:3620/missing-page/"
+          ],
+          "resource": "http://127.0.0.1:3620/",
+          "how": "link"
+        },
+        "currentState": {
+          "linkTarget": "http://127.0.0.1:3620/missing-page/",
+          "anchor": "Page that does not exist"
+        },
+        "proposedState": {
+          "linkTarget": "http://127.0.0.1:3620/gone-category/"
+        },
+        "modification": {
+          "type": "replace-link-href",
+          "element": "a[href]",
+          "pageUrl": "http://127.0.0.1:3620/",
+          "targetUrl": "http://127.0.0.1:3620/missing-page/",
+          "to": "http://127.0.0.1:3620/gone-category/",
+          "summary": "Link in /: http://127.0.0.1:3620/missing-page/ → http://127.0.0.1:3620/gone-category/"
+        },
+        "reason": "2 linked URL(s) answered 4xx or 5xx, reached by 2 internal link(s). The change is derived from owner-declared intent (linkTargets[/missing-page/]). The audit did not generate any wording.",
+        "evidence": {
+          "findingId": "find-run-20261228T185103Z-26ca-chk-broken-internal-links",
+          "runId": "run-20261228T185103Z-26ca",
+          "checkId": "chk-broken-internal-links",
+          "findingStatus": "failed",
+          "judgement": "defect",
+          "intent": "owner-declared intent (linkTargets[/missing-page/])"
+        },
+        "expectedOutcome": "The link resolves to a live URL on the next crawl and no longer reaches a redirect or an error. No ranking, traffic or revenue outcome is claimed.",
+        "dependencies": [],
+        "permissions": [
+          "read-files",
+          "write-files"
+        ],
+        "verification": {
+          "checkId": "chk-broken-internal-links",
+          "method": "Re-crawl the website, re-run the audit checks against the new crawl, and compare the finding for chk-broken-internal-links before and after. The task resolves when the check passes on a complete crawl.",
+          "urls": [
+            "http://127.0.0.1:3620/missing-page/"
+          ],
+          "detects": [
+            "whether the specific issue is resolved for /missing-page/",
+            "unintended changes to other URLs",
+            "new failed checks"
+          ]
+        },
+        "rollback": {
+          "method": "Restore the captured pre-change file snapshot.",
+          "snapshotRequired": true
+        },
+        "approval": {
+          "status": "approved",
+          "version": 1,
+          "actor": "demonstration",
+          "note": "Approved to show a verification that fails.",
+          "decidedAt": "2026-12-28T18:51:03.317Z",
+          "stateHashes": {
+            "http://127.0.0.1:3620/": "77495af6762bc47bd8af32d1"
+          }
+        },
+        "status": "rolled-back",
+        "statusNote": "Rolled back and verified on re-crawl crawl-20261228T185103Z-0e20.",
+        "blockedBy": [],
+        "stateAtCreation": {
+          "http://127.0.0.1:3620/": "77495af6762bc47bd8af32d1"
+        },
+        "createdAt": "2026-12-28T18:51:03.096Z",
+        "updatedAt": "2026-12-28T18:51:03.667Z",
+        "history": [
+          {
+            "at": "2026-12-28T18:51:03.096Z",
+            "event": "proposed",
+            "note": "Draft proposal from task-web-smc-test-site-chk-broken-internal-links: Link in /: http://127.0.0.1:3620/missing-page/ → http://127.0.0.1:3620/gone-category/"
+          },
+          {
+            "at": "2026-12-28T18:51:03.096Z",
+            "event": "submitted",
+            "note": "Awaiting review: an explicit approval is required before any write."
+          },
+          {
+            "at": "2026-12-28T18:51:03.317Z",
+            "event": "approved",
+            "note": "Approved by demonstration against version 1."
+          },
+          {
+            "at": "2026-12-28T18:51:03.318Z",
+            "event": "executing",
+            "note": "Dry run: Link in /: http://127.0.0.1:3620/missing-page/ → http://127.0.0.1:3620/gone-category/"
+          },
+          {
+            "at": "2026-12-28T18:51:03.332Z",
+            "event": "implemented",
+            "note": "index.html changed · adapter read-back: 0 link(s) still point at http://127.0.0.1:3620/missing-page/, 2 point at http://127.0.0.1:3620/gone-category/"
+          },
+          {
+            "at": "2026-12-28T18:51:03.336Z",
+            "event": "verification-failed",
+            "note": "Verification failed on re-crawl crawl-20261228T185103Z-518d: The check still reports the issue for 0 of 1 URL(s)."
+          },
+          {
+            "at": "2026-12-28T18:51:03.667Z",
+            "event": "rolled-back",
+            "note": "The captured pre-change file is restored and the finding is back on re-crawl crawl-20261228T185103Z-0e20. Restored: index.html."
+          }
+        ],
+        "executions": [
+          {
+            "proposalId": "chg-web-smc-test-site-0001",
+            "version": 1,
+            "adapterId": "adp-static-files",
+            "status": "implemented",
+            "startedAt": "2026-12-28T18:51:03.318Z",
+            "dryRun": {
+              "file": "index.html",
+              "beforeHash": "6975ab49bac4fddedc8810989fa985f6fe68298d316188b864dcb49641ef6f5b",
+              "afterHash": "54bb3fc4e50c62d68ba47196036e744fa2ed022be20f5b38205d4b3b459657b3",
+              "observedBefore": {
+                "title": "Fixtures Test Site — a controlled crawl target",
+                "metaDescription": "A local test website that carries deliberately seeded technical SEO issues, served on loopback for the SMC audit engine.",
+                "h1": [
+                  "Fixtures Test Site"
+                ],
+                "h1Count": 1
+              },
+              "observedAfter": {
+                "title": "Fixtures Test Site — a controlled crawl target",
+                "metaDescription": "A local test website that carries deliberately seeded technical SEO issues, served on loopback for the SMC audit engine.",
+                "h1": [
+                  "Fixtures Test Site"
+                ],
+                "h1Count": 1
+              },
+              "summary": "Link in /: http://127.0.0.1:3620/missing-page/ → http://127.0.0.1:3620/gone-category/"
+            },
+            "before": {
+              "exists": true,
+              "file": "index.html",
+              "pageUrl": "http://127.0.0.1:3620/",
+              "hash": "6975ab49bac4fddedc8810989fa985f6fe68298d316188b864dcb49641ef6f5b",
+              "bytes": 1618
+            },
+            "id": "exe-chg-web-smc-test-site-0001-01",
+            "attempt": 1,
+            "finishedAt": "2026-12-28T18:51:03.336Z",
+            "appliedAt": "2026-12-28T18:51:03.332Z",
+            "files": [
+              {
+                "file": "index.html",
+                "url": "http://127.0.0.1:3620/",
+                "beforeSha256": "6975ab49bac4fddedc8810989fa985f6fe68298d316188b864dcb49641ef6f5b",
+                "afterSha256": "54bb3fc4e50c62d68ba47196036e744fa2ed022be20f5b38205d4b3b459657b3"
+              }
+            ],
+            "after": {
+              "exists": true,
+              "file": "index.html",
+              "pageUrl": "http://127.0.0.1:3620/",
+              "hash": "54bb3fc4e50c62d68ba47196036e744fa2ed022be20f5b38205d4b3b459657b3",
+              "bytes": 1640
+            },
+            "adapterVerify": {
+              "ok": true,
+              "detail": "0 link(s) still point at http://127.0.0.1:3620/missing-page/, 2 point at http://127.0.0.1:3620/gone-category/",
+              "file": "index.html",
+              "hash": "54bb3fc4e50c62d68ba47196036e744fa2ed022be20f5b38205d4b3b459657b3"
+            }
+          }
+        ],
+        "verifications": [
+          {
+            "proposalId": "chg-web-smc-test-site-0001",
+            "executionId": "exe-chg-web-smc-test-site-0001-01",
+            "outcome": "failed",
+            "verifiedAt": "2026-12-28T18:51:03.336Z",
+            "checkId": "chk-broken-internal-links",
+            "checkResolved": false,
+            "issueResolved": false,
+            "targets": [
+              "http://127.0.0.1:3620/missing-page/"
+            ],
+            "resolvedUrls": [
+              "http://127.0.0.1:3620/missing-page/"
+            ],
+            "stillAffectedUrls": [],
+            "beforeStatus": "failed",
+            "afterStatus": "failed",
+            "newFailures": [],
+            "reasoning": "The check still reports the issue for 0 of 1 URL(s).",
+            "unintendedChanges": [],
+            "changedUrls": [
+              "http://127.0.0.1:3620/"
+            ],
+            "crawlId": "crawl-20261228T185103Z-518d",
+            "runId": "run-20261228T185103Z-ba41",
+            "observationId": "obs-chg-web-smc-test-site-0001-my7muugm",
+            "id": "ver-chg-web-smc-test-site-0001-my7muugm"
+          }
+        ],
+        "rollbacks": [
+          {
+            "proposalId": "chg-web-smc-test-site-0001",
+            "executionId": "exe-chg-web-smc-test-site-0001-01",
+            "status": "verified",
+            "startedAt": "2026-12-28T18:51:03.479Z",
+            "finishedAt": "2026-12-28T18:51:03.667Z",
+            "restoredFiles": [
+              {
+                "file": "index.html",
+                "url": "http://127.0.0.1:3620/",
+                "sha256": "6975ab49bac4fddedc8810989fa985f6fe68298d316188b864dcb49641ef6f5b"
+              }
+            ],
+            "problems": [],
+            "findingBack": true,
+            "truncated": false,
+            "crawlId": "crawl-20261228T185103Z-0e20",
+            "runId": "run-20261228T185103Z-950a",
+            "checkId": "chk-broken-internal-links",
+            "findingStatus": "failed",
+            "note": "The captured pre-change file is restored and the finding is back on re-crawl crawl-20261228T185103Z-0e20.",
+            "id": "rbk-chg-web-smc-test-site-0001-my7muulv"
+          }
+        ],
+        "snapshots": [
+          {
+            "id": "snap-chg-web-smc-test-site-0001-my7muuci",
+            "capturedAt": "2026-12-28T18:51:03.330Z",
+            "files": [
+              {
+                "file": "index.html",
+                "url": "http://127.0.0.1:3620/",
+                "sha256": "6975ab49bac4fddedc8810989fa985f6fe68298d316188b864dcb49641ef6f5b"
+              }
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "id": "obs-chg-web-smc-test-site-0001-my7muugm",
+            "kind": "post-change",
+            "capturedAt": "2026-12-28T18:51:03.336Z",
+            "crawlId": "crawl-20261228T185103Z-518d",
+            "runId": "run-20261228T185103Z-ba41",
+            "complete": true,
+            "check": {
+              "checkId": "chk-broken-internal-links",
+              "status": "failed",
+              "affectedUrls": [
+                "http://127.0.0.1:3620/gone-category/"
+              ],
+              "explanation": "1 linked URL(s) answered 4xx or 5xx, reached by 2 internal link(s)."
+            }
+          },
+          {
+            "id": "obs-chg-web-smc-test-site-0001-my7muulv",
+            "kind": "rollback",
+            "capturedAt": "2026-12-28T18:51:03.667Z",
+            "crawlId": "crawl-20261228T185103Z-0e20",
+            "runId": "run-20261228T185103Z-950a",
+            "complete": true,
+            "check": {
+              "checkId": "chk-broken-internal-links",
+              "status": "failed",
+              "affectedUrls": [
+                "http://127.0.0.1:3620/gone-category/",
+                "http://127.0.0.1:3620/missing-page/"
+              ],
+              "explanation": "2 linked URL(s) answered 4xx or 5xx, reached by 2 internal link(s)."
+            }
+          }
+        ]
+      },
+      {
+        "id": "chg-web-smc-test-site-0002",
+        "version": 1,
+        "websiteId": "web-smc-test-site",
+        "taskId": "task-web-smc-test-site-chk-meta-description-missing-or-duplicate",
+        "checkId": "chk-meta-description-missing-or-duplicate",
+        "moduleId": "mod-content-relevance",
+        "nodeIds": [
+          "gseo-relevance-text-match",
+          "gseo-quality-helpful-core"
+        ],
+        "categoryId": "moc-content-relevance",
+        "kind": "meta-description",
+        "title": "Missing or duplicate meta description — meta description",
+        "risk": "low",
+        "riskReason": "A reversible text edit to one page that the audit re-reads on the next crawl. Set the page's meta description to the description the owner declared (replacing the existing one, or adding one when there is none).",
+        "affectedUrls": [
+          "http://127.0.0.1:3620/products/widget/"
+        ],
+        "resources": [
+          {
+            "url": "http://127.0.0.1:3620/products/widget/",
+            "role": "page"
+          }
+        ],
+        "resolves": {
+          "checkId": "chk-meta-description-missing-or-duplicate",
+          "urls": [
+            "http://127.0.0.1:3620/products/widget/"
+          ],
+          "resource": "http://127.0.0.1:3620/products/widget/",
+          "how": "page"
+        },
+        "currentState": {
+          "meta-description": ""
+        },
+        "proposedState": {
+          "meta-description": "What the widget is and what ships with it."
+        },
+        "modification": {
+          "type": "set-meta-description",
+          "element": "meta-description",
+          "pageUrl": "http://127.0.0.1:3620/products/widget/",
+          "from": "",
+          "to": "What the widget is and what ships with it.",
+          "summary": "Meta description: \"(none)\" → \"What the widget is and what ships with it.\""
+        },
+        "reason": "3 indexable page(s) carry no meta description and 2 description(s) are shared by more than one page. The change is derived from owner-declared intent (descriptions[/products/widget/]). The audit did not generate any wording.",
+        "evidence": {
+          "findingId": "find-run-20261228T185103Z-26ca-chk-meta-description-missing-or-duplicate",
+          "runId": "run-20261228T185103Z-26ca",
+          "checkId": "chk-meta-description-missing-or-duplicate",
+          "findingStatus": "observed",
+          "judgement": "observation",
+          "intent": "owner-declared intent (descriptions[/products/widget/])"
+        },
+        "expectedOutcome": "The page head carries the intended description and the description check reads it on the next crawl. No ranking, traffic or revenue outcome is claimed.",
+        "dependencies": [
+          {
+            "type": "module",
+            "moduleId": "mod-indexing-canonicalisation",
+            "name": "Indexing and canonicalisation audit",
+            "blocking": false,
+            "reason": "Declared dependency of the module in the orchestration plan; recorded for the trace, not a gate."
+          }
+        ],
+        "permissions": [
+          "read-files",
+          "write-files"
+        ],
+        "verification": {
+          "checkId": "chk-meta-description-missing-or-duplicate",
+          "method": "Re-crawl the website, re-run the audit checks against the new crawl, and compare the finding for chk-meta-description-missing-or-duplicate before and after. The task resolves when the check passes on a complete crawl.",
+          "urls": [
+            "http://127.0.0.1:3620/products/widget/"
+          ],
+          "detects": [
+            "whether the specific issue is resolved for /products/widget/",
+            "unintended changes to other URLs",
+            "new failed checks"
+          ]
+        },
+        "rollback": {
+          "method": "Restore the captured pre-change file snapshot.",
+          "snapshotRequired": true
+        },
+        "approval": {
+          "status": "rejected",
+          "version": 1,
+          "actor": "demonstration",
+          "note": "Not wanted on this page: the choice is the owner's.",
+          "decidedAt": "2026-12-28T18:51:03.113Z",
+          "stateHashes": null
+        },
+        "status": "rejected",
+        "statusNote": "Rejected by demonstration: Not wanted on this page: the choice is the owner's.",
+        "blockedBy": [],
+        "stateAtCreation": {
+          "http://127.0.0.1:3620/products/widget/": "ad5e0c0b845e576fcf436209"
+        },
+        "createdAt": "2026-12-28T18:51:03.096Z",
+        "updatedAt": "2026-12-28T18:51:03.113Z",
+        "history": [
+          {
+            "at": "2026-12-28T18:51:03.096Z",
+            "event": "proposed",
+            "note": "Draft proposal from task-web-smc-test-site-chk-meta-description-missing-or-duplicate: Meta description: \"(none)\" → \"What the widget is and what ships with it.\""
+          },
+          {
+            "at": "2026-12-28T18:51:03.096Z",
+            "event": "submitted",
+            "note": "Awaiting review: an explicit approval is required before any write."
+          },
+          {
+            "at": "2026-12-28T18:51:03.113Z",
+            "event": "rejected",
+            "note": "Rejected by demonstration: Not wanted on this page: the choice is the owner's. A rejected proposal cannot be executed."
+          }
+        ],
+        "executions": [],
+        "verifications": [],
+        "rollbacks": [],
+        "snapshots": [],
+        "observations": []
+      },
+      {
+        "id": "chg-web-smc-test-site-0003",
+        "version": 1,
+        "websiteId": "web-smc-test-site",
+        "taskId": "task-web-smc-test-site-chk-redirecting-internal-links",
+        "checkId": "chk-redirecting-internal-links",
+        "moduleId": "mod-internal-linking",
+        "nodeIds": [
+          "gseo-links-internal",
+          "moc-internal-linking-descriptive-anchors"
+        ],
+        "categoryId": "moc-internal-linking",
+        "kind": "internal-link",
+        "title": "Internal links that point at a redirect — internal link target",
+        "risk": "low",
+        "riskReason": "A reversible text edit to one page that the audit re-reads on the next crawl. Point the internal link at the live URL it should reach (the redirect's final URL, or the target the owner declared).",
+        "affectedUrls": [
+          "http://127.0.0.1:3620/old-category/"
+        ],
+        "resources": [
+          {
+            "url": "http://127.0.0.1:3620/",
+            "role": "source page"
+          }
+        ],
+        "resolves": {
+          "checkId": "chk-redirecting-internal-links",
+          "urls": [
+            "http://127.0.0.1:3620/old-category/"
+          ],
+          "resource": "http://127.0.0.1:3620/",
+          "how": "link"
+        },
+        "currentState": {
+          "linkTarget": "http://127.0.0.1:3620/old-category/",
+          "anchor": "Legacy category page"
+        },
+        "proposedState": {
+          "linkTarget": "http://127.0.0.1:3620/category/"
+        },
+        "modification": {
+          "type": "replace-link-href",
+          "element": "a[href]",
+          "pageUrl": "http://127.0.0.1:3620/",
+          "targetUrl": "http://127.0.0.1:3620/old-category/",
+          "to": "http://127.0.0.1:3620/category/",
+          "summary": "Link in /: http://127.0.0.1:3620/old-category/ → http://127.0.0.1:3620/category/"
+        },
+        "reason": "3 internal link(s) point at 2 URL(s) that redirect. The change is derived from the redirect chain this crawl followed (301 → http://127.0.0.1:3620/older-category/, 301 → http://127.0.0.1:3620/category/). The audit did not generate any wording.",
+        "evidence": {
+          "findingId": "find-run-20261228T185103Z-26ca-chk-redirecting-internal-links",
+          "runId": "run-20261228T185103Z-26ca",
+          "checkId": "chk-redirecting-internal-links",
+          "findingStatus": "failed",
+          "judgement": "defect",
+          "intent": "the redirect chain this crawl followed (301 → http://127.0.0.1:3620/older-category/, 301 → http://127.0.0.1:3620/category/)"
+        },
+        "expectedOutcome": "The link resolves to a live URL on the next crawl and no longer reaches a redirect or an error. No ranking, traffic or revenue outcome is claimed.",
+        "dependencies": [
+          {
+            "type": "module",
+            "moduleId": "mod-indexing-canonicalisation",
+            "name": "Indexing and canonicalisation audit",
+            "blocking": false,
+            "reason": "Declared dependency of the module in the orchestration plan; recorded for the trace, not a gate."
+          }
+        ],
+        "permissions": [
+          "read-files",
+          "write-files"
+        ],
+        "verification": {
+          "checkId": "chk-redirecting-internal-links",
+          "method": "Re-crawl the website, re-run the audit checks against the new crawl, and compare the finding for chk-redirecting-internal-links before and after. The task resolves when the check passes on a complete crawl.",
+          "urls": [
+            "http://127.0.0.1:3620/old-category/"
+          ],
+          "detects": [
+            "whether the specific issue is resolved for /old-category/",
+            "unintended changes to other URLs",
+            "new failed checks"
+          ]
+        },
+        "rollback": {
+          "method": "Restore the captured pre-change file snapshot.",
+          "snapshotRequired": true
+        },
+        "approval": {
+          "status": "none",
+          "version": null,
+          "actor": "",
+          "note": "",
+          "decidedAt": null,
+          "stateHashes": null
+        },
+        "status": "awaiting-review",
+        "statusNote": "Submitted for review. Nothing is written until it is approved and executed.",
+        "blockedBy": [],
+        "stateAtCreation": {
+          "http://127.0.0.1:3620/": "77495af6762bc47bd8af32d1",
+          "http://127.0.0.1:3620/old-category/": "6de35b431394f1a4ce5d83ce"
+        },
+        "createdAt": "2026-12-28T18:51:03.096Z",
+        "updatedAt": "2026-12-28T18:51:03.096Z",
+        "history": [
+          {
+            "at": "2026-12-28T18:51:03.096Z",
+            "event": "proposed",
+            "note": "Draft proposal from task-web-smc-test-site-chk-redirecting-internal-links: Link in /: http://127.0.0.1:3620/old-category/ → http://127.0.0.1:3620/category/"
+          },
+          {
+            "at": "2026-12-28T18:51:03.096Z",
+            "event": "submitted",
+            "note": "Awaiting review: an explicit approval is required before any write."
+          }
+        ],
+        "executions": [],
+        "verifications": [],
+        "rollbacks": [],
+        "snapshots": [],
+        "observations": []
+      },
+      {
+        "id": "chg-web-smc-test-site-0004",
+        "version": 1,
+        "websiteId": "web-smc-test-site",
+        "taskId": "task-web-smc-test-site-chk-redirecting-internal-links",
+        "checkId": "chk-redirecting-internal-links",
+        "moduleId": "mod-internal-linking",
+        "nodeIds": [
+          "gseo-links-internal",
+          "moc-internal-linking-descriptive-anchors"
+        ],
+        "categoryId": "moc-internal-linking",
+        "kind": "internal-link",
+        "title": "Internal links that point at a redirect — internal link target",
+        "risk": "low",
+        "riskReason": "A reversible text edit to one page that the audit re-reads on the next crawl. Point the internal link at the live URL it should reach (the redirect's final URL, or the target the owner declared).",
+        "affectedUrls": [
+          "http://127.0.0.1:3620/old-category/"
+        ],
+        "resources": [
+          {
+            "url": "http://127.0.0.1:3620/bad-anchor/",
+            "role": "source page"
+          }
+        ],
+        "resolves": {
+          "checkId": "chk-redirecting-internal-links",
+          "urls": [
+            "http://127.0.0.1:3620/old-category/"
+          ],
+          "resource": "http://127.0.0.1:3620/bad-anchor/",
+          "how": "link"
+        },
+        "currentState": {
+          "linkTarget": "http://127.0.0.1:3620/old-category/",
+          "anchor": "Retired category link that redirects twice"
+        },
+        "proposedState": {
+          "linkTarget": "http://127.0.0.1:3620/category/"
+        },
+        "modification": {
+          "type": "replace-link-href",
+          "element": "a[href]",
+          "pageUrl": "http://127.0.0.1:3620/bad-anchor/",
+          "targetUrl": "http://127.0.0.1:3620/old-category/",
+          "to": "http://127.0.0.1:3620/category/",
+          "summary": "Link in /bad-anchor/: http://127.0.0.1:3620/old-category/ → http://127.0.0.1:3620/category/"
+        },
+        "reason": "3 internal link(s) point at 2 URL(s) that redirect. The change is derived from the redirect chain this crawl followed (301 → http://127.0.0.1:3620/older-category/, 301 → http://127.0.0.1:3620/category/). The audit did not generate any wording.",
+        "evidence": {
+          "findingId": "find-run-20261228T185103Z-26ca-chk-redirecting-internal-links",
+          "runId": "run-20261228T185103Z-26ca",
+          "checkId": "chk-redirecting-internal-links",
+          "findingStatus": "failed",
+          "judgement": "defect",
+          "intent": "the redirect chain this crawl followed (301 → http://127.0.0.1:3620/older-category/, 301 → http://127.0.0.1:3620/category/)"
+        },
+        "expectedOutcome": "The link resolves to a live URL on the next crawl and no longer reaches a redirect or an error. No ranking, traffic or revenue outcome is claimed.",
+        "dependencies": [
+          {
+            "type": "module",
+            "moduleId": "mod-indexing-canonicalisation",
+            "name": "Indexing and canonicalisation audit",
+            "blocking": false,
+            "reason": "Declared dependency of the module in the orchestration plan; recorded for the trace, not a gate."
+          }
+        ],
+        "permissions": [
+          "read-files",
+          "write-files"
+        ],
+        "verification": {
+          "checkId": "chk-redirecting-internal-links",
+          "method": "Re-crawl the website, re-run the audit checks against the new crawl, and compare the finding for chk-redirecting-internal-links before and after. The task resolves when the check passes on a complete crawl.",
+          "urls": [
+            "http://127.0.0.1:3620/old-category/"
+          ],
+          "detects": [
+            "whether the specific issue is resolved for /old-category/",
+            "unintended changes to other URLs",
+            "new failed checks"
+          ]
+        },
+        "rollback": {
+          "method": "Restore the captured pre-change file snapshot.",
+          "snapshotRequired": true
+        },
+        "approval": {
+          "status": "none",
+          "version": null,
+          "actor": "",
+          "note": "",
+          "decidedAt": null,
+          "stateHashes": null
+        },
+        "status": "awaiting-review",
+        "statusNote": "Submitted for review. Nothing is written until it is approved and executed.",
+        "blockedBy": [],
+        "stateAtCreation": {
+          "http://127.0.0.1:3620/bad-anchor/": "015f67bf66a7cd39f361e816",
+          "http://127.0.0.1:3620/old-category/": "6de35b431394f1a4ce5d83ce"
+        },
+        "createdAt": "2026-12-28T18:51:03.096Z",
+        "updatedAt": "2026-12-28T18:51:03.096Z",
+        "history": [
+          {
+            "at": "2026-12-28T18:51:03.096Z",
+            "event": "proposed",
+            "note": "Draft proposal from task-web-smc-test-site-chk-redirecting-internal-links: Link in /bad-anchor/: http://127.0.0.1:3620/old-category/ → http://127.0.0.1:3620/category/"
+          },
+          {
+            "at": "2026-12-28T18:51:03.096Z",
+            "event": "submitted",
+            "note": "Awaiting review: an explicit approval is required before any write."
+          }
+        ],
+        "executions": [],
+        "verifications": [],
+        "rollbacks": [],
+        "snapshots": [],
+        "observations": []
+      },
+      {
+        "id": "chg-web-smc-test-site-0005",
+        "version": 1,
+        "websiteId": "web-smc-test-site",
+        "taskId": "task-web-smc-test-site-chk-heading-structure",
+        "checkId": "chk-heading-structure",
+        "moduleId": "mod-content-relevance",
+        "nodeIds": [
+          "moc-content-relevance-answer-first",
+          "gseo-quality-helpful-core"
+        ],
+        "categoryId": "moc-content-relevance",
+        "kind": "h1-heading",
+        "title": "Missing or repeated first-level heading — first-level heading",
+        "risk": "low",
+        "riskReason": "A reversible text edit to one page that the audit re-reads on the next crawl. Set the page's single first-level heading to the heading the owner declared, promoting the page's only h2 when it has no h1.",
+        "affectedUrls": [
+          "http://127.0.0.1:3620/products/widget/"
+        ],
+        "resources": [
+          {
+            "url": "http://127.0.0.1:3620/products/widget/",
+            "role": "page"
+          }
+        ],
+        "resolves": {
+          "checkId": "chk-heading-structure",
+          "urls": [
+            "http://127.0.0.1:3620/products/widget/"
+          ],
+          "resource": "http://127.0.0.1:3620/products/widget/",
+          "how": "page"
+        },
+        "currentState": {
+          "h1Count": 0,
+          "h1": "",
+          "h2": [
+            "The widget"
+          ]
+        },
+        "proposedState": {
+          "h1Count": 1,
+          "h1": "The widget"
+        },
+        "modification": {
+          "type": "set-h1",
+          "element": "h1",
+          "mode": "replace-h2",
+          "pageUrl": "http://127.0.0.1:3620/products/widget/",
+          "from": "The widget",
+          "to": "The widget",
+          "summary": "First-level heading: \"The widget\" → \"The widget\" (the page's only h2 is promoted to h1)"
+        },
+        "reason": "1 indexable page(s) carry no h1 and 0 carry more than one. The change is derived from owner-declared intent (headings[/products/widget/]). The audit did not generate any wording.",
+        "evidence": {
+          "findingId": "find-run-20261228T185103Z-26ca-chk-heading-structure",
+          "runId": "run-20261228T185103Z-26ca",
+          "checkId": "chk-heading-structure",
+          "findingStatus": "observed",
+          "judgement": "observation",
+          "intent": "owner-declared intent (headings[/products/widget/])"
+        },
+        "expectedOutcome": "The page carries exactly one h1 with the intended wording and the heading check reads it on the next crawl. No ranking, traffic or revenue outcome is claimed.",
+        "dependencies": [
+          {
+            "type": "module",
+            "moduleId": "mod-indexing-canonicalisation",
+            "name": "Indexing and canonicalisation audit",
+            "blocking": false,
+            "reason": "Declared dependency of the module in the orchestration plan; recorded for the trace, not a gate."
+          }
+        ],
+        "permissions": [
+          "read-files",
+          "write-files"
+        ],
+        "verification": {
+          "checkId": "chk-heading-structure",
+          "method": "Re-crawl the website, re-run the audit checks against the new crawl, and compare the finding for chk-heading-structure before and after. The task resolves when the check passes on a complete crawl.",
+          "urls": [
+            "http://127.0.0.1:3620/products/widget/"
+          ],
+          "detects": [
+            "whether the specific issue is resolved for /products/widget/",
+            "unintended changes to other URLs",
+            "new failed checks"
+          ]
+        },
+        "rollback": {
+          "method": "Restore the captured pre-change file snapshot.",
+          "snapshotRequired": true
+        },
+        "approval": {
+          "status": "approved",
+          "version": 1,
+          "actor": "demonstration",
+          "note": "Reviewed: the page has one h2 and no h1.",
+          "decidedAt": "2026-12-28T18:51:03.114Z",
+          "stateHashes": {
+            "http://127.0.0.1:3620/products/widget/": "ad5e0c0b845e576fcf436209"
+          }
+        },
+        "status": "verified",
+        "statusNote": "Verified on re-crawl crawl-20261228T185103Z-e3ad: The check passes on the re-crawl. No new failed check.",
+        "blockedBy": [],
+        "stateAtCreation": {
+          "http://127.0.0.1:3620/products/widget/": "ad5e0c0b845e576fcf436209"
+        },
+        "createdAt": "2026-12-28T18:51:03.096Z",
+        "updatedAt": "2026-12-28T18:51:03.149Z",
+        "history": [
+          {
+            "at": "2026-12-28T18:51:03.096Z",
+            "event": "proposed",
+            "note": "Draft proposal from task-web-smc-test-site-chk-heading-structure: First-level heading: \"The widget\" → \"The widget\" (the page's only h2 is promoted to h1)"
+          },
+          {
+            "at": "2026-12-28T18:51:03.096Z",
+            "event": "submitted",
+            "note": "Awaiting review: an explicit approval is required before any write."
+          },
+          {
+            "at": "2026-12-28T18:51:03.114Z",
+            "event": "approved",
+            "note": "Approved by demonstration against version 1."
+          },
+          {
+            "at": "2026-12-28T18:51:03.116Z",
+            "event": "executing",
+            "note": "Dry run: First-level heading: \"The widget\" → \"The widget\" (the page's only h2 is promoted to h1)"
+          },
+          {
+            "at": "2026-12-28T18:51:03.139Z",
+            "event": "implemented",
+            "note": "products/widget/index.html changed · adapter read-back: h1 count 1, reads \"The widget\""
+          },
+          {
+            "at": "2026-12-28T18:51:03.149Z",
+            "event": "verified",
+            "note": "Verified on re-crawl crawl-20261228T185103Z-e3ad: The check passes on the re-crawl. No new failed check."
+          }
+        ],
+        "executions": [
+          {
+            "proposalId": "chg-web-smc-test-site-0005",
+            "version": 1,
+            "adapterId": "adp-static-files",
+            "status": "implemented",
+            "startedAt": "2026-12-28T18:51:03.116Z",
+            "dryRun": {
+              "file": "products/widget/index.html",
+              "beforeHash": "c81f81de0d7433af89afd50371003bbeda57bb1498ba0e41aae58854b30788dc",
+              "afterHash": "2cc1018533f519965293590ecde446e6fd93fd17121a83766ae151a294c866b5",
+              "observedBefore": {
+                "title": "Widget — Fixtures Test Site",
+                "metaDescription": "",
+                "h1": [],
+                "h1Count": 0
+              },
+              "observedAfter": {
+                "title": "Widget — Fixtures Test Site",
+                "metaDescription": "",
+                "h1": [
+                  "The widget"
+                ],
+                "h1Count": 1
+              },
+              "summary": "First-level heading: \"The widget\" → \"The widget\" (the page's only h2 is promoted to h1)"
+            },
+            "before": {
+              "exists": true,
+              "file": "products/widget/index.html",
+              "pageUrl": "http://127.0.0.1:3620/products/widget/",
+              "hash": "c81f81de0d7433af89afd50371003bbeda57bb1498ba0e41aae58854b30788dc",
+              "bytes": 587
+            },
+            "id": "exe-chg-web-smc-test-site-0005-01",
+            "attempt": 1,
+            "finishedAt": "2026-12-28T18:51:03.147Z",
+            "appliedAt": "2026-12-28T18:51:03.139Z",
+            "files": [
+              {
+                "file": "products/widget/index.html",
+                "url": "http://127.0.0.1:3620/products/widget/",
+                "beforeSha256": "c81f81de0d7433af89afd50371003bbeda57bb1498ba0e41aae58854b30788dc",
+                "afterSha256": "2cc1018533f519965293590ecde446e6fd93fd17121a83766ae151a294c866b5"
+              }
+            ],
+            "after": {
+              "exists": true,
+              "file": "products/widget/index.html",
+              "pageUrl": "http://127.0.0.1:3620/products/widget/",
+              "hash": "2cc1018533f519965293590ecde446e6fd93fd17121a83766ae151a294c866b5",
+              "bytes": 587
+            },
+            "adapterVerify": {
+              "ok": true,
+              "detail": "h1 count 1, reads \"The widget\"",
+              "file": "products/widget/index.html",
+              "hash": "2cc1018533f519965293590ecde446e6fd93fd17121a83766ae151a294c866b5"
+            }
+          }
+        ],
+        "verifications": [
+          {
+            "proposalId": "chg-web-smc-test-site-0005",
+            "executionId": "exe-chg-web-smc-test-site-0005-01",
+            "outcome": "verified",
+            "verifiedAt": "2026-12-28T18:51:03.149Z",
+            "checkId": "chk-heading-structure",
+            "checkResolved": true,
+            "issueResolved": true,
+            "targets": [
+              "http://127.0.0.1:3620/products/widget/"
+            ],
+            "resolvedUrls": [
+              "http://127.0.0.1:3620/products/widget/"
+            ],
+            "stillAffectedUrls": [],
+            "beforeStatus": "observed",
+            "afterStatus": "passed",
+            "newFailures": [],
+            "reasoning": "The check passes on the re-crawl. No new failed check.",
+            "unintendedChanges": [],
+            "changedUrls": [
+              "http://127.0.0.1:3620/products/widget/"
+            ],
+            "crawlId": "crawl-20261228T185103Z-e3ad",
+            "runId": "run-20261228T185103Z-7724",
+            "observationId": "obs-chg-web-smc-test-site-0005-my7muuc4",
+            "id": "ver-chg-web-smc-test-site-0005-my7muuc4"
+          }
+        ],
+        "rollbacks": [],
+        "snapshots": [
+          {
+            "id": "snap-chg-web-smc-test-site-0005-my7muu73",
+            "capturedAt": "2026-12-28T18:51:03.135Z",
+            "files": [
+              {
+                "file": "products/widget/index.html",
+                "url": "http://127.0.0.1:3620/products/widget/",
+                "sha256": "c81f81de0d7433af89afd50371003bbeda57bb1498ba0e41aae58854b30788dc"
+              }
+            ]
+          }
+        ],
+        "observations": [
+          {
+            "id": "obs-chg-web-smc-test-site-0005-my7muuc4",
+            "kind": "post-change",
+            "capturedAt": "2026-12-28T18:51:03.149Z",
+            "crawlId": "crawl-20261228T185103Z-e3ad",
+            "runId": "run-20261228T185103Z-7724",
+            "complete": true,
+            "check": {
+              "checkId": "chk-heading-structure",
+              "status": "passed",
+              "affectedUrls": [],
+              "explanation": "Every indexable page carries exactly one h1."
+            }
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "total": 5,
+      "byStatus": {
+        "draft": 0,
+        "awaiting-review": 2,
+        "approved": 0,
+        "rejected": 1,
+        "scheduled": 0,
+        "executing": 0,
+        "implemented": 0,
+        "verification-pending": 0,
+        "verified": 1,
+        "verification-failed": 0,
+        "rolled-back": 1,
+        "blocked": 0
+      },
+      "byRisk": {
+        "low": 5,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "awaitingReview": 2,
+      "approved": 0,
+      "executed": 2,
+      "verified": 1,
+      "verificationFailed": 0,
+      "rolledBack": 1,
+      "blocked": 0,
+      "rejected": 1,
+      "rollbackAvailable": 1
+    },
+    "events": [
+      {
+        "seq": 1,
+        "websiteId": "web-smc-test-site",
+        "proposalId": "chg-web-smc-test-site-0001",
+        "at": "2026-12-28T18:51:03.096Z",
+        "type": "proposed",
+        "note": "Link in /: http://127.0.0.1:3620/missing-page/ → http://127.0.0.1:3620/gone-category/"
+      },
+      {
+        "seq": 2,
+        "websiteId": "web-smc-test-site",
+        "proposalId": "chg-web-smc-test-site-0002",
+        "at": "2026-12-28T18:51:03.096Z",
+        "type": "proposed",
+        "note": "Meta description: \"(none)\" → \"What the widget is and what ships with it.\""
+      },
+      {
+        "seq": 3,
+        "websiteId": "web-smc-test-site",
+        "proposalId": "chg-web-smc-test-site-0003",
+        "at": "2026-12-28T18:51:03.096Z",
+        "type": "proposed",
+        "note": "Link in /: http://127.0.0.1:3620/old-category/ → http://127.0.0.1:3620/category/"
+      },
+      {
+        "seq": 4,
+        "websiteId": "web-smc-test-site",
+        "proposalId": "chg-web-smc-test-site-0004",
+        "at": "2026-12-28T18:51:03.096Z",
+        "type": "proposed",
+        "note": "Link in /bad-anchor/: http://127.0.0.1:3620/old-category/ → http://127.0.0.1:3620/category/"
+      },
+      {
+        "seq": 5,
+        "websiteId": "web-smc-test-site",
+        "proposalId": "chg-web-smc-test-site-0005",
+        "at": "2026-12-28T18:51:03.096Z",
+        "type": "proposed",
+        "note": "First-level heading: \"The widget\" → \"The widget\" (the page's only h2 is promoted to h1)"
+      },
+      {
+        "seq": 6,
+        "websiteId": "web-smc-test-site",
+        "proposalId": "chg-web-smc-test-site-0002",
+        "at": "2026-12-28T18:51:03.113Z",
+        "type": "rejected",
+        "note": "Rejected by demonstration: Not wanted on this page: the choice is the owner's."
+      },
+      {
+        "seq": 7,
+        "websiteId": "web-smc-test-site",
+        "proposalId": "chg-web-smc-test-site-0005",
+        "at": "2026-12-28T18:51:03.114Z",
+        "type": "approved",
+        "note": "Approved by demonstration against version 1."
+      },
+      {
+        "seq": 8,
+        "websiteId": "web-smc-test-site",
+        "proposalId": "chg-web-smc-test-site-0005",
+        "at": "2026-12-28T18:51:03.139Z",
+        "type": "implemented",
+        "note": "Applied; verification pending."
+      },
+      {
+        "seq": 9,
+        "websiteId": "web-smc-test-site",
+        "proposalId": "chg-web-smc-test-site-0005",
+        "at": "2026-12-28T18:51:03.149Z",
+        "type": "verified",
+        "note": "The check passes on the re-crawl. No new failed check."
+      },
+      {
+        "seq": 10,
+        "websiteId": "web-smc-test-site",
+        "proposalId": "chg-web-smc-test-site-0001",
+        "at": "2026-12-28T18:51:03.317Z",
+        "type": "approved",
+        "note": "Approved by demonstration against version 1."
+      },
+      {
+        "seq": 11,
+        "websiteId": "web-smc-test-site",
+        "proposalId": "chg-web-smc-test-site-0001",
+        "at": "2026-12-28T18:51:03.332Z",
+        "type": "implemented",
+        "note": "Applied; verification pending."
+      },
+      {
+        "seq": 12,
+        "websiteId": "web-smc-test-site",
+        "proposalId": "chg-web-smc-test-site-0001",
+        "at": "2026-12-28T18:51:03.336Z",
+        "type": "verification-failed",
+        "note": "The check still reports the issue for 0 of 1 URL(s)."
+      },
+      {
+        "seq": 13,
+        "websiteId": "web-smc-test-site",
+        "proposalId": "chg-web-smc-test-site-0001",
+        "at": "2026-12-28T18:51:03.667Z",
+        "type": "rolled-back",
+        "note": "The captured pre-change file is restored and the finding is back on re-crawl crawl-20261228T185103Z-0e20."
+      }
+    ]
+  }
 }

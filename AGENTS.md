@@ -431,6 +431,41 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
   layers and 53 modules (`+ Website audits`: crawler, checks, store, task engine, Screaming Frog import local; the
   Website Audits view live). Milestone 2 stays paused; Milestone 11 is not started.
 
+## Current change-engine mandate (M11, 2026-12-28)
+
+- **The audit rules were reviewed before any write path was added** (D-031). Every check declares a `judgement`
+  (`defect`, `observation`, `recommendation`) and a `scope`; a failed observation or recommendation is reported as the
+  finding status `observed` ("Observed — needs judgement"), never as `failed`. Missing structured data, a missing
+  sitemap `lastmod`, missing or duplicated titles/descriptions/headings and an orphan page are observations; anchor
+  wording and crawl depth are recommendations; mechanical contradictions stay defects. `website.intent.restrictions[]`
+  makes a deliberate noindex or robots disallow intended. On a truncated crawl a crawl-scoped pass becomes
+  `insufficient-data`, `orphan-pages` reports insufficient data and `buildTasks` never resolves a task. An observed
+  condition still creates a task, marked `judgementRequired`. `ENGINE_VERSION smc-audit/1.1`.
+- **Proposals are derived, never invented.** `assets/js/change-rules.js` holds the vocabulary once — 12 statuses, 4
+  risk levels (low and medium executable), 8 kinds, the 33-field proposal contract, `planProposals`, `approvalGate`,
+  `verificationResult`, `proposalSummary`. A proposed value comes only from a redirect chain the crawl followed or the
+  owner's declared intent; otherwise the engine emits a **manual implementation task**. No wording is generated.
+- **High-risk kinds stay manual.** `canonical`, `robots`, `noindex` and `redirect` are `manualOnly`. Nothing may mark
+  one executable, or an interface implemented, without a real reader/writer and a validated capability.
+- **Every write goes through the gate** (approval status, exact version, risk, adapter, kind, permission, backup,
+  verification, rollback, dependency, staleness by state hash, duplicate execution). The CLI, the loopback control
+  bridge and the dashboard all call the same function; never add a second path.
+- **One adapter is implemented**: `adp-static-files` (`scripts/exec-adapters.mjs`) edits one exact element in a
+  controlled local working copy and refuses the committed fixture site as a root. WordPress, WooCommerce, Shopify and
+  Magento are `planned` boundaries in `data/execution-adapters.json` with `capabilityMissing` and no code. Nothing is
+  claimed about a CMS write path. `conn-*` connector states are unchanged: no CMS read or write has been tested.
+- **Verification is a re-crawl and a re-audit** (`scripts/change-engine.mjs`): `verified` only when the specific issue
+  is resolved, no other URL changed and no new check failed; `failed` when it did not; `incomplete` (truncated crawl or
+  insufficient data) stays `verification-pending` and is never a success. A rollback restores the captured snapshot and
+  is verified by the finding coming back. A verified change is a technical statement, never a ranking, traffic or
+  revenue claim (Milestone 12).
+- **The mask stays on.** The committed `data/website-audit-demo.json` carries a synthetic five-proposal change
+  lifecycle; no real proposal, snapshot or path enters `data/`. The M10 audit bridge stays read-only. Approving and
+  executing live on `scripts/change-server.mjs` (127.0.0.1:8790: GET reads, POST `/action` with `confirm: true`), and
+  GitHub Pages never calls it. `int-change-adapter` is implemented; `0 executable` modules; the architecture map has an
+  eleventh layer (Controlled implementation) — 58 modules across 11 layers. Sidebar: 25 destinations; version chip
+  "Milestone 11 · Controlled change engine". Milestone 2 stays paused; Milestone 12 is not started.
+
 ## Core architecture rules
 
 1. **Data is separate from presentation.** Chains live in `data/chains/*.json`, evidence in `data/evidence.json`,

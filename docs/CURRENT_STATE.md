@@ -12,6 +12,53 @@ Last updated: 2026-12-28
 - **Brand since M7: the Search Marketing Engine** (the repository, the Pages URL and the storage-key prefix `smc`
   keep their names; the *Search Marketing Chain* is the optimisation chain inside the Engine).
 
+## Milestone 11 — Controlled Optimisation Implementation, Approval and Verification (2026-12-28)
+
+- **The audit rules were reviewed before any write capability was added** (D-031). Every check declares a `judgement`
+  (`defect`, `observation`, `recommendation`) and a `scope`; a failed observation or recommendation is reported as
+  `observed` ("Observed — needs judgement"), never as `failed`; `website.intent.restrictions[]` declares a noindex or
+  robots disallow intentional and the check counts it as intended; a truncated crawl turns a crawl-scoped pass into
+  `insufficient-data`, `orphan-pages` reports insufficient data and `buildTasks` will not resolve a task. An observed
+  condition still creates a task (`judgementRequired: true`). `ENGINE_VERSION smc-audit/1.1`; ten checks hold
+  `version: 2`. The demo crawl now reads: 30 findings — **8 failed, 8 observed, 3 passed, 11 blocked**, 16 tasks.
+- **The crawler** (`scripts/crawl.mjs`, `smc-crawler/1.1`) adds `includeUrls`, and per-page `bodyHash`, `fetchedAt`,
+  `etag` and `lastModified` so a proposal can prove the page it was written for has not changed.
+- **Change proposals** (`assets/js/change-rules.js`): 12 statuses, 4 risk levels (low and medium executable; canonical,
+  robots, noindex and redirect are high risk and `manualOnly`), 8 kinds, the 33-field proposal contract,
+  `planProposals`, `approvalGate`, `verificationResult`, `proposalSummary`. A proposal is derived from a redirect chain
+  or the owner's declared intent; everything else is a **manual implementation task**. No wording is generated.
+- **Execution** (`scripts/exec-adapters.mjs`, `data/execution-adapters.json`): one adapter contract and one implemented
+  adapter, `adp-static-files`, which edits one exact element in a controlled working copy on this machine and refuses
+  the committed fixture site as a root. WordPress, WooCommerce, Shopify and Magento are `planned` boundaries with
+  `capabilityMissing` and no code. `int-change-adapter` is implemented; **0 executable modules**.
+- **Lifecycle** (`scripts/change-engine.mjs`, `scripts/change.mjs`): `intent`, `propose`, `approve`, `reject`,
+  `schedule`, `execute`, `verify`, `rollback`, `history`. Every write passes the gate: approved at the exact version,
+  executable risk, an adapter that holds the permission and a capture/rollback capability, a verification requirement,
+  a rollback method, no open blocking dependency, state hashes that still match the newest crawl, and no earlier
+  execution of that version.
+- **Verification is a re-crawl and a re-audit**: `verified` only when the specific issue is resolved, no other URL
+  changed and no new check failed; `failed` when it did not; `incomplete` (recorded as `verification-pending`) when the
+  crawl was truncated or the check could not run. A rollback restores the captured file and is verified by the finding
+  coming back.
+- **Storage** (`scripts/audit-store.mjs`, `smc.audit-store.v2`): the same gitignored SQLite store now also holds
+  proposals, versions, approvals, executions, snapshots, observations, verifications, rollbacks and the event trace;
+  a snapshot is exposed by file and hash only.
+- **Dashboard**: `#/website-audits` (and a website's audit page) gained "Proposed changes and implementation" — the
+  approval queue, proposal cards with before/after, risk, permissions, verification and rollback, execution and
+  verification records, blocked changes and outstanding requirements, the implementation history, and Approve / Reject
+  / Execute / Roll back controls that only appear when the control bridge (`scripts/change-server.mjs`,
+  127.0.0.1:8790) answers a page served from this machine. Findings show a judgement badge and a footing line.
+- **The public dashboard stays synthetic**: `data/website-audit-demo.json` carries a five-proposal synthetic change
+  lifecycle (1 verified, 1 rejected, 1 rolled back, 2 awaiting review) and no controls; GitHub Pages never calls the
+  control bridge.
+- **The architecture map** has an eleventh layer, Controlled implementation (5 modules) — 58 modules across 11 layers.
+  Sidebar 25 destinations; version chip "Milestone 11 · Controlled change engine".
+- **Suites**: `npm run test:changes` 73, `npm run test:lifecycle` 47 (real edits on a working copy of the fixture site),
+  `npm run test:bridge` 12, `test:audit` 43, `test:crawl` 71, `test:modules` 32, `test:websites` 58; browser harnesses
+  `screenshots/tmp/cdp-m11.mjs` 28 and `cdp-m11-control.mjs` 13.
+- **Unchanged on purpose**: no chain, node status, evidence record, register entry, task, paper or experiment was
+  touched; Milestone 2 stays paused; no credential is stored; no CMS write connector exists.
+
 ## Milestone 10 — Operational Website Audit Engine and Task Generation (2026-12-28)
 
 - **A real local crawler.** `scripts/crawl.mjs` (`smc-crawler/1.0`) is the `int-crawl` implementation: it fetches one

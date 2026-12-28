@@ -22,12 +22,23 @@ import {
   priorityOf,
   taskSummary
 } from '../assets/js/audit-rules.js';
+import {
+  CHANGE_ID,
+  CHANGE_KINDS,
+  CHANGE_DEMO_SCHEMA,
+  PROPOSAL_STATUSES,
+  PROPOSAL_FIELDS,
+  RISK_LEVELS,
+  proposalSummary
+} from '../assets/js/change-rules.js';
 import { WEBSITE_ID, CREDENTIAL_KEY, isSyntheticDomain } from '../assets/js/website-rules.js';
 
 export const AUDIT_DEMO_FILE = 'data/website-audit-demo.json';
-export const auditDemoStats = { websites: 0, findings: 0, failed: 0, tasks: 0, openTasks: 0 };
+export const auditDemoStats = { websites: 0, findings: 0, failed: 0, observed: 0, tasks: 0, openTasks: 0, proposals: 0, verified: 0 };
 
-const AUDIT_DEMO_KEYS = ['schema', 'source', 'generatedAt', 'engineVersion', 'websites', 'demo', 'generatedBy', 'note'];
+const AUDIT_DEMO_KEYS = ['schema', 'source', 'generatedAt', 'engineVersion', 'websites', 'demo', 'generatedBy', 'note', 'changes'];
+const CHANGE_DEMO_KEYS = ['schema', 'source', 'demo', 'websiteId', 'generatedAt', 'note', 'proposals', 'summary', 'events'];
+const CHANGE_EVENT_KEYS = ['seq', 'websiteId', 'proposalId', 'at', 'type', 'note'];
 const LOOPBACK_HOST = /^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/i;
 const text = (value) => typeof value === 'string' && value.trim().length > 0;
 
@@ -107,6 +118,87 @@ export function validateAuditDemo(doc, context) {
     checks,
     coverage
   }));
+  if (doc.changes !== undefined && doc.changes !== null) validateChangeDemo(doc.changes, { err, at, syntheticIds });
+}
+
+// M11: the demonstration record may carry a synthetic change lifecycle. It is held to the same
+// rules the engine follows: a synthetic website, loopback URLs, known kinds, statuses and risks, the
+// declared proposal fields, a summary that matches the proposals, and no credential-looking key.
+function validateChangeDemo(changes, context) {
+  const { err, at: root, syntheticIds } = context;
+  const at = root + 'changes: ';
+  if (!changes || typeof changes !== 'object' || Array.isArray(changes)) {
+    err(at + 'must be an object when present');
+    return;
+  }
+  strictKeys(changes, CHANGE_DEMO_KEYS, root + 'changes', err);
+  scanKeys(changes, root + 'changes', err);
+  if (changes.schema !== CHANGE_DEMO_SCHEMA) err(at + 'schema must be "' + CHANGE_DEMO_SCHEMA + '"');
+  if (changes.source !== 'synthetic-demo') err(at + 'source must be "synthetic-demo": a committed change record is a demonstration');
+  if (changes.demo !== true) err(at + 'demo must be true');
+  if (!text(changes.note)) err(at + 'note is required: the record has to say what it is and what it is not');
+  if (!syntheticIds.has(changes.websiteId)) err(at + 'websiteId must name a synthetic website in data/website-registry.json');
+  if (!Array.isArray(changes.proposals) || !changes.proposals.length) {
+    err(at + 'proposals must be a non-empty array');
+    return;
+  }
+  const ids = new Set();
+  changes.proposals.forEach((proposal, index) => {
+    const pAt = at + 'proposals[' + index + '] (' + ((proposal && proposal.id) || 'no id') + ')';
+    if (!engineShape(proposal)) {
+      err(pAt + ': must be an object');
+      return;
+    }
+    if (!CHANGE_ID.test(String(proposal.id))) err(pAt + ': id must be chg-<website-id>-<0000>');
+    else if (ids.has(proposal.id)) err(pAt + ': duplicate proposal id');
+    else ids.add(proposal.id);
+    if (proposal.websiteId !== changes.websiteId) err(pAt + ': websiteId must be ' + changes.websiteId);
+    if (!CHANGE_KINDS.includes(proposal.kind)) err(pAt + ': kind must be one of ' + CHANGE_KINDS.join(', '));
+    if (!PROPOSAL_STATUSES.includes(proposal.status)) err(pAt + ': status must be one of ' + PROPOSAL_STATUSES.join(', '));
+    if (!RISK_LEVELS.includes(proposal.risk)) err(pAt + ': risk must be one of ' + RISK_LEVELS.join(', '));
+    Object.keys(proposal).forEach((key) => {
+      if (!PROPOSAL_FIELDS.includes(key) && !['executions', 'verifications', 'rollbacks', 'snapshots', 'observations'].includes(key)) {
+        err(pAt + ': key "' + key + '" is not part of the proposal contract');
+      }
+    });
+    if (proposal.risk === 'high' || proposal.risk === 'critical') err(pAt + ': a synthetic demonstration may only carry a low-risk change');
+    ['affectedUrls', 'resources'].forEach((key) => {
+      (Array.isArray(proposal[key]) ? proposal[key] : []).forEach((entry, entryIndex) => {
+        const url = typeof entry === 'string' ? entry : (entry && entry.url);
+        if (!isLoopbackUrl(url)) err(pAt + ': ' + key + '[' + entryIndex + '] is not a loopback URL');
+      });
+    });
+    (Array.isArray(proposal.snapshots) ? proposal.snapshots : []).forEach((snapshot) => {
+      (Array.isArray(snapshot.files) ? snapshot.files : []).forEach((file) => {
+        if (file.content !== undefined) err(pAt + ': a snapshot in the demonstration record must not carry file content');
+      });
+    });
+    if (!text(proposal.modification && proposal.modification.summary)) err(pAt + ': the exact modification is required');
+    if (!text(proposal.expectedOutcome) || !text(proposal.reason)) err(pAt + ': reason and expectedOutcome are required');
+    if (!Array.isArray(proposal.history) || !proposal.history.length) err(pAt + ': history is required');
+    ['promoted', 'evidenceId', 'evidenceIds', 'reviewStatus'].forEach((key) => {
+      if (proposal[key] !== undefined) err(pAt + ': a proposal may not carry "' + key + '"');
+    });
+  });
+  const summary = proposalSummary(changes.proposals);
+  if (!changes.summary || changes.summary.total !== summary.total || changes.summary.verified !== summary.verified) {
+    err(at + 'summary must match the proposals it describes');
+  }
+  if (!changes.proposals.some((proposal) => proposal.status === 'verified')) err(at + 'the demonstration must show at least one verified change');
+  if (!changes.proposals.some((proposal) => proposal.status === 'rolled-back')) err(at + 'the demonstration must show one verified rollback');
+  if (!Array.isArray(changes.events) || !changes.events.length) err(at + 'events must record the trace');
+  else changes.events.forEach((event, index) => {
+    if (!engineShape(event)) err(at + 'events[' + index + ']: must be an object');
+    else Object.keys(event).forEach((key) => {
+      if (!CHANGE_EVENT_KEYS.includes(key)) err(at + 'events[' + index + ']: unexpected key "' + key + '"');
+    });
+  });
+  auditDemoStats.proposals += changes.proposals.length;
+  auditDemoStats.verified += summary.verified;
+}
+
+function engineShape(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
 function validateSnapshot(id, snapshot, context) {
@@ -186,7 +278,7 @@ function validateFindings(label, snapshot, context) {
   const run = snapshot.run || {};
   const summary = run.summary || {};
   const recomputed = findingSummary(findings);
-  ['failed', 'passed', 'blocked'].forEach((key) => {
+  ['failed', 'observed', 'passed', 'blocked'].forEach((key) => {
     if (summary[key] !== recomputed[key]) {
       err(label + ': run.summary.' + key + ' says ' + summary[key] + ' but the findings carry ' + recomputed[key]);
     }
@@ -231,7 +323,9 @@ function validateTasks(label, id, snapshot, context) {
     if (!task.verification || !text(task.verification.how)) err(tAt + ': verification.how is required');
     if (!Array.isArray(task.dependencies)) err(tAt + ': dependencies must be an array (empty when the module depends on nothing)');
     if (!Array.isArray(task.history) || !task.history.length) err(tAt + ': history is required (the task records how it got here)');
-    if (task.status === 'open' && finding.status !== 'failed') err(tAt + ': an open task needs a failed finding on this run');
+    if (task.status === 'open' && !['failed', 'observed'].includes(finding.status)) {
+      err(tAt + ': an open task needs a failed or observed finding on this run');
+    }
     if (!text(task.createdAt) || !text(task.updatedAt)) err(tAt + ': createdAt and updatedAt are required');
     if (!Array.isArray(task.runIds) || !task.runIds.length) err(tAt + ': runIds is required (which runs saw the finding)');
     // A task is work, not a finding about an engine: no evidence id, no promotion.
@@ -246,6 +340,7 @@ function validateTasks(label, id, snapshot, context) {
   const counts = taskSummary(tasks);
   auditDemoStats.findings += findings.length;
   auditDemoStats.failed += findings.filter((finding) => finding.status === 'failed').length;
+  auditDemoStats.observed += findings.filter((finding) => finding.status === 'observed').length;
   auditDemoStats.tasks += tasks.length;
   auditDemoStats.openTasks += counts.open;
 }

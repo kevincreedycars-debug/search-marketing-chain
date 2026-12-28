@@ -42,6 +42,16 @@
       "note": "No CMS API, credential or publishing permission exists here. A recommendation is read by a person and applied by hand; nothing may modify a live website."
     },
     {
+      "id": "int-change-adapter",
+      "name": "Controlled change adapter",
+      "group": "execution",
+      "state": "implemented",
+      "implementedBy": "scripts/exec-adapters.mjs",
+      "mode": "automated",
+      "purpose": "Apply one approved, reversible change to a website and read the result back.",
+      "note": "Implemented for one target only (M11, scripts/exec-adapters.mjs): the static-files adapter edits HTML files in a controlled local directory (a working copy of the fixture site under the gitignored audit/ directory) and supports page-title, meta-description, h1-heading and internal-link changes. Canonical, robots, noindex and redirect changes stay manual. The WordPress, WooCommerce, Shopify and Magento boundaries in data/execution-adapters.json are planned and have no code: no production CMS write path exists and no website has been changed."
+    },
+    {
       "id": "int-crawl",
       "name": "Website crawl",
       "group": "analytics",

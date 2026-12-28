@@ -38,7 +38,7 @@ questions, recommendations, related nodes and (for optimisation actions) the eng
 | Master Optimisation | Cross-engine optimisation actions linked to the engine nodes that supply the reasoning. |
 | Optimisation Modules | The optimisation-module registry: 12 modules declared against one standard interface, the orchestration plan and the integration interfaces they wait on. |
 | Websites | The website registry: portfolios, the synthetic committed websites, the Add Website workflow (browser-local), the data availability and module eligibility matrices and the connector contracts. |
-| Website Audits | The audit engine's output: the audit overview, crawl history, data coverage, module check coverage, findings by module, blocked checks and the prioritised optimisation task queue — the synthetic demonstration record on Pages, the private local store through the bridge on localhost. |
+| Website Audits | The audit engine's output and the controlled change workflow: the audit overview, crawl history, data coverage, module check coverage, the task queue, the proposed changes with their approval queue, before-and-after, execution, verification and rollback records and the implementation history, findings by module, blocked checks — the synthetic demonstration record on Pages, the private local store through the bridge on localhost. |
 | Research Inbox | Browser-local capture, dedupe, triage and note-taking for sources. |
 | Algorithm Updates | Google Search status incidents — core, spam and ranking disruptions as announced. |
 | Google Documentation | Google Search Central documentation and blog changes from Google's own feeds. |
@@ -67,6 +67,14 @@ Website Audits view shows one committed synthetic demonstration record (`data/we
 the same engine against the bundled fixture site; `npm run audit:serve` plus the dashboard on
 `http://localhost:4173` shows your own audits instead.
 
+**The change engine is controlled.** An audit task plus the intent you declare becomes a proposal; nothing is written
+until you approve that exact version, the page is checked again, the pre-change state is captured, and the change is
+verified by a fresh crawl and a fresh audit. One adapter is implemented and it edits a controlled local working copy
+only (`adp-static-files`); WordPress, WooCommerce, Shopify and Magento are declared boundaries with no code.
+`npm run change -- help` lists the steps; `npm run change:serve` opens the loopback control bridge (127.0.0.1:8790)
+the local dashboard's Approve / Execute buttons talk to. The public Pages dashboard shows the synthetic demonstration
+and no control at all.
+
 ## Run locally
 
 ```bash
@@ -77,10 +85,15 @@ npm run test:modules  # unit checks for the optimisation-module rules
 npm run test:websites # unit checks for the website registry rules, the browser store and module eligibility
 npm run test:audit    # unit checks for the audit checks, the finding vocabulary and the task engine
 npm run test:crawl    # the crawler, the private store and the loopback bridge against the fixture site
+npm run test:changes  # unit checks for the change rules, the approval gate and the adapter rewrites
+npm run test:lifecycle # the change lifecycle end to end on a working copy of the fixture site
+npm run test:bridge   # the loopback control bridge: approve, execute, refuse, roll back
 
 npm run audit -- help     # the audit engine: add, crawl, audit, run, import-sf, tasks, report, demo, serve
 npm run audit:demo        # run the demonstration audit against the bundled fixture site
 npm run audit:serve       # read-only loopback bridge (127.0.0.1:8789) for the private audit store
+npm run change -- help    # the change engine: intent, propose, approve, reject, execute, verify, rollback, history
+npm run change:serve      # loopback control bridge (127.0.0.1:8790) for the dashboard's approval controls
 ```
 
 Serve the folder over HTTP. Opening `index.html` from disk does not work, because the app loads ES modules and

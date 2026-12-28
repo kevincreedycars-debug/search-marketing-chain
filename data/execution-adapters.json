@@ -1,0 +1,117 @@
+{
+  "schema": "smc.execution-adapters.v1",
+  "version": 1,
+  "updated": "2026-12-28",
+  "name": "Execution adapters",
+  "purpose": "The write side of the Search Marketing Engine, declared as data: which adapter may change a website, which kinds of change it may make, what it needs and what it cannot do.",
+  "note": "One adapter is implemented and it writes only to a controlled local static site on this machine (a working copy of the bundled fixture site under the gitignored audit/ directory). The platform adapters for WordPress, WooCommerce, Shopify and Magento are declared boundaries only: no production CMS write connector exists, none has been tested, and no module becomes executable because an adapter is listed here. Nothing in this file is a credential.",
+  "adapterInterface": [
+    "readCurrentState(resource)",
+    "validatePrerequisites(proposal)",
+    "dryRun(proposal)",
+    "capturePreState(proposal)",
+    "apply(proposal)",
+    "readResultState(proposal)",
+    "verify(proposal)",
+    "rollback(proposal, snapshot)",
+    "recordHistory(proposal, execution) — the store records it, not the adapter"
+  ],
+  "permissions": ["read-files", "write-files"],
+  "capabilities": ["read-state", "validate", "dry-run", "capture-pre-state", "apply", "read-result", "verify", "rollback"],
+  "adapters": [
+    {
+      "id": "adp-static-files",
+      "name": "Static HTML files (controlled local site)",
+      "platforms": ["static-html"],
+      "state": "implemented",
+      "implementedBy": "scripts/exec-adapters.mjs",
+      "kinds": ["page-title", "meta-description", "h1-heading", "internal-link"],
+      "riskCeiling": "low",
+      "permissions": ["read-files", "write-files"],
+      "capabilities": ["read-state", "validate", "dry-run", "capture-pre-state", "apply", "read-result", "verify", "rollback"],
+      "scope": "One directory on this machine that holds the HTML of a controlled test website. A URL is mapped to a file inside that directory; every path is checked to stay inside it.",
+      "testStatus": "tested",
+      "testedAt": "2026-12-28",
+      "testRef": "scripts/test-change-lifecycle.mjs — real title, meta description, heading and link edits on a working copy of the fixture site, each re-crawled, verified and rolled back",
+      "limitations": [
+        "It edits files a static server serves. It never talks to a CMS, an API or a production website.",
+        "Only four low-risk kinds are supported: page-title, meta-description, h1-heading and internal-link. Canonical, robots, noindex and redirect changes are refused.",
+        "A change is an exact element rewrite and is refused when the element is missing or occurs more than once.",
+        "No wording is generated: a title, a description or a heading comes from the intent the owner declared."
+      ],
+      "note": "The adapter the M11 lifecycle demonstration uses. It captures the file before the change, applies one exact modification, reads the result back, and can restore the captured file."
+    },
+    {
+      "id": "adp-wordpress",
+      "name": "WordPress (REST write boundary)",
+      "platforms": ["wordpress"],
+      "state": "planned",
+      "capabilityMissing": "No WordPress write path exists: the REST API needs an authenticated application password held outside this repository, and no read or write has been tested.",
+      "kinds": [],
+      "riskCeiling": "low",
+      "permissions": [],
+      "capabilities": [],
+      "scope": "A WordPress site the owner controls, through its own REST API.",
+      "testStatus": "untested",
+      "limitations": [
+        "Nothing is implemented: a proposal for a WordPress site becomes a manual implementation task.",
+        "A credential would stay in the owner's own store; none is ever committed."
+      ],
+      "note": "Declared boundary only."
+    },
+    {
+      "id": "adp-woocommerce",
+      "name": "WooCommerce (REST write boundary)",
+      "platforms": ["woocommerce"],
+      "state": "planned",
+      "capabilityMissing": "No WooCommerce write path exists: product and content endpoints need a key pair that is not held here, and customer and order endpoints are excluded by contract.",
+      "kinds": [],
+      "riskCeiling": "low",
+      "permissions": [],
+      "capabilities": [],
+      "scope": "A WooCommerce store the owner controls, content fields only.",
+      "testStatus": "untested",
+      "limitations": [
+        "Nothing is implemented: a proposal for a WooCommerce site becomes a manual implementation task.",
+        "Customer, order and payment endpoints are never read or written."
+      ],
+      "note": "Declared boundary only."
+    },
+    {
+      "id": "adp-shopify",
+      "name": "Shopify (Admin API write boundary)",
+      "platforms": ["shopify"],
+      "state": "planned",
+      "capabilityMissing": "No Shopify write path exists: the Admin API needs an installed app and a token held outside this repository, and no request has been made.",
+      "kinds": [],
+      "riskCeiling": "low",
+      "permissions": [],
+      "capabilities": [],
+      "scope": "A Shopify store the owner controls, content fields only.",
+      "testStatus": "untested",
+      "limitations": [
+        "Nothing is implemented: a proposal for a Shopify site becomes a manual implementation task.",
+        "Product, order and customer objects are out of scope."
+      ],
+      "note": "Declared boundary only."
+    },
+    {
+      "id": "adp-magento",
+      "name": "Magento (REST write boundary)",
+      "platforms": ["magento"],
+      "state": "planned",
+      "capabilityMissing": "No Magento write path exists: the REST API needs an integration token held outside this repository, and no request has been made.",
+      "kinds": [],
+      "riskCeiling": "low",
+      "permissions": [],
+      "capabilities": [],
+      "scope": "A Magento store the owner controls, content fields only.",
+      "testStatus": "untested",
+      "limitations": [
+        "Nothing is implemented: a proposal for a Magento site becomes a manual implementation task.",
+        "Catalog, order and customer objects are out of scope."
+      ],
+      "note": "Declared boundary only."
+    }
+  ]
+}

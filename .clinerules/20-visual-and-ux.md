@@ -133,3 +133,15 @@ The dashboard must read as search intelligence software, not a generic statistic
   only) and one `.site-module` row per optimisation module. Connection and readiness state is never conveyed by colour
   alone, and no rule hardcodes a status colour: the shared `.badge-confirmed` / `.badge-suspected` / `.badge-evidence`
   classes carry every state.
+
+- The controlled-change panel (M11) sits inside the Website Audits view and adds no palette: a `.audit-changes`
+  section whose digest chips count proposals by status, an **Approval queue** list, **Blocked changes and outstanding
+  requirements** spelled out as blocker code + sentence, one `.change-card` disclosure per proposal (status, risk and
+  kind badges in the summary; the exact modification, why, expected outcome, risk reason, a `.change-compare`
+  before/after table, task/module/chain references, permissions and dependencies, verification requirement, rollback
+  and the captured snapshot by file and hash, execution attempts, verification records, rollback records and the
+  history) and an **Implementation history** table of the event trace. A finding carries a judgement badge
+  (`Confirmed defect` / `Observed condition` / `Recommendation`) beside its status badge and a **Footing** line in
+  words; an observed task shows **Needs judgement**. Approve / Reject / Execute / Roll back buttons
+  (`[data-change-action]`, `.change-act`, 44px on phones) appear only when the control bridge answers a page served
+  from this machine: the public Pages view shows the synthetic demonstration record and no control at all.

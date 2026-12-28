@@ -2,6 +2,49 @@
 
 ## Task
 
+Milestone 11 — Controlled Optimisation Implementation, Approval and Verification (2026-12-28). The owner accepted
+Milestone 10 and asked to extend the operational audit engine into a controlled optimisation system: propose, approve,
+implement, verify and reverse website changes, with real modifications to a controlled local website. Review the M10
+audit rules for false positives first; no Astra research; no Milestone 2; no paid service; no owner website touched; no
+Milestone 12 started.
+
+### What was built
+
+- **The audit review** (D-031): `judgement` (defect, observation, recommendation) and `scope` on every check, the new
+  finding status `observed`, intent-declared restrictions (`website.intent.restrictions`), the truncated-crawl rules
+  (a pass becomes insufficient data, no orphan report, no task resolution), and `judgementRequired` on observed tasks.
+  `ENGINE_VERSION smc-audit/1.1`.
+- **The crawler additions** (`scripts/crawl.mjs`, `smc-crawler/1.1`): `includeUrls`, `bodyHash`, `fetchedAt`, `etag`,
+  `lastModified`.
+- **`assets/js/change-rules.js`**: the change vocabulary, `planProposals`, `approvalGate`, `verificationResult`,
+  approval and rejection records, `proposalSummary`.
+- **`scripts/exec-adapters.mjs` + `data/execution-adapters.json`**: the adapter contract and the one implemented
+  adapter (`adp-static-files`); WordPress, WooCommerce, Shopify and Magento as planned boundaries.
+- **`scripts/change-engine.mjs`, `scripts/change.mjs`, `scripts/change-server.mjs`**: the lifecycle, the CLI and the
+  loopback control bridge (127.0.0.1:8790).
+- **`scripts/audit-store.mjs`**: proposals, versions, approvals, executions, snapshots, observations, verifications,
+  rollbacks, events (`smc.audit-store.v2`).
+- **The dashboard** (`assets/js/website-audits.js`, `assets/css/app.css`): the changes panel, the approval queue, the
+  proposal cards, the implementation history and the local-only controls.
+- **`scripts/test-change-rules.mjs` (73), `scripts/test-change-lifecycle.mjs` (47), `scripts/test-change-bridge.mjs`
+  (12)**; the M10 suites updated to the new counts; `data/website-audit-demo.json` regenerated with `changes`.
+- **The architecture map**: eleventh layer (Controlled implementation); `int-change-adapter` implemented.
+
+### Definition of done
+
+- `npm run validate` PASS; all suites green (see `docs/ACTIVE_MILESTONE.md` → Milestone 11).
+- `cdp-m11.mjs` (28 checks: the committed demonstration record, the changes panel, the eleven-layer map, 390px) and
+  `cdp-m11-control.mjs` (13 checks: the local store and both bridges, approve → execute → verify → task resolved from
+  the page).
+- Committed, pushed and live-verified against the Pages URL.
+
+### Not done, by design
+
+- No production CMS write connector; no high-risk kind is executable; no measured ranking, traffic or revenue claim;
+  Milestone 2 stays paused; Milestone 12 is not started.
+
+## Previous task — Milestone 10: the Operational Website Audit Engine and Task Generation (delivered 2026-12-28)
+
 Milestone 10 — the Operational Website Audit Engine and Task Generation (2026-12-28). The owner accepted Milestone 9
 and asked for genuine operational functionality: a real local crawler, a private audit repository, the first
 operational checks over the 12 module definitions, the existing orchestration framework executed for real, a task

@@ -17,14 +17,23 @@
 import { state } from './data.js';
 import { esc } from './chain-view.js';
 import * as rules from './audit-rules.js';
+import * as changes from './change-rules.js';
 import { planModules, MODULE_MATURITY_LABELS, MODULE_MATURITY_BADGES, PLAN_STATE_LABELS, PLAN_STATE_BADGES } from './module-rules.js';
 
 export const BRIDGE_DEFAULT = 'http://127.0.0.1:8789';
 const BRIDGE_TIMEOUT_MS = 3000;
+// M11: the change workflow has its own loopback control bridge, because it can approve and execute a
+// change (a write) while the audit bridge is read-only. It answers a page served from this machine
+// only; the public Pages dashboard never probes it and shows no control.
+export const CHANGE_BRIDGE_DEFAULT = 'http://127.0.0.1:8790';
+const CHANGE_BRIDGE_TIMEOUT_MS = 3000;
 
 let bridgeDoc = null;
 let bridgeState = 'unknown';
 let bridgeError = '';
+let changeBridgeState = 'unknown';
+let changeBridgeError = '';
+let changeBusy = '';
 
 function plural(count, singular, pluralWord) {
   return count === 1 ? singular : (pluralWord || singular + 's');
@@ -355,6 +364,7 @@ function findingMarkup(finding) {
     '<details class="audit-finding" data-finding="' + esc(finding.checkId) + '" data-status="' + esc(status) + '">' +
       '<summary>' +
         badge(rules.FINDING_STATUS_LABELS[status] || status, rules.FINDING_STATUS_BADGES[status] || 'badge-evidence') +
+        badge(rules.JUDGEMENT_LABELS[finding.judgement] || finding.judgement || 'observation', rules.JUDGEMENT_BADGES[finding.judgement] || 'badge-evidence') +
         badge(rules.SEVERITY_LABELS[finding.severity] || finding.severity, rules.SEVERITY_BADGES[finding.severity] || 'badge-evidence') +
         '<span class="audit-finding-title">' + esc(finding.title || finding.checkId) + '</span>' +
         '<span class="audit-finding-id">' + esc(finding.checkId) + ' v' + esc(finding.checkVersion || 1) +
@@ -362,6 +372,10 @@ function findingMarkup(finding) {
       '</summary>' +
       '<div class="audit-finding-body">' +
         '<p class="audit-claim">' + esc(finding.explanation || '') + '</p>' +
+        '<p class="audit-limitation"><strong>Footing.</strong> ' + esc((rules.JUDGEMENT_LABELS[finding.judgement] || 'Observed condition') +
+          (finding.judgement === 'defect'
+            ? ' — the site contradicts itself or breaks access; this is a confirmed issue.'
+            : ' — a condition to weigh before any change; the wording is the owner\'s to decide and the audit generates none.')) + '</p>' +
         (urls.length
           ? '<ul class="audit-urls">' + urls.slice(0, 25).map((url) => '<li><code>' + esc(url) + '</code></li>').join('') +
             (urls.length > 25 ? '<li class="muted">… and ' + (urls.length - 25) + ' more</li>' : '') + '</ul>'
@@ -466,6 +480,7 @@ function taskMarkup(task) {
         badge(rules.PRIORITY_BAND_LABELS[priority.band] || priority.band || 'P4',
           priority.band === 'P1' || priority.band === 'P2' ? 'badge-suspected' : 'badge-evidence') +
         badge(rules.TASK_STATUS_LABELS[task.status] || task.status, rules.TASK_STATUS_BADGES[task.status] || 'badge-evidence') +
+        (task.judgementRequired ? badge('Needs judgement', 'badge-evidence') : '') +
         '<span class="audit-finding-title">' + esc(task.title || task.id) + '</span>' +
         '<span class="audit-finding-id">' + esc(task.id) + ' · score ' + esc(priority.score) +
           (task.timesSeen > 1 ? ' · seen ' + esc(task.timesSeen) + ' times' : '') + '</span>' +
@@ -556,9 +571,157 @@ function pagesMarkup(snapshot) {
   );
 }
 
+// ---- change proposals, approvals, execution and rollback (M11) ------------------------------------------
+
+function adapterRecord(adapterId) {
+  const doc = state.adapters;
+  const list = doc && Array.isArray(doc.adapters) ? doc.adapters : [];
+  return list.find((entry) => entry && entry.id === adapterId) || null;
+}
+
+function pageHashes(snapshot) {
+  const map = {};
+  (Array.isArray(snapshot.pages) ? snapshot.pages : []).forEach((page) => {
+    if (page && page.url && page.bodyHash) map[page.url] = page.bodyHash;
+  });
+  return map;
+}
+
+function changeList(snapshot) {
+  const doc = snapshot && snapshot.changes ? snapshot.changes : null;
+  return {
+    proposals: doc && Array.isArray(doc.proposals) ? doc.proposals : [],
+    events: doc && Array.isArray(doc.events) ? doc.events : []
+  };
+}
+
+function stateValue(value) {
+  if (value === null || value === undefined || value === '') return '(none)';
+  if (typeof value === 'object') return JSON.stringify(value);
+  return String(value);
+}
+
+function beforeAfterMarkup(proposal) {
+  const current = proposal.currentState && typeof proposal.currentState === 'object' ? proposal.currentState : {};
+  const proposed = proposal.proposedState && typeof proposal.proposedState === 'object' ? proposal.proposedState : {};
+  const keys = [...new Set([...Object.keys(current), ...Object.keys(proposed)])];
+  if (!keys.length) return '';
+  const rows = keys.map((key) => (
+    '<tr><td><code>' + esc(key) + '</code></td><td class="change-before">' + esc(stateValue(current[key])) + '</td>' +
+    '<td class="change-after">' + esc(stateValue(proposed[key])) + '</td></tr>'
+  )).join('');
+  return (
+    '<div class="site-matrix-wrap"><table class="site-matrix change-compare">' +
+      '<thead><tr><th>Field</th><th>Before</th><th>Proposed</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody>' +
+    '</table></div>'
+  );
+}
+
+function executionMarkup(proposal) {
+  const executions = Array.isArray(proposal.executions) ? proposal.executions : [];
+  if (!executions.length) return '<p class="audit-limitation"><strong>Execution.</strong> Not executed: no attempt is recorded.</p>';
+  const rows = executions.map((execution) => {
+    const blockers = Array.isArray(execution.blockers) ? execution.blockers : [];
+    const files = Array.isArray(execution.files) ? execution.files : [];
+    const statusBadge = execution.status === 'implemented' ? 'badge-confirmed'
+      : (execution.status === 'refused' || execution.status === 'failed') ? 'badge-suspected' : 'badge-evidence';
+    return (
+      '<li><code>' + esc(execution.id) + '</code> · attempt ' + esc(execution.attempt) + ' · ' + badge(execution.status || 'unknown', statusBadge) +
+        (execution.adapterId ? ' · adapter <code>' + esc(execution.adapterId) + '</code>' : '') +
+        (execution.dryRun && execution.dryRun.summary ? '<br><span class="change-detail">dry run: ' + esc(execution.dryRun.summary) + '</span>' : '') +
+        (files.length ? '<br><span class="change-detail">written: ' + files.map((file) => esc(file.file) + ' (' + esc(String(file.afterSha256 || '').slice(0, 12)) + ')').join(' ') + '</span>' : '') +
+        (blockers.length ? '<br><span class="change-detail">refused: ' + blockers.map((blocker) => esc(blocker.code + ' — ' + blocker.message)).join('; ') + '</span>' : '') +
+        (execution.error ? '<br><span class="change-detail">error: ' + esc(execution.error) + '</span>' : '') +
+      '</li>'
+    );
+  }).join('');
+  return '<p class="audit-limitation"><strong>Execution.</strong></p><ul class="change-list">' + rows + '</ul>';
+}
+
+function changesMarkup(snapshot, doc) {
+  const list = changeList(snapshot);
+  const proposals = list.proposals;
+  const summary = changes.proposalSummary(proposals);
+  const adapterId = snapshot.website && snapshot.website.execution ? snapshot.website.execution.adapterId : '';
+  const adapter = adapterRecord(adapterId);
+  const hashes = pageHashes(snapshot);
+  const controls = changeBridgeState === 'on' && Boolean(doc) && doc.source === 'local-audit-store';
+  const context = {
+    controls,
+    adapterId,
+    gateFor: (proposal) => changes.approvalGate(proposal, {
+      adapter,
+      currentHashes: hashes,
+      proposals,
+      executions: Array.isArray(proposal.executions) ? proposal.executions : []
+    })
+  };
+  const bridgeLine = controls
+    ? 'Change control bridge connected (' + CHANGE_BRIDGE_DEFAULT + '): the buttons below approve, reject, execute and roll back on this machine.'
+    : changeBridgeState === 'on'
+      ? 'Change control bridge connected, but this record is the committed demonstration: the controls are shown on the local store only.'
+      : changeBridgeState === 'off'
+        ? 'Change control bridge not running: this page can read the change history but cannot approve or execute. On this machine: npm run change:serve, then open the dashboard on http://localhost:4173.'
+        : 'Checking the change control bridge…';
+  const chips = [
+    chip(proposals.length + ' ' + plural(proposals.length, 'proposal')),
+    chip(summary.awaitingReview + ' awaiting review'),
+    chip(summary.approved + ' approved'),
+    chip(summary.verified + ' verified'),
+    chip(summary.verificationFailed + ' verification failed'),
+    chip(summary.rolledBack + ' rolled back'),
+    chip(summary.rejected + ' rejected'),
+    chip(summary.rollbackAvailable + ' with a rollback available')
+  ];
+  const queue = proposals.filter((proposal) => proposal.status === 'awaiting-review' || proposal.status === 'draft');
+  const outstanding = proposals
+    .map((proposal) => ({ proposal, gate: context.gateFor(proposal) }))
+    .filter((entry) => !entry.gate.ok && !['rejected', 'verified', 'rolled-back'].includes(entry.proposal.status));
+  const events = list.events.slice(-20);
+  return (
+    '<section class="panel audit-changes">' +
+      '<h3 class="panel-title">Proposed changes and implementation</h3>' +
+      '<p class="panel-note">A proposal is written from an audit task and the intended state the owner declared; it is never ' +
+        'executed automatically. Every write needs an explicit approval of the exact proposal version, the website state is ' +
+        'checked again before the write, the pre-change state is captured, and the change is verified by a fresh crawl and a ' +
+        'fresh audit. A change that does not resolve its issue is recorded as a failed verification, never as a success. ' +
+        'Resolving the technical issue is not a claim about ranking, traffic or revenue.</p>' +
+      '<p class="audit-bridge' + (controls ? ' is-on' : '') + '" data-change-bridge>' + esc(bridgeLine) + '</p>' +
+      (changeBridgeError ? '<p class="site-caveat">' + esc(changeBridgeError) + '</p>' : '') +
+      '<div class="site-digest">' + chips.join('') + '</div>' +
+      '<p class="site-caveat">Execution adapter: ' + esc(adapter
+        ? adapter.id + ' — ' + adapter.name + ' (' + adapter.state + (adapter.capabilities ? ', ' + adapter.capabilities.length + ' capabilities' : ', ' + (adapter.capabilityMissing || 'not implemented')) + ')'
+        : 'none declared for this website') + '. A change the adapter cannot make, or a high-risk change, is a manual implementation task.</p>' +
+      (queue.length
+        ? '<h4 class="audit-module-name">Approval queue</h4><ul class="change-list">' + queue.map((proposal) =>
+          '<li><code>' + esc(proposal.id) + '</code> v' + esc(proposal.version || 1) + ' — ' + esc(proposal.modification && proposal.modification.summary ? proposal.modification.summary : proposal.title) +
+          ' ' + badge(changes.RISK_LABELS[proposal.risk] || proposal.risk, changes.RISK_BADGES[proposal.risk] || 'badge-evidence') + '</li>').join('') + '</ul>'
+        : '<p class="site-caveat">Nothing is waiting for approval.</p>') +
+      (outstanding.length
+        ? '<h4 class="audit-module-name">Blocked changes and outstanding requirements</h4><ul class="change-list">' + outstanding.map((entry) =>
+          '<li><code>' + esc(entry.proposal.id) + '</code> — ' + entry.gate.blockers.map((blocker) => esc(blocker.code + ': ' + blocker.message)).join(' | ') + '</li>').join('') + '</ul>'
+        : '') +
+      (proposals.length
+        ? proposals.map((proposal) => proposalMarkup(proposal, context)).join('')
+        : '<p class="panel-note">No change has been proposed for this website. Plan proposals from the open tasks: ' +
+          '<code>npm run change -- propose --website ' + esc(snapshot.websiteId) + '</code>.</p>') +
+      (events.length
+        ? '<h4 class="audit-module-name">Implementation history</h4>' +
+          '<div class="site-matrix-wrap"><table class="site-matrix change-history">' +
+            '<thead><tr><th>When</th><th>Event</th><th>Proposal</th><th>Note</th></tr></thead><tbody>' +
+            events.map((event) => '<tr><td>' + esc(String(event.at || '').replace('T', ' ').replace(/\.\d+Z$/, 'Z')) + '</td><td>' +
+              badge(event.type || '', /verified|implemented|rolled-back/.test(event.type || '') ? 'badge-confirmed' : 'badge-evidence') + '</td><td><code>' +
+              esc(event.proposalId || '—') + '</code></td><td>' + esc(event.note || '') + '</td></tr>').join('') +
+          '</tbody></table></div>'
+        : '') +
+    '</section>'
+  );
+}
+
 // ---- assembling the page, and the loopback bridge ------------------------------------------------------
 
-function websiteAuditMarkup(snapshot) {
+function websiteAuditMarkup(snapshot, doc) {
   return (
     '<div class="audit-website" data-website="' + esc(snapshot.websiteId) + '">' +
       websiteHeadMarkup(snapshot) +
@@ -567,11 +730,22 @@ function websiteAuditMarkup(snapshot) {
       coverageMarkup(snapshot) +
       moduleStatusMarkup(snapshot) +
       tasksMarkup(snapshot) +
+      changesMarkup(snapshot, doc) +
       findingsMarkup(snapshot) +
       blockedMarkup(snapshot) +
       pagesMarkup(snapshot) +
     '</div>'
   );
+}
+
+// The committed demonstration carries its own synthetic change lifecycle (state.auditDemo.changes);
+// the private store carries the owner's. One renderer serves both.
+function withChanges(snapshot, doc) {
+  const demoChanges = state.auditDemo && state.auditDemo.changes ? state.auditDemo.changes : null;
+  if (doc && doc.source === 'synthetic-demo' && demoChanges && demoChanges.websiteId === snapshot.websiteId) {
+    return { ...snapshot, changes: { proposals: demoChanges.proposals || [], events: demoChanges.events || [] } };
+  }
+  return snapshot;
 }
 
 function emptyMarkup() {
@@ -648,12 +822,198 @@ export function renderAuditsView(container, options) {
         (websiteId
           ? '<p class="site-eyebrow"><a class="site-back" href="#/website-audits">← All audited websites</a></p>'
           : '') +
-        snapshots.map(websiteAuditMarkup).join('') +
+        snapshots.map((snapshot) => websiteAuditMarkup(withChanges(snapshot, doc), doc)).join('') +
       '</div>';
   }
 
-  if (opts.probe !== false && bridgeDoc === null && (bridgeState === 'unknown' || bridgeState === 'off')) {
-    probeBridge(container, opts);
+  if (opts.probe !== false) {
+    if (bridgeDoc === null && (bridgeState === 'unknown' || bridgeState === 'off')) probeBridge(container, opts);
+    if (changeBridgeState === 'unknown' || changeBridgeState === 'off') probeChangeBridge(container, opts);
   }
+  bindChangeControls(container, opts);
   return container.querySelector('.audit-view');
 }
+
+// The change control bridge answers a page served from this machine over http only, like the audit
+// bridge. On GitHub Pages (https) the page never calls it and shows the demonstration record alone.
+async function probeChangeBridge(container, opts) {
+  const token = renderToken;
+  const host = window.location.hostname;
+  const onLocalhost = host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+  if (window.location.protocol !== 'http:' || !onLocalhost) {
+    changeBridgeState = 'off';
+    changeBridgeError = '';
+  } else {
+    try {
+      const abort = new AbortController();
+      const timer = window.setTimeout(() => abort.abort(), CHANGE_BRIDGE_TIMEOUT_MS);
+      const response = await fetch(CHANGE_BRIDGE_DEFAULT + '/ping', { signal: abort.signal, cache: 'no-store' });
+      window.clearTimeout(timer);
+      if (!response.ok) throw new Error('the bridge answered ' + response.status);
+      changeBridgeState = 'on';
+      changeBridgeError = '';
+    } catch (error) {
+      changeBridgeState = 'off';
+      changeBridgeError = '';
+    }
+  }
+  if (token === renderToken && container.isConnected) renderAuditsView(container, { ...opts, probe: false });
+}
+
+let changeControlsBound = false;
+let changeContainer = null;
+let changeOptions = {};
+
+// One delegated listener on the view: the buttons post to the loopback control bridge, which asks
+// the same approval gate the CLI uses. Nothing here can approve or execute without that server.
+function bindChangeControls(container, opts) {
+  changeContainer = container;
+  changeOptions = opts;
+  if (changeControlsBound) return;
+  changeControlsBound = true;
+  container.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-change-action]');
+    if (!button || button.disabled) return;
+    const action = button.getAttribute('data-change-action');
+    const proposalId = button.getAttribute('data-proposal');
+    sendChangeAction(action, proposalId);
+  });
+}
+
+async function sendChangeAction(action, proposalId) {
+  if (!changeContainer) return;
+  const opts = changeOptions || {};
+  changeBusy = proposalId;
+  changeBridgeError = '';
+  renderAuditsView(changeContainer, { ...opts, probe: false });
+  try {
+    const response = await fetch(CHANGE_BRIDGE_DEFAULT + '/action', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ action, proposalId, actor: 'dashboard', confirm: true })
+    });
+    const json = await response.json().catch(() => ({}));
+    if (!response.ok || !json.ok) {
+      changeBridgeError = (action + ' ' + proposalId + ' was refused: ' + (json.error || json.blockers || ('the bridge answered ' + response.status)));
+    }
+  } catch (error) {
+    changeBridgeError = 'The change control bridge could not be reached (' + (error && error.message ? error.message : error) + ').';
+  }
+  changeBusy = '';
+  // Refresh the private audit document so the page shows what the store now holds.
+  bridgeDoc = null;
+  bridgeState = 'unknown';
+  renderAuditsView(changeContainer, { ...opts, probe: true });
+}
+
+function verificationMarkup(proposal) {
+  const verifications = Array.isArray(proposal.verifications) ? proposal.verifications : [];
+  if (!verifications.length) return '';
+  const rows = verifications.map((verification) => {
+    const outcomeBadge = verification.outcome === 'verified' ? 'badge-confirmed'
+      : verification.outcome === 'failed' ? 'badge-suspected' : 'badge-evidence';
+    const label = verification.outcome === 'verified' ? 'Verified'
+      : verification.outcome === 'failed' ? 'Verification failed' : 'Verification incomplete';
+    return (
+      '<li>' + badge(label, outcomeBadge) + ' · check <code>' + esc(verification.checkId) + '</code>: ' +
+        esc(verification.beforeStatus || '—') + ' → ' + esc(verification.afterStatus || '—') +
+        '<br><span class="change-detail">' + esc(verification.reasoning || '') + '</span>' +
+        (Array.isArray(verification.resolvedUrls) && verification.resolvedUrls.length
+          ? '<br><span class="change-detail">resolved: ' + verification.resolvedUrls.map((url) => esc(url)).join(', ') + '</span>' : '') +
+        (Array.isArray(verification.unintendedChanges) && verification.unintendedChanges.length
+          ? '<br><span class="change-detail">unintended changes: ' + verification.unintendedChanges.map((url) => esc(url)).join(', ') + '</span>' : '') +
+        (Array.isArray(verification.newFailures) && verification.newFailures.length
+          ? '<br><span class="change-detail">new failures: ' + verification.newFailures.map((id) => esc(id)).join(', ') + '</span>' : '') +
+        '<br><span class="change-detail">crawl <code>' + esc(verification.crawlId || '') + '</code> · run <code>' + esc(verification.runId || '') +
+          '</code> · ' + esc(String(verification.verifiedAt || '').replace('T', ' ').replace(/\.\d+Z$/, 'Z')) + '</span>' +
+      '</li>'
+    );
+  }).join('');
+  return '<p class="audit-limitation"><strong>Verification (re-crawl and re-audit).</strong></p><ul class="change-list">' + rows + '</ul>';
+}
+
+function rollbackMarkup(proposal) {
+  const rollbacks = Array.isArray(proposal.rollbacks) ? proposal.rollbacks : [];
+  if (!rollbacks.length) return '';
+  const rows = rollbacks.map((rollback) => (
+    '<li>' + badge(rollback.status === 'verified' ? 'Rollback verified' : 'Rollback not confirmed',
+      rollback.status === 'verified' ? 'badge-confirmed' : 'badge-suspected') +
+      '<br><span class="change-detail">' + esc(rollback.note || '') + '</span>' +
+      (Array.isArray(rollback.restoredFiles) && rollback.restoredFiles.length
+        ? '<br><span class="change-detail">restored: ' + rollback.restoredFiles.map((file) => esc(file.file) + ' (' + esc(String(file.sha256 || '').slice(0, 12)) + ')').join(', ') + '</span>' : '') +
+      '<br><span class="change-detail">crawl <code>' + esc(rollback.crawlId || '') + '</code> · run <code>' + esc(rollback.runId || '') + '</code></span>' +
+    '</li>'
+  )).join('');
+  return '<p class="audit-limitation"><strong>Rollback.</strong></p><ul class="change-list">' + rows + '</ul>';
+}
+
+function changeControlsMarkup(proposal, context) {
+  if (!context || context.controls !== true) return '';
+  const id = proposal.id;
+  const busy = changeBusy === id;
+  const button = (action, label, primary) => '<button type="button" class="' + (primary ? 'btn btn-primary' : 'btn') +
+    ' change-act" data-change-action="' + action + '" data-proposal="' + esc(id) + '"' + (busy ? ' disabled' : '') + '>' + esc(label) + '</button>';
+  const parts = [];
+  if (proposal.status === 'awaiting-review' || proposal.status === 'blocked') parts.push(button('approve', 'Approve', true));
+  if (['awaiting-review', 'approved', 'scheduled', 'blocked'].includes(proposal.status)) parts.push(button('reject', 'Reject', false));
+  if (['approved', 'scheduled'].includes(proposal.status)) parts.push(button('execute', 'Execute', true));
+  if (['implemented', 'verification-pending', 'verified', 'verification-failed'].includes(proposal.status)) {
+    parts.push(button('rollback', 'Roll back', false));
+  }
+  if (!parts.length) return '';
+  return '<div class="change-actions">' + parts.join('') + (busy ? '<span class="change-detail">Working…</span>' : '') + '</div>';
+}
+
+function proposalMarkup(proposal, context) {
+  const status = proposal.status;
+  const risk = proposal.risk;
+  const gate = context && context.gateFor ? context.gateFor(proposal) : null;
+  const blockers = gate && !gate.ok ? gate.blockers : [];
+  const kind = changes.kindSpec(proposal.kind);
+  const history = Array.isArray(proposal.history) ? proposal.history : [];
+  const snapshots = Array.isArray(proposal.snapshots) ? proposal.snapshots : [];
+  const adapter = (context && context.adapterId) || '';
+  return (
+    '<details class="audit-proposal change-card" data-proposal="' + esc(proposal.id) + '" data-status="' + esc(status) + '" data-risk="' + esc(risk) + '">' +
+      '<summary>' +
+        badge(changes.PROPOSAL_STATUS_LABELS[status] || status, changes.PROPOSAL_STATUS_BADGES[status] || 'badge-evidence') +
+        badge(changes.RISK_LABELS[risk] || risk, changes.RISK_BADGES[risk] || 'badge-evidence') +
+        badge((kind && kind.label) || proposal.kind || 'change', 'badge-evidence') +
+        '<span class="audit-finding-title">' + esc(proposal.title || proposal.id) + '</span>' +
+        '<span class="audit-finding-id">' + esc(proposal.id) + ' v' + esc(proposal.version || 1) + '</span>' +
+      '</summary>' +
+      '<div class="audit-finding-body">' +
+        '<p class="audit-claim">' + esc(proposal.modification && proposal.modification.summary ? proposal.modification.summary : '') + '</p>' +
+        (proposal.statusNote ? '<p class="audit-action"><strong>Status note.</strong> ' + esc(proposal.statusNote) + '</p>' : '') +
+        '<p class="audit-limitation"><strong>Why.</strong> ' + esc(proposal.reason || '') + '</p>' +
+        '<p class="audit-limitation"><strong>Expected outcome (technical, not a ranking claim).</strong> ' + esc(proposal.expectedOutcome || '') + '</p>' +
+        '<p class="audit-limitation"><strong>Risk.</strong> ' + esc(proposal.riskReason || '') + '</p>' +
+        beforeAfterMarkup(proposal) +
+        '<p class="audit-limitation"><strong>Task and references.</strong> <code>' + esc(proposal.taskId || '') + '</code> · check <code>' +
+          esc(proposal.checkId || '') + '</code> · module ' + esc(moduleName(proposal.moduleId)) +
+          (proposal.categoryId ? ' · chain category <code>' + esc(proposal.categoryId) + '</code>' : '') +
+          (adapter ? ' · adapter <code>' + esc(adapter) + '</code>' : '') + '</p>' +
+        '<p class="audit-limitation"><strong>Permissions and dependencies.</strong> ' + esc((proposal.permissions || []).join(', ') || 'none declared') +
+          ((proposal.dependencies || []).length
+            ? ' · depends on ' + proposal.dependencies.map((dependency) => esc(dependency.name || dependency.proposalId || '')).join(', ')
+            : ' · no declared dependency') + '</p>' +
+        '<p class="audit-limitation"><strong>Verification requirement.</strong> ' + esc(proposal.verification && proposal.verification.method ? proposal.verification.method : '') + '</p>' +
+        '<p class="audit-limitation"><strong>Rollback.</strong> ' + esc(proposal.rollback && proposal.rollback.method ? proposal.rollback.method : '') +
+          (snapshots.length
+            ? ' · captured snapshot: ' + snapshots.map((snapshot) => (snapshot.files || []).map((file) => esc(file.file) + ' (' + esc(String(file.sha256 || '').slice(0, 12)) + ')').join(', ')).join('; ')
+            : ' · no snapshot captured yet') + '</p>' +
+        (blockers.length
+          ? '<p class="audit-limitation"><strong>Blocked by.</strong> ' + blockers.map((blocker) => esc(blocker.code + ': ' + blocker.message)).join(' | ') + '</p>'
+          : '') +
+        executionMarkup(proposal) +
+        verificationMarkup(proposal) +
+        rollbackMarkup(proposal) +
+        changeControlsMarkup(proposal, context) +
+        '<p class="audit-evidence-note"><strong>History.</strong> ' + history.map((entry) =>
+          esc(String(entry.at || '').replace('T', ' ').replace(/\.\d+Z$/, 'Z') + ' ' + entry.event)).join(' · ') + '</p>' +
+        nodeLinks(proposal.nodeIds) +
+      '</div>' +
+    '</details>'
+  );
+}
+

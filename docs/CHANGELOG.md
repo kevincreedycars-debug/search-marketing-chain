@@ -1,5 +1,76 @@
 # CHANGELOG
 
+## 2026-12-28 — Milestone 11: the controlled optimisation implementation, approval and verification engine
+
+### Added
+
+- **`assets/js/change-rules.js` — the change rules once.** Twelve proposal statuses (`draft`, `awaiting-review`,
+  `approved`, `rejected`, `scheduled`, `executing`, `implemented`, `verification-pending`, `verified`,
+  `verification-failed`, `rolled-back`, `blocked`), four risk levels (only low and medium are executable), eight change
+  kinds with their risk, permission, expected outcome and rollback, the 33-field proposal contract, `planProposals`
+  (a proposal only where the modification is reliable, a manual implementation task otherwise), `approvalGate` (twelve
+  blocker codes: approval status, version, risk, adapter, kind, permission, backup, verification, rollback, dependency,
+  staleness, duplicate execution), `verificationResult` (verified / failed / incomplete, with new failures), the
+  approval and rejection records, and `proposalSummary`.
+- **`scripts/change-engine.mjs` — the lifecycle orchestration**: `planForWebsite`, `submitProposal`,
+  `approveProposal`, `rejectProposal`, `scheduleProposal`, `executeProposal` (gate, prerequisites, dry run, snapshot,
+  apply, read back, verify), `runVerification` / `verifyProposal` (re-crawl and re-audit), `rollbackProposal` (restore
+  the snapshot and verify the rollback), `changesFor`, `gateFor` and `syntheticChangeDemo` for the demonstration.
+- **`scripts/exec-adapters.mjs` + `data/execution-adapters.json` — the execution framework.** One adapter contract
+  (read state, validate, dry run, capture pre-state, apply, read result, verify, roll back) and one implemented
+  adapter: `adp-static-files`, which edits HTML files in a controlled working copy on this machine (the committed
+  fixture site is refused as a root) for `page-title`, `meta-description`, `h1-heading` and `internal-link`. WordPress,
+  WooCommerce, Shopify and Magento are `planned` boundaries with `capabilityMissing` and no code.
+- **`scripts/change.mjs` — the change CLI**: `intent`, `propose`, `list`, `show`, `approve`, `reject`, `schedule`,
+  `execute`, `verify`, `rollback`, `history`, `serve`.
+- **`scripts/change-server.mjs` — the loopback control bridge** (127.0.0.1:8790): GET `/ping` and `/changes`, POST
+  `/action` with `confirm: true`; an origin that is not this machine is refused outright; every action goes through the
+  same gate as the CLI.
+- **`scripts/audit-store.mjs` extended** (schema `smc.audit-store.v2`): proposals, proposal_versions, approvals,
+  executions, snapshots, observations, verifications, rollbacks and change_events; `proposalView`, `snapshotFor`
+- **The dashboard** (`assets/js/website-audits.js`): a "Proposed changes and implementation" panel per website — the
+  approval queue, one card per proposal (status, risk, kind, exact modification, reason, expected outcome, before and
+  after, task/module/chain references, permissions, verification requirement, rollback and snapshot, execution
+  attempts, verification records, rollback records, history), blocked changes and outstanding requirements, the
+  implementation history, and Approve / Reject / Execute / Roll back controls that appear only when the control bridge
+  answers a page served from this machine. Findings now carry a judgement badge and a "Footing" line; tasks marked
+  `judgementRequired` show "Needs judgement".
+- **The architecture map** gained an eleventh layer — Controlled implementation (change proposal engine, approval and
+  risk gate, execution adapter, verification and rollback, persistent change history): 58 modules across 11 layers.
+- **`data/website-audit-demo.json`** now carries a synthetic change lifecycle (`changes`): five proposals from the
+  fixture site — one heading change approved, applied, re-crawled and verified, one description proposal rejected, one
+  broken-link change that failed verification and was rolled back, two awaiting review. Validated as synthetic.
+- **New suites**: `npm run test:changes` (73 checks), `npm run test:lifecycle` (47 checks, real edits on a working copy
+  of the fixture site), `npm run test:bridge` (12 checks).
+
+### Changed
+
+- **The M10 audit rules were reviewed and re-footed** (D-031): every check declares a `judgement` (defect,
+  observation, recommendation) and a `scope`; a failed observation or recommendation is reported as `observed`, never
+  as `failed`. Missing structured data, missing sitemap `lastmod`, missing or duplicated titles, descriptions and
+  headings, orphan pages are observations; anchor wording and crawl depth are recommendations. A restriction the
+  website declares intentional (`website.intent.restrictions`) is counted as intended. On a truncated crawl a pass
+  becomes `insufficient-data`, `orphan-pages` reports insufficient data, and `buildTasks` will not resolve a task. An
+  observed condition still creates a task, marked `judgementRequired`.
+- **The crawler** (`scripts/crawl.mjs`, `smc-crawler/1.1`): `includeUrls` so a verification crawl always reads the
+  affected URLs; per-page `bodyHash`, `fetchedAt`, `etag` and `lastModified`.
+- **`ENGINE_VERSION` `smc-audit/1.1`**; ten checks hold `version: 2`; the demo record was regenerated (30 findings: 8
+  failed, 8 observed, 3 passed, 11 blocked; 16 tasks).
+- **`data/optimisation-modules.json`**: `int-change-adapter` implemented (`implementedBy scripts/exec-adapters.mjs`) —
+  11 integration interfaces, 3 implemented, still `0 executable`. `conn-*` connector states are unchanged: no CMS read
+  or write has been tested.
+- `index.html` version chip: "Milestone 11 · Controlled change engine". Sidebar: 25 destinations (unchanged).
+
+### Unchanged on purpose
+
+- No chain, node status, evidence record, research register entry, task, paper or experiment was touched; Milestone 2
+  stays paused and Astra research was not resumed.
+- No credential is stored anywhere; the committed records stay synthetic and loopback-only; GitHub Pages stays
+  read-only and never calls the control bridge.
+
+
+  carrying the change history, `proposalVersions`, `getRun`.
+
 ## 2026-12-28 — Milestone 10: the operational Website Audit Engine and task generation
 
 ### Added

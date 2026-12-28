@@ -23,6 +23,7 @@ import * as websiteStore from './website-store.js';
 import { registrySummary, CONNECTOR_TEST_LABELS, PERSISTENCE_TIER_LABELS } from './website-rules.js';
 import { planModules } from './module-rules.js';
 import { checkCoverage, findingSummary, taskSummary } from './audit-rules.js';
+import { proposalSummary } from './change-rules.js';
 
 const MATURITY = {
   live: { label: 'Live', badge: 'badge-confirmed' },
@@ -745,6 +746,130 @@ function auditStage() {
   };
 }
 
+// M11: the controlled change layer. Proposals, approvals, the one implemented execution adapter,
+// verification with rollback and the persistent change history all run on the owner's machine; the
+// Website Audits view is the one part the public site serves, and it shows the synthetic
+// demonstration record only. The platform adapters are planned boundaries and carry no count.
+function implementationStage() {
+  const demo = state.auditDemo && state.auditDemo.changes ? state.auditDemo.changes : null;
+  const proposals = demo && Array.isArray(demo.proposals) ? demo.proposals : [];
+  const summary = proposalSummary(proposals);
+  const adaptersDoc = state.adapters;
+  const adapters = adaptersDoc && Array.isArray(adaptersDoc.adapters) ? adaptersDoc.adapters : [];
+  const implemented = adapters.filter((entry) => entry.state === 'implemented');
+  const planned = adapters.filter((entry) => entry.state === 'planned');
+  if (!proposals.length) {
+    return {
+      id: 'implementation',
+      label: 'Controlled implementation',
+      note: 'The change workflow: proposals, approval, execution, verification and rollback.',
+      modules: [{
+        id: 'impl-missing',
+        name: 'Change lifecycle',
+        maturity: 'paused',
+        summary: 'The change rules are in assets/js/change-rules.js, but the record carries no change lifecycle.',
+        chips: [],
+        facts: ['Nothing is shown in its place: the map reads the record and never invents a proposal.']
+      }]
+    };
+  }
+  return {
+    id: 'implementation',
+    label: 'Controlled implementation',
+    note: 'One approved change at a time: a proposal written from an audit task and the declared intent, an explicit ' +
+      'approval of the exact version, a pre-change snapshot, one exact modification, a fresh crawl and audit to verify ' +
+      'it, and a rollback that is itself verified. High-risk changes (canonical, robots, noindex, redirect) stay manual.',
+    modules: [
+      {
+        id: 'impl-proposals',
+        name: 'Change proposal engine',
+        maturity: 'local',
+        summary: 'Assets/js/change-rules.js turns an open task into a proposal only where the modification is reliable: a ' +
+          'title, description or heading from the intent the owner declared, or a link to the redirect\'s final URL. ' +
+          'Everything else becomes a manual implementation task.',
+        chips: [
+          chip(proposals.length + ' ' + plural(proposals.length, 'proposal') + ' in the demonstration'),
+          chip(summary.awaitingReview + ' awaiting review'),
+          chip(summary.rejected + ' rejected')
+        ],
+        facts: [
+          'No wording is generated: a title, description or heading comes from the owner\'s declared intent.',
+          'A canonical, robots, noindex or redirect change is high risk and is never proposed for execution.'
+        ],
+        rows: proposals.map((proposal) => ({
+          main: proposal.title || proposal.id,
+          meta: proposal.id + ' · ' + (proposal.status || '') + ' · ' + (proposal.risk || '') + ' risk'
+        }))
+      },
+      {
+        id: 'impl-approval',
+        name: 'Approval and risk gate',
+        maturity: 'local',
+        summary: 'One gate for every write: the proposal must be approved at its exact version, the page unchanged since it ' +
+          'was written, the adapter must hold the permission and a rollback path, and the change must not have run before.',
+        chips: [
+          chip(summary.verified + ' verified'),
+          chip(summary.verificationFailed + ' verification failed'),
+          chip(summary.rolledBack + ' rolled back')
+        ],
+        facts: [
+          'Approval expires when the page changes: the state hashes are compared with the newest crawl before the write.',
+          'The same gate is used by the command line and by the loopback control bridge.'
+        ]
+      },
+      {
+        id: 'impl-adapter',
+        name: 'Execution adapter (static files)',
+        maturity: 'local',
+        summary: 'scripts/exec-adapters.mjs is the one implemented adapter: read, validate, dry-run, capture the file, apply ' +
+          'one exact element rewrite, read it back, verify and roll back — a controlled working copy on this machine only.',
+        chips: [
+          chip(implemented.length + ' implemented adapter'),
+          chip(planned.length + ' planned boundary'),
+          chip('4 change kinds')
+        ],
+        facts: [
+          'No CMS write connector exists: WordPress, WooCommerce, Shopify and Magento are declared boundaries with no code.',
+          'No credential is held anywhere: the adapter edits files in a local directory it checks for containment.'
+        ]
+      },
+      {
+        id: 'impl-verification',
+        name: 'Verification and rollback',
+        maturity: 'local',
+        summary: 'After a change the site is crawled again and every check runs again: the issue must be resolved, no other ' +
+          'URL may have changed and no new check may fail. A rollback restores the captured file and is verified by the ' +
+          'finding coming back.',
+        chips: [
+          chip(summary.verified + ' verified change'),
+          chip(summary.rolledBack + ' verified rollback'),
+          chip('an incomplete crawl is not a success')
+        ],
+        facts: [
+          'A verification that could not run, or ran on a truncated crawl, is recorded as incomplete, never as a success.',
+          'Resolving the technical issue is not a claim about ranking, traffic or revenue: measurement is Milestone 12.'
+        ]
+      },
+      {
+        id: 'impl-history',
+        name: 'Persistent change history',
+        maturity: 'local',
+        summary: 'The private SQLite store holds proposals, every version, approvals, execution attempts, pre-change ' +
+          'snapshots, post-change observations, verifications, rollbacks and the event trace.',
+        chips: [
+          chip('audit/smc-audit.sqlite · gitignored'),
+          chip('control bridge 127.0.0.1:8790')
+        ],
+        facts: [
+          'A captured snapshot is shown by file and hash only; its content stays in the private store.',
+          'The public Pages dashboard shows the synthetic demonstration record and never calls the control bridge.'
+        ],
+        links: [{ label: 'Open the Website Audits view', href: '#/website-audits' }]
+      }
+    ]
+  };
+}
+
 function buildStages(now) {
   return [
     inputsStage(now),
@@ -755,6 +880,7 @@ function buildStages(now) {
     modulesStage(),
     portfolioStage(),
     auditStage(),
+    implementationStage(),
     experimentsStage(),
     feedbackStage()
   ];
