@@ -597,22 +597,22 @@ async function probeBridge(container, opts) {
     bridgeState = 'off';
     bridgeError = 'The local audit bridge is reachable only from a dashboard served on this machine ' +
       '(npm run serve, then http://localhost:4173). This page is showing the committed demonstration record.';
-    return;
-  }
-  try {
-    const abort = new AbortController();
-    const timer = window.setTimeout(() => abort.abort(), BRIDGE_TIMEOUT_MS);
-    const response = await fetch(BRIDGE_DEFAULT + '/audits', { signal: abort.signal, cache: 'no-store' });
-    window.clearTimeout(timer);
-    if (!response.ok) throw new Error('the bridge answered ' + response.status);
-    const json = await response.json();
-    bridgeDoc = json && json.websites ? json : null;
-    bridgeState = 'on';
-    bridgeError = '';
-  } catch (error) {
-    bridgeDoc = null;
-    bridgeState = 'off';
-    bridgeError = '';
+  } else {
+    try {
+      const abort = new AbortController();
+      const timer = window.setTimeout(() => abort.abort(), BRIDGE_TIMEOUT_MS);
+      const response = await fetch(BRIDGE_DEFAULT + '/audits', { signal: abort.signal, cache: 'no-store' });
+      window.clearTimeout(timer);
+      if (!response.ok) throw new Error('the bridge answered ' + response.status);
+      const json = await response.json();
+      bridgeDoc = json && json.websites ? json : null;
+      bridgeState = 'on';
+      bridgeError = '';
+    } catch (error) {
+      bridgeDoc = null;
+      bridgeState = 'off';
+      bridgeError = '';
+    }
   }
   if (token === renderToken && container.isConnected) renderAuditsView(container, { ...opts, probe: false });
 }
