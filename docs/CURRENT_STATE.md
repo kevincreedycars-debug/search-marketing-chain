@@ -58,6 +58,11 @@ Last updated: 2026-12-28
   `screenshots/tmp/cdp-m11.mjs` 28 and `cdp-m11-control.mjs` 13.
 - **Unchanged on purpose**: no chain, node status, evidence record, register entry, task, paper or experiment was
   touched; Milestone 2 stays paused; no credential is stored; no CMS write connector exists.
+- **Live verification** (`screenshots/tmp/live-m11.mjs`, 23 checks, against the Pages URL at `1d0792e`): the 11 M11 files
+  byte-identical, the Milestone 11 chip, the eleven-layer map (58 modules), the synthetic demonstration record and its
+  five-proposal change lifecycle, no controls on the public page, the control bridge reported as not reachable from
+  Pages, 0px overflow at 390px, no console errors; screenshots `live-m11-audits.png`, `live-m11-audits-mobile.png`, log
+  `live-m11-run.txt`.
 
 ## Milestone 10 — Operational Website Audit Engine and Task Generation (2026-12-28)
 

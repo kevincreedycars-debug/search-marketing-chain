@@ -31,6 +31,16 @@ counted as intended, and an incomplete crawl can neither pass nor resolve a task
 layers; sidebar 25 destinations; version chip "Milestone 11 · Controlled change engine". No chain, node status,
 evidence record, register entry, task, paper or experiment was touched; Milestone 2 stays paused.
 
+**Live verification (2026-12-28, `screenshots/tmp/live-m11.mjs` → ALL CHECKS PASSED, 23 checks, against
+https://kevincreedycars-debug.github.io/search-marketing-chain/ at `1d0792e`):** the 11 M11 files byte-identical, the
+Milestone 11 chip, 25 nav links, the eleven-layer map with the implementation layer (5 modules, `58 modules across 11
+layers`), the synthetic demonstration record and its regenerated digest (`30 findings · 8 failed`), the change control
+bridge reported as not reachable from Pages, 0 approve/execute controls on the public page, the five-proposal
+synthetic change lifecycle (`1 verified`, `1 rolled back`, `1 rejected`, `2 awaiting review`, 13 history rows, before
+and after rendered), the verified and rolled-back cards with their crawl and check text, an observed finding carrying
+its status and judgement, 0px overflow at 390px and no console errors; screenshots `live-m11-audits.png`,
+`live-m11-audits-mobile.png`, log `live-m11-run.txt`.
+
 Delivered (2026-12-28) — **M10 (the Operational Website Audit Engine and Task Generation)** is code-complete,
 validated (`npm run validate` PASS; `npm run test:audit` → ALL CHECKS PASSED, 43 checks; `npm run test:crawl` → ALL
 CHECKS PASSED, 71 checks; `npm run test:modules` → ALL CHECKS PASSED, 32 checks; `npm run test:websites` → ALL CHECKS
