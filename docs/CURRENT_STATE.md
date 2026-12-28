@@ -66,6 +66,15 @@ Last updated: 2026-12-28
 - **Verification**: `npm run validate` PASS (0 errors, 1 known warning); `test:audit` 43 checks; `test:crawl` 71
   checks; `test:modules` 32 checks; `test:websites` 58 checks; `screenshots/tmp/cdp-m10.mjs` → 50 checks PASS at 1440
   and 390.
+- **Live-verified** at `99036b9` (the milestone commit is `d8851ec`; the follow-up re-renders the audits view after
+  the bridge probe): `screenshots/tmp/live-m10.mjs` → **ALL CHECKS PASSED (35 checks)** against
+  https://kevincreedycars-debug.github.io/search-marketing-chain/ — the 13 M10 files byte-identical to the commit,
+  "Milestone 10 · Website audit engine" served, 25 nav links, the ten-layer map with the audit layer (six modules,
+  operational), the audit digest and source badge, the bridge line saying the bridge is not reachable from Pages, the
+  task queue in priority order, 30 findings, 11 blocked checks, the module table, the pages table, the website detail
+  audit panel, the module coverage reading, the websites digest (4 synthetic · 1 tested connector · 2 implemented
+  interfaces), only one connector read-verified, 0px overflow at 390px and no console errors; screenshots
+  `live-m10-audits.png`, `live-m10-audit-website.png`, `live-m10-audits-mobile.png`.
 - **Not done, by design**: no real website crawled; no renderer, no Core Web Vitals, no Search Console or GA4, no
   schema validator (those checks are blocked); no credential, no Supabase project, no paid service; no chain, node
   status, evidence record, register entry, task, paper or experiment touched; Milestone 2 paused; Milestone 11 not

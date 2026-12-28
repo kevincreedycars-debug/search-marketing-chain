@@ -51,7 +51,11 @@ framework-only milestone.
   `screenshots/tmp/cdp-m10-bridge.mjs` → the page switches to `Local audit store on this machine` over a store filled
   by the CLI (`m10-audits-local-bridge.png`). The crawl connector's read test: `https://example.com/` answered 200
   (no robots.txt, no sitemap, title read).
-- Committed, pushed and live-verified (see `docs/ACTIVE_MILESTONE.md`).
+- Committed and pushed as **`d8851ec`** (57 files, +9,516) plus the follow-up **`99036b9`** (the audits view
+  re-renders after the bridge probe, so it never sits on "Checking the local audit bridge…"); **live-verified** at
+  `99036b9` — `screenshots/tmp/live-m10.mjs` → **ALL CHECKS PASSED (35 checks)**, log `live-m10-run.txt`, screenshots
+  `live-m10-audits.png`, `live-m10-audit-website.png`, `live-m10-audits-mobile.png`.
+- A docs-only commit records the live verification (see `docs/ACTIVE_MILESTONE.md`).
 
 ### Notes for the next session
 

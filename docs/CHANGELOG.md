@@ -79,6 +79,14 @@
   (`screenshots/tmp/cdp-m10-bridge.mjs`, screenshot `m10-audits-local-bridge.png`).
 - The crawl connector's read test: `https://example.com/` answered 200 (no robots.txt, no sitemap, title read) and
   the fixture site crawled over loopback.
+- Committed as **`d8851ec`** (57 files, +9,516) with the follow-up **`99036b9`** (the Website Audits re-render after
+  the bridge probe), pushed to `main`, and **live-verified** against the deployed GitHub Pages URL
+  (`screenshots/tmp/live-m10.mjs` → **ALL CHECKS PASSED (35 checks)**: the 13 M10 files byte-identical to the commit,
+  "Milestone 10 · Website audit engine" served, 25 nav links, 10 layers / 53 modules / the audit layer at 6 modules
+  and operational, the audit digest and task queue, 30 findings, 11 blocked checks, the module table, the pages table,
+  the website detail audit panel, the module coverage reading, the websites digest, only one connector read-verified,
+  0px overflow at 390px and no console errors; screenshots `live-m10-audits.png`, `live-m10-audit-website.png`,
+  `live-m10-audits-mobile.png`).
 
 ### Not done, by design
 

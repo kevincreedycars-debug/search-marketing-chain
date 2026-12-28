@@ -18,8 +18,10 @@ Delivered (2026-12-28) — **M10 (the Operational Website Audit Engine and Task 
 validated (`npm run validate` PASS; `npm run test:audit` → ALL CHECKS PASSED, 43 checks; `npm run test:crawl` → ALL
 CHECKS PASSED, 71 checks; `npm run test:modules` → ALL CHECKS PASSED, 32 checks; `npm run test:websites` → ALL CHECKS
 PASSED, 58 checks), browser-verified (`screenshots/tmp/cdp-m10.mjs` → **ALL CHECKS PASSED, 50 checks**, desktop 1440
-and phone 390), and proved on the private path in a real browser (`screenshots/tmp/cdp-m10-bridge.mjs`: with the
-loopback bridge running, `#/website-audits` switches to the local audit store and shows the private website). The
+and phone 390), committed and pushed as **`d8851ec`** with the follow-up **`99036b9`**, **live-verified** against the
+deployed Pages URL (`screenshots/tmp/live-m10.mjs` → **ALL CHECKS PASSED, 35 checks**), and proved on the private
+path in a real browser (`screenshots/tmp/cdp-m10-bridge.mjs`: with the loopback bridge running, `#/website-audits`
+switches to the local audit store and shows the private website). The
 engine is operational: `scripts/crawl.mjs` crawls a host's server HTML and obeys robots.txt, `assets/js/audit-rules.js`
 declares 30 checks across all 12 modules (**19 implemented, 11 blocked with their reason**), `scripts/audit-store.mjs`
 keeps websites, crawl snapshots, runs, findings and tasks in a private SQLite database under the gitignored `audit/`
@@ -168,6 +170,14 @@ register entry changed.
 - **Checks run**: `npm run validate` PASS (158 nodes, 0 errors, 1 known warning); `test:audit` 43; `test:crawl` 71;
   `test:modules` 32; `test:websites` 58; `screenshots/tmp/cdp-m10.mjs` 50 (1440 + 390); bridge path proved with
   `screenshots/tmp/cdp-m10-bridge.mjs`.
+- **Live verification**: `screenshots/tmp/live-m10.mjs` → **ALL CHECKS PASSED (35 checks)** against
+  https://kevincreedycars-debug.github.io/search-marketing-chain/ at `99036b9` — the 13 M10 files byte-identical, the
+  Milestone 10 chip, 25 nav links, the ten-layer map with the audit layer (six modules, operational), the audit
+  digest and source badge, the bridge line stating it is not reachable from Pages, the task queue in priority order,
+  30 findings, 11 blocked checks, the module table, the pages table, the website detail audit panel, the module
+  coverage reading, the websites digest (4 synthetic, 1 tested connector, 2 implemented interfaces), only one
+  connector read-verified, 0px overflow at 390px and no console errors; screenshots `live-m10-audits.png`,
+  `live-m10-audit-website.png`, `live-m10-audits-mobile.png`, log `live-m10-run.txt`.
 
 ### Milestone 9 — Website Registry and Connectivity Framework (complete, 2026-12-28)
 

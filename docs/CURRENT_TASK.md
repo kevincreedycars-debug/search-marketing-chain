@@ -44,7 +44,9 @@ Milestone 2.
 - The complete path is proved: register (`npm run audit -- add`) → crawl (real HTTP against the fixture) → stored
   snapshot → 19 checks evaluated → 16 genuine findings → 16 persistent tasks, and the same path on the dashboard
   through the loopback bridge.
-- Committed, pushed and live-verified against the deployed Pages URL.
+- Committed and pushed as **`d8851ec`** (57 files, +9,516) and **`99036b9`** (the audits view re-renders after the
+  bridge probe); live-verified against the deployed Pages URL (`screenshots/tmp/live-m10.mjs` → **ALL CHECKS PASSED,
+  35 checks**).
 
 ### Not done, by design
 
