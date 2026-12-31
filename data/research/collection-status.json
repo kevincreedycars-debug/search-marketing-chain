@@ -2,31 +2,92 @@
   "version": 1,
   "schema": "smc.collection-status.v1",
   "description": "One entry per collection run written by scripts/collect-sources.mjs. It records what was attempted, what was added or revised and what failed. Counts describe collection, not evidence: a collected record is an unreviewed pointer and changes no node status. `totals` is a snapshot of the newest run only (scope: newest-run); the current repository totals are computed from the records files.",
-  "updated": "2026-12-27",
-  "collectedAt": "2026-12-27T12:31:29Z",
-  "runId": "run-20261227T123129Z",
-  "trigger": "local",
-  "workflowRunUrl": null,
-  "startedAt": "2026-12-27T12:31:29Z",
-  "finishedAt": "2026-12-27T12:36:10Z",
-  "lastSuccessAt": "2026-12-26T21:43:45Z",
+  "updated": "2026-12-31",
+  "collectedAt": "2026-12-31T14:06:05Z",
+  "runId": "run-20261231T140605Z",
+  "trigger": "workflow_dispatch",
+  "workflowRunUrl": "https://github.com/kevincreedycars-debug/search-marketing-chain/actions/runs/52978504368",
+  "startedAt": "2026-12-31T14:06:05Z",
+  "finishedAt": "2026-12-31T14:11:26Z",
+  "lastSuccessAt": "2026-12-31T14:11:26Z",
   "totals": {
     "scope": "newest-run",
-    "runId": "run-20261227T123129Z",
+    "runId": "run-20261231T140605Z",
     "note": "Counts describe the newest collection run only. They are a historical snapshot: a record committed by hand afterwards (an owner-authored paper, a task import) changes the repository totals without changing this log. Current repository totals are computed from the records files by scripts/validate-data.mjs and shown beside this log in the dashboard.",
     "sources": 26,
     "automated": 16,
-    "attempted": 1,
-    "checkOnly": 0,
+    "attempted": 17,
+    "checkOnly": 1,
     "skippedNotDue": 0,
-    "uncollectable": 0,
-    "succeeded": 0,
-    "failed": 1,
-    "added": 0,
-    "revised": 0,
-    "recordsAtRun": 713
+    "uncollectable": 9,
+    "succeeded": 16,
+    "failed": 0,
+    "added": 51,
+    "revised": 9,
+    "recordsAtRun": 770
   },
   "runs": [
+    {
+      "runId": "run-20261231T140605Z",
+      "trigger": "workflow_dispatch",
+      "partial": false,
+      "only": null,
+      "startedAt": "2026-12-31T14:06:05Z",
+      "finishedAt": "2026-12-31T14:11:26Z",
+      "workflowRunUrl": "https://github.com/kevincreedycars-debug/search-marketing-chain/actions/runs/52978504368",
+      "attempted": 17,
+      "checkOnly": 1,
+      "skippedNotDue": 0,
+      "succeeded": 16,
+      "failed": 0,
+      "added": 51,
+      "revised": 9,
+      "repositories": [
+        {
+          "repository": "algorithm-updates",
+          "total": 13,
+          "added": 0,
+          "revised": 0,
+          "written": true
+        },
+        {
+          "repository": "google-documentation",
+          "total": 75,
+          "added": 1,
+          "revised": 0,
+          "written": true
+        },
+        {
+          "repository": "google-patents",
+          "total": 102,
+          "added": 8,
+          "revised": 0,
+          "written": true
+        },
+        {
+          "repository": "google-court-cases",
+          "total": 407,
+          "added": 0,
+          "revised": 0,
+          "written": true
+        },
+        {
+          "repository": "industry-news",
+          "total": 131,
+          "added": 36,
+          "revised": 0,
+          "written": true
+        },
+        {
+          "repository": "research-papers",
+          "total": 30,
+          "added": 6,
+          "revised": 9,
+          "written": true
+        }
+      ],
+      "failures": []
+    },
     {
       "runId": "run-20261227T123129Z",
       "trigger": "local",

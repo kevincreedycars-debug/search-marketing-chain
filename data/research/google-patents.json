@@ -11,16 +11,16 @@
     "src-google-patents-query",
     "src-google-patents-public-data"
   ],
-  "updated": "2026-12-27",
-  "collectedAt": "2026-12-27T11:58:28Z",
+  "updated": "2026-12-31",
+  "collectedAt": "2026-12-31T14:06:05Z",
   "counts": {
-    "total": 94,
-    "unreviewed": 94,
+    "total": 102,
+    "unreviewed": 102,
     "reviewed": 0,
     "promoted": 0,
     "excluded": 0,
     "kinds": {
-      "patent": 94
+      "patent": 102
     }
   },
   "kindLimitations": {
@@ -58,6 +58,44 @@
       "lastSeen": "2026-12-27"
     },
     {
+      "id": "gpat-us20260252559a1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Retrieval token generation from queries using language model",
+      "summary": "Methods, systems, and apparatus, including computer programs encoded on a computer storage medium, for training a large language model (LLM) to predict generalizations of public queries. The generalizations are then used to generate retrieval tokens for annotating the public queries.",
+      "url": "https://patents.google.com/patent/US20260252559A1/en",
+      "publishedAt": "2026-08-27",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US20260252559A1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Jordan N. Gergov",
+          "Yen Chang",
+          "Michael Simbirsky",
+          "Kumar Avinava Dubey"
+        ],
+        "priorityDate": "2023-06-01",
+        "filingDate": "2024-05-28",
+        "publicationDate": "2026-08-27",
+        "claimsCount": 19,
+        "firstClaim": "1. A computer-implemented method, comprising: obtaining a plurality of training samples, each training sample comprising one or more queries, each query of the one or more queries being a query selected from a query store; training a language model to generate a trained language model, wherein the trained language model predicts, for each training sample, one or more generalizations that describe the training sample, each generalization of the one or more generalization being an n-gram; processing, by the trained language model, the queries stored in the query store to predict, for each query, one or more generalizations for the query; for each query, determining, from the one or more gener…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US9244972B1",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Llc"
+        }
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
       "id": "gpat-us20240320855a1",
       "repository": "google-patents",
       "kind": "patent",
@@ -91,7 +129,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us11816114b1",
@@ -164,7 +202,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us11775535b2",
@@ -207,7 +245,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us11714841b2",
@@ -287,7 +325,42 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "gpat-us11188402b2",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Locations impressions application programming interface",
+      "summary": "The present disclosure provides systems and methods for determining location point quality. In one example, a computer-implemented method is provided which includes obtaining, by one or more computing devices, obtaining, by one or more computing devices, one or more location point reports for a location point. The method further includes generating, by the one or more computing devices, location point score modifier for the location point based on one or more location point reports. The method further includes providing, by the one or more computing devices, the location point score modifier for use in determining candidate location points for generation of location-based application conten…",
+      "url": "https://patents.google.com/patent/US11188402B2/en",
+      "publishedAt": "2021-11-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US11188402B2",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Mackenzie Lee Jacoby"
+        ],
+        "priorityDate": "2017-11-17",
+        "filingDate": "2017-11-17",
+        "publicationDate": "2021-11-30",
+        "claimsCount": 20,
+        "firstClaim": "1. A computer-implemented method of determining location point quality, the method comprising: obtaining, by one or more computing devices, one or more location point reports for a location point previously presented to one or more users to interact with, wherein the one or more location point reports comprise a feedback report and an Internet Protocol (IP) address that the feedback report was submitted from, and wherein the one or more location point reports are ignored when a threshold number of the one or more location point reports are submitted from the same IP address within a designated time period; generating, by the one or more computing devices, a location point score modifier for…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US20150006526A1",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Llc"
+        }
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us11188544b1",
@@ -325,7 +398,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us11176181b2",
@@ -362,7 +435,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us10997227b2",
@@ -406,7 +479,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us10678807b1",
@@ -449,7 +522,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us10635676b2",
@@ -487,7 +560,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us10459952b2",
@@ -561,7 +634,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us10394908b1",
@@ -593,7 +666,7 @@
         "office": "US"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us10394911b1",
@@ -628,7 +701,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us20190155948a1",
@@ -699,7 +772,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us10229166b1",
@@ -737,7 +810,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us10169711b1",
@@ -772,7 +845,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9959322b1",
@@ -811,7 +884,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9916366b1",
@@ -844,7 +917,7 @@
         "office": "US"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9875313b1",
@@ -880,7 +953,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9852191b2",
@@ -956,7 +1029,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9779140b2",
@@ -992,7 +1065,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9747304b2",
@@ -1029,7 +1102,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9697259b1",
@@ -1066,7 +1139,44 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "gpat-us9690847b2",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Selecting content using query-independent scores of query segments",
+      "summary": "Methods, systems, and apparatus include computer programs encoded on a computer-readable storage medium, including a method for responding to queries. A first user query is received. The first user query is processed including identifying one or more segments in the first user query, a segment representing a word or a phrase. A stand-alone score is determined for each segment of the first user query, wherein the stand-alone score is an indication of a likelihood that the segment represents a stand-alone query and that the segment represents a main topic of the first user query. A historical log of queries is processed to determine query-independent scores for segments that are included in q…",
+      "url": "https://patents.google.com/patent/US9690847B2/en",
+      "publishedAt": "2017-06-27",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9690847B2",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Yuji Kaneda",
+          "Amir Najmi",
+          "Adam Jacob Prins"
+        ],
+        "priorityDate": "2014-08-07",
+        "filingDate": "2014-08-07",
+        "publicationDate": "2017-06-27",
+        "claimsCount": 20,
+        "firstClaim": "1. A computer-implemented method performed by one or more processors comprising: receiving a first user query from a user device; processing the first user query including identifying one or more segments in the first user query, a segment representing a word or a phrase; and determining a stand-alone score for each segment of the first user query, wherein the stand-alone score is an indication of a likelihood that the segment represents a stand-alone query and that the segment represents a main topic of the first user query, and wherein determining includes: processing a historical log of queries to determine query-independent scores for segments that are included in queries represented by…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US20140143222A1",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google, Inc."
+        }
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9659097b1",
@@ -1102,7 +1212,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9623119b1",
@@ -1138,7 +1248,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9576042b2",
@@ -1175,7 +1285,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9552375b2",
@@ -1251,7 +1361,45 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "gpat-us9483581b2",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Evaluation of substitution contexts",
+      "summary": "Methods, systems, and apparatus, including computer programs encoded on computer storage media, for evaluating substitute terms. One of the methods includes receiving a query having an original term and determining one or more substitution contexts for the original term, wherein a substitution context includes one or more context terms and an indication of a position in the query of the original term and the one or more context terms. The substitution contexts are classified into a first category or a second category based on a respective score of each substitution context. The original term is associated with one or more substitution contexts in the first category.",
+      "url": "https://patents.google.com/patent/US9483581B2/en",
+      "publishedAt": "2016-11-01",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9483581B2",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Zachary A. Garrett",
+          "Takahiro Nakajima",
+          "Akira Ishino",
+          "Kenichi Kurihara"
+        ],
+        "priorityDate": "2013-06-10",
+        "filingDate": "2013-08-07",
+        "publicationDate": "2016-11-01",
+        "claimsCount": 21,
+        "firstClaim": "1. A computer-implemented method comprising: receiving a query having an original term; determining one or more substitution contexts for the original term, wherein a substitution context includes one or more conditions for substituting an original term with a substitute term, wherein the one or more conditions specify one or more context terms from the query and an indication of a position in the query of the original term relative to the one or more context terms; generating a context hierarchy including the one or more substitution contexts for the original term, wherein any conditions of a parent context in the context hierarchy also apply to each of one or more child contexts of a pare…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8965875B1",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us20160295290a1",
@@ -1287,7 +1435,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9449095b1",
@@ -1322,7 +1470,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9442990b1",
@@ -1359,7 +1507,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9436742b1",
@@ -1400,7 +1548,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9418104b1",
@@ -1474,7 +1622,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9390143b2",
@@ -1512,7 +1660,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9390183b1",
@@ -1584,7 +1732,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9348922b2",
@@ -1623,7 +1771,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9305063b1",
@@ -1660,7 +1808,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9298831b1",
@@ -1697,7 +1845,42 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "gpat-us9262541b2",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Distance based search ranking demotion",
+      "summary": "Methods, systems, and apparatus, including computer programs encoded on a computer storage medium, for processing local search results. In one aspect, a method determines a first local document in a set of local documents for search results is eligible for a demotion operation. The determination is based at least in part on a proximity measure based on the location of the user device and a location specified for the first local document. In response to the determination, for each other local documents in the set of local documents, a proximity measure location of the user device and the location specified for the other local document is determined. The first local document is demoted in its…",
+      "url": "https://patents.google.com/patent/US9262541B2/en",
+      "publishedAt": "2016-02-16",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9262541B2",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Neha Arora"
+        ],
+        "priorityDate": "2013-10-18",
+        "filingDate": "2013-10-18",
+        "publicationDate": "2016-02-16",
+        "claimsCount": 19,
+        "firstClaim": "1. A method performed by data processing apparatus, the method comprising: receiving data specifying a search query, and a location of a user device from which the search query was received; receiving data specifying a set of documents determined to be relevant to the search query, the data specifying, for each of the documents, a respective search score indicative of the relevance of the document to the query and a ranking of the documents according to a first order based on the search scores, and wherein a proper subset of the documents are local documents, wherein each of the local documents is a document that is specified as having local significance to a geographic location of a user d…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8832088B1",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9244972b1",
@@ -1734,7 +1917,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9235627b1",
@@ -1772,7 +1955,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9195717b2",
@@ -1808,7 +1991,43 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "gpat-us9189526b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Freshness based ranking",
+      "summary": "Methods, systems, and apparatus, including computer programs encoded on computer storage media, for ranking search results. One of the methods includes receiving a search result obtained in response to a query, wherein the search result identifies a resource and has an associated score S. A determination is made that users prefer newer resources over older resources for the query and that the resource is a new resource. A new score S′ is associated with the resource in place of S, based on the determination that users prefer newer resources over older resources for the query and that the resource is a new resource.",
+      "url": "https://patents.google.com/patent/US9189526B1/en",
+      "publishedAt": "2015-11-17",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9189526B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Zhihui Chen",
+          "Jonathan Frankle"
+        ],
+        "priorityDate": "2012-03-21",
+        "filingDate": "2013-03-15",
+        "publicationDate": "2015-11-17",
+        "claimsCount": 23,
+        "firstClaim": "1. A computer-implemented method comprising: receiving a search result obtained in response to a query, wherein the search result identifies a resource and has an associated score S; determining a query value Q for the query, the query value Q being based on a maximum of one or more query freshness signals, the query value Q representing whether users prefer newer resources over older resources for the query; determining a resource value D for the resource, the resource value D being based on a function of an age of the resource F(age), wherein F(age) represents whether the resource is a new resource; calculating a new score S′ as a product of S and a boosting function, the boosting functio…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8832088B1",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9183499b1",
@@ -1845,7 +2064,42 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "gpat-us9178933b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Content recommendation based on context",
+      "summary": "The disclosure includes a system and method for providing recommended content to a user. The system includes a processor and a memory storing instructions that when executed cause the system to: receive data describing one or more engagement actions performed by a user; generate an engagement profile associated with the user; receive data describing one or more images associated with the user, the one or more images including temporal data describing one or more timestamps and location data describing one or more locations; generate a location profile based on the one or more locations and the one or more timestamps; receive data describing one or more content items; determine one or more i…",
+      "url": "https://patents.google.com/patent/US9178933B1/en",
+      "publishedAt": "2015-11-03",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9178933B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Michael Paul Soland"
+        ],
+        "priorityDate": "2013-05-31",
+        "filingDate": "2013-05-31",
+        "publicationDate": "2015-11-03",
+        "claimsCount": 20,
+        "firstClaim": "1. A method comprising: receiving data describing one or more first engagement actions performed by a first user; generating an engagement profile associated with the first user based on the one or more first engagement actions; receiving data describing one or more images associated with the first user; determining one or more locations associated with the one or more images; generating a location profile associated with the first user based on the one or more locations; receiving data describing one or more content items; determining a degree of match between one or more subjects associated with the one or more content items and at least one of the engagement profile and the location prof…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US20150006526A1",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9152678b1",
@@ -1880,7 +2134,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9152698b1",
@@ -1917,7 +2171,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9152700b2",
@@ -1956,7 +2210,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9146966b1",
@@ -1991,7 +2245,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9141672b1",
@@ -2027,7 +2281,44 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "gpat-us9116957b1",
+      "repository": "google-patents",
+      "kind": "patent",
+      "sourceId": "src-google-patents-document-pages",
+      "title": "Substitute term scoring",
+      "summary": "Methods, systems, and apparatus, including computer programs encoded on a computer storage media are disclosed that involve a server receiving a search query including a query term and a substitute term for the query term and data corresponding to a set of documents. The server accesses a value corresponding to a relevance of the search query to a selected document from the set of documents and determines that the value satisfies a predetermined threshold. The server then generates a score for the selected document according to a first scoring model, the first scoring model including a first increment value for the substitute term. The first scoring model is different than a second scoring…",
+      "url": "https://patents.google.com/patent/US9116957B1/en",
+      "publishedAt": "2015-08-25",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publicationNumber": "US9116957B1",
+        "assignees": [
+          "Google LLC"
+        ],
+        "inventors": [
+          "Kenji Inoue",
+          "Tomoaki Yamauchi",
+          "Kenichi Kurihara"
+        ],
+        "priorityDate": "2013-03-05",
+        "filingDate": "2013-03-05",
+        "publicationDate": "2015-08-25",
+        "claimsCount": 20,
+        "firstClaim": "1. A non-transitory computer-readable medium storing instructions executable by one or more computers which, upon such execution, cause the one or more computers to perform operations comprising: receiving a search query including a query term and a substitute term for the query term; receiving data corresponding to a set of documents; accessing a value corresponding to a relevance of the search query to a selected document from the set of documents; determining that the value satisfies a predetermined threshold; and in response to determining that the value satisfies the predetermined threshold, generating a score for the selected document according to a first scoring model, the first scor…",
+        "office": "US",
+        "discoveredFrom": {
+          "publicationNumber": "US8909627B1",
+          "relation": "forwardReferences",
+          "citedByAssignee": "Google Inc."
+        }
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9092510b1",
@@ -2063,7 +2354,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us20150169562a1",
@@ -2100,7 +2391,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us20150161129a1",
@@ -2136,7 +2427,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9043304b1",
@@ -2209,7 +2500,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us9009146b1",
@@ -2284,7 +2575,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us20150088878a1",
@@ -2320,7 +2611,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8977612b1",
@@ -2357,7 +2648,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8972391b1",
@@ -2395,7 +2686,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8972394b1",
@@ -2432,7 +2723,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8965875b1",
@@ -2467,7 +2758,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8965882b1",
@@ -2503,7 +2794,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8959093b1",
@@ -2538,7 +2829,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8959103b1",
@@ -2573,7 +2864,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8938463b1",
@@ -2649,7 +2940,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8924379b1",
@@ -2685,7 +2976,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8909627b1",
@@ -2721,7 +3012,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8909655b1",
@@ -2793,7 +3084,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8898153b1",
@@ -2829,7 +3120,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us20140344258a1",
@@ -2868,7 +3159,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8874555b1",
@@ -2904,7 +3195,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8868548b2",
@@ -2970,7 +3261,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8832083b1",
@@ -3010,7 +3301,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8832088b1",
@@ -3046,7 +3337,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8762373b1",
@@ -3082,7 +3373,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8738596b1",
@@ -3119,7 +3410,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us20140143222a1",
@@ -3155,7 +3446,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8694374b1",
@@ -3228,7 +3519,7 @@
         }
       },
       "firstSeen": "2026-12-27",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8615514b1",
@@ -3265,7 +3556,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8548995b1",
@@ -3300,7 +3591,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8510294b2",
@@ -3368,7 +3659,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8463772b1",
@@ -3404,7 +3695,7 @@
         }
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "gpat-us8171048b2",
@@ -3471,7 +3762,7 @@
         "office": "US"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-27"
+      "lastSeen": "2026-12-31"
     }
   ]
 }

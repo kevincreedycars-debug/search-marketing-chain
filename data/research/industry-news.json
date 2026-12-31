@@ -15,22 +15,871 @@
     "src-bing-webmaster-blog",
     "src-moz-blog-feed"
   ],
-  "updated": "2026-12-26",
-  "collectedAt": "2026-12-26T21:43:41Z",
+  "updated": "2026-12-31",
+  "collectedAt": "2026-12-31T14:06:05Z",
   "counts": {
-    "total": 95,
-    "unreviewed": 95,
+    "total": 131,
+    "unreviewed": 131,
     "reviewed": 0,
     "promoted": 0,
     "excluded": 0,
     "kinds": {
-      "industry-post": 95
+      "industry-post": 131
     }
   },
   "kindLimitations": {
     "industry-post": "An industry publication reports what it, or its sources, observed or were told. It is commentary and second-hand reporting, not a primary source for how a search system works, and the article itself has to be read before any claim in it is trusted."
   },
   "records": [
+    {
+      "id": "ind-sej-top-reads-of-2026-you-should-read-again-601842",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "21 SEO Articles From 2026 Worth Reading Again – My Picks As Managing Editor via @sejournal, @theshelleywalsh",
+      "summary": "Shelley Walsh explains why she picked these 21 articles from 2026 and what you can take from each one into 2027. The post 21 SEO Articles From 2026 Worth Reading Again – My Picks As Managing Editor appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/top-reads-of-2026-you-should-read-again/601842/",
+      "publishedAt": "2026-12-31",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Shelley Walsh",
+        "categories": [
+          "AI Search",
+          "Digital Marketing",
+          "SEO"
+        ],
+        "publishedRaw": "Thu, 31 Dec 2026 13:00:57 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-2026-top-contributors-to-ser-42852-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Top Contributors To The Search Engine Roundtable In 2026",
+      "summary": "The Search Engine Roundtable is made up of what you, the search community, are talking about. What are you, the search community, noticing in the search results, whether it be ranking changes, user interface changes, or beyond...",
+      "url": "https://www.seroundtable.com/2026-top-contributors-to-ser-42852.html",
+      "publishedAt": "2026-12-31",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 31 Dec 2026 07:21:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-chatgpt-google-ai-url-42877-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "ChatGPT Showing Google's AI Referrer URLs In Search Results",
+      "summary": "OpenAI seems to be copying Google's new AI referrer URL, which is only shown in the Google UK search results. These are shown in the ChatGPT search results, which may imply OpenAI is still copying Google's Search results.",
+      "url": "https://www.seroundtable.com/chatgpt-google-ai-url-42877.html",
+      "publishedAt": "2026-12-31",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 31 Dec 2026 07:35:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-google-ai-content-removal-42875-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Google's John Mueller On Removing AI Content From Your Web Site",
+      "summary": "John Mueller from Google provided advice on removing AI-generated content from your website. This was in response to a site that posted over 100,000 AI-generated pages and then began removing the content.",
+      "url": "https://www.seroundtable.com/google-ai-content-removal-42875.html",
+      "publishedAt": "2026-12-31",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 31 Dec 2026 07:51:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-most-commented-articles-2026-42851-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Most Commented Search Engine Roundtable Articles - 2026 Edition",
+      "summary": "Here are the most popular articles on the Search Engine Roundtable by number of comments. In other words, these are the articles with the most comments posted in 2026.",
+      "url": "https://www.seroundtable.com/most-commented-articles-2026-42851.html",
+      "publishedAt": "2026-12-31",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 31 Dec 2026 07:11:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-openai-prohibits-instagram-urls-chatgpt-ads-42876-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "OpenAI Now Prohibits Instagram URLs For ChatGPT Ads",
+      "summary": "OpenAI updated its ChatGPT Ads policies and best practices to say it prohibits Instagram URLs for the destination URL of the ads. It now says, \"Advertiser URLs and ad landing pages may not link to Instagram or directly to messaging chats or groups, including through redirects.\"",
+      "url": "https://www.seroundtable.com/openai-prohibits-instagram-urls-chatgpt-ads-42876.html",
+      "publishedAt": "2026-12-31",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 31 Dec 2026 07:41:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-what-were-watching-reading-42853-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "What We're Watching & Reading At The Search Engine Roundtable - 2026 Edition",
+      "summary": "I've already shared who in the search community we are citing the most often, but beyond that, I wanted to share the websites and sources we are reading and sharing the most across the Search Engine Roundtable in 2026. Most of this content goes not just into stories I cover here but also the daily recaps I put together, which are the most comprehensive daily search marketing newsletter out there - so subscribe.",
+      "url": "https://www.seroundtable.com/what-were-watching-reading-42853.html",
+      "publishedAt": "2026-12-31",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Thu, 31 Dec 2026 07:31:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-catch-google-ads-automation-drift-before-it-wastes-your",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "4 Weekly Google Ads Checks – Catch Automation Drift Before It Wastes Budget",
+      "summary": "Catch automation drift before you raise your Google Ads budget by checking whether reported returns line up with what customers actually buy. The post 4 Weekly Google Ads Checks – Catch Automation Drift Before It Wastes Budget appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/catch-google-ads-automation-drift-before-it-wastes-your-budget/598638/",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Ameet Khabra",
+        "categories": [
+          "Paid Media Strategy",
+          "PPC"
+        ],
+        "publishedRaw": "Wed, 30 Dec 2026 18:00:04 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-google-ads-expands-account-pausing-certification-603175",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Google Ads Expands Account Pauses For Missing Certification via @sejournal, @brookeosmundson",
+      "summary": "Google Ads is expanding its account pausing policy in January 2027. Learn which advertisers are affected and how to avoid an account pause. The post Google Ads Expands Account Pauses For Missing Certification appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/google-ads-expands-account-pausing-certification/603175/",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Brooke Osmundson",
+        "categories": [
+          "News",
+          "PPC"
+        ],
+        "publishedRaw": "Wed, 30 Dec 2026 18:36:23 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-google-explains-two-factors-that-can-help-boost-seo",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Google Explains Two Factors That Can Help Boost SEO via @sejournal, @martinibuster",
+      "summary": "Google's response to an SEO question offers insights into what it takes to compete for competitive keyword phrases. The post Google Explains Two Factors That Can Help Boost SEO appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/google-explains-two-factors-that-can-help-boost-seo/603222/",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Roger Montti",
+        "categories": [
+          "News",
+          "SEO"
+        ],
+        "publishedRaw": "Wed, 30 Dec 2026 21:09:25 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-the-top-10-digital-marketing-trends-for-2027-601647",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Top 10 Digital Marketing Trends For 2027: 8 Forecasts Tested Against The Evidence via @sejournal, @gregjarboe",
+      "summary": "Eight major 2027 forecasts, tested against the evidence. Here are the 10 digital marketing trends worth funding, and how last year's predictions actually held up. The post Top 10 Digital Marketing Trends For 2027: 8 Forecasts Tested Against The Evidence appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/the-top-10-digital-marketing-trends-for-2027/601647/",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Greg Jarboe",
+        "categories": [
+          "Digital Marketing",
+          "Digital Trends"
+        ],
+        "publishedRaw": "Wed, 30 Dec 2026 13:00:13 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-wordpress-vs-squarespace-7-key-differences-compared",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "WordPress Vs. Squarespace: 7 Key Differences Compared via @sejournal, @martinibuster",
+      "summary": "A head-to-head comparison of WordPress and Squarespace shows clear benefits of one over the other, helping you identify which platform best suits your needs. The post WordPress Vs. Squarespace: 7 Key Differences Compared appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/wordpress-vs-squarespace-7-key-differences-compared/601995/",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Roger Montti",
+        "categories": [
+          "Squarespace",
+          "WordPress"
+        ],
+        "publishedRaw": "Wed, 30 Dec 2026 15:00:19 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-apples-labonnes-markets-google-seo-42859-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "LaBonne's Markets: How About Them Apples",
+      "summary": "Almost two months ago, the President of LaBonne's Markets, Rob LaBonne, posted on X that he hired an SEO and that SEO got his supermarket's website to rank in the top of the Google search results for the search term [apples]. Well, two months later, it is still in the top of the Google search results.",
+      "url": "https://www.seroundtable.com/apples-labonnes-markets-google-seo-42859.html",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Wed, 30 Dec 2026 07:11:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-chatgpt-business-name-60-days-42803-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "You Update Your Business Name In ChatGPT Once Every 60 Days",
+      "summary": "OpenAI clarified in its help documentation that you can update your business name in the ChatGPT Business Hub once every 60 days. The name change also requires the name to be \"related to the original\" if you want to change it.",
+      "url": "https://www.seroundtable.com/chatgpt-business-name-60-days-42803.html",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Wed, 30 Dec 2026 07:21:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-gemini-connect-to-google-ads-42864-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "PSA: Gemini Was Able To Connect To Google Ads For Months",
+      "summary": "You have been able to connect Gemini to Google Ads since at least October 2026, it is one of the many Gemini apps you can connect to Gemini for more personalized information. Google has had a help document on this in the Gemini help area for months but recently added a similar help document to the Google Ads help area.",
+      "url": "https://www.seroundtable.com/gemini-connect-to-google-ads-42864.html",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Wed, 30 Dec 2026 07:41:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-google-ads-ai-qualified-call-leads-42870-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Google Ads AI-Qualified Call Leads In The Wild",
+      "summary": "In April, we covered a new Google Ads help document named About AI-qualified call leads. But I don't think we've actually seen them in the Google Ads console, until now. Natasha Kaurra posted a screenshot of \"AI-qualified call leads\" in the Google Ads interface.",
+      "url": "https://www.seroundtable.com/google-ads-ai-qualified-call-leads-42870.html",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Wed, 30 Dec 2026 07:51:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-google-ads-automated-bidding-ad-group-level-42874-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Google Ads Gains Automated Bidding At Ad Group Level",
+      "summary": "Google Ads now allows for automated bidding options at the ad group level. The option says \"Automated\" and \"Let Google optimize your bid based on real-time auction dynamics.\"",
+      "url": "https://www.seroundtable.com/google-ads-automated-bidding-ad-group-level-42874.html",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Wed, 30 Dec 2026 07:12:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-google-ads-pause-without-cert-42879-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Google Ads To Pause Restricted Ads Accounts Without Certification",
+      "summary": "Google is updating its account-pausing policy to include accounts serving ads for restricted content without the required certification. These Google Ads accounts will remain paused until Google receives the required certification.",
+      "url": "https://www.seroundtable.com/google-ads-pause-without-cert-42879.html",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Wed, 30 Dec 2026 17:27:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-google-new-years-eve-2026-doodle-42878-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Google New Year's Eve 2026 Doodle Is Live",
+      "summary": "The Google New Year's Eve 2026 Doodle is now live in regions where it is already December 31st. So if you access Google.com in Australia, you will see it early. You can also check it out on the Google Doodle's page over here.",
+      "url": "https://www.seroundtable.com/google-new-years-eve-2026-doodle-42878.html",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Wed, 30 Dec 2026 17:15:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-google-reverting-site-move-42862-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Google On Reverting A Site Move A Year Later: It's With Risk",
+      "summary": "Google's John Mueller replied to a Reddit thread over the holiday weekend about a site move and how the site wants to move back to its old domain name after a year. He wanted to know whether it violates Google's policy, and it does not. But John Mueller said it comes with some risks.",
+      "url": "https://www.seroundtable.com/google-reverting-site-move-42862.html",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Wed, 30 Dec 2026 07:31:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-srt-recap-12-30-2026-42872-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Daily Search Forum Recap: December 30, 2026",
+      "summary": "Here is a recap of what happened in the search forums today...",
+      "url": "https://www.seroundtable.com/recap-12-30-2026-42872.html",
+      "publishedAt": "2026-12-30",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Wed, 30 Dec 2026 10:00:00 -0500"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-ai-visibility-is-the-new-vanity-metric-how-to-prove",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "AI Visibility Is The New Vanity Metric – How To Prove Revenue Instead via @sejournal, @theshelleywalsh",
+      "summary": "A customer finds you through AI search, then calls the number on your Google Business Profile. Which channel gets credit for the sale? The post AI Visibility Is The New Vanity Metric – How To Prove Revenue Instead appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/ai-visibility-is-the-new-vanity-metric-how-to-prove-revenue-instead/601662/",
+      "publishedAt": "2026-12-29",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Shelley Walsh",
+        "categories": [
+          "AI Search",
+          "Analytics & Data"
+        ],
+        "publishedRaw": "Tue, 29 Dec 2026 13:00:15 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-google-confirms-gemini-code-theft-and-anti-distillation",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Google Confirms Gemini Code Theft And Anti-Distillation Sampling via @sejournal, @martinibuster",
+      "summary": "Google confirms the theft of AI model code and describes measures it takes to prevent the unauthorized replication of its AI capabilities. The post Google Confirms Gemini Code Theft And Anti-Distillation Sampling appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/google-confirms-gemini-code-theft-and-anti-distillation-sampling/603156/",
+      "publishedAt": "2026-12-29",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Roger Montti",
+        "categories": [
+          "AI Search",
+          "News"
+        ],
+        "publishedRaw": "Tue, 29 Dec 2026 21:25:48 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-social-media-the-top-10-social-media-sites-platforms",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "The Top 10 Social Media Sites & Platforms via @sejournal, @theshelleywalsh",
+      "summary": "Compare the biggest social media networks by user reach, monetization power, and opportunities for brand growth. The post The Top 10 Social Media Sites & Platforms appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/social-media/the-top-10-social-media-sites-platforms/",
+      "publishedAt": "2026-12-29",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Shelley Walsh",
+        "categories": [
+          "Social Media"
+        ],
+        "publishedRaw": "Tue, 29 Dec 2026 18:00:03 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-wordpress-ecosystem-in-2027-will-be-shaped-by-these-5",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "WordPress Ecosystem In 2027 Will Be Shaped By These AI Trends via @sejournal, @martinibuster",
+      "summary": "The WordPress ecosystem is facing five trends in 2027, including declining market share, shrinking plugin sales, and AI-generated websites. The post WordPress Ecosystem In 2027 Will Be Shaped By These AI Trends appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/wordpress-ecosystem-in-2027-will-be-shaped-by-these-5-trends/603146/",
+      "publishedAt": "2026-12-29",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Roger Montti",
+        "categories": [
+          "News",
+          "WordPress"
+        ],
+        "publishedRaw": "Tue, 29 Dec 2026 11:30:16 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-semrush-blog-how-ai-describes-your-pricing",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "How AI describes your pricing (and a 5-step audit)",
+      "summary": "Audit how AI describes your pricing using four buyer prompts, a free scorecard, and clear fixes for wrong rates, guessed quotes, and “expensive” labels.",
+      "url": "https://www.semrush.com/blog/how-ai-describes-your-pricing/",
+      "publishedAt": "2026-12-29",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Tue, 29 Dec 2026 10:58:00 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-semrush-blog-seo-for-vibe-coded-websites",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "SEO for vibe-coded websites: 9 tips & best practices",
+      "summary": "Learn how to make your vibe-coded website visible in Google and AI platforms with these 9 SEO tips and best practices",
+      "url": "https://www.semrush.com/blog/seo-for-vibe-coded-websites/",
+      "publishedAt": "2026-12-29",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Tue, 29 Dec 2026 19:14:00 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-anthropic-confirms-claude-desktop-spying-was-a-test",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Anthropic Faces Backlash After Confirming Claude Desktop Spying via @sejournal, @martinibuster",
+      "summary": "Claude Desktop reportedly reviewed 153 types of system information. Anthropic says it was looking for people sharing accounts. The post Anthropic Faces Backlash After Confirming Claude Desktop Spying appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/anthropic-confirms-claude-desktop-spying-was-a-test/603119/",
+      "publishedAt": "2026-12-28",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Roger Montti",
+        "categories": [
+          "AI Search",
+          "News"
+        ],
+        "publishedRaw": "Mon, 28 Dec 2026 09:59:49 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-essential-wordpress-plugins-worth-installing-in-2027",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Essential WordPress Plugins Worth Installing In 2027 via @sejournal, @martinibuster",
+      "summary": "These are plugins worth installing in 2027 across nine categories, selected on features, reliability, and 2026 vulnerability records. The post Essential WordPress Plugins Worth Installing In 2027 appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/essential-wordpress-plugins-worth-installing-in-2027/599502/",
+      "publishedAt": "2026-12-28",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Roger Montti",
+        "categories": [
+          "CMS Software",
+          "WordPress"
+        ],
+        "publishedRaw": "Mon, 28 Dec 2026 18:00:16 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-google-ads-guide-how-to-set-up-run-and-optimize",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Google Ads Guide: How To Set Up, Run, And Optimize Campaigns via @sejournal, @brookeosmundson",
+      "summary": "Google Ads looks very different in 2027. Learn how the auction works, when to use each campaign type, and how to set budgets and bids. The post Google Ads Guide: How To Set Up, Run, And Optimize Campaigns appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/google-ads-guide-how-to-set-up-run-and-optimize-campaigns/568028/",
+      "publishedAt": "2026-12-28",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Brooke Osmundson",
+        "categories": [
+          "PPC"
+        ],
+        "publishedRaw": "Mon, 28 Dec 2026 15:00:13 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-googles-new-topic-discovery-algorithm-for-classifying",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "Google’s New Topic Discovery Algorithm For Classifying Shopping Queries via @sejournal, @martinibuster",
+      "summary": "Google developed a new way to categorize shopping queries that offers insights into how AI search understands user intent. The post Google’s New Topic Discovery Algorithm For Classifying Shopping Queries appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/googles-new-topic-discovery-algorithm-for-classifying-shopping-queries/603110/",
+      "publishedAt": "2026-12-28",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Roger Montti",
+        "categories": [
+          "AI Search",
+          "News",
+          "SEO"
+        ],
+        "publishedRaw": "Mon, 28 Dec 2026 10:17:44 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-sej-i-fact-checked-6-think-with-google-articles-602296",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-sej-feed",
+      "title": "I Fact-Checked 6 Think With Google Articles – PPC Pros Can Trust The Road Map, Not The ROAS via @sejournal, @gregjarboe",
+      "summary": "Think with Google offers a clear view of Google's ad priorities, but just 21 models underpin its claim of 53% higher Demand Gen ROAS. The post I Fact-Checked 6 Think With Google Articles – PPC Pros Can Trust The Road Map, Not The ROAS appeared first on Search Engine Journal.",
+      "url": "https://www.searchenginejournal.com/i-fact-checked-6-think-with-google-articles/602296/",
+      "publishedAt": "2026-12-28",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Journal",
+        "feedTitle": "Search Engine Journal",
+        "author": "Greg Jarboe",
+        "categories": [
+          "Paid Media Strategy",
+          "PPC"
+        ],
+        "publishedRaw": "Mon, 28 Dec 2026 13:00:34 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-semrush-blog-best-generative-engine-optimization-tools",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "The 11 best generative engine optimization (GEO) tools of 2027",
+      "summary": "Compare the 11 best generative engine optimization (GEO) tools on platform coverage, features, and pricing to find the right one for your team.",
+      "url": "https://www.semrush.com/blog/best-generative-engine-optimization-tools/",
+      "publishedAt": "2026-12-28",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Mon, 28 Dec 2026 12:04:00 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-semrush-blog-get-your-brand-into-llm-training-data",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "How to get your brand into LLM training data with digital PR",
+      "summary": "Learn how to get your brand into LLM training data with digital PR, including robots.txt data from 22 publications and ChatGPT and Claude tests.",
+      "url": "https://www.semrush.com/blog/get-your-brand-into-llm-training-data/",
+      "publishedAt": "2026-12-28",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Mon, 28 Dec 2026 12:43:00 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-semrush-blog-holiday-ecommerce-seo-for-ai-search",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "Holiday ecommerce SEO for AI search: Get on AI's gift list",
+      "summary": "Learn holiday ecommerce SEO for AI search in six steps, with data from 10,514 AI answers on which stores ChatGPT, Gemini, and Google recommend.",
+      "url": "https://www.semrush.com/blog/holiday-ecommerce-seo-for-ai-search/",
+      "publishedAt": "2026-12-28",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ecommerce"
+        ],
+        "publishedRaw": "Mon, 28 Dec 2026 12:22:00 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "ind-semrush-blog-how-to-get-cited-in-gemini",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-semrush-blog-feed",
+      "title": "How to get cited in Gemini: 5 actionable steps",
+      "summary": "Get cited in Gemini by making your site accessible to Google and publishing original content for relevant prompts. Follow these steps.",
+      "url": "https://www.semrush.com/blog/how-to-get-cited-in-gemini/",
+      "publishedAt": "2026-12-28",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Semrush",
+        "feedTitle": "Semrush blog",
+        "author": null,
+        "categories": [
+          "ai"
+        ],
+        "publishedRaw": "Mon, 28 Dec 2026 12:34:00 +0000"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
     {
       "id": "ind-sej-asked-about-backlinks-googles-mueller-points-to-page",
       "repository": "industry-news",
@@ -54,7 +903,7 @@
         "publishedRaw": "Fri, 25 Dec 2026 00:52:47 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-sej-google-christmas-wish-list-2026-602044",
@@ -78,7 +927,7 @@
         "publishedRaw": "Fri, 25 Dec 2026 13:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-sej-openai-explains-how-chatgpt-search-ranks-web-results",
@@ -103,7 +952,7 @@
         "publishedRaw": "Fri, 25 Dec 2026 02:25:03 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-srt-bing-continue-exploring-42212-html",
@@ -359,7 +1208,7 @@
         "publishedRaw": "Thu, 24 Dec 2026 20:21:41 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-sej-track-santa-on-christmas-eve-2026-via-norad-google",
@@ -384,7 +1233,7 @@
         "publishedRaw": "Thu, 24 Dec 2026 18:00:50 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-srt-bing-christmas-snow-globe-42848-html",
@@ -841,7 +1690,7 @@
         "publishedRaw": "Wed, 23 Dec 2026 11:10:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-ahrefs-blog-ai-shopping",
@@ -865,7 +1714,7 @@
         "publishedRaw": "Tue, 22 Dec 2026 12:40:08 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-sej-google-visibility-in-december-reddit-down-yelp-and",
@@ -939,7 +1788,7 @@
         "publishedRaw": "Mon, 21 Dec 2026 13:28:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-wordstream-blog-increase-traffic-to-your-website",
@@ -963,7 +1812,7 @@
         "publishedRaw": "Mon, 21 Dec 2026 12:30:35 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-ahrefs-blog-traffic-explorer-use-cases",
@@ -988,7 +1837,7 @@
         "publishedRaw": "Thu, 17 Dec 2026 12:05:06 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-answer-engine-optimization",
@@ -1012,7 +1861,7 @@
         "publishedRaw": "Thu, 17 Dec 2026 09:59:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-best-ai-seo-tools",
@@ -1036,7 +1885,7 @@
         "publishedRaw": "Thu, 17 Dec 2026 09:10:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-create-ai-seo-search-marketing-report",
@@ -1060,7 +1909,7 @@
         "publishedRaw": "Thu, 17 Dec 2026 10:24:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-knowledge-base-ai-citations",
@@ -1084,7 +1933,7 @@
         "publishedRaw": "Thu, 17 Dec 2026 09:29:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-llm-optimization",
@@ -1108,7 +1957,7 @@
         "publishedRaw": "Thu, 17 Dec 2026 09:44:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-google-spam-update-december-2026",
@@ -1132,7 +1981,7 @@
         "publishedRaw": "Tue, 15 Dec 2026 10:09:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-wordstream-blog-humanize-your-business-online",
@@ -1156,7 +2005,7 @@
         "publishedRaw": "Tue, 15 Dec 2026 17:51:06 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-enterprise-seo-audit-with-semrush",
@@ -1180,7 +2029,7 @@
         "publishedRaw": "Mon, 14 Dec 2026 16:15:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-entity-based-geo-strategy",
@@ -1204,7 +2053,7 @@
         "publishedRaw": "Mon, 14 Dec 2026 11:37:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-measure-content-change-ai-visibility",
@@ -1228,7 +2077,7 @@
         "publishedRaw": "Mon, 14 Dec 2026 16:40:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-multi-country-ai-visibility",
@@ -1252,7 +2101,7 @@
         "publishedRaw": "Mon, 14 Dec 2026 11:23:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-youtube-for-ai-search",
@@ -1276,7 +2125,7 @@
         "publishedRaw": "Mon, 14 Dec 2026 09:41:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-wordstream-blog-2026-google-search-changes",
@@ -1300,7 +2149,7 @@
         "publishedRaw": "Mon, 14 Dec 2026 15:37:50 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-search-console-api-ai-performance-data",
@@ -1324,7 +2173,7 @@
         "publishedRaw": "Fri, 11 Dec 2026 15:10:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-ahrefs-blog-everything-old-in-seo-is-new-again",
@@ -1349,7 +2198,7 @@
         "publishedRaw": "Thu, 10 Dec 2026 11:02:55 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-how-to-build-website-authority",
@@ -1397,7 +2246,7 @@
         "publishedRaw": "Thu, 10 Dec 2026 12:30:20 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-keyword-intent",
@@ -1445,7 +2294,7 @@
         "publishedRaw": "Tue, 08 Dec 2026 19:30:55 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-track-changes-in-search-demand",
@@ -1494,7 +2343,7 @@
         "publishedRaw": "Tue, 08 Dec 2026 12:30:04 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-semrush-blog-google-search-console-reports-ai-search-clicks",
@@ -1590,7 +2439,7 @@
         "publishedRaw": "Wed, 02 Dec 2026 21:49:06 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-wordstream-blog-get-instagram-followers",
@@ -1614,7 +2463,7 @@
         "publishedRaw": "Tue, 01 Dec 2026 18:03:18 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-wordstream-blog-2027-marketing-planning",
@@ -1638,7 +2487,7 @@
         "publishedRaw": "Mon, 30 Nov 2026 12:30:18 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-ahrefs-blog-ai-overviews-ctr-france",
@@ -1662,7 +2511,7 @@
         "publishedRaw": "Thu, 26 Nov 2026 11:04:41 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-ahrefs-blog-ai-sentiment-analysis",
@@ -1686,7 +2535,7 @@
         "publishedRaw": "Wed, 25 Nov 2026 08:18:04 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-ahrefs-blog-how-google-gets-information",
@@ -1711,7 +2560,7 @@
         "publishedRaw": "Tue, 24 Nov 2026 14:28:11 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-wordstream-blog-facebook-ads-conversion-tracking",
@@ -1735,7 +2584,7 @@
         "publishedRaw": "Fri, 20 Nov 2026 12:30:17 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-ahrefs-blog-barnacle-seo",
@@ -1759,7 +2608,7 @@
         "publishedRaw": "Wed, 18 Nov 2026 14:38:24 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-ahrefs-blog-discoverable-book-review",
@@ -1783,7 +2632,7 @@
         "publishedRaw": "Wed, 18 Nov 2026 10:11:58 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-ahrefs-blog-letaido-review",
@@ -1808,7 +2657,7 @@
         "publishedRaw": "Tue, 17 Nov 2026 14:28:14 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-wordstream-blog-how-to-use-ai-for-keyword-research",
@@ -1832,7 +2681,7 @@
         "publishedRaw": "Mon, 16 Nov 2026 12:30:01 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-bing-webmaster-2026-10-introducing-topics-portfolio-beta-in",
@@ -1856,7 +2705,7 @@
         "publishedRaw": "Tue, 13 Oct 2026 15:16:06 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-bing-webmaster-2026-2-introducing-ai-performance-in-bing",
@@ -1880,7 +2729,7 @@
         "publishedRaw": "Wed, 11 Feb 2026 00:56:23 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-bing-webmaster-2025-12-does-duplicate-content-hurt-seo-and-ai",
@@ -1904,7 +2753,7 @@
         "publishedRaw": "Sat, 20 Dec 2025 00:29:41 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-bing-webmaster-2025-11-how-ai-search-is-changing-e2-80-afthe",
@@ -1928,7 +2777,7 @@
         "publishedRaw": "Fri, 21 Nov 2025 00:59:58 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-bing-webmaster-2025-10-bing-introduces-support-for-the-data",
@@ -1952,7 +2801,7 @@
         "publishedRaw": "Wed, 15 Oct 2025 22:59:19 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-bing-webmaster-2025-7-keeping-content-discoverable-with",
@@ -1976,7 +2825,7 @@
         "publishedRaw": "Thu, 31 Jul 2025 23:37:14 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-bing-webmaster-2025-6-start-using-bing-webmaster-tools-to",
@@ -2000,7 +2849,7 @@
         "publishedRaw": "Tue, 17 Jun 2025 23:32:40 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-bing-webmaster-2025-5-indexnow-drives-smarter-and-faster",
@@ -2024,7 +2873,7 @@
         "publishedRaw": "Tue, 20 May 2025 03:54:22 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-bing-webmaster-2025-5-indexnow-enables-faster-and-more",
@@ -2048,7 +2897,7 @@
         "publishedRaw": "Tue, 20 May 2025 03:54:36 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-bing-webmaster-2025-4-ai-revolutionizes-search-key-insights",
@@ -2072,7 +2921,7 @@
         "publishedRaw": "Wed, 02 Apr 2025 22:00:00 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-moz-link-9375-14757949-cannibalization",
@@ -2094,7 +2943,7 @@
         "publishedRaw": "Fri, 17 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-moz-link-9375-14753388-title-tag-rewrite-case-study",
@@ -2116,7 +2965,7 @@
         "publishedRaw": "Thu, 16 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-moz-link-9375-14751225-website-conversion-case-study",
@@ -2138,7 +2987,7 @@
         "publishedRaw": "Wed, 15 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-moz-link-9375-14746944-add-products-to-gmb-listing",
@@ -2160,7 +3009,7 @@
         "publishedRaw": "Mon, 13 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-moz-link-9375-14742542-three-seo-bosses",
@@ -2182,7 +3031,7 @@
         "publishedRaw": "Fri, 10 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-moz-link-9375-14737629-winning-page-speed",
@@ -2204,7 +3053,7 @@
         "publishedRaw": "Wed, 08 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-moz-link-9375-14735616-5-google-ads-ppc-best-practices",
@@ -2226,7 +3075,7 @@
         "publishedRaw": "Tue, 07 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-moz-link-9375-14733670-calculate-seo-roi-with-google",
@@ -2248,7 +3097,7 @@
         "publishedRaw": "Mon, 06 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-moz-link-9375-14729254-find-seo-opportunities-with-stat",
@@ -2270,7 +3119,7 @@
         "publishedRaw": "Fri, 03 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "ind-moz-link-9375-14723651-targeted-impact-link-building-guide",
@@ -2292,7 +3141,7 @@
         "publishedRaw": "Wed, 01 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     }
   ]
 }

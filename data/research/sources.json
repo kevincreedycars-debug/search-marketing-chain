@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-27",
+  "updated": "2026-12-31",
   "description": "Central source registry for the Search Marketing Chain research engine. Every automated or owner-submitted source is declared here with its repository, collection method, access rules and measured connection status. Connection status is written by scripts/collect-sources.mjs from a real fetch result: a source is never marked connected because its URL is listed.",
   "repositories": [
     {
@@ -158,9 +158,9 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
-      "lastSuccessfulCheck": "2026-12-26T19:07:50Z",
-      "discoveredRecords": 13,
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
+      "discoveredRecords": 12,
       "errors": [],
       "limitations": [
         "The feed names the affected products (for example Ranking and Serving) and carries Google's own incident wording; it does not name the ranking system involved, the cause or the strength of the effect.",
@@ -169,7 +169,7 @@
       ],
       "notes": "Incident records keep the dashboard's timeline of updates (created, when, status, text) so a pre-announcement, a rollout note and the completion notice stay distinguishable.",
       "lastRunOutcome": "connected",
-      "lastRunRecords": 13,
+      "lastRunRecords": 12,
       "consecutiveFailures": 0
     },
     {
@@ -186,8 +186,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
-      "lastSuccessfulCheck": "2026-12-26T19:07:50Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 64,
       "errors": [],
       "limitations": [
@@ -214,8 +214,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
-      "lastSuccessfulCheck": "2026-12-26T19:07:50Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 10,
       "errors": [],
       "limitations": [
@@ -297,15 +297,15 @@
       "parser": "patentDocuments",
       "robotsPolicy": "allowed",
       "access": "public",
-      "connectionStatus": "error",
-      "lastAttemptedCheck": "2026-12-27T12:31:29Z",
-      "lastSuccessfulCheck": "2026-12-27T12:00:38Z",
-      "discoveredRecords": 52,
+      "connectionStatus": "connected",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
+      "discoveredRecords": 85,
       "errors": [
-        "2026-12-27: HTTP 429 for US9576042B2",
-        "2026-12-27: HTTP 429 for US20140040271A1",
-        "2026-12-27: HTTP 429 for US10459952B2",
-        "2026-12-27: HTTP 429 for US20240320855A1"
+        "2026-12-31: HTTP 429 for discovered patent US20250252095A1",
+        "2026-12-31: HTTP 429 for discovered patent US10061817B1",
+        "2026-12-31: HTTP 429 for discovered patent WO2019099023A1",
+        "2026-12-31: HTTP 429 for discovered patent WO2020051425A1"
       ],
       "watch": [
         "US9916366B1",
@@ -401,7 +401,15 @@
         "US20240320855A1",
         "US10459952B2",
         "US20140040271A1",
-        "US9576042B2"
+        "US9576042B2",
+        "US9116957B1",
+        "US9483581B2",
+        "US9189526B1",
+        "US9262541B2",
+        "US9178933B1",
+        "US11188402B2",
+        "US20260252559A1",
+        "US9690847B2"
       ],
       "discovery": {
         "relation": "forwardReferences",
@@ -418,9 +426,9 @@
         "A patent is a mechanism an applicant chose to claim at a point in time. It does not show that the mechanism was deployed, that it still exists, or how much weight it would carry."
       ],
       "notes": "Watch numbers were chosen during the 2026-12-26 investigation and are re-verified here from the robots-permitted document pages: title, assignee, inventors, priority, filing and publication dates, abstract and the first claim. Since M5.2 the same pages also supply discovery: the forward-reference ('Cited By') rows that name Google are read as new watch numbers, each record keeping the citing document and the printed assignee in details.discoveredFrom. Every record is stored as suspected evidence about a described mechanism, never as proof of deployment.",
-      "lastRunOutcome": "error",
-      "lastRunRecords": 0,
-      "consecutiveFailures": 1
+      "lastRunOutcome": "connected",
+      "lastRunRecords": 85,
+      "consecutiveFailures": 0
     },
     {
       "id": "src-google-patents-query",
@@ -436,10 +444,11 @@
       "robotsPolicy": "disallowed",
       "access": "public",
       "connectionStatus": "blocked",
-      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
       "lastSuccessfulCheck": null,
       "discoveredRecords": 0,
       "errors": [
+        "2026-12-31: robots.txt still disallows /xhr/query (rule: /*); the endpoint was not requested",
         "2026-12-26: robots.txt still disallows /xhr/query (rule: /*); the endpoint was not requested"
       ],
       "limitations": [
@@ -491,8 +500,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
-      "lastSuccessfulCheck": "2026-12-26T19:07:50Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 97,
       "errors": [],
       "limitations": [
@@ -519,8 +528,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
-      "lastSuccessfulCheck": "2026-12-26T19:07:50Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 224,
       "errors": [],
       "limitations": [
@@ -547,8 +556,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T21:43:41Z",
-      "lastSuccessfulCheck": "2026-12-26T21:43:41Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 16,
       "errors": [],
       "limitations": [
@@ -575,8 +584,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T21:43:41Z",
-      "lastSuccessfulCheck": "2026-12-26T21:43:41Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 70,
       "errors": [],
       "limitations": [
@@ -655,8 +664,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T21:43:41Z",
-      "lastSuccessfulCheck": "2026-12-26T21:43:41Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 20,
       "errors": [],
       "limitations": [
@@ -685,8 +694,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T21:43:41Z",
-      "lastSuccessfulCheck": "2026-12-26T21:43:41Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 15,
       "errors": [],
       "limitations": [
@@ -714,8 +723,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T21:43:41Z",
-      "lastSuccessfulCheck": "2026-12-26T21:43:41Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 10,
       "errors": [],
       "limitations": [
@@ -743,8 +752,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T21:43:41Z",
-      "lastSuccessfulCheck": "2026-12-26T21:43:41Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 20,
       "errors": [],
       "limitations": [
@@ -772,8 +781,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T21:43:41Z",
-      "lastSuccessfulCheck": "2026-12-26T21:43:41Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 10,
       "errors": [],
       "limitations": [
@@ -801,8 +810,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T21:43:41Z",
-      "lastSuccessfulCheck": "2026-12-26T21:43:41Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 10,
       "errors": [],
       "limitations": [
@@ -830,8 +839,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T21:43:41Z",
-      "lastSuccessfulCheck": "2026-12-26T21:43:41Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 10,
       "errors": [],
       "limitations": [
@@ -884,8 +893,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-26T19:07:50Z",
-      "lastSuccessfulCheck": "2026-12-26T19:07:50Z",
+      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 24,
       "errors": [],
       "queries": [

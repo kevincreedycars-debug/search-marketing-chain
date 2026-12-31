@@ -10,16 +10,16 @@
     "src-openalex-works",
     "src-arxiv-api"
   ],
-  "updated": "2026-12-26",
-  "collectedAt": "2026-12-26T16:25:37Z",
+  "updated": "2026-12-31",
+  "collectedAt": "2026-12-31T14:06:05Z",
   "counts": {
-    "total": 24,
-    "unreviewed": 24,
+    "total": 30,
+    "unreviewed": 30,
     "reviewed": 0,
     "promoted": 0,
     "excluded": 0,
     "kinds": {
-      "paper": 24
+      "paper": 30
     }
   },
   "kindLimitations": {
@@ -85,7 +85,36 @@
         "query": "AI Overviews citation selection"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "rpap-w7210282379",
+      "repository": "research-papers",
+      "kind": "paper",
+      "sourceId": "src-openalex-works",
+      "title": "Cited or Invisible? A Multilingual, Multi-Platform Audit of Brand Citation in Generative Search",
+      "summary": "Generative search engines increasingly answer commercial questions directly, citing a handful of sources rather than returning a ranked list. Which businesses those systems cite is becoming consequential for market access, yet the question is mostly discussed through vendor marketing rather than measurement. We report two audits of brand citation across four generative answer surfaces (Google AI Overviews, Gemini with search grounding, Perplexity, and ChatGPT with web search) in six European languages. Prompts are authored natively in each language rather than translated, because translation measures the translator and not the market, and each is issued three times per platform. Study 1 cov…",
+      "url": "https://doi.org/10.5281/zenodo.22491737",
+      "publishedAt": "2026-09-06",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "openAlexId": "https://openalex.org/W7210282379",
+        "doi": "10.5281/zenodo.22491737",
+        "year": 2026,
+        "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+        "authors": [
+          "Muhammad Arshad"
+        ],
+        "authorCount": 1,
+        "type": "preprint",
+        "citedByCount": 2,
+        "abstractAvailable": true,
+        "query": "AI Overviews citation selection"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "rpap-w7204901972",
@@ -120,7 +149,7 @@
         "query": "generative engine optimization"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "rpap-w7171299142",
@@ -149,7 +178,7 @@
         "query": "AI Overviews citation selection"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "rpap-w7169212596",
@@ -173,12 +202,25 @@
         ],
         "authorCount": 1,
         "type": "preprint",
-        "citedByCount": 50,
+        "citedByCount": 54,
         "abstractAvailable": false,
         "query": "generative engine optimization"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31",
+      "revisions": [
+        {
+          "at": "2026-12-31",
+          "changes": {
+            "details.citedByCount": {
+              "from": "50",
+              "to": "54"
+            }
+          }
+        }
+      ],
+      "revisionCount": 1,
+      "lastChanged": "2026-12-31"
     },
     {
       "id": "rpap-w7238695079",
@@ -210,7 +252,7 @@
         "query": "AI Overviews citation selection"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "rpap-w7165665017",
@@ -240,7 +282,7 @@
         "query": "generative engine optimization"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "rpap-w7158006291",
@@ -271,7 +313,7 @@
         "query": "AI Overviews citation selection"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "rpap-w7134981048",
@@ -299,12 +341,25 @@
         ],
         "authorCount": 5,
         "type": "preprint",
-        "citedByCount": 21,
+        "citedByCount": 22,
         "abstractAvailable": true,
         "query": "generative engine optimization"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31",
+      "revisions": [
+        {
+          "at": "2026-12-31",
+          "changes": {
+            "details.citedByCount": {
+              "from": "21",
+              "to": "22"
+            }
+          }
+        }
+      ],
+      "revisionCount": 1,
+      "lastChanged": "2026-12-31"
     },
     {
       "id": "rpap-w4416779147",
@@ -332,12 +387,25 @@
         ],
         "authorCount": 5,
         "type": "preprint",
-        "citedByCount": 43,
+        "citedByCount": 46,
         "abstractAvailable": false,
         "query": "generative engine optimization"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31",
+      "revisions": [
+        {
+          "at": "2026-12-31",
+          "changes": {
+            "details.citedByCount": {
+              "from": "43",
+              "to": "46"
+            }
+          }
+        }
+      ],
+      "revisionCount": 1,
+      "lastChanged": "2026-12-31"
     },
     {
       "id": "rpap-w7138934733",
@@ -364,12 +432,25 @@
         ],
         "authorCount": 4,
         "type": "conference-paper",
-        "citedByCount": 30,
+        "citedByCount": 31,
         "abstractAvailable": true,
         "query": "AI Overviews citation selection"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31",
+      "revisions": [
+        {
+          "at": "2026-12-31",
+          "changes": {
+            "details.citedByCount": {
+              "from": "30",
+              "to": "31"
+            }
+          }
+        }
+      ],
+      "revisionCount": 1,
+      "lastChanged": "2026-12-31"
     },
     {
       "id": "rpap-w7162435857",
@@ -400,7 +481,36 @@
         "query": "generative engine optimization"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "rpap-w7168101247",
+      "repository": "research-papers",
+      "kind": "paper",
+      "sourceId": "src-openalex-works",
+      "title": "Optimizing for Citation, Not Clicks: The CITED Framework for Content Strategy in AI-Mediated Search",
+      "summary": "OpenAlex indexes no abstract for this work. Its title, venue, authors and identifiers are recorded as returned; read the paper itself for the method and the result.",
+      "url": "https://doi.org/10.2139/ssrn.6949699",
+      "publishedAt": "2026-01-01",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "openAlexId": "https://openalex.org/W7168101247",
+        "doi": "10.2139/ssrn.6949699",
+        "year": 2026,
+        "venue": "SSRN Electronic Journal",
+        "authors": [
+          "Avik Bal"
+        ],
+        "authorCount": 1,
+        "type": "preprint",
+        "citedByCount": 1,
+        "abstractAvailable": false,
+        "query": "AI Overviews citation selection"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "rpap-w4415086910",
@@ -457,12 +567,25 @@
         ],
         "authorCount": 4,
         "type": "preprint",
-        "citedByCount": 141,
+        "citedByCount": 145,
         "abstractAvailable": true,
         "query": "generative engine optimization"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31",
+      "revisions": [
+        {
+          "at": "2026-12-31",
+          "changes": {
+            "details.citedByCount": {
+              "from": "141",
+              "to": "145"
+            }
+          }
+        }
+      ],
+      "revisionCount": 1,
+      "lastChanged": "2026-12-31"
     },
     {
       "id": "rpap-w4404768314",
@@ -494,7 +617,7 @@
         "query": "large language model search result ranking"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "rpap-w4401943272",
@@ -530,7 +653,7 @@
         "query": "large language model search result ranking"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "rpap-w4401864200",
@@ -559,12 +682,56 @@
         ],
         "authorCount": 6,
         "type": "conference-paper",
-        "citedByCount": 614,
+        "citedByCount": 646,
         "abstractAvailable": true,
         "query": "generative engine optimization"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31",
+      "revisions": [
+        {
+          "at": "2026-12-31",
+          "changes": {
+            "details.citedByCount": {
+              "from": "614",
+              "to": "646"
+            }
+          }
+        }
+      ],
+      "revisionCount": 1,
+      "lastChanged": "2026-12-31"
+    },
+    {
+      "id": "rpap-w4390495451",
+      "repository": "research-papers",
+      "kind": "paper",
+      "sourceId": "src-openalex-works",
+      "title": "AI-enhanced adsorption modeling: Challenges, applications, and bibliographic analysis",
+      "summary": "OpenAlex indexes no abstract for this work. Its title, venue, authors and identifiers are recorded as returned; read the paper itself for the method and the result.",
+      "url": "https://doi.org/10.1016/j.jenvman.2023.119968",
+      "publishedAt": "2024-01-02",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "openAlexId": "https://openalex.org/W4390495451",
+        "doi": "10.1016/j.jenvman.2023.119968",
+        "year": 2024,
+        "venue": "Journal of Environmental Management",
+        "authors": [
+          "Sheetal Kumari",
+          "Jyoti Chowdhry",
+          "Manoj Chandra Garg"
+        ],
+        "authorCount": 3,
+        "type": "article",
+        "citedByCount": 82,
+        "abstractAvailable": false,
+        "query": "AI Overviews citation selection"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
     },
     {
       "id": "rpap-w4401043313",
@@ -639,6 +806,75 @@
       "lastSeen": "2026-12-26"
     },
     {
+      "id": "rpap-w4404783664",
+      "repository": "research-papers",
+      "kind": "paper",
+      "sourceId": "src-openalex-works",
+      "title": "Consolidating Ranking and Relevance Predictions of Large Language Models through Post-Processing",
+      "summary": "The powerful generative abilities of large language models (LLMs) show potential in generating relevance labels for search applications. Previous work has found that directly asking about relevancy, such as \"*How relevant is document A to query Q?*”, results in suboptimal ranking. Instead, the pairwise-ranking prompting (PRP) approach produces promising ranking performance through asking about pairwise comparisons, e.g., \"*Is document A more relevant than document B to query Q?*”. Thus, while LLMs are effective at their ranking ability, this is not reflected in their relevance label generation. In this work, we propose a post-processing method to consolidate the relevance labels generated b…",
+      "url": "https://doi.org/10.18653/v1/2024.emnlp-main.25",
+      "publishedAt": "2024-01-01",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "openAlexId": "https://openalex.org/W4404783664",
+        "doi": "10.18653/v1/2024.emnlp-main.25",
+        "year": 2024,
+        "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+        "authors": [
+          "Le Yan",
+          "Zhen Qin",
+          "Honglei Zhuang",
+          "Rolf Jagerman",
+          "Xuanhui Wang",
+          "Michael Bendersky",
+          "Harrie Oosterhuis"
+        ],
+        "authorCount": 7,
+        "type": "conference-paper",
+        "citedByCount": 28,
+        "abstractAvailable": true,
+        "query": "large language model search result ranking"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
+      "id": "rpap-w4391114255",
+      "repository": "research-papers",
+      "kind": "paper",
+      "sourceId": "src-openalex-works",
+      "title": "Large Search Model: Redefining Search Stack in the Era of LLMs",
+      "summary": "Modern search engines are built on a stack of different components, including query understanding, retrieval, multi-stage ranking, and question answering, among others. These components are often optimized and deployed independently. In this paper, we introduce a novel conceptual framework called large search model, which redefines the conventional search stack by unifying search tasks with one large language model (LLM). All tasks are formulated as autoregressive text generation problems, allowing for the customization of tasks through the use of natural language prompts. This proposed framework capitalizes on the strong language understanding and reasoning capabilities of LLMs, offering t…",
+      "url": "https://doi.org/10.1145/3642979.3643006",
+      "publishedAt": "2023-12-01",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "openAlexId": "https://openalex.org/W4391114255",
+        "doi": "10.1145/3642979.3643006",
+        "year": 2023,
+        "venue": "ACM SIGIR Forum",
+        "authors": [
+          "Liang Wang",
+          "Nan Yang",
+          "Xiaolong Huang",
+          "Linjun Yang",
+          "Rangan Majumder",
+          "Furu Wei"
+        ],
+        "authorCount": 6,
+        "type": "article",
+        "citedByCount": 43,
+        "abstractAvailable": true,
+        "query": "large language model search result ranking"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
+    },
+    {
       "id": "rpap-w4388481614",
       "repository": "research-papers",
       "kind": "paper",
@@ -696,12 +932,25 @@
         ],
         "authorCount": 4,
         "type": "preprint",
-        "citedByCount": 352,
+        "citedByCount": 354,
         "abstractAvailable": true,
         "query": "large language model search result ranking"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31",
+      "revisions": [
+        {
+          "at": "2026-12-31",
+          "changes": {
+            "details.citedByCount": {
+              "from": "352",
+              "to": "354"
+            }
+          }
+        }
+      ],
+      "revisionCount": 1,
+      "lastChanged": "2026-12-31"
     },
     {
       "id": "rpap-w4389523765",
@@ -732,12 +981,25 @@
         ],
         "authorCount": 8,
         "type": "conference-paper",
-        "citedByCount": 1329,
+        "citedByCount": 1342,
         "abstractAvailable": true,
         "query": "large language model search result ranking"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31",
+      "revisions": [
+        {
+          "at": "2026-12-31",
+          "changes": {
+            "details.citedByCount": {
+              "from": "1329",
+              "to": "1342"
+            }
+          }
+        }
+      ],
+      "revisionCount": 1,
+      "lastChanged": "2026-12-31"
     },
     {
       "id": "rpap-w3157353160",
@@ -800,12 +1062,58 @@
         ],
         "authorCount": 9,
         "type": "conference-paper",
-        "citedByCount": 94,
+        "citedByCount": 95,
         "abstractAvailable": true,
         "query": "large language model search result ranking"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-26"
+      "lastSeen": "2026-12-31",
+      "revisions": [
+        {
+          "at": "2026-12-31",
+          "changes": {
+            "details.citedByCount": {
+              "from": "94",
+              "to": "95"
+            }
+          }
+        }
+      ],
+      "revisionCount": 1,
+      "lastChanged": "2026-12-31"
+    },
+    {
+      "id": "rpap-w2133837166",
+      "repository": "research-papers",
+      "kind": "paper",
+      "sourceId": "src-openalex-works",
+      "title": "Language-model-based ranking for queries on RDF-graphs",
+      "summary": "The success of knowledge-sharing communities like Wikipedia and the advances in automatic information extraction from textual and Web sources have made it possible to build large \"knowledge repositories\" such as DBpedia, Freebase, and YAGO. These collections can be viewed as graphs of entities and relationships (ER graphs) and can be represented as a set of subject-property-object (SPO) triples in the Semantic-Web data model RDF. Queries can be expressed in the W3C-endorsed SPARQL language or by similarly designed graph-pattern search. However, exact-match query semantics often fall short of satisfying the users' needs by returning too many or too few results. Therefore, IR-style ranking mo…",
+      "url": "https://doi.org/10.1145/1645953.1646078",
+      "publishedAt": "2009-11-02",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "openAlexId": "https://openalex.org/W2133837166",
+        "doi": "10.1145/1645953.1646078",
+        "year": 2009,
+        "venue": "ACM International Conference on Information and Knowledge Management (CIKM)",
+        "authors": [
+          "Shady Elbassuoni",
+          "Maya Ramanath",
+          "Ralf Schenkel",
+          "Marcin Sydow",
+          "Gerhard Weikum"
+        ],
+        "authorCount": 5,
+        "type": "conference-paper",
+        "citedByCount": 102,
+        "abstractAvailable": true,
+        "query": "large language model search result ranking"
+      },
+      "firstSeen": "2026-12-31",
+      "lastSeen": "2026-12-31"
     }
   ]
 }
