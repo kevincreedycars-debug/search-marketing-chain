@@ -1,0 +1,175 @@
+name: Collect research sources
+
+# M5.1 — scheduled research collection.
+#
+# The cron job runs once a day and lets scripts/collect-sources.mjs decide what is due from
+# each source's collectionFrequency. workflow_dispatch is the manual refresh path: it forces
+# the run and can be narrowed to a single source id.
+#
+# A commit pushed with GITHUB_TOKEN does not trigger a GitHub Pages build, so the deploy job
+# asks for one explicitly and then verifies the live dashboard serves the new run.
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'Collect a single source id (blank = every due source)'
+        required: false
+        default: ''
+      force:
+        description: 'Ignore collectionFrequency (manual refresh)'
+        required: false
+        type: boolean
+        default: true
+      dry_run:
+        description: 'Report what would change without committing'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-research-sources
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Collect and commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      commit: ${{ steps.commit.outputs.commit }}
+      run_id: ${{ steps.commit.outputs.run_id }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate data before collection
+        run: npm run validate
+
+      - name: Collect sources
+        env:
+          SMC_TRIGGER: ${{ github.event_name }}
+          SMC_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ONLY: ${{ inputs.only }}
+          FORCE: ${{ inputs.force }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          ARGS=""
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            if [ -n "${ONLY}" ]; then
+              if ! printf '%s' "${ONLY}" | grep -Eq '^[a-z0-9-]+$'; then
+                echo "invalid source id: ${ONLY}" >&2
+                exit 1
+              fi
+              ARGS="${ARGS} --only=${ONLY}"
+            fi
+            if [ "${FORCE}" = "true" ]; then ARGS="${ARGS} --force"; fi
+            if [ "${DRY}" = "true" ]; then ARGS="${ARGS} --dry"; fi
+          fi
+          node scripts/collect-sources.mjs ${ARGS}
+
+      - name: Validate collected data
+        run: npm run validate
+
+      - name: Commit validated updates
+        id: commit
+        if: ${{ !inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          git config user.name "smc-research-bot"
+          git config user.email "smc-research-bot@users.noreply.github.com"
+          if git diff --quiet -- data && git diff --cached --quiet -- data; then
+            echo "nothing changed in data/"
+            echo "changed=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          git add data
+          git commit -m "Collect research sources (${GITHUB_EVENT_NAME}, $(date -u +%Y-%m-%d))"
+          git push origin HEAD:main
+          echo "changed=true" >> "${GITHUB_OUTPUT}"
+          echo "commit=$(git rev-parse HEAD)" >> "${GITHUB_OUTPUT}"
+          echo "run_id=$(node -e 'process.stdout.write(require("./data/research/collection-status.json").runs[0].runId)')" >> "${GITHUB_OUTPUT}"
+
+  deploy:
+    name: Rebuild and verify GitHub Pages
+    needs: collect
+    if: ${{ needs.collect.outputs.changed == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - name: Request a Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api -X POST "repos/${REPO}/pages/builds" --jq '"requested build for " + (.commit // "unknown")'
+
+      - name: Wait for the Pages build to finish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          COMMIT: ${{ needs.collect.outputs.commit }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 40); do
+            STATUS=$(gh api "repos/${REPO}/pages/builds/latest" --jq '.status + " " + (.commit // "")')
+            echo "attempt ${attempt}: ${STATUS}"
+            case "${STATUS}" in
+              "built ${COMMIT}")
+                echo "Pages build finished for ${COMMIT}"
+                exit 0
+                ;;
+              errored*)
+                echo "Pages build errored" >&2
+                exit 1
+                ;;
+            esac
+            sleep 15
+          done
+          echo "timed out waiting for the Pages build of ${COMMIT}" >&2
+          exit 1
+
+      - name: Verify the live dashboard serves the new run
+        env:
+          URL: https://kevincreedycars-debug.github.io/search-marketing-chain/data/research/collection-status.json
+          EXPECTED: ${{ needs.collect.outputs.run_id }}
+        run: |
+          set -euo pipefail
+          # The collector prepends one entry per run, so the live file must report the run id
+          # this workflow just committed. Pages can serve a cached copy for a short while, so
+          # the check retries before it fails.
+          for attempt in $(seq 1 20); do
+            BODY=$(curl -fsS -H 'Cache-Control: no-cache' "${URL}?t=$(date +%s)" || true)
+            if [ -n "${BODY}" ]; then
+              LIVE=$(printf '%s' "${BODY}" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);process.stdout.write(String((j.runs&&j.runs[0]&&j.runs[0].runId)||""))}catch{process.stdout.write("")}})')
+              echo "attempt ${attempt}: live newest run ${LIVE}"
+              if [ "${LIVE}" = "${EXPECTED}" ]; then
+                echo "live dashboard serves ${LIVE}" >> "${GITHUB_STEP_SUMMARY}"
+                exit 0
+              fi
+            else
+              echo "attempt ${attempt}: no response from ${URL}"
+            fi
+            sleep 15
+          done
+          echo "the live dashboard did not report run ${EXPECTED}" >&2
+          exit 1
