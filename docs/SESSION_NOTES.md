@@ -40,7 +40,9 @@ exactly as found: not stashed, discarded, reset or committed.
   `docs/CHANGELOG.md` and this file: the collection workflow was published on 2026-12-31 in `c84391a` and runs daily at
   05:17 UTC, so the `workflow` scope blocker is closed. Statements inside older milestone and session entries keep the
   wording of their date as history.
-- Committed and pushed as **`COMMIT_SHA_PLACEHOLDER`**; `git status -sb` confirmed the push.
+- Committed and pushed as **`7ad3d46129ba6f940306f28c3f9f7b22e752b3f0`** (ten documentation files, staged by name;
+  the uncommitted performance work was not staged), and confirmed with `git status -sb`. A short follow-up commit
+  records this SHA and the first scheduled run in these notes.
 
 ### Gotchas
 
