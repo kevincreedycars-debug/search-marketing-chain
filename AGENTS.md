@@ -9,9 +9,13 @@
 
 | Actor | Responsibility |
 | --- | --- |
-| **Astra** | Architecture, planning, research direction, evidence adjudication, quality assurance. |
+| **Dan (owner)** | Owns the project and makes the strategic decisions: direction, scope, priorities, risk and anything that goes public. |
+| **Claude (research lead)** | Architecture, planning, research direction, evidence adjudication, quality assurance and coordination — the responsibilities earlier documents list for Astra. |
 | **Implementation agent (Cline / DeepSeek)** | Implementation, testing, documentation, commits, deployment. |
 | **GitHub** | Permanent source of truth for code, chain data, validated research and project memory. |
+
+Mentions of Astra elsewhere in this repository are historical and are kept as written; the research-lead role above is
+Claude's (`docs/DECISIONS.md` D-032).
 
 ## First files to read every session
 
@@ -29,12 +33,30 @@ Load other documents only when relevant (`docs/ARCHITECTURE.md` for structure, `
 1. Review current project state.
 2. Check repository health (`git status --short --untracked-files=all`, `git branch --show-current`).
 3. Identify the active milestone in `docs/ACTIVE_MILESTONE.md`.
-4. Implement the assigned work.
-5. Validate the implementation (`npm run validate` and, when possible, a local preview).
-6. Update project memory (`CURRENT_STATE`, `CURRENT_TASK`, `ACTIVE_MILESTONE`, `SESSION_NOTES`, `CHANGELOG`).
-7. Commit and push completed milestones.
+4. **Check the hub** (below): read Project State, your inbox and your tasks, check dependencies and what others have in
+   progress, and acknowledge every unread message before starting work. Set the task `In progress` when you start it.
+5. Implement the assigned work.
+6. Validate the implementation (`npm run validate` and, when possible, a local preview).
+7. Update project memory (`CURRENT_STATE`, `CURRENT_TASK`, `ACTIVE_MILESTONE`, `SESSION_NOTES`, `CHANGELOG`).
+8. Commit and push completed milestones.
+9. **Record the result in the hub**: the commit SHA, the task status, your own agent status row and a `Handover` row
+   (current position, completed work, blockers, next actions).
 
 Preserve existing uncommitted user changes. Never rewrite history that has been pushed.
+
+## Communication hub
+
+- The owner keeps a **private communication hub** — a shared spreadsheet with tabs for project state, the task queue,
+  agent status, decisions, messages, the change log and handover — together with a small client program that lives
+  **outside this repository** on the owner's computer. The hub is private and its client is kept outside the repository:
+  no link, spreadsheet ID, file path or hub text is ever written into a file here, a commit message, a document, the
+  public site or the dashboard. The repository and the dashboard are public.
+- GitHub stays the source of truth for code, chain data, validated research and project memory; the hub is where
+  assignments, status and messages are coordinated. If the two disagree, check the repository and say so in the reply.
+- Write row data only, and only to your own task, status and message rows: never delete a row, never change an ID, and
+  never put a credential, a client name or client data in the hub. Report only what you ran and saw; record a failure
+  rather than smoothing it over.
+- Prompts are still pasted by the owner: there is no automatic dispatch yet.
 
 ## Current design mandate (v0.3.2, 2026-12-23)
 
@@ -148,8 +170,11 @@ Preserve existing uncommitted user changes. Never rewrite history that has been 
 - **`totals.sources` drift is a warning.** It is the registry size at the newest run, so registering a source makes it
   smaller than the registry until the next collect; the validator only errors when it is larger
   (`docs/DECISIONS.md` D-014).
-- **The workflow file is still not on GitHub** (owner action: `gh auth refresh -h github.com -s workflow`). Until it
-  lands, collection is run locally with `npm run collect`, and the run log grows only from those local runs.
+- **The workflow is published** (2026-12-31, commit `c84391a`): `.github/workflows/collect-sources.yml` is on `main`
+  and runs in GitHub Actions, daily at 05:17 UTC, committing the changed research files itself and requesting the Pages
+  rebuild. The earlier blocker — the `gh` token carried no `workflow` scope — is closed. Its first run was the manual
+  dispatch `run-20261231T140605Z`, which committed 51 new records as `7f7464f`. Collection is no longer local-only: the
+  run log now grows from the scheduled runs too, and `npm run collect` remains the way to collect on demand here.
 
 ## Current SMC Research Papers mandate (M5.3, 2026-12-27)
 

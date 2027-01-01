@@ -1,6 +1,31 @@
 # CURRENT TASK
 
-## Task
+## Task — TASK-0008: the operating model, the hub and the published collection workflow (2027-01-01)
+
+Documentation only: no application code, no data file, no dashboard change. Assigned to the implementation agent
+through the owner's private communication hub (D-032).
+
+### Definition of done
+
+- `AGENTS.md`: the role table names **Dan** as owner and strategic decision-maker and **Claude** as the research lead
+  (the responsibilities earlier documents list for Astra), keeps the implementation-agent row, and one line says that
+  older mentions of Astra are historical. A **Communication hub** section and the session sequence record the
+  start-of-session inbox and task check (acknowledge before working) and the end-of-session record of the commit SHA,
+  task status, agent status and handover.
+- `.clinerules/00-session-workflow.md`: the same rule in the file every session reads.
+- `docs/DECISIONS.md` **D-032**: the new roles, which source of truth is which, why the hub stays out of the public
+  site and that prompts are still pasted by hand.
+- The session documents and `docs/CHANGELOG.md` updated, and the statements that the collection workflow is not on
+  GitHub corrected: it was published on 2026-12-31 in commit `c84391a` and runs daily at 05:17 UTC.
+- `npm run validate` PASS; `git diff` checked for any spreadsheet ID, link, key path or hub text; staged by name (never
+  `git add -A`), committed, pushed, and confirmed with `git status -sb`.
+
+### Not in this task
+
+- No dashboard coordination feature, no automatic dispatch, no Milestone 2, and no Milestone 12: the uncommitted
+  performance prototype in the working tree was left exactly as found.
+
+## Previous task — Milestone 11 (delivered 2026-12-28)
 
 Milestone 11 — Controlled Optimisation Implementation, Approval and Verification (2026-12-28). The owner accepted
 Milestone 10 and asked to extend the operational audit engine into a controlled optimisation system: propose, approve,

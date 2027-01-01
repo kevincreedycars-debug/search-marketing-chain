@@ -1,6 +1,6 @@
 # CURRENT STATE — Search Marketing Engine
 
-Last updated: 2026-12-28
+Last updated: 2027-01-01
 
 ## Repository
 
@@ -11,6 +11,35 @@ Last updated: 2026-12-28
 - Stack: static HTML + CSS + native ES modules, no build step, no runtime dependencies.
 - **Brand since M7: the Search Marketing Engine** (the repository, the Pages URL and the storage-key prefix `smc`
   keep their names; the *Search Marketing Chain* is the optimisation chain inside the Engine).
+
+## TASK-0008 — the operating model, the hub and the published collection workflow (2027-01-01)
+
+- **Roles** (D-032): Dan owns the project and makes the strategic decisions; **Claude is the research lead** —
+  architecture, planning, research direction, evidence adjudication, quality assurance and coordination — and takes
+  over the responsibilities earlier documents list for Astra (those mentions are historical and are left as written);
+  the implementation agent (Cline / DeepSeek) implements, tests, documents, commits and deploys; GitHub stays the source
+  of truth for code, chain data, validated research and project memory.
+- **The communication hub.** The owner keeps a private hub — a shared spreadsheet (project state, task queue, agent
+  status, decisions, messages, change log, handover) plus a client program kept outside this repository on the owner's
+  computer. It is the source of truth for assignments, status and messages; GitHub remains the source of truth for the
+  work. Nothing about it — no link, ID, path, credential or hub text — is committed, rendered or served here, and no
+  dashboard coordination feature exists. Every session now checks the hub's inbox and tasks at the start and records
+  the commit SHA, task status, agent status and a handover there at the end (`AGENTS.md`,
+  `.clinerules/00-session-workflow.md`). Prompts are still pasted by the owner: there is no automatic dispatch.
+- **The collection workflow is published** (2026-12-31, commit `c84391a`): `.github/workflows/collect-sources.yml` is on
+  `main` and runs in GitHub Actions daily at 05:17 UTC, committing the changed research files itself and requesting the
+  Pages rebuild. The earlier blocker — the `gh` token carried no `workflow` scope — is closed. Its first run, the manual
+  dispatch `run-20261231T140605Z`, committed 51 new records as `7f7464f`, and the first **scheduled** run fired on its
+  own on 2027-01-01 (`run-20270101T134541Z`, 9 sources connected, 1 failed, 7 not due), adding 5 records as `e3d6049`,
+  the newest commit on `main`; the run log holds 8 runs. Earlier statements in this file that the workflow file is
+  untracked or needs the `workflow` scope are superseded.
+- **The working tree on the owner's machine is not clean**: an uncommitted performance prototype (modified
+  `package.json` and `scripts/validate-data.mjs`, plus untracked `assets/js/performance-rules.js`,
+  `data/performance-demo.json`, `data/performance-registry.json`, `scripts/build-performance-demo.mjs`,
+  `scripts/performance-import.mjs`, `scripts/test-performance-rules.mjs`, `scripts/fixtures/performance/` and
+  `perf-readings.txt`). None of it is on `main` and none of it was committed with this documentation change.
+- **Nothing else changed**: no chain, node `status`, evidence record, `research-register.json` entry, task, paper,
+  experiment, dashboard view or data file. Milestone 2 stays paused.
 
 ## Milestone 11 — Controlled Optimisation Implementation, Approval and Verification (2026-12-28)
 

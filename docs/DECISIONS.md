@@ -803,3 +803,37 @@ have let the engine propose changes to a judgement call or against an intentiona
 `data/website-audit-demo.json` was regenerated (30 findings: 8 failed, 8 observed, 3 passed, 11 blocked; 16 tasks) and
 now also carries the synthetic change lifecycle. The M10 unit and crawl suites were updated to the new counts.
 
+## D-032 — Operating model: Dan owns, Claude leads research, GitHub holds the work, a private hub coordinates (2027-01-01)
+
+**Decision:** write the way the project is run into the repository, and keep the coordination tool outside it.
+
+- **Roles.** Dan owns the project and makes the strategic decisions. **Claude is the research lead** — architecture,
+  planning, research direction, evidence adjudication, quality assurance and coordination — and takes over the
+  responsibilities earlier documents list for Astra. The implementation agent implements, tests, documents, commits and
+  deploys. GitHub remains the permanent source of truth for code, chain data, validated research and project memory.
+  Older mentions of Astra are historical and are left as written rather than rewritten.
+- **Two sources of truth, each with its own job.** GitHub is the source of truth for the *work*: code, chain data,
+  validated research, decisions and project memory. The private communication hub — a shared spreadsheet holding project
+  state, the task queue, agent status, decisions, messages, the change log and handover — is the source of truth for
+  *assignments, status and messages*. Where the two disagree, the repository is checked and the difference reported.
+- **The hub stays out of the repository and off the public site.** The hub is private: its client program lives outside
+  this repository on the owner's computer, and no link, spreadsheet ID, file path, credential or hub text is committed
+  here, rendered by the dashboard or served by GitHub Pages. The repository and the dashboard are public, so a
+  coordination view on the dashboard would publish private coordination; no such feature has been agreed and none is
+  added. Hub writes are row data only — the agent's own task, status and message rows — never a deleted row, a changed
+  ID, a credential, a client name or client data.
+- **Session bookkeeping is part of the workflow.** Every session starts by reading Project State, the inbox and the
+  tasks in the hub and acknowledging unread messages before working; every session ends by recording the commit SHA, the
+  task status, the agent status row and a handover row, beside the repository's own `npm run validate` and memory
+  document updates.
+- **Prompts are still pasted by hand.** There is no automatic dispatch, no queue runner and no service: the owner pastes
+  the assignment, as before. The hub adds a durable record of what was asked and answered, not a scheduler.
+
+**Why:** the work is now shared between the owner, Claude and the implementation agent between sessions, so roles,
+hand-off and the boundary between the public repository and private coordination had to be written down where every
+agent reads them — in `AGENTS.md` and `.clinerules/00-session-workflow.md` — instead of living in a chat.
+
+**Consequence:** the role table and the session sequence name the owner, Claude and the hub. No application code, data
+file, chain, node `status`, evidence record or `research-register.json` entry is affected, and no private text or
+credential enters the repository. The hub is a communication channel, never evidence.
+

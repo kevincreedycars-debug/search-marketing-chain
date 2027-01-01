@@ -208,11 +208,14 @@ cooldown clears.
 Next, only on direction — **the research programme itself**: Astra works a packet's three prompts in order, the
 answers are imported (`imports.mjs`, then `progress -- derive --apply`) and the stage on `#/research-progress`
 advances from the artefacts. A human visual pass over the two monitoring views and the first SMC paper are the only
-M5.5 follow-ups; patent collection and the `workflow` scope stay independent.
+M5.5 follow-ups; patent collection stays independent.
 
-Not yet landed: `.github/workflows/collect-sources.yml` (owner action: `gh auth refresh -h github.com -s workflow`, then
-commit and push the untracked file) — until then the daily schedule does not exist and the run log only grows from local
-`npm run collect` runs.
+**Landed on 2026-12-31:** `.github/workflows/collect-sources.yml` was published in `c84391a` once the `workflow` scope
+was granted. The schedule now exists: it runs daily at 05:17 UTC and on `workflow_dispatch`, commits its own results to
+`main` and requests the Pages rebuild. Its first run, the manual dispatch `run-20261231T140605Z`, added 51 records and
+committed them as `7f7464f`; the schedule fired on its own on 2027-01-01 (`run-20270101T134541Z`, +5 records, committed
+as `e3d6049`). Local `npm run collect` runs still work and write to the same run log. Statements further
+down this file that the workflow file is untracked describe the position before that date and are superseded.
 
 Open owner items carried from M5.3:
 

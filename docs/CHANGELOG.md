@@ -1,5 +1,45 @@
 # CHANGELOG
 
+## 2027-01-01 — Operating model written down; collection workflow statements corrected
+
+Documentation only: no application code, data file, chain, node `status`, evidence record, `research-register.json`
+entry or dashboard view changed. No new dependency.
+
+### Added
+
+- **`docs/DECISIONS.md` D-032 — the operating model.** Dan owns the project and makes the strategic decisions; Claude is
+  the research lead (architecture, planning, research direction, evidence adjudication, quality assurance and
+  coordination) and takes over the responsibilities earlier documents list for Astra, whose remaining mentions are
+  historical; the implementation agent implements, tests, documents, commits and deploys; GitHub stays the source of
+  truth for code, chain data, validated research and project memory. A private communication hub — outside this
+  repository, on the owner's computer — is the source of truth for assignments, status and messages, and no link, ID,
+  path, credential or hub text is committed, rendered or served here. Prompts are still pasted by the owner: there is no
+  automatic dispatch, and no dashboard coordination view was added.
+- **A "Communication hub" section in `AGENTS.md` and `.clinerules/00-session-workflow.md`**, with the session sequence
+  extended: at the start, read the hub's project state, inbox and tasks and acknowledge unread messages before working;
+  at the end, record the commit SHA, the task status, the agent status row and a handover row beside `npm run validate`
+  and the memory-document updates.
+
+### Changed
+
+- **The role table in `AGENTS.md`** now names Dan as owner and Claude as research lead instead of Astra, with a note
+  that older Astra mentions are historical. The implementation-agent and GitHub rows are unchanged.
+- **The blocker statements about the collection workflow are corrected.** `.github/workflows/collect-sources.yml` was
+  published on 2026-12-31 in `c84391a`, runs in GitHub Actions daily at 05:17 UTC, committed its first run's 51 records
+  as `7f7464f`, and fired on its own for the first time on 2027-01-01 (`run-20270101T134541Z`, +5 records, committed as
+  `e3d6049`; 8 runs in the log); the `workflow` scope blocker is closed. Corrected in `AGENTS.md`, `README.md`,
+  `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`, `docs/ACTIVE_MILESTONE.md`, `docs/NEXT_STEPS.md` and
+  `docs/SESSION_NOTES.md`; older milestone sections elsewhere keep the wording of their date as history.
+- **Memory documents** refreshed: `CURRENT_STATE.md` gains a TASK-0008 section and the new date, `CURRENT_TASK.md`
+  carries TASK-0008 with Milestone 11 moved to "Previous task", `ACTIVE_MILESTONE.md` gains a dated position note and
+  the corrected blocker, and `SESSION_NOTES.md` records the session, its validation and its open items.
+
+### Known, not fixed here
+
+- The working tree on the owner's machine carries an uncommitted performance prototype (modified `package.json` and
+  `scripts/validate-data.mjs`, untracked `assets/js/performance-rules.js`, `data/performance-demo.json`,
+  `data/performance-registry.json` and their scripts and fixtures). It is not on `main` and was not touched.
+
 ## 2026-12-28 — Milestone 11: the controlled optimisation implementation, approval and verification engine
 
 ### Added

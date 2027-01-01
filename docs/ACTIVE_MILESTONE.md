@@ -12,6 +12,15 @@ Milestone 11 — Controlled Optimisation Implementation, Approval and Verificati
 *Milestones 5, 6, 7, 8, 9 and 10 and the local Knowledge Base (KB1) are complete; the research programme R1 is
 delivered. Milestone 2 (evidence adjudication) remains paused. Milestone 12 (measurement) is not started.*
 
+*Position on 2027-01-01: `main` at `e3d6049`, the first **scheduled** collection run (`run-20270101T134541Z`, +5
+records, 8 runs in the log), after `c84391a` published `.github/workflows/collect-sources.yml` and the manual dispatch
+`run-20261231T140605Z` added 51 records as `7f7464f`. No milestone is open — Milestone 11 is delivered and Milestone 12
+is not started. The session of that date was documentation only: TASK-0008 wrote the operating model (D-032) into
+`AGENTS.md` and `.clinerules/00-session-workflow.md` and corrected the statements that the collection workflow is not on
+GitHub. An uncommitted performance prototype (modified `package.json` and `scripts/validate-data.mjs`, untracked
+`assets/js/performance-rules.js`, `data/performance-demo.json`, `data/performance-registry.json` and their scripts and
+fixtures) sits in the working tree on the owner's machine and is not on `main`.*
+
 ## Status
 
 Delivered (2026-12-28) — **M11 (Controlled Optimisation Implementation, Approval and Verification)** is code-complete,
@@ -1041,8 +1050,8 @@ The M5.3 work is in `e43f502`: the new `assets/js/research-papers.js`, `assets/j
 `assets/js/research-triage.js`, `data/research/smc-paper-templates.json`, `data/research/smc-research-papers.json`, the
 `assets/js/app.js` / `data.js` / `app.css` / `index.html` / `scripts/validate-data.mjs` changes, the collector's patent
 and leak data updates, and the project memory docs.
-One **untracked** file remains: `.github/workflows/collect-sources.yml` — complete and waiting for a `workflow`-scoped
-credential (see Blockers). No chain file, `data/master-optimisation.json`, `data/evidence.json` or
+The one file that was untracked then, `.github/workflows/collect-sources.yml`, was published on 2026-12-31 in
+`c84391a` (see Blockers). No chain file, `data/master-optimisation.json`, `data/evidence.json` or
 `data/research/research-register.json` was touched. The CDP harnesses (`screenshots/tmp/cdp-m51.mjs`,
 `cdp-m51-mobile.mjs`, `cdp-m52.mjs`, `cdp-m53.mjs`, `cdp-repo*.mjs`) and the `test-*.mjs` unit checks are verification
 scripts, not shipped code, and `screenshots/tmp/` is gitignored.
@@ -1053,15 +1062,12 @@ scripts, not shipped code, and `screenshots/tmp/` is gitignored.
   that has never been read against a live property, and `persistence.privateBackend.available` is `false`. Nothing in
   M9 is blocked from being delivered; the next step (a `read-verified` connector, or a private website store) needs the
   owner to authorise a credential of their own or a Supabase project. No account was created and no paid service used.
-- **The M5.1 workflow file is not on GitHub (owner action).** `.github/workflows/collect-sources.yml` is complete in
-  the working tree (untracked), but GitHub rejects the push: `refusing to allow an OAuth App to create or update
-  workflow ... without 'workflow' scope`. The `gh` token for `kevincreedycars-debug` carries only `gist`, `read:org`,
-  `repo`; three `gh auth refresh -h github.com -s workflow` attempts expired before the **Authorize github**
-  confirmation page was approved, and there is no SSH key here. Because an unpushable ancestor blocks every later
-  commit, the workflow commit was unwound with `git reset --soft 18f7153`. Fix: approve the refresh (or paste the file
-  through the GitHub web UI, or log in with a classic PAT carrying `workflow`), then
-  `git add .github/workflows/collect-sources.yml && git commit -m "Milestone 5.1: daily collection workflow" && git push origin main`.
-  Until then the daily schedule does not exist and the run log only grows from a local `npm run collect`.
+- **The M5.1 workflow blocker is closed (2026-12-31).** The `workflow` scope was granted, and
+  `.github/workflows/collect-sources.yml` was published in `c84391a`; it runs in GitHub Actions daily at 05:17 UTC and
+  on `workflow_dispatch` (`only`, `force`, `dry_run`), committing the changed research files itself and requesting the
+  Pages rebuild. Its first run, `run-20261231T140605Z` (manual dispatch), added 51 records and committed them as
+  `7f7464f`, the newest commit on `main`. Statements in older sections of the docs that the workflow file is not on
+  GitHub or needs a login permission describe the position before that date and are superseded.
 - Known permanent source failures (not blockers): Search Engine Land 403 (both leak reports), the Google Patents
   site-search endpoint (robots `Disallow: /*`), the arXiv API (blocked), the Google Patents Public Data set
   (registered, not configured) and the SparkToro leak article 404 (manual entry). The Bing Webmaster blog feed that
@@ -1129,11 +1135,10 @@ it for real. Concretely, in order:
      function for any write) → the store interface already exists (`STORE_INTERFACE`), so nothing in the engine changes.
 3. **Screaming Frog exports** can be audited now: `npm run audit -- import-sf --website <id> --internal
    internal-all.csv [--links all-inlinks.csv]`. Only the Internal: All and All Inlinks layouts are tested.
-4. **Milestone 11 is not started.** Await the owner's direction; do not resume Astra research or Milestone 2 (evidence
-   adjudication) without an explicit instruction.
+4. **Milestone 11 was delivered on 2026-12-28** (see above); Milestone 12 is not started. Await the owner's direction;
+   do not resume Astra research or Milestone 2 (evidence adjudication) without an explicit instruction.
 
-Owner items carried, unchanged and blocking nothing: the `workflow` scope for `.github/workflows/collect-sources.yml`;
-the patent throttle (wait hours before another
+Owner items carried, unchanged and blocking nothing: the patent throttle (wait hours before another
 `node scripts/collect-sources.mjs --only=src-google-patents-document-pages`, raise `SMC_POLITE_DELAY_MS` if it still
 throttles); the SparkToro leak record (article 404, source stays manual); the first SMC paper (the owner commits it or
 imports it with `imports.mjs paper --apply`); a human visual pass over `#/websites`, `#/website-audits` and the two
@@ -1142,4 +1147,4 @@ applied.
 
 ## Last Updated
 
-2026-12-28
+2027-01-01

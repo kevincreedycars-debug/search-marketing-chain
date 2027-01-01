@@ -188,8 +188,9 @@ docs/, .clinerules/, AGENTS.md  project memory and development harness
 - `.github/workflows/collect-sources.yml` runs the collector daily at 05:17 UTC and on demand (`workflow_dispatch`
   inputs: `only`, `force`, `dry_run`). It validates the data, collects, validates again, commits and pushes to `main`,
   then asks GitHub Pages to rebuild and polls the live `collection-status.json` until the new `runId` is served.
-  **The workflow file is not on GitHub yet** — the pushing token lacks the `workflow` scope — so until it is added the
-  run log grows only from local `npm run collect` runs.
+  The file was published on 2026-12-31 (commit `c84391a`); its first run, the manual dispatch `run-20261231T140605Z`,
+  committed 51 new records as `7f7464f`, and the schedule fired on its own on 2027-01-01 (`run-20270101T134541Z`, +5
+  records). Local `npm run collect` runs stay available and write to the same log.
 - Each run is logged in `data/research/collection-status.json` (newest first, capped at 30): trigger, timings,
   sources attempted/connected/failed, robots check-only count, records added or revised per repository and the
   failure messages. Each source also carries `lastRunOutcome`, `lastRunRecords` and `consecutiveFailures` in

@@ -1,5 +1,69 @@
 # SESSION NOTES
 
+## 2027-01-01 — TASK-0002 (hub connection) and TASK-0008: the operating model written down
+
+### Recovered position
+
+`main` was at `7f7464fe4b6c177bc8932ae1598b6f616b7efa85` when the session started ("Collect research sources
+(workflow_dispatch, 2026-12-31)", 2026-12-31T14:11:26Z), in sync with `origin/main` after `git fetch origin` and
+`git status -sb`. While this session worked, the first **scheduled** collection run landed on its own, and
+`git pull --ff-only` fast-forwarded to **`e3d6049b62367ace73ecebe29e8c4b9af4ed7d75`** ("Collect research sources
+(schedule, 2027-01-01)", 2027-01-01T13:45:45Z) — the HEAD recorded here. The daily collection workflow
+`.github/workflows/collect-sources.yml` is published (`c84391a`, 2026-12-31T13:59:52Z); its first run, the manual
+dispatch `run-20261231T140605Z`, committed 51 records as `7f7464f`, and the scheduled run `run-20270101T134541Z`
+added 5 records (9 sources connected, 1 failed, 7 not due). The run log holds 8 runs. The working tree is **not**
+clean: an uncommitted performance prototype (`package.json` and
+`scripts/validate-data.mjs` modified; `assets/js/performance-rules.js`, `data/performance-demo.json`,
+`data/performance-registry.json`, `scripts/build-performance-demo.mjs`, `scripts/performance-import.mjs`,
+`scripts/test-performance-rules.mjs`, `scripts/fixtures/performance/` and `perf-readings.txt` untracked). It was left
+exactly as found: not stashed, discarded, reset or committed.
+
+### Done
+
+- **TASK-0002 — connected to the owner's private communication hub.** Read its configuration, project state, task
+  queue, decisions, agent status, messages, change log and handover; acknowledged the unread message addressed to this
+  agent before working; replied with the branch, HEAD, working-tree state, the validator and suite results and the five
+  differences found; updated the agent status row and added a handover row; set the task to `In review` for Claude.
+- **Validation** (run with the uncommitted performance work in the tree, so it is not the committed validator):
+  `npm run validate` PASS (0 errors, 1 known warning); `test:modules` 32, `test:websites` 58, `test:audit` 43,
+  `test:crawl` 71, `test:changes` 73, `test:lifecycle` 47, `test:bridge` 12 — 336 checks, all passing.
+  `test:performance` was not run: it belongs to the uncommitted work.
+- **TASK-0008 — the operating model** (`docs/DECISIONS.md` D-032): in `AGENTS.md` the role table now names Dan as
+  owner and strategic decision-maker and Claude as research lead (the responsibilities earlier documents list for
+  Astra; the implementation-agent row is unchanged and one line says older mentions of Astra are historical), and a
+  **Communication hub** section plus the session sequence state the start-of-session check of the hub's inbox and tasks
+  (acknowledge before working) and the end-of-session record of the commit SHA, task status, agent status and handover.
+  `.clinerules/00-session-workflow.md` carries the same rules for every session. The hub is private and its client is
+  kept outside the repository: no link, spreadsheet ID or path is written here.
+- **Stale workflow statements corrected** in `AGENTS.md`, `README.md` (§ Automated collection),
+  `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`, `docs/ACTIVE_MILESTONE.md`, `docs/NEXT_STEPS.md`,
+  `docs/CHANGELOG.md` and this file: the collection workflow was published on 2026-12-31 in `c84391a` and runs daily at
+  05:17 UTC, so the `workflow` scope blocker is closed. Statements inside older milestone and session entries keep the
+  wording of their date as history.
+- Committed and pushed as **`COMMIT_SHA_PLACEHOLDER`**; `git status -sb` confirmed the push.
+
+### Gotchas
+
+- Two hub writes run in parallel race on the read-back verification (`does not match what was written`). Run hub
+  updates strictly one at a time and re-read the row before retrying.
+- `git log` without `--no-pager` hangs the PowerShell terminal here; use `git --no-pager`.
+- PowerShell `Set-Content` mangles UTF-8, so these documents were edited with the editor tool, never rewritten by shell.
+
+### Not touched
+
+- No chain, node `status`, evidence record, `research-register.json` entry, task, paper, experiment, data file or
+  dashboard view; no dashboard coordination feature; no automatic dispatch; no paid service and no new dependency.
+  Milestone 2 stays paused and Milestone 12 was not started.
+
+### Open items
+
+- Carried, unchanged: the first real target domain for an audit; a certified connector read test; the first SMC paper;
+  a human visual pass over `#/websites`, `#/website-audits` and the two monitoring views; the patent throttle. The
+  `workflow` scope item is closed (2026-12-31).
+- The older milestone and session entries in `docs/ACTIVE_MILESTONE.md`, `docs/CURRENT_STATE.md`, `docs/CURRENT_TASK.md`
+  and `docs/NEXT_STEPS.md` still describe the state of their own date; the dated position note at the top of
+  `docs/ACTIVE_MILESTONE.md` and the newest sections of the other files are the live summary.
+
 ## 2026-12-28 — Milestone 11: the controlled implementation, approval and verification engine
 
 ### What was done
