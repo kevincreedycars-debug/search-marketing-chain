@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "description": "Central source registry for the Search Marketing Chain research engine. Every automated or owner-submitted source is declared here with its repository, collection method, access rules and measured connection status. Connection status is written by scripts/collect-sources.mjs from a real fetch result: a source is never marked connected because its URL is listed.",
   "repositories": [
     {
@@ -158,8 +158,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
-      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
+      "lastAttemptedCheck": "2027-01-01T13:45:41Z",
+      "lastSuccessfulCheck": "2027-01-01T13:45:41Z",
       "discoveredRecords": 12,
       "errors": [],
       "limitations": [
@@ -186,8 +186,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
-      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
+      "lastAttemptedCheck": "2027-01-01T13:45:41Z",
+      "lastSuccessfulCheck": "2027-01-01T13:45:41Z",
       "discoveredRecords": 64,
       "errors": [],
       "limitations": [
@@ -214,8 +214,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
-      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
+      "lastAttemptedCheck": "2027-01-01T13:45:41Z",
+      "lastSuccessfulCheck": "2027-01-01T13:45:41Z",
       "discoveredRecords": 10,
       "errors": [],
       "limitations": [
@@ -664,8 +664,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
-      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
+      "lastAttemptedCheck": "2027-01-01T13:45:41Z",
+      "lastSuccessfulCheck": "2027-01-01T13:45:41Z",
       "discoveredRecords": 20,
       "errors": [],
       "limitations": [
@@ -694,8 +694,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
-      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
+      "lastAttemptedCheck": "2027-01-01T13:45:41Z",
+      "lastSuccessfulCheck": "2027-01-01T13:45:41Z",
       "discoveredRecords": 15,
       "errors": [],
       "limitations": [
@@ -723,8 +723,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
-      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
+      "lastAttemptedCheck": "2027-01-01T13:45:41Z",
+      "lastSuccessfulCheck": "2027-01-01T13:45:41Z",
       "discoveredRecords": 10,
       "errors": [],
       "limitations": [
@@ -752,8 +752,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
-      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
+      "lastAttemptedCheck": "2027-01-01T13:45:41Z",
+      "lastSuccessfulCheck": "2027-01-01T13:45:41Z",
       "discoveredRecords": 20,
       "errors": [],
       "limitations": [
@@ -780,20 +780,22 @@
       "idPrefix": "ind-wordstream",
       "robotsPolicy": "allowed",
       "access": "public",
-      "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
+      "connectionStatus": "error",
+      "lastAttemptedCheck": "2027-01-01T13:45:41Z",
       "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
       "discoveredRecords": 10,
-      "errors": [],
+      "errors": [
+        "2027-01-01: the publication feed parsed but contained no items"
+      ],
       "limitations": [
         "The feed carries the publisher's most recent items only (10 when probed on 2026-12-26); an article that drops out of the feed is not backfilled.",
         "This is a vendor blog whose audience is advertisers and small businesses. Much of it is practical guidance rather than reporting on how search systems work.",
         "The feed's item descriptions end with the publisher's own \"The post … appeared first on WordStream.\" footer, which stays in the stored summary rather than being edited out; the item guids are not permalinks, so the collector reads the link element."
       ],
       "notes": "Registered in M5.2. RSS 2.0; the 2026-12-26 probe found 10 items, the newest dated 2026-12-21.",
-      "lastRunOutcome": "connected",
-      "lastRunRecords": 10,
-      "consecutiveFailures": 0
+      "lastRunOutcome": "error",
+      "lastRunRecords": 0,
+      "consecutiveFailures": 1
     },
     {
       "id": "src-bing-webmaster-blog",
@@ -810,8 +812,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
-      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
+      "lastAttemptedCheck": "2027-01-01T13:45:41Z",
+      "lastSuccessfulCheck": "2027-01-01T13:45:41Z",
       "discoveredRecords": 10,
       "errors": [],
       "limitations": [
@@ -839,8 +841,8 @@
       "robotsPolicy": "allowed",
       "access": "public",
       "connectionStatus": "connected",
-      "lastAttemptedCheck": "2026-12-31T14:06:05Z",
-      "lastSuccessfulCheck": "2026-12-31T14:06:05Z",
+      "lastAttemptedCheck": "2027-01-01T13:45:41Z",
+      "lastSuccessfulCheck": "2027-01-01T13:45:41Z",
       "discoveredRecords": 10,
       "errors": [],
       "limitations": [
