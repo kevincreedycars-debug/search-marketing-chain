@@ -15,16 +15,16 @@
     "src-bing-webmaster-blog",
     "src-moz-blog-feed"
   ],
-  "updated": "2027-01-01",
-  "collectedAt": "2027-01-01T13:45:41Z",
+  "updated": "2027-01-02",
+  "collectedAt": "2027-01-02T12:22:30Z",
   "counts": {
-    "total": 136,
-    "unreviewed": 136,
+    "total": 137,
+    "unreviewed": 137,
     "reviewed": 0,
     "promoted": 0,
     "excluded": 0,
     "kinds": {
-      "industry-post": 136
+      "industry-post": 137
     }
   },
   "kindLimitations": {
@@ -53,7 +53,7 @@
         "publishedRaw": "Fri, 01 Jan 2027 13:00:24 +0000"
       },
       "firstSeen": "2027-01-01",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-google-john-mueller-new-years-day-42883-html",
@@ -75,7 +75,29 @@
         "publishedRaw": "Fri, 01 Jan 2027 06:35:00 -0500"
       },
       "firstSeen": "2027-01-01",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
+    },
+    {
+      "id": "ind-srt-video-01-01-2027-42882-html",
+      "repository": "industry-news",
+      "kind": "industry-post",
+      "sourceId": "src-seroundtable-feed",
+      "title": "Search News Buzz Video Recap: New Year Edition: Tools For SEO, AI Content Removal, LinkedIn Hit, SEO, PPC, Google, ChatGPT & More",
+      "summary": "In the 2027 New Year's edition of the SEO video recap, I covered how John Mueller of Google spoke about using tools to get ahead of the affiliate-content-problem. He also explained how to properly remove AI content, and on reverting...",
+      "url": "https://www.seroundtable.com/video-01-01-2027-42882.html",
+      "publishedAt": "2027-01-01",
+      "provenance": "auto-collected",
+      "reviewStatus": "unreviewed",
+      "nodeIds": [],
+      "details": {
+        "publisher": "Search Engine Roundtable",
+        "feedTitle": "Search Engine Roundtable",
+        "author": "barry@rustybrick.com (Barry Schwartz)",
+        "categories": [],
+        "publishedRaw": "Fri, 01 Jan 2027 08:01:00 -0500"
+      },
+      "firstSeen": "2027-01-02",
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-top-google-ads-updates-of-2026-you-need-to-revisit-for",
@@ -100,7 +122,7 @@
         "publishedRaw": "Thu, 31 Dec 2026 15:00:01 +0000"
       },
       "firstSeen": "2027-01-01",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-top-reads-of-2026-you-should-read-again-601842",
@@ -126,7 +148,7 @@
         "publishedRaw": "Thu, 31 Dec 2026 13:00:57 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-2026-top-contributors-to-ser-42852-html",
@@ -148,7 +170,7 @@
         "publishedRaw": "Thu, 31 Dec 2026 07:21:00 -0500"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-chatgpt-google-ai-url-42877-html",
@@ -170,7 +192,7 @@
         "publishedRaw": "Thu, 31 Dec 2026 07:35:00 -0500"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-google-ai-content-removal-42875-html",
@@ -192,7 +214,7 @@
         "publishedRaw": "Thu, 31 Dec 2026 07:51:00 -0500"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-most-commented-articles-2026-42851-html",
@@ -214,7 +236,7 @@
         "publishedRaw": "Thu, 31 Dec 2026 07:11:00 -0500"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-new-years-day-2027-google-logo-42881-html",
@@ -236,7 +258,7 @@
         "publishedRaw": "Thu, 31 Dec 2026 14:02:00 -0500"
       },
       "firstSeen": "2027-01-01",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-openai-prohibits-instagram-urls-chatgpt-ads-42876-html",
@@ -258,7 +280,7 @@
         "publishedRaw": "Thu, 31 Dec 2026 07:41:00 -0500"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-recap-12-31-2026-42880-html",
@@ -280,7 +302,7 @@
         "publishedRaw": "Thu, 31 Dec 2026 10:00:00 -0500"
       },
       "firstSeen": "2027-01-01",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-what-were-watching-reading-42853-html",
@@ -302,7 +324,7 @@
         "publishedRaw": "Thu, 31 Dec 2026 07:31:00 -0500"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-catch-google-ads-automation-drift-before-it-wastes-your",
@@ -327,7 +349,7 @@
         "publishedRaw": "Wed, 30 Dec 2026 18:00:04 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-google-ads-expands-account-pausing-certification-603175",
@@ -352,7 +374,7 @@
         "publishedRaw": "Wed, 30 Dec 2026 18:36:23 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-google-explains-two-factors-that-can-help-boost-seo",
@@ -377,7 +399,7 @@
         "publishedRaw": "Wed, 30 Dec 2026 21:09:25 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-the-top-10-digital-marketing-trends-for-2027-601647",
@@ -402,7 +424,7 @@
         "publishedRaw": "Wed, 30 Dec 2026 13:00:13 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-wordpress-vs-squarespace-7-key-differences-compared",
@@ -427,7 +449,7 @@
         "publishedRaw": "Wed, 30 Dec 2026 15:00:19 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-apples-labonnes-markets-google-seo-42859-html",
@@ -493,7 +515,7 @@
         "publishedRaw": "Wed, 30 Dec 2026 07:41:00 -0500"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-google-ads-ai-qualified-call-leads-42870-html",
@@ -515,7 +537,7 @@
         "publishedRaw": "Wed, 30 Dec 2026 07:51:00 -0500"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-google-ads-automated-bidding-ad-group-level-42874-html",
@@ -559,7 +581,7 @@
         "publishedRaw": "Wed, 30 Dec 2026 17:27:00 -0500"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-google-new-years-eve-2026-doodle-42878-html",
@@ -581,7 +603,7 @@
         "publishedRaw": "Wed, 30 Dec 2026 17:15:00 -0500"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-google-reverting-site-move-42862-html",
@@ -625,7 +647,7 @@
         "publishedRaw": "Wed, 30 Dec 2026 10:00:00 -0500"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-ai-visibility-is-the-new-vanity-metric-how-to-prove",
@@ -650,7 +672,7 @@
         "publishedRaw": "Tue, 29 Dec 2026 13:00:15 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-google-confirms-gemini-code-theft-and-anti-distillation",
@@ -675,7 +697,7 @@
         "publishedRaw": "Tue, 29 Dec 2026 21:25:48 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-social-media-the-top-10-social-media-sites-platforms",
@@ -699,7 +721,7 @@
         "publishedRaw": "Tue, 29 Dec 2026 18:00:03 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-wordpress-ecosystem-in-2027-will-be-shaped-by-these-5",
@@ -724,7 +746,7 @@
         "publishedRaw": "Tue, 29 Dec 2026 11:30:16 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-how-ai-describes-your-pricing",
@@ -748,7 +770,7 @@
         "publishedRaw": "Tue, 29 Dec 2026 10:58:00 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-seo-for-vibe-coded-websites",
@@ -772,7 +794,7 @@
         "publishedRaw": "Tue, 29 Dec 2026 19:14:00 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-anthropic-confirms-claude-desktop-spying-was-a-test",
@@ -797,7 +819,7 @@
         "publishedRaw": "Mon, 28 Dec 2026 09:59:49 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-essential-wordpress-plugins-worth-installing-in-2027",
@@ -822,7 +844,7 @@
         "publishedRaw": "Mon, 28 Dec 2026 18:00:16 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-google-ads-guide-how-to-set-up-run-and-optimize",
@@ -846,7 +868,7 @@
         "publishedRaw": "Mon, 28 Dec 2026 15:00:13 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-googles-new-topic-discovery-algorithm-for-classifying",
@@ -872,7 +894,7 @@
         "publishedRaw": "Mon, 28 Dec 2026 10:17:44 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-i-fact-checked-6-think-with-google-articles-602296",
@@ -897,7 +919,7 @@
         "publishedRaw": "Mon, 28 Dec 2026 13:00:34 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-best-generative-engine-optimization-tools",
@@ -921,7 +943,7 @@
         "publishedRaw": "Mon, 28 Dec 2026 12:04:00 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-get-your-brand-into-llm-training-data",
@@ -945,7 +967,7 @@
         "publishedRaw": "Mon, 28 Dec 2026 12:43:00 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-holiday-ecommerce-seo-for-ai-search",
@@ -969,7 +991,7 @@
         "publishedRaw": "Mon, 28 Dec 2026 12:22:00 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-how-to-get-cited-in-gemini",
@@ -993,7 +1015,7 @@
         "publishedRaw": "Mon, 28 Dec 2026 12:34:00 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-asked-about-backlinks-googles-mueller-points-to-page",
@@ -1018,7 +1040,7 @@
         "publishedRaw": "Fri, 25 Dec 2026 00:52:47 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-google-christmas-wish-list-2026-602044",
@@ -1042,7 +1064,7 @@
         "publishedRaw": "Fri, 25 Dec 2026 13:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-openai-explains-how-chatgpt-search-ranks-web-results",
@@ -1067,7 +1089,7 @@
         "publishedRaw": "Fri, 25 Dec 2026 02:25:03 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-srt-bing-continue-exploring-42212-html",
@@ -1805,7 +1827,7 @@
         "publishedRaw": "Wed, 23 Dec 2026 11:10:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-ahrefs-blog-ai-shopping",
@@ -1829,7 +1851,7 @@
         "publishedRaw": "Tue, 22 Dec 2026 12:40:08 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-sej-google-visibility-in-december-reddit-down-yelp-and",
@@ -1903,7 +1925,7 @@
         "publishedRaw": "Mon, 21 Dec 2026 13:28:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-wordstream-blog-increase-traffic-to-your-website",
@@ -1927,7 +1949,7 @@
         "publishedRaw": "Mon, 21 Dec 2026 12:30:35 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-ahrefs-blog-traffic-explorer-use-cases",
@@ -1952,7 +1974,7 @@
         "publishedRaw": "Thu, 17 Dec 2026 12:05:06 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-answer-engine-optimization",
@@ -1976,7 +1998,7 @@
         "publishedRaw": "Thu, 17 Dec 2026 09:59:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-best-ai-seo-tools",
@@ -2000,7 +2022,7 @@
         "publishedRaw": "Thu, 17 Dec 2026 09:10:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-create-ai-seo-search-marketing-report",
@@ -2024,7 +2046,7 @@
         "publishedRaw": "Thu, 17 Dec 2026 10:24:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-knowledge-base-ai-citations",
@@ -2048,7 +2070,7 @@
         "publishedRaw": "Thu, 17 Dec 2026 09:29:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-llm-optimization",
@@ -2072,7 +2094,7 @@
         "publishedRaw": "Thu, 17 Dec 2026 09:44:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-google-spam-update-december-2026",
@@ -2096,7 +2118,7 @@
         "publishedRaw": "Tue, 15 Dec 2026 10:09:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-wordstream-blog-humanize-your-business-online",
@@ -2120,7 +2142,7 @@
         "publishedRaw": "Tue, 15 Dec 2026 17:51:06 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-enterprise-seo-audit-with-semrush",
@@ -2144,7 +2166,7 @@
         "publishedRaw": "Mon, 14 Dec 2026 16:15:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-entity-based-geo-strategy",
@@ -2168,7 +2190,7 @@
         "publishedRaw": "Mon, 14 Dec 2026 11:37:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-measure-content-change-ai-visibility",
@@ -2192,7 +2214,7 @@
         "publishedRaw": "Mon, 14 Dec 2026 16:40:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-multi-country-ai-visibility",
@@ -2216,7 +2238,7 @@
         "publishedRaw": "Mon, 14 Dec 2026 11:23:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-youtube-for-ai-search",
@@ -2240,7 +2262,7 @@
         "publishedRaw": "Mon, 14 Dec 2026 09:41:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-wordstream-blog-2026-google-search-changes",
@@ -2264,7 +2286,7 @@
         "publishedRaw": "Mon, 14 Dec 2026 15:37:50 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-search-console-api-ai-performance-data",
@@ -2288,7 +2310,7 @@
         "publishedRaw": "Fri, 11 Dec 2026 15:10:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-ahrefs-blog-everything-old-in-seo-is-new-again",
@@ -2313,7 +2335,7 @@
         "publishedRaw": "Thu, 10 Dec 2026 11:02:55 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-how-to-build-website-authority",
@@ -2361,7 +2383,7 @@
         "publishedRaw": "Thu, 10 Dec 2026 12:30:20 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-keyword-intent",
@@ -2409,7 +2431,7 @@
         "publishedRaw": "Tue, 08 Dec 2026 19:30:55 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-track-changes-in-search-demand",
@@ -2458,7 +2480,7 @@
         "publishedRaw": "Tue, 08 Dec 2026 12:30:04 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-semrush-blog-google-search-console-reports-ai-search-clicks",
@@ -2554,7 +2576,7 @@
         "publishedRaw": "Wed, 02 Dec 2026 21:49:06 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-wordstream-blog-get-instagram-followers",
@@ -2578,7 +2600,7 @@
         "publishedRaw": "Tue, 01 Dec 2026 18:03:18 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-wordstream-blog-2027-marketing-planning",
@@ -2602,7 +2624,7 @@
         "publishedRaw": "Mon, 30 Nov 2026 12:30:18 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-ahrefs-blog-ai-overviews-ctr-france",
@@ -2626,7 +2648,7 @@
         "publishedRaw": "Thu, 26 Nov 2026 11:04:41 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-ahrefs-blog-ai-sentiment-analysis",
@@ -2650,7 +2672,7 @@
         "publishedRaw": "Wed, 25 Nov 2026 08:18:04 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-ahrefs-blog-how-google-gets-information",
@@ -2675,7 +2697,7 @@
         "publishedRaw": "Tue, 24 Nov 2026 14:28:11 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-wordstream-blog-facebook-ads-conversion-tracking",
@@ -2699,7 +2721,7 @@
         "publishedRaw": "Fri, 20 Nov 2026 12:30:17 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-ahrefs-blog-barnacle-seo",
@@ -2723,7 +2745,7 @@
         "publishedRaw": "Wed, 18 Nov 2026 14:38:24 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-ahrefs-blog-discoverable-book-review",
@@ -2747,7 +2769,7 @@
         "publishedRaw": "Wed, 18 Nov 2026 10:11:58 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-ahrefs-blog-letaido-review",
@@ -2772,7 +2794,7 @@
         "publishedRaw": "Tue, 17 Nov 2026 14:28:14 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-wordstream-blog-how-to-use-ai-for-keyword-research",
@@ -2796,7 +2818,7 @@
         "publishedRaw": "Mon, 16 Nov 2026 12:30:01 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2026-12-31"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-bing-webmaster-2026-10-introducing-topics-portfolio-beta-in",
@@ -2820,7 +2842,7 @@
         "publishedRaw": "Tue, 13 Oct 2026 15:16:06 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-bing-webmaster-2026-2-introducing-ai-performance-in-bing",
@@ -2844,7 +2866,7 @@
         "publishedRaw": "Wed, 11 Feb 2026 00:56:23 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-bing-webmaster-2025-12-does-duplicate-content-hurt-seo-and-ai",
@@ -2868,7 +2890,7 @@
         "publishedRaw": "Sat, 20 Dec 2025 00:29:41 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-bing-webmaster-2025-11-how-ai-search-is-changing-e2-80-afthe",
@@ -2892,7 +2914,7 @@
         "publishedRaw": "Fri, 21 Nov 2025 00:59:58 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-bing-webmaster-2025-10-bing-introduces-support-for-the-data",
@@ -2916,7 +2938,7 @@
         "publishedRaw": "Wed, 15 Oct 2025 22:59:19 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-bing-webmaster-2025-7-keeping-content-discoverable-with",
@@ -2940,7 +2962,7 @@
         "publishedRaw": "Thu, 31 Jul 2025 23:37:14 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-bing-webmaster-2025-6-start-using-bing-webmaster-tools-to",
@@ -2964,7 +2986,7 @@
         "publishedRaw": "Tue, 17 Jun 2025 23:32:40 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-bing-webmaster-2025-5-indexnow-drives-smarter-and-faster",
@@ -2988,7 +3010,7 @@
         "publishedRaw": "Tue, 20 May 2025 03:54:22 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-bing-webmaster-2025-5-indexnow-enables-faster-and-more",
@@ -3012,7 +3034,7 @@
         "publishedRaw": "Tue, 20 May 2025 03:54:36 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-bing-webmaster-2025-4-ai-revolutionizes-search-key-insights",
@@ -3036,7 +3058,7 @@
         "publishedRaw": "Wed, 02 Apr 2025 22:00:00 Z"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-moz-link-9375-14757949-cannibalization",
@@ -3058,7 +3080,7 @@
         "publishedRaw": "Fri, 17 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-moz-link-9375-14753388-title-tag-rewrite-case-study",
@@ -3080,7 +3102,7 @@
         "publishedRaw": "Thu, 16 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-moz-link-9375-14751225-website-conversion-case-study",
@@ -3102,7 +3124,7 @@
         "publishedRaw": "Wed, 15 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-moz-link-9375-14746944-add-products-to-gmb-listing",
@@ -3124,7 +3146,7 @@
         "publishedRaw": "Mon, 13 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-moz-link-9375-14742542-three-seo-bosses",
@@ -3146,7 +3168,7 @@
         "publishedRaw": "Fri, 10 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-moz-link-9375-14737629-winning-page-speed",
@@ -3168,7 +3190,7 @@
         "publishedRaw": "Wed, 08 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-moz-link-9375-14735616-5-google-ads-ppc-best-practices",
@@ -3190,7 +3212,7 @@
         "publishedRaw": "Tue, 07 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-moz-link-9375-14733670-calculate-seo-roi-with-google",
@@ -3212,7 +3234,7 @@
         "publishedRaw": "Mon, 06 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-moz-link-9375-14729254-find-seo-opportunities-with-stat",
@@ -3234,7 +3256,7 @@
         "publishedRaw": "Fri, 03 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "ind-moz-link-9375-14723651-targeted-impact-link-building-guide",
@@ -3256,7 +3278,7 @@
         "publishedRaw": "Wed, 01 Sep 2021 00:00:00 -0700"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     }
   ]
 }

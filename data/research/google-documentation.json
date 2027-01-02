@@ -11,8 +11,8 @@
     "src-google-search-docs-updates",
     "src-google-search-blog"
   ],
-  "updated": "2027-01-01",
-  "collectedAt": "2027-01-01T13:45:41Z",
+  "updated": "2027-01-02",
+  "collectedAt": "2027-01-02T12:22:30Z",
   "counts": {
     "total": 75,
     "unreviewed": 75,
@@ -47,7 +47,7 @@
         "publishedRaw": "Tue, 29 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-31",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-december-2026-updated-ugc-fresh-data-program-eligibility",
@@ -67,7 +67,7 @@
         "publishedRaw": "Fri, 11 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-2026-12-search-console-api-ai-platforms",
@@ -87,7 +87,7 @@
         "publishedRaw": "Wed, 09 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-december-2026-updated-guidance-on-allowing-googlebot-to",
@@ -107,7 +107,7 @@
         "publishedRaw": "Wed, 09 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-december-2026-ported-still-relevant-guidance-from-2006",
@@ -127,7 +127,7 @@
         "publishedRaw": "Mon, 07 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-december-2026-added-button-label-options-and-a-new-button",
@@ -147,7 +147,7 @@
         "publishedRaw": "Fri, 04 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-december-2026-bringing-the-aggregator-and-supplier",
@@ -167,7 +167,7 @@
         "publishedRaw": "Fri, 04 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-december-2026-bringing-the-ecosystem-carousel-to-ai-mode",
@@ -187,7 +187,7 @@
         "publishedRaw": "Thu, 03 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-december-2026-consolidated-the-ai-features-documentation",
@@ -207,7 +207,7 @@
         "publishedRaw": "Wed, 02 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-december-2026-expanded-the-aggregator-and-supplier-units",
@@ -227,7 +227,7 @@
         "publishedRaw": "Wed, 02 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-2026-12-search-generative-ai-insights",
@@ -247,7 +247,7 @@
         "publishedRaw": "Tue, 01 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-2026-12-the-ai-search-conversation",
@@ -267,7 +267,7 @@
         "publishedRaw": "Tue, 01 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-december-2026-added-information-about-the-googsrc-ai-uk",
@@ -287,7 +287,7 @@
         "publishedRaw": "Tue, 01 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-december-2026-added-tips-for-using-new-generative-ai",
@@ -307,7 +307,7 @@
         "publishedRaw": "Tue, 01 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-december-2026-updated-preferred-sources-and-search-profile",
@@ -327,7 +327,7 @@
         "publishedRaw": "Tue, 01 Dec 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-november-2026-expanded-guidance-on-handling-404-errors",
@@ -347,7 +347,7 @@
         "publishedRaw": "Fri, 27 Nov 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-november-2026-ported-still-relevant-guidance-from-2005",
@@ -367,7 +367,7 @@
         "publishedRaw": "Fri, 27 Nov 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-november-2026-added-a-ranking-section-to-the-search",
@@ -387,7 +387,7 @@
         "publishedRaw": "Tue, 24 Nov 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-november-2026-added-documentation-about-generative-ai",
@@ -407,7 +407,7 @@
         "publishedRaw": "Tue, 24 Nov 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-november-2026-added-an-faq-to-the-back-button-hijacking",
@@ -427,7 +427,7 @@
         "publishedRaw": "Mon, 23 Nov 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-november-2026-removed-the-data-feed-validation-tool-from",
@@ -447,7 +447,7 @@
         "publishedRaw": "Wed, 18 Nov 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-2026-11-search-analytics-api-update",
@@ -467,7 +467,7 @@
         "publishedRaw": "Mon, 16 Nov 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-november-2026-added-documentation-on-identifying-traffic",
@@ -487,7 +487,7 @@
         "publishedRaw": "Thu, 12 Nov 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-2026-11-crawling-cdn",
@@ -507,7 +507,7 @@
         "publishedRaw": "Wed, 11 Nov 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-november-2026-added-things-to-do-query-support-to-the",
@@ -527,7 +527,7 @@
         "publishedRaw": "Mon, 09 Nov 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-2026-11-search-central-live-zurich-2026",
@@ -547,7 +547,7 @@
         "publishedRaw": "Wed, 04 Nov 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-2026-10-ai-training-control",
@@ -567,7 +567,7 @@
         "publishedRaw": "Fri, 30 Oct 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-october-2026-updated-guidance-on-preventing-user",
@@ -587,7 +587,7 @@
         "publishedRaw": "Mon, 26 Oct 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-october-2026-updated-guidance-on-crawlable-url-structures",
@@ -607,7 +607,7 @@
         "publishedRaw": "Fri, 23 Oct 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-october-2026-updated-the-control-what-you-share-with",
@@ -627,7 +627,7 @@
         "publishedRaw": "Wed, 21 Oct 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-october-2026-updating-the-indexing-api-quota-page",
@@ -647,7 +647,7 @@
         "publishedRaw": "Fri, 16 Oct 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-october-2026-added-documentation-on-the-ugc-fresh-data",
@@ -667,7 +667,7 @@
         "publishedRaw": "Thu, 08 Oct 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-2026-10-seo-learning-paths",
@@ -687,7 +687,7 @@
         "publishedRaw": "Tue, 06 Oct 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-october-2026-updated-guidance-on-using-generative-ai",
@@ -707,7 +707,7 @@
         "publishedRaw": "Thu, 01 Oct 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-2026-09-web-multimodal-in-sc",
@@ -727,7 +727,7 @@
         "publishedRaw": "Thu, 24 Sep 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-september-2026-added-creator-property-and-updated",
@@ -747,7 +747,7 @@
         "publishedRaw": "Thu, 24 Sep 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-september-2026-added-local-business-query-support-to-the",
@@ -767,7 +767,7 @@
         "publishedRaw": "Fri, 18 Sep 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-2026-09-scl-dd-europe-2026-community-speakers",
@@ -807,7 +807,7 @@
         "publishedRaw": "Wed, 16 Sep 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-september-2026-added-documentation-about-regional",
@@ -827,7 +827,7 @@
         "publishedRaw": "Tue, 08 Sep 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-august-2026-updated-the-european-search-dataset",
@@ -847,7 +847,7 @@
         "publishedRaw": "Mon, 31 Aug 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-august-2026-updated-the-favicon-documentation",
@@ -867,7 +867,7 @@
         "publishedRaw": "Fri, 28 Aug 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-august-2026-updated-the-site-reputation-policy",
@@ -887,7 +887,7 @@
         "publishedRaw": "Fri, 28 Aug 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-august-2026-new-custom-button-for-preferred-sources",
@@ -907,7 +907,7 @@
         "publishedRaw": "Thu, 20 Aug 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-july-2026-added-guide-on-analyzing-social-and-video",
@@ -927,7 +927,7 @@
         "publishedRaw": "Wed, 29 Jul 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-july-2026-added-a-new-review-snippet-guideline",
@@ -947,7 +947,7 @@
         "publishedRaw": "Fri, 24 Jul 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-july-2026-updated-the-package-tracking-documentation",
@@ -967,7 +967,7 @@
         "publishedRaw": "Tue, 14 Jul 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-july-2026-updated-the-canonicalization-troubleshooting",
@@ -987,7 +987,7 @@
         "publishedRaw": "Fri, 10 Jul 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-july-2026-added-category-to-merchant-listing",
@@ -1007,7 +1007,7 @@
         "publishedRaw": "Tue, 07 Jul 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-july-2026-clarified-how-to-specify-sale-price",
@@ -1027,7 +1027,7 @@
         "publishedRaw": "Tue, 07 Jul 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-july-2026-updating-our-amp-documentation",
@@ -1047,7 +1047,7 @@
         "publishedRaw": "Wed, 01 Jul 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-june-2026-site-move-guidance-now-includes-information",
@@ -1067,7 +1067,7 @@
         "publishedRaw": "Wed, 17 Jun 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-june-2026-clarifying-guidance-on-llms-txt-files",
@@ -1087,7 +1087,7 @@
         "publishedRaw": "Mon, 15 Jun 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-june-2026-removing-documentation-for-the-faq-rich",
@@ -1107,7 +1107,7 @@
         "publishedRaw": "Mon, 15 Jun 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-june-2026-new-article-for-small-business-owners-in",
@@ -1127,7 +1127,7 @@
         "publishedRaw": "Fri, 12 Jun 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-june-2026-guidance-on-third-party-seo-tools-services",
@@ -1147,7 +1147,7 @@
         "publishedRaw": "Fri, 05 Jun 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-may-2026-preferred-sources-is-available-in-ai-mode",
@@ -1167,7 +1167,7 @@
         "publishedRaw": "Wed, 27 May 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-may-2026-added-hasadultconsideration-to-product",
@@ -1187,7 +1187,7 @@
         "publishedRaw": "Wed, 20 May 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-may-2026-adding-a-new-guide-on-optimizing-for",
@@ -1207,7 +1207,7 @@
         "publishedRaw": "Fri, 15 May 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-may-2026-clarifying-that-spam-policies-apply-to",
@@ -1227,7 +1227,7 @@
         "publishedRaw": "Fri, 15 May 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-may-2026-deprecating-the-faq-rich-result-feature",
@@ -1247,7 +1247,7 @@
         "publishedRaw": "Fri, 08 May 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-april-2026-expanding-preferred-sources-to-all-languages",
@@ -1267,7 +1267,7 @@
         "publishedRaw": "Thu, 30 Apr 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-april-2026-clarifying-when-and-why-we-may-take-manual",
@@ -1287,7 +1287,7 @@
         "publishedRaw": "Thu, 23 Apr 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-april-2026-added-a-section-about-read-more-deep-links",
@@ -1307,7 +1307,7 @@
         "publishedRaw": "Mon, 20 Apr 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-april-2026-clarifying-the-use-of-spam-reports",
@@ -1327,7 +1327,7 @@
         "publishedRaw": "Tue, 14 Apr 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-april-2026-introducing-a-new-spam-policy-for-back",
@@ -1347,7 +1347,7 @@
         "publishedRaw": "Mon, 13 Apr 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-march-2026-added-a-note-on-the-robots-meta-tags",
@@ -1367,7 +1367,7 @@
         "publishedRaw": "Tue, 24 Mar 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-march-2026-added-new-supported-properties-for",
@@ -1387,7 +1387,7 @@
         "publishedRaw": "Tue, 24 Mar 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-march-2026-removed-outdated-information-about",
@@ -1407,7 +1407,7 @@
         "publishedRaw": "Wed, 04 Mar 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-march-2026-added-preferred-image-best-practices",
@@ -1427,7 +1427,7 @@
         "publishedRaw": "Mon, 02 Mar 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-february-2026-added-information-to-the-get-on-discover",
@@ -1447,7 +1447,7 @@
         "publishedRaw": "Thu, 05 Feb 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-february-2026-clarified-information-about-the-default-file",
@@ -1467,7 +1467,7 @@
         "publishedRaw": "Tue, 03 Feb 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-january-2026-adding-preferred-sources-documentation",
@@ -1487,7 +1487,7 @@
         "publishedRaw": "Fri, 30 Jan 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-january-2026-adding-more-supported-query-types-to-south",
@@ -1507,7 +1507,7 @@
         "publishedRaw": "Wed, 21 Jan 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     },
     {
       "id": "gdoc-january-2026-removing-documentation-for-the-practice",
@@ -1527,7 +1527,7 @@
         "publishedRaw": "Tue, 06 Jan 2026 00:00:00 +0000"
       },
       "firstSeen": "2026-12-26",
-      "lastSeen": "2027-01-01"
+      "lastSeen": "2027-01-02"
     }
   ]
 }
